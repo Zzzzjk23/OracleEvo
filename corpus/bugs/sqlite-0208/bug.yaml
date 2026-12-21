@@ -1,0 +1,31 @@
+id: sqlite-0208
+candidate_id: cand-0319
+title: Avoid unsigned integer overflow when evaluating an array index in a JSON path expression. [forum:/forumpost/2026-01-27T14:18:49z|Forum
+  post 2026-01-27T14:18:49z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/60229c2971973917c9241999dc64f86767c17c02
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 631c8d44cd1624ddc45babd3f0d810908c2a368784744262042c63506ff2e333
+  git_fixed: 60229c2971973917c9241999dc64f86767c17c02
+  git_buggy: 836231691e2b5b86f5c195b08f6bf4926d585c13
+  date: '2026-01-27T23:33:42+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonLookupStep
+features:
+- fn:json_remove
+split: heldout
+notes: test case from regression-test (test/json102.test:json102-445-4); reduced from 123 to 1 statements

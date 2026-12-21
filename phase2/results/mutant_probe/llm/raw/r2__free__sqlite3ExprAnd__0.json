@@ -1,0 +1,48 @@
+{
+ "stem": "r2__free__sqlite3ExprAnd__0",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3ExprAnd",
+ "k": 0,
+ "round": 2,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3ExprAnd` (current SQLite)\n```c\n/*\n** Join two expressions using an AND operator.  If either expression is\n** NULL, then just return the other expression.\n**\n** If one side or the other of the AND is known to be false, and neither side\n** is part of an ON clause, then instead of returning an AND expression,\n** just return a constant expression with a value of false.\n*/\nSQLITE_PRIVATE Expr *sqlite3ExprAnd(Parse *pParse, Expr *pLeft, Expr *pRight){\n  sqlite3 *db = pParse->db;\n  if( pLeft==0  ){\n    return pRight;\n  }else if( pRight==0 ){\n    return pLeft;\n  }else{\n    u32 f = pLeft->flags | pRight->flags;\n    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n    ){\n      Expr *p;\n      sqlite3ExprDeferredDelete(pParse, pLeft);\n      sqlite3ExprDeferredDelete(pParse, pRight);\n      p = sqlite3ExprInt32(db, 0);\n      if( p ) p->op2 = 1;\n      return p;\n    }else{\n      return sqlite3PExpr(pParse, TK_AND, pLeft, pRight);\n    }\n  }\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797025446501685dd688fda9066453388d2a04a134ef7d07c7",
+  "object": "chat.completion",
+  "created": 1797025458,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"      p = sqlite3ExprInt32(db, 0);\",\n  \"new\": \"      p = sqlite3ExprInt32(db, 1);\",\n  \"explanation\": \"The constant-false result of folding an AND expression is now built as an integer 1 instead of 0. Queries such as `WHERE 0 AND col` can therefore evaluate as true and return rows that should be filtered out.\"\n}\n```",
+     "reasoning_content": "We need answer one JSON block. Need seed realistic logic bug in sqlite3ExprAnd. Need old verbatim contiguous at most 6 lines occurs exactly once, new replacement. Must compile, no crash/hang/error, wrong rows/values.\n\nWe need find plausible small bug. Function optimizes AND with false: if flags indicate EP_IsFalse and no outer/inner ON or HasFunc, returns constant false. We could alter condition mask to omit EP_HasFunc, causing expressions containing functions to be folded to false incorrectly? Let's inspect semantics: they avoid constant folding if any side is part of ON clause (OuterON/InnerON) or has function. Why HasFunc? Maybe because function side effects? If we change condition to `(f&(EP_OuterON|EP_InnerON|EP_IsFalse))==EP_IsFalse`, then `x=1 AND false` with function? It would fold to false even when function involved. Could change result? If expression is `false AND func()`? SQLite short-circuits? Actually SQL AND may or may not evaluate? It could affect whether function called, but selected rows maybe same? Need wrong rows/values, not side effects? Could be constant folding false when one side false and other side contains function but function may error? Need not raise error? Hmm.\n\nAlternative bug: change `EP_IsFalse` to `EP_IsTrue`? Then folds true AND to false, wrong rows. That seems too obvious maybe but plausible typo? But condition `(f&(...|EP_IsTrue))==EP_IsTrue`? Wait flags include EP_IsFalse or EP_IsTrue? Let's know SQLite Expr flags: EP_IsTrue maybe 0x? The original tests `(f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse`. If replace EP_IsFalse with EP_IsTrue in mask and comparison? Need exactly one change? Could replace line `if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse` with `if( (f&(EP_OuterON|EP_InnerON|EP_IsTrue|EP_HasFunc))==EP_IsTrue`? That is two token changes in one line but one change maybe. It would fold AND when one side known true to constant 0 (false), clearly wrong: `SELECT 1 WHERE 1 AND x`? But does pLeft/pRight flags for true constants? For `SELECT * FROM t WHERE 1 AND col`, ExprAnd called with pLeft=1 constant true, pRight=col? It would return false -> no rows. But is `1 AND col` parsed as AND with constant true? Yes maybe. Need ensure not constant folded by other code? Could be.\n\nBut \"Make exactly one change\" means replacement text can differ multiple chars? They expect one logical change. Better change `EP_IsFalse` in comparison to `EP_IsTrue` while mask still EP_IsFalse? Wait condition `(f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsTrue` impossible because mask doesn't include EP_IsTrue, so f&mask cannot equal EP_IsTrue. No folding ever; not wrong results, just optimization disabled. Not good.\n\nChange mask to EP_IsTrue and comparison EP_IsTrue: realistic? Maybe.\n\nAnother plausible bug: remove `p->op2 = 1;` in false constant creation. Then returns ExprInt32(db,0) with op2 default? Need know sqlite3ExprInt32 sets op2? In SQLite, `sqlite3ExprInt32(db, iVal)` creates integer literal, op2 maybe? Let's recall Expr structure op2 maybe flags? In sqlite3ExprInt32:\n```\nExpr *sqlite3ExprInt32(sqlite3 *db, i64 iVal){\n  Expr *p = sqlite3Expr(db, TK_INTEGER, 0);\n  if( p ){\n    p->u.iValue = iVal;\n    p->flags = EP_IntValue;\n    p->affExpr = SQLITE_AFF_INTEGER;\n  }\n  return p;\n}\n```\nNo op2. Then in sqlite3ExprAnd they set `p->op2 = 1;` maybe to mark as \"not an ON clause\"? Need understand. If omit op2=1, constant false still false; maybe affects codegen? Could return wrong? Maybe op2 indicates `EP_...`? Wait Expr op2 is int; for TK_INTEGER maybe op2? Let's recall. In SQLite, Expr has `u8 op2;`? Maybe for TK_INTEGER, op2 is used by `sqlite3ExprCodeTarget`? Actually integer literal with EP_IntValue uses u.iValue. op2 maybe \"do not use constant folding\"? Hmm. In `sqlite3ExprAnd`, when constant false, they create integer 0 and set p->op2=1. Why? There is a flag? In SQLite Expr op2 is used for TK_REGISTER? Let's recall source: Expr:\n```\nstruct Expr {\n  u8 op;                 /* Operation performed by this node */\n  char affExpr;          /* affinity, or RA_* if this is a reg expr */\n  u8 op2;                /* TK_VARIABLE: variable number.  TK_SELECT: */\n                         /*   1: SELECT has implicit LIMIT.  ... */\n  u32 flags;             /* Generic flags... */\n  ...\n};\n```\nFor integer literal op2 maybe unused. Perhaps setting op2=1 marks generated constant false for `sqlite3ExprIsConstant`? Actually maybe used by `exprIsConst`? Need not.\n\nCould bug be change `sqlite3ExprInt32(db, 0)` to `sqlite3ExprInt32(db, 1)`? Then false AND becomes true constant. That's extremely plausible off-by-one mistake. Compiles, no crash. It would make `WHERE 0 AND x` return rows incorrectly (or constant false expression becomes true). That is simple. But does `p->op2 = 1` matter? It returns integer 1. That yields wrong rows. This is realistic? Maybe a programmer intending to set op2? They might accidentally use 1 as value. However original line `p = sqlite3ExprInt32(db, 0); if( p ) p->op2 = 1;` Changing 0 to 1 is one change. But is it \"logic bug\" small realistic? Yes. But maybe too obvious? The task wants seed bug. Need ensure old text exact contiguous occurs once. Could choose line `p = sqlite3ExprInt32(db, 0);` only. new `p = sqlite3ExprInt32(db, 1);`. Explanation: constant-false AND folded into integer 1, so false AND expr becomes true and WHERE clauses match rows they shouldn't.\n\nNeed consider if this affects SELECT: Query `SELECT * FROM t WHERE 0 AND col;` SQLite parser might fold before? sqlite3ExprAnd gets pLeft constant 0, pRight col. It will return constant true (1), so WHERE true -> returns all rows instead of none. That's wrong rows. Good.\n\nBut is `p->op2 = 1` after setting 1 okay? It sets op2=1. Compiles.\n\nNeed exact old text copied verbatim from function. Line includes two spaces indent? We need preserve. Function snippet: `      p = sqlite3ExprInt32(db, 0);` (6 spaces). We can include just that line. It must occur exactly once in function. It does. New same with 1. JSON string. Need exactly one JSON block.\n\nCould there be concern: `sqlite3ExprInt32(db,1)` maybe returns integer with `op2=1`, then they set op2=1; no issue. Explanation one or two sentences.\n\nNeed only block. Ensure valid JSON, escaping? Text no quotes. Use ```json. Final."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 544,
+   "completion_tokens": 1854,
+   "total_tokens": 2398,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1753
+   }
+  },
+  "service_tier": "default"
+ }
+}

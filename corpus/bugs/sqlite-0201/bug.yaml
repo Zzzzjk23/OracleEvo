@@ -1,0 +1,30 @@
+id: sqlite-0201
+candidate_id: cand-0310
+title: Special case the "decimal(-0.0)" output to show exactly 0.0, just as it does for positive zero.
+  [forum:/forumpost/adc719d88d56ab22|Forum post adc719d88].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/96bb92e70cd5c2c42f86458704d221d258b38545
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/adc719d88d56ab22
+fix:
+  fossil:
+  - 9ca4163bd93d78be5e4daf2b5d2b920d54d038c6fa8217dd2add0be0da6cd6b0
+  git_fixed: 96bb92e70cd5c2c42f86458704d221d258b38545
+  git_buggy: 68353d0531c36a7d6263c2ef3a785493c135f9b1
+  date: '2025-09-24T17:49:09+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/decimal.c
+  functions:
+  - ext/misc/decimal.c:decimalFromDouble
+features: []
+split: heldout
+notes: test case from regression-test (test/decimal.test:1042)

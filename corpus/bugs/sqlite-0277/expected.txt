@@ -1,0 +1,17 @@
+## statement 1
+## statement 2
+## statement 3
+'ft'
+'ft_config'
+'ft_content'
+'ft_data'
+'ft_docsize'
+'ft_idx'
+## statement 4
+## statement 5
+'ft2'
+'ft2_config'
+'ft2_content'
+'ft2_data'
+'ft2_docsize'
+'ft2_idx'

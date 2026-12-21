@@ -1,0 +1,34 @@
+id: sqlite-0028
+candidate_id: cand-0035
+title: CAST('-0.0' AS NUMERIC) computes 0.0 rather than 0
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 45
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/13d04020775b10b252029455d2b8dcfcf49a47e4
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview/674385aeba91c774d47736f1aefd259b074dc5d3
+fix:
+  fossil:
+  - 491f0f9bbddb6302536d99abd1ea481fd747ddcf6c6eaaacc0338d147b119081
+  git_fixed: 13d04020775b10b252029455d2b8dcfcf49a47e4
+  git_buggy: 6ece353f2d2223ec78e63ce972081a047e89a641
+  date: '2019-06-12T20:51:38+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbemem.c
+  functions:
+  - src/vdbemem.c:sqlite3VdbeMemRealify
+  - src/vdbemem.c:sqlite3RealSameAsInt
+features:
+- cast
+split: dev
+notes: test case from sqlancer-bugs (entry 45)

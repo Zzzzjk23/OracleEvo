@@ -1,0 +1,32 @@
+id: sqlite-0134
+candidate_id: cand-0205
+title: Any function call can abort. Take this into account when deciding if a DML statement needs a statement
+  journal. See [forum:/forumpost/9b9e4716c0d7bbd1|forum thread 9b9e4716c0d7bbd1] for more informat…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4d28830861c195fcae94d115b926c1a245409106
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/9b9e4716c0d7bbd1
+fix:
+  fossil:
+  - 5c95ae6c9b93b9bcf698bb1cad93b2da2e28121b35e7c539b1ddc0ef2de33cfe
+  git_fixed: 4d28830861c195fcae94d115b926c1a245409106
+  git_buggy: f0f025b340a0af5e183888c5f43e0106a1945502
+  date: '2022-08-30T00:11:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbeaux.c
+  functions:
+  - src/vdbeaux.c:sqlite3VdbeAddFunctionCall
+  - src/vdbeaux.c:sqlite3VdbeAssertMayAbort
+features:
+- fn:json
+split: dev
+notes: test case from regression-test (test/json101.test:json-19.3); reduced from 212 to 5 statements

@@ -1,0 +1,44 @@
+id: sqlite-0302
+candidate_id: cand-0522
+title: Do not substitute a value read from an index on a generated column for an identical expression
+  within the query if the affinities do not match within an aggregate query, just as is already done for
+  a…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/cd9c337091af53b1199c6243681cee5ead7d6718
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - dcaab21165b0463aae495034157f8c74fe33188bacb01a0709a6be78c86f380d
+  git_fixed: cd9c337091af53b1199c6243681cee5ead7d6718
+  git_buggy: bcad034cc50ad4a2982560350a82214a42f17f5b
+  date: '2026-11-06T20:55:08+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 24
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCanReturnSubtype
+  - src/expr.c:sqlite3IndexedExprLookup
+  - src/expr.c:analyzeAggregate
+features:
+- aggregate
+- fn:group_concat
+- fn:max
+- fn:min
+- fn:quote
+- fn:typeof
+- generated_column
+- group_by
+- index
+- join
+- like
+split: heldout
+notes: test case from regression-test (test/gencol1.test:25.2)

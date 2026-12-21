@@ -1,0 +1,36 @@
+id: sqlite-0123
+candidate_id: cand-0189
+title: Do not allow a partial index scan on the left table of a RIGHT JOIN, because since the index is
+  partial, some rows will be omitted from the scan, and those rows will subsequently be picked up by the
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/093dd41e9790396c31538b4a30b4b62e75d9ac82
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/c4676c4956
+fix:
+  fossil:
+  - 615c0026119f7870c3b6ef9dcb57ce4ecf5acedea3e2b5cfc25aa450eb8f17a0
+  git_fixed: 093dd41e9790396c31538b4a30b4b62e75d9ac82
+  git_buggy: f6bee94e226914a9cf5b5a0a93b536e787bdc8f6
+  date: '2022-06-08T12:46:58+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereUsablePartialIndex
+features:
+- index
+- join
+- join_left
+- join_right
+- partial_index
+split: dev
+notes: test case from regression-test (test/index6.test:index6-19.2)

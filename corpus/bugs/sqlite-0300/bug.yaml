@@ -1,0 +1,33 @@
+id: sqlite-0300
+candidate_id: cand-0518
+title: Make the fts4aux virtual table WITHOUT ROWID, so that RIGHT JOIN and OR queries work properly with
+  it. Report [bugs:/info/2026-10-26T16:30:43Z | 2026-10-26T16:30:43Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b02c93660a3a415f5b8e5c39e64ab4acda97b6c1
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - ed4535f2a86022b490fc511ac18217a3b1c8b453e0130099f477b10c8cea90eb
+  git_fixed: b02c93660a3a415f5b8e5c39e64ab4acda97b6c1
+  git_buggy: bf331a4d0c8066ea2a7bfc9cacf51e924725cdef
+  date: '2026-11-05T21:20:09+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS4
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts3/fts3_aux.c
+  functions: []
+features:
+- in
+- order_by
+- virtual_table
+split: heldout
+notes: test case from regression-test (test/fts3aux1.test:11.1)

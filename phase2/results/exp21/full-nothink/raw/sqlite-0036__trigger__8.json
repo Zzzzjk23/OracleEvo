@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0036",
+ "condition": "trigger",
+ "k": 8,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle.\n\nThe last query of this script returns a wrong result on a buggy build of SQLite:\n\n```sql\nCREATE TABLE t0(c0, c1 TEXT);\nCREATE VIEW v0(c0) AS SELECT SUM(t0.c1) FROM t0;\nINSERT INTO t0(c0, c1) VALUES ('a', 1);\nSELECT * FROM v0, t0 WHERE t0.c1 <= v0.c0;\n```\n\nAim for an oracle that would expose this kind of bug."
+  }
+ ],
+ "response": {
+  "id": "3d3cbcc0-7714-4904-a582-66552a4d0183",
+  "object": "chat.completion",
+  "created": 1796874571,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Looking at the bug: `SUM(t0.c1)` over a TEXT column returns a value used in a comparison `t0.c1 <= v0.c0` in a join. The bug is likely in how aggregate results (SUM over text, affinity of aggregate results) interact with comparisons. The aggregate `SUM` may be computing a value with different affinity/storage class than expected, so comparisons go wrong.\n\nA good oracle here: compare the query against an equivalent form that forces a different execution path for the aggregate and the comparison — e.g., materialize the aggregate via a subquery-with-alias or wrap it, versus inline usage. The key differing code path: aggregate computed in a co-routine/outer loop vs. as a subquery.\n\nOne robust idea: **aggregate-in-subquery vs. aggregate-inline via CTE** — but BOTH sides must contain `{from}` and `{cols}`/`{p}`. Let me construct one where the FROM/cols are preserved but the aggregation moves.\n\nA different, well-known oracle class: **join reordering / view flattening**. Since the bug involves a VIEW being flattened and an aggregate, an oracle that pins the aggregate inside a subquery with `LIMIT -1`-style materialization barrier vs. direct is attractive but must stay general.\n\nBetter and general: **comparison with explicit operand swap**: `x <= y` vs `y >= x`. That's too close to trivial predicate rewrites though (and NULL-safe here since both directions give NULL). But combining swapped operand order changes the expression evaluation/affinity-coercion code path. Yet it's tempting to be \"trivial.\"\n\nLet me use **CAST-based comparison affinity oracle**: `{p}` compared against `+0` or `*1`... those are trivial-ish.\n\nStrong distinct choice: **aggregate wrapping**. The bug lives in an aggregate's result used in comparison. Rewrite that forces the aggregate result through a different path by wrapping the whole query in another aggregate that must preserve the multiset — not possible generally.\n\nInstead use **DISTINCT via GROUP BY** swap? Risky with multiset equivalence.\n\nSafest powerful option: **subquery-materialization barrier**. Wrap `{from}`? Can't easily because `{from}` may be a join.\n\nLet me pick a clean, defensible one: **CASE-expression pushdown of the select expression** — no, still predicate-ish.\n\nI'll go with operand-order swap of the comparison in the WHERE clause wrapped through `COALESCE`-free `NOT(y > x)` vs `x <= y`? That's logically identical including NULLs: `x <= y` ⇔ `NOT(x > y)` except when either is NULL → both give NULL (since NOT NULL = NULL, and filter drops). Yes: for `x<=y`, if x or y NULL, result NULL, row excluded; for `NOT(x>y)`, x>y is NULL, NOT NULL = NULL, excluded. For non-null, `x<=y` ⇔ `NOT(x>y)`. This is a genuine rewrite changing the comparison code path (using `>` plus NOT instead of `<=`), exposing off-by-affinity/inequality-operator bugs. Different opcode (GT + Not vs LE).\n\nI'll present that.\n\n```yaml\nname: comparison_operand_swap_negated\npairs:\n  - lhs: \"SELECT {cols} FROM {from} WHERE {p}\"\n    rhs: \"SELECT {cols} FROM {from} WHERE NOT ({p})\"\n```\n\nWait — that's just `NOT p` which is TLP-adjacent. Bad.\n\nLet me instead do the negation at the operator level, but `{p}` is opaque — can't decompose it.\n\nReconsider. The bug: `t0.c1 <= v0.c0` where v0.c0 is SUM over TEXT. Value affinity of aggregate. An oracle that changes the *storage class / affinity* seen by comparison but not the logical value: compare `x` vs `x+0`. For numbers `x+0 = x` in value but storage class handling differs (text 'a'+0 = 0). Not equivalent on text like '1'→ but +0 makes numeric, and comparison '1' <= 1 vs 1 <= 1 differ? For text '1', `'1' <= 1` in SQLite is true (numeric text compares numerically under column affinity). But this changes semantics potentially. Too risky.\n\nBest general oracle: **query the same thing but through a different join/set path preserving multiset** — a \"self-union deduplication barrier\": `SELECT {cols} FROM {from}` vs `SELECT DISTINCT ...`? Not multiset equal.\n\nLet me use **materialization-of-the-rowset through a no-op derived table** but keep {from} intact. `SELECT {cols} FROM {from}` vs wrapping only the whole select: `SELECT * FROM (SELECT {cols} FROM {from})`. This forces subquery materialization / changes the outer query plan while preserving exact multiset (subquery without DISTINCT/GROUP BY preserves duplicates and order-insensitive multiset). Both contain {from} and {cols}. This changes how the query is compiled (flattening vs co-routine), and for the VIEW+aggregate bug, a flattening barrier (subquery with no aggregate can still flatten, but a compound `UNION ALL` barrier prevents it).\n\nTo be a strong differing path but still correct: wrap in a derived table selecting `*`. Removing aggregate flattening: add `LIMIT -1`? Derived tables with `LIMIT` are still flattened if simple. To force a barrier without changing results, use `WITH ... SELECT` — CTEs may or may not materialize.\n\nI'll pick the derived-table no-op barrier; it's a distinct code path (outer-query co-routine, different register layout) while provably multiset-preserving. Also add a second pair using column-order guarantee via `SELECT *`.\n\nI'll present two pairs: (1) plain vs derived-table wrap; (2) plain vs `SELECT {cols} FROM (SELECT * FROM {from})` (wrap only FROM, re-exposing the view/aggregate to a different flatten).\n\n```yaml\nname: derived_table_noop_barrier\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT * FROM (SELECT {cols} FROM {from})\"\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM {from})\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 536,
+   "completion_tokens": 1396,
+   "total_tokens": 1932,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 152
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

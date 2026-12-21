@@ -1,0 +1,227 @@
+{
+  "mode": "cold",
+  "time_limit_seconds": 180.0,
+  "index_check": {
+    "sample": [
+      {
+        "url": "https://www.sqlite.org/src/info/057fb8b1809b8b9c",
+        "git": "7a231b49738d82582d9f4c31da18da90928d6f10",
+        "date": "2019-08-30T15:11:08Z",
+        "hit": true
+      },
+      {
+        "url": "https://www.sqlite.org/src/info/5351e920f489562f",
+        "git": "c7d12f4ad4283f1b3a09d140c489319c9d2eb8f8",
+        "date": "2019-09-03T14:27:25Z",
+        "hit": true
+      },
+      {
+        "url": "https://www.sqlite.org/src/info/658b84d7",
+        "git": "a7be6f355c3e474b7da48ea5a7e7fcff6d6bed47",
+        "date": "2019-05-08T11:52:13Z",
+        "hit": true
+      },
+      {
+        "url": "https://www.sqlite.org/src/info/09cd0c0c6e6c963e",
+        "git": "81506b88b8b286c50940bbba66e6abaac5d64b62",
+        "date": "2019-08-05T19:32:06Z",
+        "hit": true
+      },
+      {
+        "url": "https://www.sqlite.org/src/info/fbac0c65d8464b12",
+        "git": "a407eccb6179ee033b8e83a6eab4734dd075664b",
+        "date": "2019-10-26T00:04:21Z",
+        "hit": true
+      }
+    ],
+    "sample_hits": 5,
+    "all_links": 88,
+    "all_hits": 88,
+    "seed": 0
+  },
+  "samples": [
+    {
+      "year": 2019,
+      "kind": "sqlancer-bugs",
+      "fix_url": "https://www.sqlite.org/src/info/1b1dd4d48cd79a58",
+      "title": "COLLATE nocase index on a WITHOUT ROWID table malfunctions",
+      "source": "https://github.com/sqlancer/bugs (bugs.json)",
+      "fix": "4baa75b32f61727693ff2468ab927124e85c0e36",
+      "buggy": "51f5ffa1a429bfdfe177e417482f1fbbf6685e76",
+      "sql": "CREATE TABLE test (c1 TEXT PRIMARY KEY) WITHOUT ROWID;\nCREATE INDEX index_0 ON test(c1 COLLATE NOCASE);\nINSERT INTO test(c1) VALUES ('A');\nINSERT INTO test(c1) VALUES ('a');\nSELECT * FROM test; -- only one row is fetched\n",
+      "build_seconds": 25.9,
+      "builds": {
+        "buggy": {
+          "sha": "51f5ffa1a429bfdfe177e417482f1fbbf6685e76",
+          "status": "ok",
+          "seconds": 25.3,
+          "version": "3.29.0 2019-04-29 11:41:46 92facbc73a940d2844ac88fafd2d2dadb10886fb0b7c53e23f346d18fa6d6327",
+          "error": null
+        },
+        "fix": {
+          "sha": "4baa75b32f61727693ff2468ab927124e85c0e36",
+          "status": "ok",
+          "seconds": 25.8,
+          "version": "3.29.0 2019-04-29 13:48:45 1b1dd4d48cd79a585e1fa7ee79128e9f2a9ee9846339dc56bbd67b75112dcad5",
+          "error": null
+        }
+      },
+      "total_seconds": 25.9,
+      "within_limit": true,
+      "diverging_statements": [
+        4
+      ],
+      "outputs": {
+        "buggy": {
+          "per_statement": [
+            "",
+            "",
+            "",
+            "",
+            "'a'"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "fix": {
+          "per_statement": [
+            "",
+            "",
+            "",
+            "",
+            "'A'\n'a'"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        }
+      },
+      "ok": true
+    },
+    {
+      "year": 2020,
+      "kind": "sqlancer-bugs",
+      "fix_url": "https://www.sqlite.org/src/info/4236103379df0b3d",
+      "title": "Incorrect result for IN expression with right-hand IS TRUE sub-expression",
+      "source": "https://github.com/sqlancer/bugs (bugs.json)",
+      "fix": "5d6de15af73cb454474750c6b5dcd809e2917ffe",
+      "buggy": "f051c9608653823c5a3d932a7e494ec013cc694d",
+      "sql": "SELECT (1 IN (2 IS TRUE)); -- expected: {1}, actual: {0}\n",
+      "build_seconds": 29.9,
+      "builds": {
+        "buggy": {
+          "sha": "f051c9608653823c5a3d932a7e494ec013cc694d",
+          "status": "ok",
+          "seconds": 29.9,
+          "version": "3.33.0 2020-09-16 16:39:35 6438db4570423c918a6f90df8eb17f16988d505cd0432219dca7548bb884c9f9",
+          "error": null
+        },
+        "fix": {
+          "sha": "5d6de15af73cb454474750c6b5dcd809e2917ffe",
+          "status": "ok",
+          "seconds": 28.6,
+          "version": "3.33.0 2020-09-16 16:40:41 4236103379df0b3d81a8fb0126ba9742c491fb455aba17eb46a875117f4725b3",
+          "error": null
+        }
+      },
+      "total_seconds": 29.9,
+      "within_limit": true,
+      "diverging_statements": [
+        0
+      ],
+      "outputs": {
+        "buggy": {
+          "per_statement": [
+            "0"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "fix": {
+          "per_statement": [
+            "1"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        }
+      },
+      "ok": true
+    },
+    {
+      "year": 2023,
+      "kind": "git-log",
+      "fix_git": "90b7af77152f2b39ee3de40777487862a83597f3",
+      "test_file": "test/selectC.test",
+      "test_names": [
+        "selectC-4.1",
+        "selectC-4.2b"
+      ],
+      "title": "Do not perform the omit-unused-subquery-columns optimizations on a subquery that is DISTINCT, as that can lead to incorrect results.",
+      "source": "90b7af77152f2b39ee3de40777487862a83597f3:test/selectC.test selectC-4.1 + selectC-4.2b",
+      "fix": "90b7af77152f2b39ee3de40777487862a83597f3",
+      "buggy": "6945ba787f11eb165ec9f25c359b4c91993643a5",
+      "sql": "create table t_distinct_bug (a, b, c);\n  insert into t_distinct_bug values ('1', '1', 'a');\n  insert into t_distinct_bug values ('1', '2', 'b');\n  insert into t_distinct_bug values ('1', '3', 'c');\n  insert into t_distinct_bug values ('1', '1', 'd');\n  insert into t_distinct_bug values ('1', '2', 'e');\n  insert into t_distinct_bug values ('1', '3', 'f');\nCREATE VIEW v42b AS SELECT DISTINCT a, b FROM t_distinct_bug;\n  SELECT a FROM v42b;\n",
+      "build_seconds": 30.3,
+      "builds": {
+        "buggy": {
+          "sha": "6945ba787f11eb165ec9f25c359b4c91993643a5",
+          "status": "ok",
+          "seconds": 29.2,
+          "version": "3.41.0 2023-02-15 19:53:08 77b220a7240425fa83e142ceef78505208e6e38d797070e146b9f7d255f753c7",
+          "error": null
+        },
+        "fix": {
+          "sha": "90b7af77152f2b39ee3de40777487862a83597f3",
+          "status": "ok",
+          "seconds": 30.2,
+          "version": "3.41.0 2023-02-16 15:54:55 cc148503db8ef180bce984328da7e84959afadd6a9613c2d03bc1eafeb95dfad",
+          "error": null
+        }
+      },
+      "total_seconds": 30.3,
+      "within_limit": true,
+      "diverging_statements": [
+        8
+      ],
+      "outputs": {
+        "buggy": {
+          "per_statement": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "'1'"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "fix": {
+          "per_statement": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "'1'\n'1'\n'1'"
+          ],
+          "stderr": "",
+          "returncode": 0,
+          "timed_out": false
+        }
+      },
+      "ok": true
+    }
+  ],
+  "pass": true
+}

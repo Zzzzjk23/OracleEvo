@@ -1,0 +1,13 @@
+scope,exit,pairs,targets
+F24,neutral,5,5
+F24,no_raw_hit,1411,24
+F24_clean,neutral,5,5
+F24_clean,no_raw_hit,1411,24
+F24_expand,neutral,6,3
+F24_expand,no_raw_hit,1395,17
+F24_expand,ref_veto,2,2
+F24_expand,strict,11,8
+F24_expand_clean,neutral,6,3
+F24_expand_clean,no_raw_hit,1402,17
+F24_expand_clean,strict,6,6
+F5B,no_raw_hit,295,5

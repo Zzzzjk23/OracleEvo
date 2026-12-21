@@ -1,0 +1,10 @@
+arm,denominator,strict_full,strict_clean,raw_full,raw_clean,strict_lost,strict_gained,raw_lost
+M0,366,3,3,5,5,0,0,0
+M1,366,3,3,4,4,0,0,0
+M2,366,4,4,9,8,0,0,1
+M3,366,2,2,2,2,0,0,0
+M3S,366,2,2,4,4,0,0,0
+M4,366,7,7,7,7,0,0,0
+M5,366,2,2,7,6,0,0,1
+M5S,366,1,1,6,5,0,0,1
+all_arms_union,122,7,7,16,14,0,0,2

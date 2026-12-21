@@ -1,0 +1,18 @@
+## statement 1
+error: near "ON": syntax error
+## statement 2
+## statement 3
+error: CHECK constraint failed: a!=5
+## statement 4
+## statement 5
+## statement 6
+4
+6
+## statement 7
+## statement 8
+## statement 9
+## statement 10
+error: datatype mismatch
+## statement 11
+## statement 12
+1

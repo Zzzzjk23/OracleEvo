@@ -1,0 +1,32 @@
+id: sqlite-0106
+candidate_id: cand-0162
+title: The OP_ReopenIdx opcode should clear the cursor if the cursor is being reused. This prevents leaving
+  the cursor in an initialized state which could cause problems for a subsequent OP_SeekScan opcode.…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4422b3a64690110e7731335f59e0a0b833e4ea59
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=6dcbfd11cf666e21
+fix:
+  fossil:
+  - d4bf5243f2bf0a2bc77ad12f3e1e4797cb62f2745f9d54eee5f675c3b5f80880
+  git_fixed: 4422b3a64690110e7731335f59e0a0b833e4ea59
+  git_buggy: 81640a226ef62dfa7e3317e223cfb6214d770220
+  date: '2021-06-25T14:48:24+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 13
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions: []
+features:
+- analyze
+- in
+- index
+split: dev
+notes: test case from regression-test (test/in4.test:12.1)

@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__sqlite3ExprCollSeq__0",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3ExprCollSeq",
+ "k": 0,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3ExprCollSeq` (current SQLite)\n```c\n/*\n** Return the collation sequence for the expression pExpr. If\n** there is no defined collating sequence, return NULL.\n**\n** See also: sqlite3ExprNNCollSeq()\n**\n** The sqlite3ExprNNCollSeq() works the same exact that it returns the\n** default collation if pExpr has no defined collation.\n**\n** The collating sequence might be determined by a COLLATE operator\n** or by the presence of a column with a defined collating sequence.\n** COLLATE operators take first precedence.  Left operands take\n** precedence over right operands.\n*/\nSQLITE_PRIVATE CollSeq *sqlite3ExprCollSeq(Parse *pParse, const Expr *pExpr){\n  sqlite3 *db = pParse->db;\n  CollSeq *pColl = 0;\n  const Expr *p = pExpr;\n  while( p ){\n    int op = p->op;\n    if( op==TK_REGISTER ) op = p->op2;\n    if( (op==TK_AGG_COLUMN && p->y.pTab!=0)\n     || op==TK_COLUMN || op==TK_TRIGGER\n    ){\n      int j;\n      assert( ExprUseYTab(p) );\n      assert( p->y.pTab!=0 );\n      if( (j = p->iColumn)>=0 ){\n        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);\n      }\n      break;\n    }\n    if( op==TK_CAST || op==TK_UPLUS ){\n      p = p->pLeft;\n      continue;\n    }\n    if( op==TK_VECTOR\n     || (op==TK_FUNCTION && p->affExpr==SQLITE_AFF_DEFER)\n    ){\n      assert( ExprUseXList(p) );\n      p = p->x.pList->a[0].pExpr;\n      continue;\n    }\n    if( op==TK_COLLATE ){\n      assert( !ExprHasProperty(p, EP_IntValue) );\n      pColl = sqlite3GetCollSeq(pParse, ENC(db), 0, p->u.zToken);\n      break;\n    }\n    if( p->flags & EP_Collate ){\n      if( p->pLeft && (p->pLeft->flags & EP_Collate)!=0 ){\n        p = p->pLeft;\n      }else{\n        Expr *pNext  = p->pRight;\n        /* The Expr.x union is never used at the same time as Expr.pRight */\n        assert( !ExprUseXList(p) || p->x.pList==0 || p->pRight==0 );\n        if( ExprUseXList(p) && p->x.pList!=0 && !db->mallocFailed ){\n          int i;\n          for(i=0; i<p->x.pList->nExpr; i++){\n            if( ExprHasProperty(p->x.pList->a[i].pExpr, EP_Collate) ){\n              pNext = p->x.pList->a[i].pExpr;\n              break;\n            }\n          }\n        }\n        p = pNext;\n      }\n    }else{\n      break;\n    }\n  }\n  if( sqlite3CheckCollSeq(pParse, pColl) ){\n    pColl = 0;\n  }\n  return pColl;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030748253685dd688fda9066453388d2a04a134efdd3ee1",
+  "object": "chat.completion",
+  "created": 1797030749,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"      if( (j = p->iColumn)>=0 ){\",\n  \"new\": \"      if( (j = p->iColumn)>0 ){\",\n  \"explanation\": \"The column index check now excludes column 0 (the first column), so a plain column with index 0 falls through and returns the wrong collation (default) instead of the column's declared collating sequence. This can change comparison results for the first column and make ORDER BY or '=' predicates return wrong rows.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1010,
+   "completion_tokens": 117,
+   "total_tokens": 1127,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

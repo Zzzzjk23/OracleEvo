@@ -1,0 +1,9 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+0.200000000000000011,NULL,NULL,0.200000000000000011
+## statement 7
+0.200000000000000011,NULL,NULL,0.200000000000000011

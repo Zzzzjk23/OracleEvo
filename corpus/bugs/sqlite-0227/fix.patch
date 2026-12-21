@@ -1,0 +1,12 @@
+diff --git a/src/whereexpr.c b/src/whereexpr.c
+index 1fe1e67f54..671579d464 100644
+--- a/src/whereexpr.c
++++ b/src/whereexpr.c
+@@ -1540,6 +1540,7 @@ exprAnalyze_restart:
+ #ifndef SQLITE_OMIT_WINDOWFUNC
+    && pExpr->x.pSelect->pWin==0
+ #endif
++   && (pExpr->x.pSelect->selFlags & SF_MinMaxAgg)==0
+    && pWC->op==TK_AND
+    && pExpr->x.pSelect->pEList->nExpr <= UMXV(pTerm->nChild)
+    /* ^-- See bug 2026-06-04T10:00:49Z */

@@ -1,0 +1,44 @@
+diff --git a/src/resolve.c b/src/resolve.c
+index ae5a574056..d509de7953 100644
+--- a/src/resolve.c
++++ b/src/resolve.c
+@@ -818,6 +818,7 @@ static int resolveExprStep(Walker *pWalker, Expr *pExpr){
+       }
+       sqlite3WalkExpr(pWalker, pExpr->pLeft);
+       if( 0==sqlite3ExprCanBeNull(pExpr->pLeft) && !IN_RENAME_OBJECT ){
++        testcase( ExprHasProperty(pExpr, EP_FromJoin) );
+         if( pExpr->op==TK_NOTNULL ){
+           pExpr->u.zToken = "true";
+           ExprSetProperty(pExpr, EP_IsTrue);
+diff --git a/src/treeview.c b/src/treeview.c
+index 165ceb537a..654e01a3ea 100644
+--- a/src/treeview.c
++++ b/src/treeview.c
+@@ -474,8 +474,8 @@ void sqlite3TreeViewExpr(TreeView *pView, const Expr *pExpr, u8 moreToFollow){
+       break;
+     }
+     case TK_TRUEFALSE: {
+-      sqlite3TreeViewLine(pView,
+-         sqlite3ExprTruthValue(pExpr) ? "TRUE" : "FALSE");
++      sqlite3TreeViewLine(pView,"%s%s",
++         sqlite3ExprTruthValue(pExpr) ? "TRUE" : "FALSE", zFlgs);
+       break;
+     }
+ #ifndef SQLITE_OMIT_BLOB_LITERAL
+diff --git a/src/whereexpr.c b/src/whereexpr.c
+index b9aa702e22..3492769db9 100644
+--- a/src/whereexpr.c
++++ b/src/whereexpr.c
+@@ -1144,7 +1144,11 @@ static void exprAnalyze(
+       pNew->prereqRight = prereqLeft | extraRight;
+       pNew->prereqAll = prereqAll;
+       pNew->eOperator = (operatorMask(pDup->op) + eExtraOp) & opMask;
+-    }else if( op==TK_ISNULL && 0==sqlite3ExprCanBeNull(pLeft) ){
++    }else 
++    if( op==TK_ISNULL
++     && !ExprHasProperty(pExpr,EP_FromJoin)
++     && 0==sqlite3ExprCanBeNull(pLeft)
++    ){
+       pExpr->op = TK_TRUEFALSE;
+       pExpr->u.zToken = "false";
+       ExprSetProperty(pExpr, EP_IsFalse);

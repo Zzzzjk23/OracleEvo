@@ -1,0 +1,315 @@
+{
+ "D25": {
+  "clusters_covered_any_arm": 10,
+  "clusters_in_cohort": 25,
+  "covering_candidates": 53,
+  "covering_candidates_by_novelty": {
+   "new": 36,
+   "reuse": 17
+  },
+  "funnel_by_arm": {
+   "M0": {
+    "applicable": 18,
+    "confirmed": 8,
+    "covers": 8,
+    "eligible": 18,
+    "hit_without_ref_alarm": 8,
+    "parsed": 75,
+    "raw_hit": 8,
+    "slots": 75
+   },
+   "M1": {
+    "applicable": 62,
+    "confirmed": 18,
+    "covers": 18,
+    "eligible": 62,
+    "hit_without_ref_alarm": 18,
+    "parsed": 75,
+    "raw_hit": 19,
+    "slots": 75
+   },
+   "M2": {
+    "applicable": 65,
+    "confirmed": 17,
+    "covers": 17,
+    "eligible": 65,
+    "hit_without_ref_alarm": 17,
+    "parsed": 75,
+    "raw_hit": 17,
+    "slots": 75
+   },
+   "M3": {
+    "applicable": 63,
+    "confirmed": 17,
+    "covers": 17,
+    "eligible": 63,
+    "hit_without_ref_alarm": 17,
+    "parsed": 75,
+    "raw_hit": 17,
+    "slots": 75
+   },
+   "M3S": {
+    "applicable": 64,
+    "confirmed": 17,
+    "covers": 17,
+    "eligible": 64,
+    "hit_without_ref_alarm": 17,
+    "parsed": 75,
+    "raw_hit": 17,
+    "slots": 75
+   },
+   "M4": {
+    "applicable": 67,
+    "confirmed": 21,
+    "covers": 21,
+    "eligible": 67,
+    "hit_without_ref_alarm": 21,
+    "parsed": 75,
+    "raw_hit": 21,
+    "slots": 75
+   },
+   "M5": {
+    "applicable": 62,
+    "confirmed": 19,
+    "covers": 19,
+    "eligible": 62,
+    "hit_without_ref_alarm": 19,
+    "parsed": 75,
+    "raw_hit": 19,
+    "slots": 75
+   },
+   "M5S": {
+    "applicable": 56,
+    "confirmed": 17,
+    "covers": 17,
+    "eligible": 56,
+    "hit_without_ref_alarm": 17,
+    "parsed": 75,
+    "raw_hit": 17,
+    "slots": 75
+   }
+  },
+  "pairs": {
+   "candidate_target_pairs": 5950,
+   "confirmed": 82,
+   "covers": 82,
+   "hardcoded": 0,
+   "pairs_with_raw_hit": 89,
+   "raw_hit_pairs_with_ref_alarm": 7
+  },
+  "rounds_by_target_and_arm": {
+   "sqlite-0008": {
+    "M2": 1,
+    "M3S": 1,
+    "M4": 2,
+    "M5": 2,
+    "M5S": 2
+   },
+   "sqlite-0017": {
+    "M1": 6,
+    "M2": 2,
+    "M3": 5,
+    "M3S": 5,
+    "M4": 6,
+    "M5": 4,
+    "M5S": 3
+   },
+   "sqlite-0037": {
+    "M0": 1,
+    "M3": 1
+   },
+   "sqlite-0039": {
+    "M3": 1,
+    "M4": 1,
+    "M5S": 1
+   },
+   "sqlite-0056": {
+    "M2": 3,
+    "M3": 1,
+    "M3S": 1,
+    "M4": 1,
+    "M5": 2,
+    "M5S": 1
+   },
+   "sqlite-0096": {
+    "M0": 1,
+    "M2": 1,
+    "M3": 1,
+    "M3S": 3,
+    "M4": 2,
+    "M5": 3,
+    "M5S": 3
+   },
+   "sqlite-0134": {
+    "M0": 1,
+    "M2": 1,
+    "M3": 1,
+    "M3S": 3,
+    "M4": 2,
+    "M5": 3,
+    "M5S": 3
+   },
+   "sqlite-0137": {
+    "M1": 10,
+    "M2": 9,
+    "M3": 6,
+    "M3S": 5,
+    "M4": 8,
+    "M5": 9,
+    "M5S": 3
+   },
+   "sqlite-0142": {
+    "M0": 6,
+    "M1": 2,
+    "M2": 2,
+    "M3": 2,
+    "M3S": 2,
+    "M4": 2,
+    "M5": 1,
+    "M5S": 5
+   },
+   "sqlite-0146": {
+    "M5S": 1
+   }
+  },
+  "targets_covered_any_arm": 10
+ },
+ "G122": {
+  "clusters_covered_any_arm": 5,
+  "clusters_in_cohort": 21,
+  "covered_in_old_zero56": 2,
+  "covering_candidates": 7,
+  "covering_candidates_by_novelty": {
+   "new": 3,
+   "reuse": 4
+  },
+  "funnel_by_arm": {
+   "M0": {
+    "applicable": 18,
+    "confirmed": 3,
+    "covers": 2,
+    "eligible": 18,
+    "hit_without_ref_alarm": 3,
+    "parsed": 75,
+    "raw_hit": 4,
+    "slots": 75
+   },
+   "M1": {
+    "applicable": 62,
+    "confirmed": 3,
+    "covers": 2,
+    "eligible": 62,
+    "hit_without_ref_alarm": 3,
+    "parsed": 75,
+    "raw_hit": 3,
+    "slots": 75
+   },
+   "M2": {
+    "applicable": 65,
+    "confirmed": 3,
+    "covers": 3,
+    "eligible": 65,
+    "hit_without_ref_alarm": 3,
+    "parsed": 75,
+    "raw_hit": 4,
+    "slots": 75
+   },
+   "M3": {
+    "applicable": 63,
+    "confirmed": 2,
+    "covers": 2,
+    "eligible": 63,
+    "hit_without_ref_alarm": 2,
+    "parsed": 75,
+    "raw_hit": 2,
+    "slots": 75
+   },
+   "M3S": {
+    "applicable": 64,
+    "confirmed": 2,
+    "covers": 2,
+    "eligible": 64,
+    "hit_without_ref_alarm": 2,
+    "parsed": 75,
+    "raw_hit": 3,
+    "slots": 75
+   },
+   "M4": {
+    "applicable": 67,
+    "confirmed": 5,
+    "covers": 5,
+    "eligible": 67,
+    "hit_without_ref_alarm": 5,
+    "parsed": 75,
+    "raw_hit": 5,
+    "slots": 75
+   },
+   "M5": {
+    "applicable": 62,
+    "confirmed": 2,
+    "covers": 2,
+    "eligible": 62,
+    "hit_without_ref_alarm": 2,
+    "parsed": 75,
+    "raw_hit": 5,
+    "slots": 75
+   },
+   "M5S": {
+    "applicable": 56,
+    "confirmed": 1,
+    "covers": 1,
+    "eligible": 56,
+    "hit_without_ref_alarm": 1,
+    "parsed": 75,
+    "raw_hit": 2,
+    "slots": 75
+   }
+  },
+  "old_zero56_in_cohort": 40,
+  "pairs": {
+   "candidate_target_pairs": 7223,
+   "confirmed": 14,
+   "covers": 11,
+   "hardcoded": 3,
+   "pairs_with_raw_hit": 31,
+   "raw_hit_pairs_with_ref_alarm": 17
+  },
+  "rounds_by_target_and_arm": {
+   "mech2:impliesNotNullRow#000": {
+    "M1": 1,
+    "M2": 1,
+    "M4": 3
+   },
+   "mech2:impliesNotNullRow#001": {
+    "M3": 1,
+    "M4": 2,
+    "M5": 1
+   },
+   "mech2:sqlite3ExprImpliesNonNullRow#012": {
+    "M1": 1,
+    "M3S": 1,
+    "M5": 1
+   },
+   "mech2:sqlite3Select#036": {
+    "M0": 1
+   },
+   "mech2:sqlite3Select#039": {
+    "M0": 1
+   },
+   "r3__free__sqlite3CodeSubselect__2": {
+    "M1": 1,
+    "M2": 2,
+    "M3": 1,
+    "M3S": 1,
+    "M4": 2
+   },
+   "r3__free__sqlite3ExprCodeTarget__3": {
+    "M0": 1,
+    "M2": 1,
+    "M5S": 1
+   }
+  },
+  "targets_covered_any_arm": 7
+ },
+ "note": "post-hoc counts; not used by any level or pattern"
+}

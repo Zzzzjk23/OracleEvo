@@ -1,0 +1,72 @@
+diff --git a/src/insert.c b/src/insert.c
+index 65d11bee54..a570e6d3e1 100644
+--- a/src/insert.c
++++ b/src/insert.c
+@@ -91,7 +91,7 @@ const char *sqlite3IndexAffinityStr(sqlite3 *db, Index *pIdx){
+       i16 x = pIdx->aiColumn[n];
+       char aff;
+       if( x>=0 ){
+-        aff = pTab->aCol[x].affinity;
++        aff = IsView(pTab) ? SQLITE_AFF_BLOB : pTab->aCol[x].affinity;
+       }else if( x==XN_ROWID ){
+         aff = SQLITE_AFF_INTEGER;
+       }else{
+diff --git a/src/select.c b/src/select.c
+index fe10a8b60a..53eae6cb40 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -1298,9 +1298,6 @@ static void selectInnerLoop(
+       testcase( eDest==SRT_Fifo );
+       testcase( eDest==SRT_DistFifo );
+       sqlite3VdbeAddOp3(v, OP_MakeRecord, regResult, nResultCol, r1+nPrefixReg);
+-      if( pDest->zAffSdst ){
+-        sqlite3VdbeChangeP4(v, -1, pDest->zAffSdst, nResultCol);
+-      }
+ #ifndef SQLITE_OMIT_CTE
+       if( eDest==SRT_DistFifo ){
+         /* If the destination is DistFifo, then cursor (iParm+1) is open
+@@ -7352,10 +7349,7 @@ int sqlite3Select(
+       sqlite3SelectDestInit(&dest, SRT_EphemTab, pItem->iCursor);
+ 
+       ExplainQueryPlan2(addrExplain, (pParse, 1, "MATERIALIZE %!S", pItem));
+-      dest.zAffSdst = sqlite3TableAffinityStr(db, pItem->pTab);
+       sqlite3Select(pParse, pSub, &dest);
+-      sqlite3DbFree(db, dest.zAffSdst);
+-      dest.zAffSdst = 0;
+       pItem->pTab->nRowLogEst = pSub->nSelectRow;
+       if( onceAddr ) sqlite3VdbeJumpHere(v, onceAddr);
+       sqlite3VdbeAddOp2(v, OP_Return, pItem->regReturn, topAddr+1);
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index dda0ee4b69..6db582b9c6 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -3573,7 +3573,7 @@ struct SelectDest {
+   int iSDParm2;        /* A second parameter for the eDest disposal method */
+   int iSdst;           /* Base register where results are written */
+   int nSdst;           /* Number of registers allocated */
+-  char *zAffSdst;      /* Affinity used for SRT_Set, SRT_Table, and similar */
++  char *zAffSdst;      /* Affinity used for SRT_Set */
+   ExprList *pOrderBy;  /* Key columns for SRT_Queue and SRT_DistQueue */
+ };
+ 
+diff --git a/src/vdbe.c b/src/vdbe.c
+index 12b22992b9..82a9938477 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -2115,7 +2115,6 @@ case OP_Ge: {             /* same as TK_GE, jump, in1, in3 */
+   flags1 = pIn1->flags;
+   flags3 = pIn3->flags;
+   if( (flags1 & flags3 & MEM_Int)!=0 ){
+-    assert( (pOp->p5 & SQLITE_AFF_MASK)!=SQLITE_AFF_TEXT || CORRUPT_DB );
+     /* Common case of comparison of two integers */
+     if( pIn3->u.i > pIn1->u.i ){
+       if( sqlite3aGTb[pOp->opcode] ){
+@@ -2183,7 +2182,7 @@ case OP_Ge: {             /* same as TK_GE, jump, in1, in3 */
+           applyNumericAffinity(pIn3,0);
+         }
+       }
+-    }else if( affinity==SQLITE_AFF_TEXT ){
++    }else if( affinity==SQLITE_AFF_TEXT && ((flags1 | flags3) & MEM_Str)!=0 ){
+       if( (flags1 & MEM_Str)==0 && (flags1&(MEM_Int|MEM_Real|MEM_IntReal))!=0 ){
+         testcase( pIn1->flags & MEM_Int );
+         testcase( pIn1->flags & MEM_Real );

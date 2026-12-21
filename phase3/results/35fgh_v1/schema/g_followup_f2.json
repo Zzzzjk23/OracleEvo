@@ -1,0 +1,17 @@
+{
+ "columns": [
+  "cohort",
+  "target_id",
+  "inputs_with_f2",
+  "databases",
+  "templates_with_f2",
+  "f2_cells",
+  "inputs_with_f2_and_hit",
+  "inputs_with_f2_no_hit"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 14,
+ "scope": "G",
+ "unit": "selected new inputs",
+ "weighting": "none"
+}

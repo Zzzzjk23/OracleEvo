@@ -1,0 +1,33 @@
+id: sqlite-0094
+candidate_id: cand-0143
+title: Fix an issue with the LIKE operator when it includes the "ESCAPE '_'" clause. Ticket [c0aeea67d58ae0fd].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/33941691a526dfc19c3f5a4de39864800a3a9cd9
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=c0aeea67d58ae0fd
+fix:
+  fossil:
+  - 27d4117980d125975b5e70eeea58a6ab07bcf066e71b5fcb81b822e05afdbab0
+  git_fixed: 33941691a526dfc19c3f5a4de39864800a3a9cd9
+  git_buggy: f2b32e8915384bbfe4783de481280b8bdb1b367f
+  date: '2021-02-15T17:02:01+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:patternCompare
+features:
+- collate
+- collate_nocase
+- index
+- like
+split: dev
+notes: test case from regression-test (test/like.test:17.1)

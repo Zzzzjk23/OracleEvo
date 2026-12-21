@@ -1,0 +1,75 @@
+{
+  "bugs": 321,
+  "by_source": {
+    "git-log": 234,
+    "sqlancer-bugs": 70,
+    "paper": 17
+  },
+  "source_x_found_by": {
+    "git-log": {
+      "unknown": 234
+    },
+    "sqlancer-bugs": {
+      "PQS": 37,
+      "NoREC": 31,
+      "TLP": 2
+    },
+    "paper": {
+      "unknown": 2,
+      "NoREC": 4,
+      "TLP": 1,
+      "EET": 8,
+      "CODDTest": 2
+    }
+  },
+  "by_found_by": {
+    "unknown": 236,
+    "PQS": 37,
+    "NoREC": 35,
+    "EET": 8,
+    "TLP": 3,
+    "CODDTest": 2
+  },
+  "by_year": {
+    "2019": 77,
+    "2020": 16,
+    "2021": 19,
+    "2022": 25,
+    "2023": 26,
+    "2024": 19,
+    "2025": 21,
+    "2026": 118
+  },
+  "non_sqlancer": 251,
+  "extension_only": 47,
+  "expected_from": {
+    "regression-test": 253,
+    "source": 63,
+    "oracle-recheck": 5
+  },
+  "split": {
+    "dev": {
+      "bugs": 161,
+      "from": "2019-01-25",
+      "to": "2023-11-10",
+      "non_sqlancer": 91,
+      "extension_only": 13
+    },
+    "heldout": {
+      "bugs": 160,
+      "from": "2023-11-10",
+      "to": "2026-12-05",
+      "non_sqlancer": 160,
+      "extension_only": 34
+    }
+  },
+  "sharing_a_report": 10,
+  "shared_reports": 5,
+  "parse_failures": {
+    "statements": 55,
+    "total": 2442,
+    "bugs": 32
+  },
+  "no_patch": [],
+  "command": "make corpus"
+}

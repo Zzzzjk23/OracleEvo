@@ -1,0 +1,12 @@
+SELECT *, '|' FROM generate_series WHERE start=1 AND stop=9 AND step=2;
+PRAGMA table_xinfo(generate_series);
+SELECT *, '|' FROM generate_series(0) LIMIT 5;
+SELECT *, '|' FROM generate_series LIMIT 5;
+SELECT *, '|' FROM generate_series(value) LIMIT 5;
+CREATE VIRTUAL TABLE t1 USING generate_series;
+SELECT * FROM generate_series(1,9,2);
+SELECT * FROM generate_series(1,9);
+SELECT * FROM generate_series(1,10) WHERE step=3;
+SELECT * FROM generate_series(1,9,2,11);
+SELECT * FROM generate_series(0,32,5) ORDER BY rowid DESC;
+SELECT rowid, * FROM generate_series(0,32,5) ORDER BY value DESC;

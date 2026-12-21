@@ -1,0 +1,33 @@
+id: sqlite-0129
+candidate_id: cand-0198
+title: Fix the initial-prefix optimization for the REGEXP extension such that it works even if the prefix
+  contains characters that require a 3-byte UTF8 encoding. This should fix the problem reported by [fo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/f28727f61e270ecbd58e52318d3895990ff66fe5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/96692f8ba5
+fix:
+  fossil:
+  - c94595a6e15490b432f099fefbe2429fa19287f7bdc86332cba0fd1e08f65bd6
+  git_fixed: f28727f61e270ecbd58e52318d3895990ff66fe5
+  git_buggy: a57ac0a82738d5da8177c276f0904fe0089fad81
+  date: '2022-07-03T14:25:47+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_compile
+features:
+- fn:hex
+- fn:length
+- like
+split: dev
+notes: test case from regression-test (test/regexp1.test:regexp1-3.4)

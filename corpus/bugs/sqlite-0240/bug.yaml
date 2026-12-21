@@ -1,0 +1,32 @@
+id: sqlite-0240
+candidate_id: cand-0390
+title: Fix some fts5 cases where all columns are excluded by a column filter (so that no rows match).
+  Report [bugs:/info/2026-08-23T16:25:44Z | 2026-08-23T16:25:44Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c737eb289c62908d627025d31eb845da80f6033e
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 7c9b711fc8c2c714ff8709750773c49dba1c6e4f39700806ebf59e6a094bf32d
+  git_fixed: c737eb289c62908d627025d31eb845da80f6033e
+  git_buggy: b3db734685e1c8a74f7912df4495ce638c1422a4
+  date: '2026-08-24T18:24:44+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 21
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_index.c
+  functions:
+  - ext/fts5/fts5_index.c:fts5IterSetOutputs_ZeroColset
+features:
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5colset.test:6.6)

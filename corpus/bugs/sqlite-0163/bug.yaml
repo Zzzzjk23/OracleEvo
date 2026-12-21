@@ -1,0 +1,38 @@
+id: sqlite-0163
+candidate_id: cand-0260
+title: Back out an incorrect change to the sqlite3ExprCompareSkip() function that was added way back on
+  2019-08-22 for [44578865fa7baf97|check-in 44578865fa7ba] and which was only today discovered to be inc…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4f77a270325fe4a582f93f341516db5e2507b064
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/45ec3d9788
+fix:
+  fossil:
+  - f5b3eb0fc8936ba274a7654ff6dfa7d4654bd8dbca7f3a5ec1134b0b5260d59d
+  git_fixed: 4f77a270325fe4a582f93f341516db5e2507b064
+  git_buggy: 0fcaf16f20a1a9c38aa740f41941f86134b7ada8
+  date: '2023-11-20T15:54:00+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCompareSkip
+features:
+- cast
+- expression_index
+- fn:likely
+- fn:quote
+- index
+- join
+- join_cross
+- view
+split: heldout
+notes: test case from regression-test (test/whereG.test:8.12)

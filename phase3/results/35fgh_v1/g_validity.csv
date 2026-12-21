@@ -1,0 +1,51 @@
+check,cohort,item,n,note,value
+setup_state,all,equal,169,NA,NA
+setup_state,all,different,39,NA,NA
+dropped_databases,G7T,mech2:resolveExprStep#009,2,g-ordinary-0-indexed;g-ordinary-1-indexed,NA
+dropped_databases,G7T,mech2:resolveExprStep#021,2,g-ordinary-0-indexed;g-ordinary-1-indexed,NA
+dropped_databases,G7T,mech2:resolveExprStep#029,2,g-ordinary-0-indexed;g-ordinary-1-indexed,NA
+dropped_databases,G14,mech2:sqlite3AtoF#035,5,g-ordinary-0-indexed;g-ordinary-0-sparse_empty;g-ordinary-1-duplicate_null;g-ordinary-1-indexed;g-ordinary-1-mixed_collation,NA
+dropped_databases,G14,mech2:sqlite3AtoF#036,5,g-ordinary-0-indexed;g-ordinary-0-sparse_empty;g-ordinary-1-duplicate_null;g-ordinary-1-indexed;g-ordinary-1-mixed_collation,NA
+dropped_databases,G14,mech2:sqlite3AtoF#042,5,g-ordinary-0-indexed;g-ordinary-0-sparse_empty;g-ordinary-1-duplicate_null;g-ordinary-1-indexed;g-ordinary-1-mixed_collation,NA
+dropped_databases,G14,mech2:sqlite3ExprCodeTarget#012,7,g-ordinary-0-duplicate_null;g-ordinary-0-indexed;g-ordinary-0-mixed_collation;g-ordinary-0-sparse_empty;g-ordinary-1-duplicate_null;g-ordinary-1-mixed_collation;g-ordinary-1-sparse_empty,NA
+dropped_databases,G7T,mech2:sqlite3ExprCodeTarget#025,2,g-ordinary-0-indexed;g-ordinary-1-indexed,NA
+dropped_databases,G14,mech2:sqlite3ExprCodeTarget#027,2,g-ordinary-0-indexed;g-ordinary-1-indexed,NA
+dropped_databases,G14,sqlite3ExprCodeTarget#012,7,g-ordinary-0-duplicate_null;g-ordinary-0-indexed;g-ordinary-0-mixed_collation;g-ordinary-0-sparse_empty;g-ordinary-1-duplicate_null;g-ordinary-1-mixed_collation;g-ordinary-1-sparse_empty,NA
+whole_block_dropped,G14,"history L minus R, pp",14,NA,0
+whole_block_dropped,G5V,"history L minus R, pp",5,NA,0
+whole_block_dropped,G7T,"history L minus R, pp",7,NA,0
+g7t_archived_texts,G7T,mech2:resolveExprStep#009,40,"reached 40, defined 40",0.975
+g7t_archived_texts,G7T,mech2:resolveExprStep#021,40,"reached 40, defined 40",1
+g7t_archived_texts,G7T,mech2:resolveExprStep#029,40,"reached 40, defined 40",0.95
+g7t_archived_texts,G7T,mech2:resolveExprStep#030,40,"reached 40, defined 40",1
+g7t_archived_texts,G7T,mech2:sqlite3ExprCodeTarget#025,40,"reached 40, defined 40",1
+g7t_archived_texts,G7T,mech2:substExpr#016,40,"reached 40, defined 40",1
+g7t_archived_texts,G7T,sqlite3ExprCodeTarget#017,40,"reached 40, defined 40",1
+never_reached_in_pool,G14,targets,4,NA,NA
+ranking_flat_everywhere,G14,targets,4,NA,NA
+equal_budget,G14,targets,14,NA,NA
+L_differs_from_every_R,G14,targets,14,NA,NA
+targets,G14,targets,14,NA,NA
+zero_layers,G14,layers,310,NA,0.6919642857
+never_reached_in_pool,G5V,targets,0,NA,NA
+ranking_flat_everywhere,G5V,targets,0,NA,NA
+equal_budget,G5V,targets,5,NA,NA
+L_differs_from_every_R,G5V,targets,5,NA,NA
+targets,G5V,targets,5,NA,NA
+zero_layers,G5V,layers,0,NA,0
+never_reached_in_pool,G7T,targets,0,NA,NA
+ranking_flat_everywhere,G7T,targets,0,NA,NA
+equal_budget,G7T,targets,7,NA,NA
+L_differs_from_every_R,G7T,targets,7,NA,NA
+targets,G7T,targets,7,NA,NA
+zero_layers,G7T,layers,0,NA,0
+virtual_against_plain_table,G5V,targets reached on virtual / on plain twin,5,mean reach score 0.7261 / 0.0000,0
+alarm_anywhere_in_pool,G14,"history (target, template) pairs",1,NA,0.001618123
+split_halves_reach,G14,guided / random,14,random 0.024983,0.1255209038
+split_halves_change,G14,guided / random,14,random 0.010406,0.0494294405
+alarm_anywhere_in_pool,G5V,"history (target, template) pairs",5,NA,0.03125
+split_halves_reach,G5V,guided / random,5,random 0.702846,0.8570963542
+split_halves_change,G5V,guided / random,5,random 0.363060,0.4209842566
+alarm_anywhere_in_pool,G7T,"history (target, template) pairs",0,NA,0
+split_halves_reach,G7T,guided / random,7,random 0.000000,0
+split_halves_change,G7T,guided / random,7,random 0.000000,0

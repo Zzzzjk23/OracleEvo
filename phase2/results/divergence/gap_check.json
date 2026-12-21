@@ -1,0 +1,53 @@
+{
+ "only_new_pairs": 112,
+ "sampled": [
+  {
+   "oracle": "DistinctUnion",
+   "mutant": "mech2:substExpr#026",
+   "db": "sqlite-0010",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "SubqueryBarrier",
+   "mutant": "generateSortTail#047",
+   "db": "sqlite-0046",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "TLP",
+   "mutant": "patch__sqlite-0022__generateSortTail__1",
+   "db": "sqlite-0082",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "TLP",
+   "mutant": "mech2:substExpr#013",
+   "db": "sqlite-0137",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "TLP",
+   "mutant": "mech2:sqlite3GenerateIndexKey#025",
+   "db": "sqlite-0068",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "DistinctUnion",
+   "mutant": "generateSortTail#012",
+   "db": "sqlite-0046",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "EET",
+   "mutant": "mech2:sqlite3GenerateIndexKey#025",
+   "db": "sqlite-0068",
+   "old_method_status": "crash"
+  },
+  {
+   "oracle": "DistinctUnion",
+   "mutant": "mech2:generateSortTail#016",
+   "db": "sqlite-0037",
+   "old_method_status": "crash"
+  }
+ ]
+}

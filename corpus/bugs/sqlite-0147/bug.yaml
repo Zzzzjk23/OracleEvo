@@ -1,0 +1,37 @@
+id: sqlite-0147
+candidate_id: cand-0222
+title: Incorrect update caused by subquery in where clause
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 3
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7d5a5491215eb48acba22a81067aae2661bb2fd6
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/0007d1fdb1
+fix:
+  fossil:
+  - 2c56b984a0bd3be5ec326a2109ea7b8f1d4ef63c8fc325caac9663cf2479eaff
+  git_fixed: 7d5a5491215eb48acba22a81067aae2661bb2fd6
+  git_buggy: 5531316dd030b320c5653454bc2dcec23bf261b2
+  date: '2023-03-16T10:17:30+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 13
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/update.c
+  functions:
+  - src/update.c:sqlite3Update
+features:
+- aggregate
+- dml_update
+- fn:min
+- order_by
+split: dev
+notes: test case from regression-test (test/update.test:update-21.4)

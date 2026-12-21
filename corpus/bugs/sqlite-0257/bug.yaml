@@ -1,0 +1,35 @@
+id: sqlite-0257
+candidate_id: cand-0424
+title: Enhance OP_MustBeInt so that it is able to handle -9223372036854775808.0. [bugs:/info/2026-10-11T20:33:51Z|Bug
+  2026-10-11T20:33:51Z]. See also [987ba5a3dc5f2a22].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/76b61a60d36dd33aafa3a320aca57e6c70d88137
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 5e488c8da369cdf43e945078f3c9475f2cc5d71c099c85424f7c28ff0d4a7d61
+  git_fixed: 76b61a60d36dd33aafa3a320aca57e6c70d88137
+  git_buggy: 5ba0b0a4e0bd8d6844110991d7b48f251a7b0d7e
+  date: '2026-10-13T10:51:49+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 23
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions: []
+features:
+- aggregate
+- analyze
+- fn:count
+- join
+- join_cross
+- order_by
+split: heldout
+notes: test case from regression-test (test/intpkey.test:19.0)

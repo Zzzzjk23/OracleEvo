@@ -1,0 +1,14 @@
+CREATE TABLE t1(b,c);
+CREATE TABLE t2(x,y);
+CREATE TABLE t3(p,q);
+INSERT INTO t1 VALUES(7,10);
+INSERT INTO t2 VALUES(1,1), (4,7);
+INSERT INTO t3 VALUES(4,7);
+PRAGMA automatic_index = 0;
+SELECT * FROM t1 WHERE EXISTS (
+      SELECT 1 FROM t2
+      WHERE EXISTS (
+        SELECT 1 FROM t3 WHERE t3.p=t2.x AND t3.q=t1.b
+      )
+  )
+;

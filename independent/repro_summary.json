@@ -1,0 +1,129 @@
+{
+ "by_fix_year": {
+  "2004": {
+   "excluded": 1,
+   "not_reproduced": 4,
+   "reproduced": 1
+  },
+  "2005": {
+   "excluded": 9,
+   "not_reproduced": 5,
+   "reproduced": 14
+  },
+  "2006": {
+   "excluded": 8,
+   "not_reproduced": 9,
+   "reproduced": 5
+  },
+  "2007": {
+   "excluded": 8,
+   "needs_human": 1,
+   "not_reproduced": 15,
+   "reproduced": 13
+  },
+  "2008": {
+   "excluded": 4,
+   "not_reproduced": 18,
+   "reproduced": 14
+  },
+  "2009": {
+   "excluded": 5,
+   "not_reproduced": 26,
+   "reproduced": 8
+  },
+  "2010": {
+   "excluded": 1,
+   "not_reproduced": 14,
+   "reproduced": 3
+  },
+  "2011": {
+   "excluded": 2,
+   "not_reproduced": 7,
+   "reproduced": 3
+  },
+  "2012": {
+   "excluded": 2,
+   "not_reproduced": 2,
+   "reproduced": 2
+  },
+  "2013": {
+   "excluded": 3,
+   "not_reproduced": 6,
+   "reproduced": 7
+  },
+  "2014": {
+   "excluded": 3,
+   "not_reproduced": 8,
+   "reproduced": 14
+  },
+  "2015": {
+   "excluded": 2,
+   "not_reproduced": 4,
+   "reproduced": 6
+  },
+  "2016": {
+   "excluded": 2,
+   "not_reproduced": 2,
+   "reproduced": 11
+  },
+  "2017": {
+   "excluded": 11,
+   "not_reproduced": 4,
+   "reproduced": 13
+  },
+  "2018": {
+   "excluded": 6,
+   "not_reproduced": 7,
+   "reproduced": 10
+  }
+ },
+ "by_found_by": {
+  "unknown": {
+   "excluded": 67,
+   "needs_human": 1,
+   "not_reproduced": 131,
+   "reproduced": 124
+  }
+ },
+ "by_source": {
+  "git-log": {
+   "excluded": 67,
+   "needs_human": 1,
+   "not_reproduced": 131,
+   "reproduced": 124
+  }
+ },
+ "candidates": 323,
+ "expected_from": {
+  "regression-test": 124
+ },
+ "human_limit": 13,
+ "needs_human": [
+  "old-0077"
+ ],
+ "reasons": {
+  "excluded": {
+   "buggy version crashes or times out": 37,
+   "only the buggy version raises an error": 27,
+   "only the fixed version raises an error": 3
+  },
+  "needs_human": {
+   "versions differ only outside the statements the source gives a result for": 1
+  },
+  "not_reproduced": {
+   "both versions give the same output": 72,
+   "build_failed": 33,
+   "fixed version crashes or times out": 2,
+   "output differs between 3 runs of the same version": 4,
+   "query fails in both versions": 20
+  }
+ },
+ "reproduced": 124,
+ "reproduced_non_sqlancer": 124,
+ "status": {
+  "excluded": 67,
+  "needs_human": 1,
+  "not_reproduced": 131,
+  "reproduced": 124
+ }
+}

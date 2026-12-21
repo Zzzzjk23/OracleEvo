@@ -1,0 +1,35 @@
+id: sqlite-0203
+candidate_id: cand-0312
+title: Fix a problem that could occur when a scalar subquery had both a DISTINCT and OFFSET clause. First
+  reported by [forum:41bd7af485 | forum post 41bd7af485].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ab63da3f1c501f14dbf40eb52999ffbb78619b79
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/41bd7af485
+fix:
+  fossil:
+  - 496bbff910b73775b16c1ccb95dadf37416d3f3032722a1140f2a9134666d7f1
+  git_fixed: ab63da3f1c501f14dbf40eb52999ffbb78619b79
+  git_buggy: 8686ac40ae11633b948ff4e3935ff90ad4fb9307
+  date: '2025-12-03T14:39:25+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/select.c
+  functions:
+  - src/expr.c:sqlite3CodeSubselect
+  - src/select.c:selectInnerLoop
+features:
+- distinct
+- limit
+- subquery
+split: heldout
+notes: test case from regression-test (test/subquery2.test:6.3)

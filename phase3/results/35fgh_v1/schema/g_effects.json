@@ -1,0 +1,31 @@
+{
+ "columns": [
+  "cohort",
+  "group",
+  "left",
+  "right",
+  "metric",
+  "left_value",
+  "right_value",
+  "difference",
+  "n_targets",
+  "n_functions",
+  "n_nonzero_targets",
+  "n_nonzero_functions",
+  "loo_min",
+  "loo_max",
+  "loo_min_drops",
+  "loo_max_drops",
+  "function_equal",
+  "binary_equal",
+  "missing_low",
+  "missing_high",
+  "unit",
+  "primary"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 1188,
+ "scope": "G",
+ "unit": "see the unit column",
+ "weighting": "arms, repeats, then targets equal; R is the mean of 20 separately scored draws"
+}

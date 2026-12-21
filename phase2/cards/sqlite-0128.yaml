@@ -1,0 +1,74 @@
+id: sqlite-0128
+title: Do not allow FROM-clause terms on the left side of a RIGHT or FULL JOIN to be reordered. [forum:/forumpost/6650cd40b5634f35|forum
+  post 6650cd40b5634f35]. This is probably more strict that necessary t…
+location:
+  functions:
+  - src/where.c:whereLoopAddAll
+  hottest_function: src/where.c:whereLoopAddAll
+  patch: corpus/bugs/sqlite-0128/fix.patch
+mechanism:
+  from: 修复提交信息原文，436c28a265044008ae18ba55b040358b52b2c531
+  text: 'Do not allow FROM-clause terms on the left side of a RIGHT or FULL JOIN to
+
+    be reordered. [forum:/forumpost/6650cd40b5634f35|forum post 6650cd40b5634f35].
+
+    This is probably more strict that necessary to get correct behavior,
+
+    but for the first release that supports RIGHT/FULL JOIN it is perhaps better
+
+    to be correct than fast.  A less strict constraint might be to prohibit
+
+    FROM-clause terms that originate on the left side of a RIGHT JOIN from
+
+    crossing from the right side to the left side of a LEFT JOIN.  Revisit this
+
+    later.'
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - '1'
+  buggy: []
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: no_divergence
+build:
+  git_buggy: d7480403bc6b9d50130465596a7fb4b7a9fe9b30
+  git_fixed: 436c28a265044008ae18ba55b040358b52b2c531
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t1(a1 INT);
+  - CREATE TABLE t2(b2 INT);
+  - CREATE TABLE t3(c3 INT, d3 INT UNIQUE);
+  - CREATE TABLE t4(e4 INT, f4 TEXT);
+  - INSERT INTO t3(c3, d3) VALUES (2, 1);
+  - INSERT INTO t4(f4) VALUES ('x');
+  - ANALYZE main;
+  query: SELECT 1 FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;
+heldout:
+- mutation: cols
+  setup: *id001
+  query: SELECT * FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;
+- mutation: const
+  setup: *id001
+  query: SELECT 0 FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t1(a1 INT);
+  - CREATE TABLE t2(b2 INT);
+  - CREATE TABLE t3(c3 INT, d3 INT UNIQUE);
+  - CREATE TABLE t4(e4 INT, f4 TEXT);
+  - INSERT INTO t4 DEFAULT VALUES;
+  - INSERT INTO t3(c3, d3) VALUES (2, 1);
+  - INSERT INTO t4(f4) VALUES ('x');
+  - ANALYZE main;
+  query: SELECT 1 FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;
+- mutation: const
+  setup: *id001
+  query: SELECT 2 FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;

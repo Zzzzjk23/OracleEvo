@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0022",
+ "condition": "card",
+ "k": 0,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nCAST to NUMERIC no longer converts to INTEGER\n\n## Where\nChanged functions: src/vdbe.c:alsoAnInt, src/vdbemem.c:sqlite3RealSameAsInt, src/vdbemem.c:sqlite3VdbeMemNumerify\n\n## Mechanism (message of the fixing commit)\nMake sure a CAST to \"NUMERIC\" results in an integer if the value can be\nlosslessly expressed as an integer, as the documentation requires.\nTicket [dd6bffbfb6e61db9].\n\n## Fix\n```diff\ndiff --git a/src/vdbe.c b/src/vdbe.c\nindex 55656f2a68..d37ba1cceb 100644\n--- a/src/vdbe.c\n+++ b/src/vdbe.c\n@@ -285,17 +285,8 @@ static VdbeCursor *allocateCursor(\n static int alsoAnInt(Mem *pRec, double rValue, i64 *piValue){\n   i64 iValue = (double)rValue;\n   if( sqlite3RealSameAsInt(rValue,iValue) ){\n-    testcase( iValue<-2251799813685248 );\n-    testcase( iValue==-2251799813685248 );\n-    testcase( iValue==-2251799813685247 );\n-    testcase( iValue>-2251799813685247 && iValue<+2251799813685247 );\n-    testcase( iValue==+2251799813685247 );\n-    testcase( iValue==+2251799813685248 );\n-    testcase( iValue>+2251799813685248 );\n-    if( iValue > -2251799813685248 && iValue < 2251799813685248 ){\n-      *piValue = iValue;\n-      return 1;\n-    }\n+    *piValue = iValue;\n+    return 1;\n   }\n   return 0==sqlite3Atoi64(pRec->z, piValue, pRec->n, pRec->enc);\n }\ndiff --git a/src/vdbemem.c b/src/vdbemem.c\nindex a139714a18..ab3c378d87 100644\n--- a/src/vdbemem.c\n+++ b/src/vdbemem.c\n@@ -699,7 +699,8 @@ int sqlite3VdbeMemRealify(Mem *pMem){\n */\n int sqlite3RealSameAsInt(double r1, sqlite3_int64 i){\n   double r2 = (double)i;\n-  return memcmp(&r1, &r2, sizeof(r1))==0;\n+  return memcmp(&r1, &r2, sizeof(r1))==0\n+      && i > -2251799813685248 && i < 2251799813685248;\n }\n \n /*\n@@ -721,14 +722,9 @@ int sqlite3VdbeMemNumerify(Mem *pMem){\n     assert( (pMem->flags & (MEM_Blob|MEM_Str))!=0 );\n     assert( pMem->db==0 || sqlite3_mutex_held(pMem->db->mutex) );\n     rc = sqlite3AtoF(pMem->z, &pMem->u.r, pMem->n, pMem->enc);\n-    if( rc<=0 ){\n-      if( rc==0 && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)<=1 ){\n-        pMem->u.i = ix;\n-        MemSetTypeFlag(pMem, MEM_Int);\n-      }else{\n-        MemSetTypeFlag(pMem, MEM_Real);\n-      }\n-    }else if( rc==1 && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)==0 ){\n+    if( ((rc==0 || rc==1) && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)<=1)\n+     || sqlite3RealSameAsInt(pMem->u.r, (ix = (i64)pMem->u.r))\n+    ){\n       pMem->u.i = ix;\n       MemSetTypeFlag(pMem, MEM_Int);\n     }else{\n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nCREATE TABLE t0 (c0 TEXT);\nINSERT INTO t0(c0) VALUES ('1.0');\nSELECT CAST(c0 AS NUMERIC) FROM t0;\n```\n\n## Error shape\nthe buggy build returns the right number of rows with wrong values. Correct result: ['1']. Buggy result: ['1.0'].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: no_divergence\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "6a35930f-e469-40c0-b563-482eeb69e0ba",
+  "object": "chat.completion",
+  "created": 1796874524,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: numeric_roundtrip_type_identity\npairs:\n  - lhs: \"SELECT typeof(x) AS t, x FROM (SELECT CAST(CAST({cols} AS NUMERIC) AS INTEGER) AS x FROM {from})\"\n    rhs: \"SELECT typeof(y) AS t, y FROM (SELECT CAST(CAST(CAST({cols} AS NUMERIC) AS INTEGER) AS NUMERIC) AS y FROM {from})\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE CAST(CAST({cols} AS NUMERIC) AS INTEGER) = CAST({cols} AS NUMERIC)\"\n    rhs: \"SELECT {cols} FROM {from} WHERE CAST({cols} AS NUMERIC) = CAST(CAST({cols} AS NUMERIC) AS INTEGER)\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1605,
+   "completion_tokens": 167,
+   "total_tokens": 1772,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 1605
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

@@ -1,0 +1,5 @@
+view,targets,keys,comparable_keys,shared_keys,shared_targets,raw_hit_keys,raw_hit_targets,rescued_targets,rescued_functions,rescued_keys,fixed_side_targets,fixed_side_keys,cross_database_targets,planned_pairs,admitted_pairs,planned_targets,targets_only_here
+F24,24,932,932,832,21,714,5,0,0,0,0,0,0,NA,NA,NA,NA
+F_expand,24,297,297,125,17,236,12,8,3,58,8,44,3,1460,1414,17,8
+F5B,5,752,752,0,0,0,0,0,0,0,0,0,0,NA,NA,NA,NA
+F5B_without_c93ada_starts,5,165,165,0,0,0,0,0,0,0,0,0,0,NA,NA,NA,NA

@@ -1,0 +1,39 @@
+id: sqlite-0152
+candidate_id: cand-0243
+title: Incorrect results caused by subqueries in ON clause
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 5
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/78b404d9763967dbb787d8dd11c03b8494cd5097
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/49f2c7f690
+fix:
+  fossil:
+  - 3e9c9bbdb59b9d500ff218db538c047c83da7ac18ebb95c3ee7629ab15e0b43a
+  git_fixed: 78b404d9763967dbb787d8dd11c03b8494cd5097
+  git_buggy: 5ca40d84ad0fdb44d2c1eb9fbb855e9328dd318a
+  date: '2023-05-11T21:15:55+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:showAllWhereLoops
+  - src/where.c:whereOmitNoopJoin
+features:
+- distinct
+- join
+- join_left
+- join_right
+- view
+split: dev
+notes: test case from regression-test (test/join.test:join-30.2)

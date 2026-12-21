@@ -1,0 +1,40 @@
+id: sqlite-0022
+candidate_id: cand-0029
+title: CAST to NUMERIC no longer converts to INTEGER
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 33
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 29
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c285ded26c1a8b368777691cf40ad7385f27919b
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview/dd6bffbfb6e61db9ecc9ea833d586427961ccc9d
+fix:
+  fossil:
+  - c0c90961b4fa1c1185772d04fe1915bc1a1af27ed8ddb8db1c524bf90d68ccbf
+  git_fixed: c285ded26c1a8b368777691cf40ad7385f27919b
+  git_buggy: e20a894a34894eeb4eca0252d4ff25f99ac311e8
+  date: '2019-06-10T18:33:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  - src/vdbemem.c
+  functions:
+  - src/vdbe.c:alsoAnInt
+  - src/vdbemem.c:sqlite3RealSameAsInt
+  - src/vdbemem.c:sqlite3VdbeMemNumerify
+features:
+- cast
+split: dev
+notes: test case from sqlancer-bugs (entry 33)

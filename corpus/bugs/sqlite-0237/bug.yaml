@@ -1,0 +1,38 @@
+id: sqlite-0237
+candidate_id: cand-0387
+title: Ensure that when a large integer value (too large to be losslessly converted to double) is specified
+  as a default value for a column with REAL affinity, the real version of the value is stored in ind…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1934b305cdaff769d5910dc0721afc1d73f7fb99
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - c494b123f52506ab57edd3f4c317b882b270e13bd5798b6c8fbdf5eebbd4ed63
+  git_fixed: 1934b305cdaff769d5910dc0721afc1d73f7fb99
+  git_buggy: 6bea9c26bb6cb598debd6f515721097b4e6efacf
+  date: '2026-08-24T14:22:19+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbemem.c
+  functions:
+  - src/vdbemem.c:sqlite3ValueFromExpr
+features:
+- alter_table
+- distinct
+- fn:quote
+- fn:random
+- fn:typeof
+- in
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/default.test:6.3)

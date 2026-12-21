@@ -1,0 +1,35 @@
+id: sqlite-0214
+candidate_id: cand-0330
+title: When using the OR-optimization on a loop created by exists-to-join, do the early-exit logic for
+  the whole loop, not for each individual OR branch. Possible fix for forum post [forum:c8b205720c | c8b2…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b4d42c6702d19b6ba475d648e72a45a9512a5ec3
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/c8b205720c
+fix:
+  fossil:
+  - 3d197dd03c47a0fb687064131dbf519b8c587a47f9c2bccfdb83d7eae8418336
+  git_fixed: b4d42c6702d19b6ba475d648e72a45a9512a5ec3
+  git_buggy: 3ed7926e2f9718e29db31d416eb7ff9ad12ecd53
+  date: '2026-05-04T17:16:43+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- aggregate
+- exists
+- fn:count
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/existsexpr.test:14.1.2)

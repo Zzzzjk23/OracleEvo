@@ -1,0 +1,43 @@
+id: sqlite-0137
+candidate_id: cand-0209
+title: Back out the part of the change in [88a05141c28e5ff1] that adds affinity to the materialization
+  of a view, as the affinity can be undefined for a compound query. This passes all TCL tests, but shows
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a8b5c8739ce7427727a15cfc95979d1cbc4458f4
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6f842bc5b2dadcb2
+fix:
+  fossil:
+  - fe5a77bcc4de8f49cc4fe6bd2e2e1f31da8d3bc84120daaa99eb853b06291d15
+  git_fixed: a8b5c8739ce7427727a15cfc95979d1cbc4458f4
+  git_buggy: c799217cc8ca5284806503d09f5ae7c6cb5d0612
+  date: '2022-12-14T09:06:45+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  - src/select.c
+  - src/sqliteInt.h
+  - src/vdbe.c
+  functions:
+  - src/insert.c:sqlite3IndexAffinityStr
+  - src/select.c:selectInnerLoop
+  - src/select.c:sqlite3Select
+features:
+- aggregate
+- cast
+- fn:count
+- join
+- join_cross
+- view
+- window
+split: dev
+notes: test case from regression-test (test/cast.test:cast-9.0)

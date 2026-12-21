@@ -1,0 +1,47 @@
+{
+  "candidates": 577,
+  "candidates_ok": 577,
+  "candidates_build_failed": 0,
+  "candidate_failure_rate": 0.0,
+  "versions": 1060,
+  "versions_failed": 0,
+  "versions_needing_retry": 0,
+  "candidates_with_flags": 71,
+  "flag_counts": {
+    "SQLITE_ENABLE_FTS5": 44,
+    "SQLITE_ENABLE_RTREE": 18,
+    "SQLITE_ENABLE_FTS4": 8,
+    "SQLITE_ENABLE_SORTER_REFERENCES": 2,
+    "SQLITE_ENABLE_GEOPOLY": 2,
+    "SQLITE_ENABLE_HIDDEN_COLUMNS": 1
+  },
+  "candidates_with_notes": 13,
+  "by_fix_year": {
+    "2019": {
+      "ok": 113
+    },
+    "2020": {
+      "ok": 29
+    },
+    "2021": {
+      "ok": 28
+    },
+    "2022": {
+      "ok": 39
+    },
+    "2023": {
+      "ok": 52
+    },
+    "2024": {
+      "ok": 24
+    },
+    "2025": {
+      "ok": 28
+    },
+    "2026": {
+      "ok": 264
+    }
+  },
+  "failures": [],
+  "command": "make build-candidates"
+}

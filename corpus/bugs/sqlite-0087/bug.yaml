@@ -1,0 +1,38 @@
+id: sqlite-0087
+candidate_id: cand-0135
+title: Fix a defect in the query-flattener optimization identified by ticket [8f157e8010b22af0].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b7cbf5c1b2a9e099eec176e1ebeb659427a20626
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=8f157e8010b22af0
+fix:
+  fossil:
+  - 10fa79d00f8091e5748c245f4cae5b5f499a5f8db20da741c130e05a21ede443
+  git_fixed: b7cbf5c1b2a9e099eec176e1ebeb659427a20626
+  git_buggy: 86d2de2571d5dd910a57c5f186bd34f1883974d4
+  date: '2020-06-15T13:51:34+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  - src/sqliteInt.h
+  functions:
+  - src/select.c:multiSelect
+  - src/select.c:flattenSubquery
+  - src/select.c:sqlite3Select
+features:
+- compound
+- join
+- join_cross
+- order_by
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/selectA.test:7.3)

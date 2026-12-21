@@ -1,0 +1,124 @@
+{
+ "bootstrap": 10000,
+ "bootstrap_seed": 20261216,
+ "decisions": {
+  "A": {
+   "alarm_diff_pp": 0.058021246464330295,
+   "contrast": "M2-M1",
+   "control": "",
+   "cost_ratio": 1.1063591034043285,
+   "cost_ratio_stat": "logical_sides_per_5slots",
+   "experiment": "A",
+   "level": "hold",
+   "output_token_ratio": 1.1847540368006009,
+   "tags": [
+    "sparse"
+   ],
+   "warnings": []
+  },
+  "B": {
+   "alarm_diff_pp": 0.004656181304682483,
+   "contrast": "M3-M2",
+   "control": "M3-M3S",
+   "cost_ratio": 0.9658755408969035,
+   "cost_ratio_stat": "logical_sides_per_5slots",
+   "experiment": "B",
+   "level": "hold",
+   "output_token_ratio": 0.8801901743264658,
+   "tags": [
+    "sparse"
+   ],
+   "warnings": []
+  },
+  "C": {
+   "alarm_diff_pp": 0.16055732487951568,
+   "contrast": "M5-M4",
+   "control": "M5-M5S",
+   "cost_ratio": 0.9228520128028311,
+   "cost_ratio_stat": "logical_sides_per_5slots",
+   "experiment": "C",
+   "level": "hold",
+   "output_token_ratio": 0.9357752956636005,
+   "tags": [
+    "sparse"
+   ],
+   "warnings": []
+  }
+ },
+ "definitions": {
+  "优于": "区间下界 > 0",
+  "只有重复模板": "全部有效候选中没有 novelty 为 new，且至少一个 reuse；unknown 与被拒绝的候选不参与",
+  "容差": "1e-9；>0 写成 x > 1e-9，≥ 阈值写成 x >= 阈值-1e-9，< 阈值写成 x < 阈值-1e-9，超过阈值写成 x > 阈值+1e-9",
+  "无增益或反转": "delta ≤ 0",
+  "有增益": "delta > 0",
+  "正向": "delta > 0",
+  "稳定优于": "区间下界 > 0 且正向折 ≥ 3、正向重复 ≥ 2",
+  "难以覆盖": "各组主口径覆盖都为 0"
+ },
+ "patterns": [
+  {
+   "action": "保留简单成败列表。按失败类型或历史来源检查效率改进",
+   "definition": "稳定优于(G122 M2-M1 any_strict) 且 非优于(G122 M3-M2 any_strict)。区间下界 > 0 且正向折 ≥ 3、正向重复 ≥ 2；优于 = 区间下界 > 0",
+   "id": "keep_simple_list",
+   "matched": false,
+   "when": "M2 稳定优于 M1，M3 未优于 M2"
+  },
+  {
+   "action": "在 3.6 用全新修复组优先验证配对，暂不增加在线记忆更新",
+   "definition": "优于(G122 M3-M2 any_strict) 且 优于(G122 M3-M3S any_strict) 且 有增益(G122 M3-M2 new_increment)。优于 = 区间下界 > 0；有增益 = delta > 0",
+   "id": "verify_pairing",
+   "matched": false,
+   "when": "M3 优于 M2 和 M3S，且新模板带来独立覆盖"
+  },
+  {
+   "action": "先存历史 Reach，尤其是失败侧。保留分歧字段为诊断项",
+   "definition": "有增益(G122 M4-M3 any_strict) 且 非优于(G122 M5-M4 any_strict)。有增益 = delta > 0；无明显增量 = 区间下界不大于 0",
+   "id": "store_reach",
+   "matched": true,
+   "when": "M4 有增益，M5 相对 M4 无明显增量"
+  },
+  {
+   "action": "在 3.6 单独复验历史分歧，另计轨迹采集成本。生成期仍不提供测试位置",
+   "definition": "优于(G122 M5-M4 any_strict) 且 优于(G122 M5-M5S any_strict) 且 有增益(G122 M5-M4 new_increment)。优于 = 区间下界 > 0；有增益 = delta > 0",
+   "id": "recheck_trace",
+   "matched": false,
+   "when": "M5 同时优于 M4 和 M5S，且有新增覆盖"
+  },
+  {
+   "action": "补做无链接加同量历史等级的交互对照，再判断配对是否必需。本轮没有这个组",
+   "definition": "非优于(G122 M3-M2 any_strict) 且 优于(G122 M5-M4 any_strict)。有优势 = 区间下界 > 0",
+   "id": "interaction_gap",
+   "matched": false,
+   "when": "M3 本身没有优势，M5 有优势"
+  },
+  {
+   "action": "先看真实目标适用率和误报，优先补独立已修复根因，暂不声称真实迁移",
+   "definition": "有增益(G122 M2-M1 any_strict) 且 非有增益(D25 M2-M1 any_strict)。正向 = delta > 0；无增益或反转 = delta ≤ 0",
+   "id": "g122_not_d25_A",
+   "matched": false,
+   "when": "G122 的 A（M2−M1）正向而 D25 无增益或反转"
+  },
+  {
+   "action": "先看真实目标适用率和误报，优先补独立已修复根因，暂不声称真实迁移",
+   "definition": "有增益(G122 M3-M2 any_strict) 且 非有增益(D25 M3-M2 any_strict)。正向 = delta > 0；无增益或反转 = delta ≤ 0",
+   "id": "g122_not_d25_B",
+   "matched": false,
+   "when": "G122 的 B（M3−M2）正向而 D25 无增益或反转"
+  },
+  {
+   "action": "先看真实目标适用率和误报，优先补独立已修复根因，暂不声称真实迁移",
+   "definition": "有增益(G122 M5-M4 any_strict) 且 非有增益(D25 M5-M4 any_strict)。正向 = delta > 0；无增益或反转 = delta ≤ 0",
+   "id": "g122_not_d25_C",
+   "matched": false,
+   "when": "G122 的 C（M5−M4）正向而 D25 无增益或反转"
+  },
+  {
+   "action": "先定位语法、适用率、验证淘汰、模板同质化和样本支持各损失多少。静态收益未确立前暂缓 3.7",
+   "definition": "难以覆盖 = 各组主口径覆盖都为 0；或者只有重复模板 = 全部有效候选中没有 novelty 为 new，且至少一个 reuse；unknown 与被拒绝的候选不参与",
+   "id": "all_hard_or_reuse",
+   "matched": false,
+   "when": "所有组都难以覆盖或只有重复模板"
+  }
+ ],
+ "protocol": "OracleEvo-3.5-v1"
+}

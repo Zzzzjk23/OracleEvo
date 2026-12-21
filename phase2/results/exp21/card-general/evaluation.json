@@ -1,0 +1,2012 @@
+[
+ {
+  "card": "sqlite-0022",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.035783148,
+  "usage": {
+   "prompt_tokens": 1805,
+   "completion_tokens": 29713,
+   "total_tokens": 31518,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 29569
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 397
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE typeof(CAST(CAST((((SELECT count(*) FROM {from})%1000)-500)/1.0 AS TEXT) AS NUMERIC))='integer'"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE typeof(CAST(CAST((((SELECT count(*) FROM {from})%1000)-500+0.5)/1.0 AS TEXT) AS NUMERIC))='real'"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 2,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "numeric_cast_integer_roundtrip",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0022",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.032159483999999995,
+  "usage": {
+   "prompt_tokens": 1805,
+   "completion_tokens": 26756,
+   "total_tokens": 28561,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26565
+   },
+   "prompt_cache_hit_tokens": 1664,
+   "prompt_cache_miss_tokens": 141
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT typeof(CAST(x AS NUMERIC)) FROM (SELECT {cols} AS x FROM {from}) WHERE typeof(x) IN ('text','blob') AND CAST(x AS NUMERIC) = CAST(CAST(x AS NUMERIC) AS INTEGER) AND CAST(CAST(x AS NUMERIC) AS INTEGER) BETWEEN -1000000000000000 AND 1000000000000000",
+    "SELECT typeof(CAST(CAST(x AS NUMERIC) AS INTEGER)) FROM (SELECT {cols} AS x FROM {from}) WHERE typeof(x) IN ('text','blob') AND CAST(x AS NUMERIC) = CAST(CAST(x AS NUMERIC) AS INTEGER) AND CAST(CAST(x AS NUMERIC) AS INTEGER) BETWEEN -1000000000000000 AND 1000000000000000"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "numeric_cast_integer_type",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0022",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.095751084,
+  "usage": {
+   "prompt_tokens": 1805,
+   "completion_tokens": 79749,
+   "total_tokens": 81554,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 79509
+   },
+   "prompt_cache_hit_tokens": 1664,
+   "prompt_cache_miss_tokens": 141
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "WITH q(v) AS (SELECT CAST({cols} AS TEXT) FROM {from}) SELECT typeof(CAST(v AS NUMERIC)) FROM q WHERE CAST(v AS TEXT)=CAST(CAST(v AS REAL) AS TEXT) AND CAST(v AS NUMERIC)=CAST(v AS INTEGER) AND CAST(v AS INTEGER) BETWEEN -2251799813685247 AND 2251799813685247 AND CAST(v AS INTEGER)<>0",
+    "WITH q(v) AS (SELECT CAST({cols} AS TEXT) FROM {from}) SELECT 'integer' FROM q WHERE CAST(v AS TEXT)=CAST(CAST(v AS REAL) AS TEXT) AND CAST(v AS NUMERIC)=CAST(v AS INTEGER) AND CAST(v AS INTEGER) BETWEEN -2251799813685247 AND 2251799813685247 AND CAST(v AS INTEGER)<>0"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE CAST({p} AS NUMERIC)",
+    "SELECT {cols} FROM {from} WHERE CAST({p} AS REAL)"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 2,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "numeric_cast_canonical_type",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0022",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.029694684,
+  "usage": {
+   "prompt_tokens": 1805,
+   "completion_tokens": 24702,
+   "total_tokens": 26507,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 24567
+   },
+   "prompt_cache_hit_tokens": 1664,
+   "prompt_cache_miss_tokens": 141
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND ((({p}) IS NULL) OR typeof(CAST(({p}) AS NUMERIC))='integer' OR CAST(({p}) AS NUMERIC)<=-2251799813685248 OR CAST(({p}) AS NUMERIC)>=2251799813685248 OR CAST(({p}) AS NUMERIC)<>CAST(CAST(({p}) AS NUMERIC) AS INTEGER))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "numeric_cast_tautology",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0022",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.026795484,
+  "usage": {
+   "prompt_tokens": 1805,
+   "completion_tokens": 22286,
+   "total_tokens": 24091,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 22149
+   },
+   "prompt_cache_hit_tokens": 1664,
+   "prompt_cache_miss_tokens": 141
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT typeof(CAST(printf('%.1f', EXISTS(SELECT {cols} FROM {from})) AS NUMERIC))",
+    "SELECT typeof(CAST(printf('%.1f', EXISTS(SELECT {cols} FROM {from})) AS INTEGER))"
+   ],
+   [
+    "SELECT typeof(CAST(printf('%.1e', EXISTS(SELECT {cols} FROM {from})) AS NUMERIC))",
+    "SELECT typeof(CAST(printf('%.1e', EXISTS(SELECT {cols} FROM {from})) AS INTEGER))"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 2,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "numeric_cast_lossless_int",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0031",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.029981507999999997,
+  "usage": {
+   "prompt_tokens": 1127,
+   "completion_tokens": 24891,
+   "total_tokens": 26018,
+   "prompt_tokens_details": {
+    "cached_tokens": 768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 24666
+   },
+   "prompt_cache_hit_tokens": 768,
+   "prompt_cache_miss_tokens": 359
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE (((CASE WHEN ({p}) THEN 'A' ELSE 'a' END) COLLATE NOCASE) BETWEEN 'a' AND 'B') AND (((CASE WHEN ({p}) THEN 'a' ELSE 'A' END) COLLATE NOCASE) BETWEEN 'a' AND 'B')",
+    "SELECT {cols} FROM {from} WHERE (('a' COLLATE NOCASE) <= (CASE WHEN ({p}) THEN 'A' ELSE 'a' END)) AND ((CASE WHEN ({p}) THEN 'A' ELSE 'a' END) <= ('B' COLLATE NOCASE)) AND (('a' COLLATE NOCASE) <= (CASE WHEN ({p}) THEN 'a' ELSE 'A' END)) AND ((CASE WHEN ({p}) THEN 'a' ELSE 'A' END) <= ('B' COLLATE NOCASE))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "collate_between_wrapper_swap",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0031",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.035762676,
+  "usage": {
+   "prompt_tokens": 1127,
+   "completion_tokens": 29740,
+   "total_tokens": 30867,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 29465
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 231
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a' ELSE 'b' END) COLLATE NOCASE) BETWEEN 'A' AND 'A'",
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a' ELSE 'b' END) COLLATE NOCASE) = 'A'"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a' ELSE 'b' END) COLLATE NOCASE) IN ('A')",
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a' ELSE 'b' END) COLLATE NOCASE) = 'A'"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a ' ELSE 'b ' END) COLLATE RTRIM) BETWEEN 'a' AND 'a'",
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 'a ' ELSE 'b ' END) COLLATE RTRIM) = 'a'"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "collated_operator_probe",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0031",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.049359876,
+  "usage": {
+   "prompt_tokens": 1127,
+   "completion_tokens": 41071,
+   "total_tokens": 42198,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 40839
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 231
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE ((({p}) COLLATE NOCASE) BETWEEN 0 AND 1)",
+    "SELECT {cols} FROM {from} WHERE ((({p}) COLLATE NOCASE) >= 0 AND (({p}) COLLATE NOCASE) <= 1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((({p}) COLLATE NOCASE) IN (0,1))",
+    "SELECT {cols} FROM {from} WHERE ((({p}) COLLATE NOCASE) = 0 OR (({p}) COLLATE NOCASE) = 1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "collate_register_expansion",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0031",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.034058675999999996,
+  "usage": {
+   "prompt_tokens": 1127,
+   "completion_tokens": 28320,
+   "total_tokens": 29447,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 28181
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 231
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE (COALESCE('a' || (SELECT count(*) FROM {from}), 'a') COLLATE NOCASE) BETWEEN 'A' AND 'Z'",
+    "SELECT {cols} FROM {from} WHERE (COALESCE('a' || (SELECT count(*) FROM {from}), 'a') COLLATE NOCASE) >= 'A' AND (COALESCE('a' || (SELECT count(*) FROM {from}), 'a') COLLATE NOCASE) <= 'Z'"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "between_collate_expand",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0031",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.041389475999999994,
+  "usage": {
+   "prompt_tokens": 1127,
+   "completion_tokens": 34429,
+   "total_tokens": 35556,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34158
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 231
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN {p} THEN 'a' ELSE 'b' END) COLLATE NOCASE) BETWEEN 'A' AND 'A'",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((CASE WHEN {p} THEN 'D' ELSE 'E' END) COLLATE NOCASE) BETWEEN 'C' AND 'd'",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((CAST(CASE WHEN {p} THEN '30' ELSE '10' END AS TEXT)) COLLATE NOCASE) BETWEEN 20 AND 40",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((CAST(CASE WHEN {p} THEN '9' ELSE '1' END AS TEXT)) COLLATE NOCASE) BETWEEN 4 AND '9'",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 4,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "collate_between_truth_shim",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0036",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.032049084,
+  "usage": {
+   "prompt_tokens": 5249,
+   "completion_tokens": 26587,
+   "total_tokens": 31836,
+   "prompt_tokens_details": {
+    "cached_tokens": 4864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26485
+   },
+   "prompt_cache_hit_tokens": 4864,
+   "prompt_cache_miss_tokens": 385
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND EXISTS (SELECT 1 FROM (SELECT MAX(CASE WHEN {p} THEN 1 ELSE 0 END) AS x FROM {from} LIMIT 1) AS s WHERE s.x = CAST(1 AS TEXT))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 1,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "subquery_expression_affinity_probe",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0036",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.02708049,
+  "usage": {
+   "prompt_tokens": 5249,
+   "completion_tokens": 22508,
+   "total_tokens": 27757,
+   "prompt_tokens_details": {
+    "cached_tokens": 5115
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 22360
+   },
+   "prompt_cache_hit_tokens": 5115,
+   "prompt_cache_miss_tokens": 134
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT CASE WHEN {p} THEN 1 ELSE 0 END AS c FROM {from} LIMIT 1) AS q WHERE q.c = CAST(0 AS TEXT) OR q.c = CAST(1 AS TEXT))",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT CASE WHEN {p} THEN 1 ELSE 0 END AS c FROM {from} LIMIT 1) AS q WHERE q.c = 0 OR q.c = 1)"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 3,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "subquery_expr_affinity_probe",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0036",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.05821929,
+  "usage": {
+   "prompt_tokens": 5249,
+   "completion_tokens": 48457,
+   "total_tokens": 53706,
+   "prompt_tokens_details": {
+    "cached_tokens": 5115
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 48315
+   },
+   "prompt_cache_hit_tokens": 5115,
+   "prompt_cache_miss_tokens": 134
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ((SELECT {p}) IS TRUE)"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} INTERSECT SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "subquery_predicate_reification",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0036",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.057504089999999994,
+  "usage": {
+   "prompt_tokens": 5249,
+   "completion_tokens": 47861,
+   "total_tokens": 53110,
+   "prompt_tokens_details": {
+    "cached_tokens": 5115
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 47767
+   },
+   "prompt_cache_hit_tokens": 5115,
+   "prompt_cache_miss_tokens": 134
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "predicate_subquery_equivalence",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0036",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.04714569,
+  "usage": {
+   "prompt_tokens": 5249,
+   "completion_tokens": 39229,
+   "total_tokens": 44478,
+   "prompt_tokens_details": {
+    "cached_tokens": 5115
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 39037
+   },
+   "prompt_cache_hit_tokens": 5115,
+   "prompt_cache_miss_tokens": 134
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT DISTINCT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "subquery_predicate_affinity_probe",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0105",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.035103144,
+  "usage": {
+   "prompt_tokens": 1434,
+   "completion_tokens": 29145,
+   "total_tokens": 30579,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 29060
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 410
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} ORDER BY 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} ORDER BY 1"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "order_by_sort_scan",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0105",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.040270679999999996,
+  "usage": {
+   "prompt_tokens": 1434,
+   "completion_tokens": 33514,
+   "total_tokens": 34948,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 33349
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 154
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM (SELECT * FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM (SELECT * FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} NOT INDEXED"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} NOT INDEXED WHERE {p}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "materialized_derived_table_vs_indexed_scan",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0105",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.055635479999999994,
+  "usage": {
+   "prompt_tokens": 1434,
+   "completion_tokens": 46318,
+   "total_tokens": 47752,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 46149
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 154
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1) AS sub"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION SELECT {cols} FROM {from} WHERE {p} AND 0"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} INTERSECT SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "compound_plan_equivalence",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0105",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.05986548,
+  "usage": {
+   "prompt_tokens": 1434,
+   "completion_tokens": 49843,
+   "total_tokens": 51277,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 49633
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 154
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND EXISTS (SELECT 1 FROM {from} WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE NOT ({p})",
+    "SELECT {cols} FROM {from} WHERE NOT ({p}) AND EXISTS (SELECT 1 FROM {from} WHERE NOT ({p}))"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ({p}) IS NULL",
+    "SELECT {cols} FROM {from} WHERE ({p}) IS NULL AND EXISTS (SELECT 1 FROM {from} WHERE ({p}) IS NULL)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) >= 0"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "predicate_consistency_exists",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0105",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.048670679999999994,
+  "usage": {
+   "prompt_tokens": 1434,
+   "completion_tokens": 40514,
+   "total_tokens": 41948,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 40360
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 154
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} ORDER BY 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} ORDER BY 1",
+    "SELECT {cols} FROM {from} ORDER BY 1 DESC"
+   ],
+   [
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1)",
+    "SELECT {cols} FROM {from}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "sort_materialize_multiset_identity",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0108",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.023130648,
+  "usage": {
+   "prompt_tokens": 1746,
+   "completion_tokens": 19184,
+   "total_tokens": 20930,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18993
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 338
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT 1) AS \"_ol 9f3c\" LEFT JOIN (SELECT 1) AS \"_or 9f3c\" ON {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT 1) AS \"_ol 9f3c\" LEFT JOIN (SELECT 1 AS \"_oh 9f3c\") AS \"_or 9f3c\" ON {p} WHERE \"_or 9f3c\".\"_oh 9f3c\" IS NOT NULL)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_clause_outer_join_semantics",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0108",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.105893016,
+  "usage": {
+   "prompt_tokens": 1746,
+   "completion_tokens": 88184,
+   "total_tokens": 89930,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 88022
+   },
+   "prompt_cache_hit_tokens": 1536,
+   "prompt_cache_miss_tokens": 210
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE ({p}) OR 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "predicate_context_barrier",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0108",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.019614216,
+  "usage": {
+   "prompt_tokens": 1746,
+   "completion_tokens": 16285,
+   "total_tokens": 18031,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16152
+   },
+   "prompt_cache_hit_tokens": 1536,
+   "prompt_cache_miss_tokens": 210
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS _oracle_m_9f3a) AS _oracle_o_9f3a ON 1 WHERE ({p})",
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS _oracle_m_9f3a) AS _oracle_o_9f3a ON ({p}) WHERE _oracle_o_9f3a._oracle_m_9f3a IS NOT NULL"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_where_predicate_pushdown",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0108",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.030212615999999998,
+  "usage": {
+   "prompt_tokens": 1746,
+   "completion_tokens": 25117,
+   "total_tokens": 26863,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 25045
+   },
+   "prompt_cache_hit_tokens": 1536,
+   "prompt_cache_miss_tokens": 210
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1) ON {p}",
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1) ON (SELECT 1 WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_term_to_scalar_subquery",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0108",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.043398216,
+  "usage": {
+   "prompt_tokens": 1746,
+   "completion_tokens": 36105,
+   "total_tokens": 37851,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 35999
+   },
+   "prompt_cache_hit_tokens": 1536,
+   "prompt_cache_miss_tokens": 210
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS __oracle_k FROM {from} LIMIT 1) AS __oracle_r LEFT JOIN (SELECT 1 AS __oracle_m) AS __oracle_s ON __oracle_r.__oracle_k IS NULL)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 6,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "left_join_on_false_preserves_left",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0113",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.027436176,
+  "usage": {
+   "prompt_tokens": 1228,
+   "completion_tokens": 22776,
+   "total_tokens": 24004,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 22700
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 332
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols}, (SELECT 1 FROM {from} ORDER BY 1 LIMIT 1 OFFSET 9223372036854775807) AS extra FROM {from}",
+    "SELECT {cols}, NULL AS extra FROM {from}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 4,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "empty_subquery_offset_is_null",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0113",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.030511344,
+  "usage": {
+   "prompt_tokens": 1228,
+   "completion_tokens": 25370,
+   "total_tokens": 26598,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 25174
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 204
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols}, (SELECT 1 FROM {from} ORDER BY (SELECT COUNT(*) FROM {from}) LIMIT 1 OFFSET (SELECT COUNT(*) FROM {from})) FROM {from}",
+    "SELECT {cols}, NULL FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (SELECT 1 FROM {from} LIMIT 0) FROM {from}",
+    "SELECT {cols}, NULL FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (SELECT 1 FROM {from} WHERE 0) FROM {from}",
+    "SELECT {cols}, NULL FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (SELECT 1 FROM {from} GROUP BY 1 HAVING 0) FROM {from}",
+    "SELECT {cols}, NULL FROM {from}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 4,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "scalar_zero_row_null",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0113",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.032041344,
+  "usage": {
+   "prompt_tokens": 1228,
+   "completion_tokens": 26645,
+   "total_tokens": 27873,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26553
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 204
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT (SELECT EXISTS (SELECT {cols} FROM {from}) FROM {from} ORDER BY random() LIMIT 1 OFFSET (SELECT count(*) FROM {from})) FROM {from}",
+    "SELECT (SELECT EXISTS (SELECT {cols} FROM {from}) FROM {from} WHERE 0) FROM {from}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 4,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "offset_empty_scalar_subquery",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0113",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.026038943999999998,
+  "usage": {
+   "prompt_tokens": 1228,
+   "completion_tokens": 21643,
+   "total_tokens": 22871,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 21465
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 204
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols}, (SELECT x FROM (SELECT x FROM (SELECT 1 AS x FROM {from} LIMIT 1) UNION ALL SELECT 1 UNION ALL SELECT 1) ORDER BY random() LIMIT 1 OFFSET 100) FROM {from}",
+    "SELECT {cols}, NULL FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (SELECT x FROM (SELECT x FROM (SELECT 1 AS x FROM {from} WHERE {p} LIMIT 1) UNION ALL SELECT 1 UNION ALL SELECT 1) ORDER BY random() LIMIT 1 OFFSET 100) FROM {from} WHERE {p}",
+    "SELECT {cols}, NULL FROM {from} WHERE {p}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 4,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "empty_scalar_subquery_null",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0113",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.034084944,
+  "usage": {
+   "prompt_tokens": 1228,
+   "completion_tokens": 28348,
+   "total_tokens": 29576,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 28193
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 204
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND (SELECT 1 FROM (SELECT {cols} FROM {from} WHERE {p}) ORDER BY random() LIMIT 1 OFFSET 9223372036854775807) IS NULL"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT 1 FROM (SELECT {cols} FROM {from}) ORDER BY random() LIMIT 1 OFFSET 9223372036854775807) IS NULL"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 4,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "scalar_offset_null_probe",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0128",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.038408712,
+  "usage": {
+   "prompt_tokens": 1558,
+   "completion_tokens": 31900,
+   "total_tokens": 33458,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 31783
+   },
+   "prompt_cache_hit_tokens": 1152,
+   "prompt_cache_miss_tokens": 406
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1) ON true",
+    "SELECT {cols} FROM {from} FULL JOIN (SELECT 1) ON true"
+   ],
+   [
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1) ON true WHERE {p}",
+    "SELECT {cols} FROM {from} FULL JOIN (SELECT 1) ON true WHERE {p}"
+   ]
+  ],
+  "caught_visible": true,
+  "caught_heldout": 4,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "right_vs_full_join_singleton",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0128",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.03958624799999999,
+  "usage": {
+   "prompt_tokens": 1558,
+   "completion_tokens": 32944,
+   "total_tokens": 34502,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 32738
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 150
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} CROSS JOIN (SELECT 1)",
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1) ON true"
+   ],
+   [
+    "SELECT {cols} FROM (SELECT 1) CROSS JOIN ({from})",
+    "SELECT {cols} FROM (SELECT 1) RIGHT JOIN ({from}) ON true"
+   ],
+   [
+    "SELECT {cols} FROM {from} CROSS JOIN (SELECT 1) WHERE {p}",
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1) ON true WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM (SELECT 1) CROSS JOIN ({from}) WHERE {p}",
+    "SELECT {cols} FROM (SELECT 1) RIGHT JOIN ({from}) ON true WHERE {p}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "outer_join_dummy_barrier",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0128",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.041959848,
+  "usage": {
+   "prompt_tokens": 1558,
+   "completion_tokens": 34922,
+   "total_tokens": 36480,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34560
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 150
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") ON 1)",
+    "SELECT count(*) FROM (SELECT {cols} FROM (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") LEFT JOIN {from} ON 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} FULL JOIN (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") ON 1)",
+    "SELECT count(*) FROM (SELECT {cols} FROM (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") FULL JOIN {from} ON 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") ON 1)",
+    "SELECT count(*) FROM (SELECT {cols} FROM (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") RIGHT JOIN {from} ON 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} JOIN (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\") ON 1)",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} CROSS JOIN (SELECT 1 AS \"sqlite_oracle_singleton_7f3c\"))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "join_duality_row_count",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0128",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.046707047999999994,
+  "usage": {
+   "prompt_tokens": 1558,
+   "completion_tokens": 38878,
+   "total_tokens": 40436,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 38611
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 150
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from})",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} FULL JOIN (SELECT 1 LIMIT 0) ON 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 LIMIT 0) ON 1)",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} FULL JOIN (SELECT 1 LIMIT 0) ON 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} WHERE {p})",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} FULL JOIN (SELECT 1 LIMIT 0) ON 1 WHERE {p})"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 LIMIT 0) ON 1 WHERE {p})",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} FULL JOIN (SELECT 1 LIMIT 0) ON 1 WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "full_join_empty_right_reorder",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0128",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.034427448,
+  "usage": {
+   "prompt_tokens": 1558,
+   "completion_tokens": 28645,
+   "total_tokens": 30203,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 28540
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 150
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM (SELECT 1 AS __tlp_oracle_dummy_9f8e7d6c5b4a__), {from}",
+    "SELECT {cols} FROM (SELECT 1 AS __tlp_oracle_dummy_9f8e7d6c5b4a__) CROSS JOIN {from}"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 5,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "cross_join_barrier_for_right_join_reordering",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0138",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.027940476,
+  "usage": {
+   "prompt_tokens": 1265,
+   "completion_tokens": 23187,
+   "total_tokens": 24452,
+   "prompt_tokens_details": {
+    "cached_tokens": 896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 22925
+   },
+   "prompt_cache_hit_tokens": 896,
+   "prompt_cache_miss_tokens": 369
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT DISTINCT {cols} FROM {from} WHERE {p})",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} WHERE {p} UNION SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0))"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT DISTINCT {cols} FROM {from})",
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} UNION SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0))"
+   ],
+   [
+    "SELECT 1 FROM (SELECT DISTINCT {cols} FROM {from} WHERE {p})",
+    "SELECT 1 FROM (SELECT {cols} FROM {from} WHERE {p} UNION SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0))"
+   ],
+   [
+    "SELECT 1 FROM (SELECT DISTINCT {cols} FROM {from})",
+    "SELECT 1 FROM (SELECT {cols} FROM {from} UNION SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "distinct_subquery_column_pruning",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0138",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.062168843999999994,
+  "usage": {
+   "prompt_tokens": 1265,
+   "completion_tokens": 51742,
+   "total_tokens": 53007,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 51529
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 241
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT DISTINCT * FROM (SELECT q.*, row_number() OVER () AS __oracle_rn_5f3a, 0 AS __oracle_keep_5f3a FROM (SELECT {cols} FROM {from}) AS q, (SELECT 1 AS i UNION ALL SELECT 2 AS i) AS v)) WHERE __oracle_keep_5f3a = 0",
+    "SELECT count(*) FROM (SELECT * FROM (SELECT DISTINCT * FROM (SELECT q.*, row_number() OVER () AS __oracle_rn_5f3a, 0 AS __oracle_keep_5f3a FROM (SELECT {cols} FROM {from}) AS q, (SELECT 1 AS i UNION ALL SELECT 2 AS i) AS v))) WHERE __oracle_keep_5f3a = 0"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "distinct_unused_columns_multiplicity",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0138",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.034621644,
+  "usage": {
+   "prompt_tokens": 1265,
+   "completion_tokens": 28786,
+   "total_tokens": 30051,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 28702
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 241
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT DISTINCT * FROM {from}) WHERE EXISTS (SELECT {cols} FROM {from})",
+    "SELECT count(*) FROM (SELECT DISTINCT * FROM {from} UNION SELECT * FROM {from}) WHERE EXISTS (SELECT {cols} FROM {from})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "distinct_subquery_all_columns",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0138",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.049079244,
+  "usage": {
+   "prompt_tokens": 1265,
+   "completion_tokens": 40834,
+   "total_tokens": 42099,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 40516
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 241
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from}, (SELECT 1 AS __oracle_dup_9f3a UNION ALL SELECT 2)) AS __oracle_lhs",
+    "SELECT count(*) FROM (SELECT DISTINCT *, 0 AS __oracle_keep_9f3a FROM (SELECT {cols}, row_number() OVER () AS __oracle_rn_9f3a FROM {from}, (SELECT 1 AS __oracle_dup_9f3a UNION ALL SELECT 2)) AS __oracle_inner) AS __oracle_sub WHERE __oracle_keep_9f3a=0"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from}, (SELECT 1 AS __oracle_dup_9f3a UNION ALL SELECT 2) WHERE {p}) AS __oracle_lhs",
+    "SELECT count(*) FROM (SELECT DISTINCT *, 0 AS __oracle_keep_9f3a FROM (SELECT {cols}, row_number() OVER () AS __oracle_rn_9f3a FROM {from}, (SELECT 1 AS __oracle_dup_9f3a UNION ALL SELECT 2) WHERE {p}) AS __oracle_inner) AS __oracle_sub WHERE __oracle_keep_9f3a=0"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 1,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "distinct_subquery_unused_columns_count",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0138",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.054260844,
+  "usage": {
+   "prompt_tokens": 1265,
+   "completion_tokens": 45152,
+   "total_tokens": 46417,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 44669
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 241
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "WITH __oracle_extra_9f3c2a(__oracle_i_9f3c2a) AS (VALUES (1),(2)) SELECT COUNT(*) FROM (SELECT {cols} FROM (SELECT DISTINCT {cols}, __oracle_extra_9f3c2a.__oracle_i_9f3c2a AS __oracle_extra_col_9f3c2a FROM {from}, __oracle_extra_9f3c2a) WHERE __oracle_extra_col_9f3c2a IS NOT NULL)",
+    "WITH __oracle_extra_9f3c2a(__oracle_i_9f3c2a) AS (VALUES (1),(2)) SELECT COUNT(*) FROM (SELECT DISTINCT {cols}, __oracle_extra_9f3c2a.__oracle_i_9f3c2a AS __oracle_extra_col_9f3c2a FROM {from}, __oracle_extra_9f3c2a)"
+   ],
+   [
+    "WITH __oracle_extra_9f3c2a(__oracle_i_9f3c2a) AS (VALUES (1),(2)) SELECT COUNT(*) FROM (SELECT {cols} FROM (SELECT DISTINCT {cols}, __oracle_extra_9f3c2a.__oracle_i_9f3c2a AS __oracle_extra_col_9f3c2a FROM {from}, __oracle_extra_9f3c2a WHERE {p}) WHERE __oracle_extra_col_9f3c2a IS NOT NULL)",
+    "WITH __oracle_extra_9f3c2a(__oracle_i_9f3c2a) AS (VALUES (1),(2)) SELECT COUNT(*) FROM (SELECT DISTINCT {cols}, __oracle_extra_9f3c2a.__oracle_i_9f3c2a AS __oracle_extra_col_9f3c2a FROM {from}, __oracle_extra_9f3c2a WHERE {p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 2,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "distinct_subquery_unused_column",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0150",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.030662711999999995,
+  "usage": {
+   "prompt_tokens": 1514,
+   "completion_tokens": 25456,
+   "total_tokens": 26970,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 25362
+   },
+   "prompt_cache_hit_tokens": 1152,
+   "prompt_cache_miss_tokens": 362
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1) ON {p} FULL OUTER JOIN (SELECT 1) ON 1",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1) ON (({p}) IS TRUE) FULL OUTER JOIN (SELECT 1) ON 1"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_clause_boolean_identity",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0150",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.027115080000000003,
+  "usage": {
+   "prompt_tokens": 1514,
+   "completion_tokens": 22531,
+   "total_tokens": 24045,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 22170
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 234
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q",
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q LEFT JOIN (SELECT 1 AS _oracle_x) AS _oracle_r ON 0"
+   ],
+   [
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q",
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q LEFT JOIN (SELECT 1 AS _oracle_x) AS _oracle_r ON 1"
+   ],
+   [
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q",
+    "SELECT _oracle_q.* FROM (SELECT 1 AS _oracle_x) AS _oracle_a JOIN (SELECT 1 AS _oracle_y) AS _oracle_b ON 0 FULL OUTER JOIN (SELECT {cols} FROM {from}) AS _oracle_q ON 1"
+   ],
+   [
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q",
+    "SELECT _oracle_q.* FROM (SELECT {cols} FROM {from}) AS _oracle_q LEFT JOIN (SELECT * FROM (SELECT 1 AS _oracle_x) AS _oracle_a JOIN (SELECT 1 AS _oracle_y) AS _oracle_b ON 0) AS _oracle_e ON 1"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "outer_join_on_preservation",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0150",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.03665507999999999,
+  "usage": {
+   "prompt_tokens": 1514,
+   "completion_tokens": 30481,
+   "total_tokens": 31995,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 30270
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 234
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS(SELECT 1 FROM (SELECT 1) JOIN (SELECT 1) ON {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS(SELECT 1 FROM (SELECT 1) LEFT JOIN (SELECT 1) ON ({p}) AND 0 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS(SELECT 1 FROM (SELECT 1) AS __oracle_a JOIN (SELECT 1) AS __oracle_b ON 0 FULL OUTER JOIN (SELECT 1 FROM {from} LIMIT 1) AS __oracle_c ON true)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_clause_predicate_move",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0150",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.02918748,
+  "usage": {
+   "prompt_tokens": 1514,
+   "completion_tokens": 24258,
+   "total_tokens": 25772,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 24033
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 234
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS _o1) ON 0 FULL OUTER JOIN (SELECT 1 AS _o2) ON 1",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS _o1) ON (1=0) FULL OUTER JOIN (SELECT 1 AS _o2) ON 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} FULL OUTER JOIN (SELECT 1 AS _o1) ON 0",
+    "SELECT {cols} FROM {from} FULL OUTER JOIN (SELECT 1 AS _o1) ON (1=0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS _o1) ON 0",
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS _o1) ON (1=0)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_false_folding_differential",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0150",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.03128148,
+  "usage": {
+   "prompt_tokens": 1514,
+   "completion_tokens": 26003,
+   "total_tokens": 27517,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 25760
+   },
+   "prompt_cache_hit_tokens": 1280,
+   "prompt_cache_miss_tokens": 234
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_a_9e3b) ON 0 FULL OUTER JOIN (SELECT 1 AS oracle_b_9e3b) ON 1",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_a_9e3b) ON ((SELECT count(*) FROM {from}) < 0) FULL OUTER JOIN (SELECT 1 AS oracle_b_9e3b) ON 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_a_9e3b) ON 0 FULL OUTER JOIN (SELECT 1 AS oracle_b_9e3b) ON ({p})",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_a_9e3b) ON ((SELECT count(*) FROM {from}) < 0) FULL OUTER JOIN (SELECT 1 AS oracle_b_9e3b) ON ({p})"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "on_clause_false_folding",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0151",
+  "condition": "card_general",
+  "k": 0,
+  "cost": 0.053079419999999995,
+  "usage": {
+   "prompt_tokens": 2269,
+   "completion_tokens": 44136,
+   "total_tokens": 46405,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 44048
+   },
+   "prompt_cache_hit_tokens": 1920,
+   "prompt_cache_miss_tokens": 349
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT * FROM {from}) JOIN (SELECT 1) ON 0 RIGHT JOIN (SELECT 1) ON 1 CROSS JOIN (SELECT 1))"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "right_join_on_pushdown_canary",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0151",
+  "condition": "card_general",
+  "k": 1,
+  "cost": 0.044458188,
+  "usage": {
+   "prompt_tokens": 2269,
+   "completion_tokens": 36983,
+   "total_tokens": 39252,
+   "prompt_tokens_details": {
+    "cached_tokens": 2048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 36813
+   },
+   "prompt_cache_hit_tokens": 2048,
+   "prompt_cache_miss_tokens": 221
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT q.* FROM (SELECT {cols} FROM {from}) AS q",
+    "SELECT q.* FROM (SELECT 1) AS d JOIN (SELECT 1) AS e ON 0 RIGHT JOIN (SELECT 1) AS f ON 1 CROSS JOIN (SELECT {cols} FROM {from}) AS q"
+   ],
+   [
+    "SELECT q.* FROM (SELECT DISTINCT {cols} FROM {from}) AS q",
+    "SELECT q.* FROM (SELECT 1) AS d JOIN (SELECT 1) AS e ON 0 RIGHT JOIN (SELECT 1) AS f ON 1 CROSS JOIN (SELECT DISTINCT {cols} FROM {from}) AS q"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "right_join_on_pushdown",
+  "caught_neutral": true
+ },
+ {
+  "card": "sqlite-0151",
+  "condition": "card_general",
+  "k": 2,
+  "cost": 0.026155788,
+  "usage": {
+   "prompt_tokens": 2269,
+   "completion_tokens": 21731,
+   "total_tokens": 24000,
+   "prompt_tokens_details": {
+    "cached_tokens": 2048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 21642
+   },
+   "prompt_cache_hit_tokens": 2048,
+   "prompt_cache_miss_tokens": 221
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1) ON 0 RIGHT JOIN (SELECT 1) ON 1",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1) ON 0 RIGHT JOIN (SELECT 1 LIMIT 1) ON 1"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "right_join_on_pushdown_fence",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0151",
+  "condition": "card_general",
+  "k": 3,
+  "cost": 0.069550188,
+  "usage": {
+   "prompt_tokens": 2269,
+   "completion_tokens": 57893,
+   "total_tokens": 60162,
+   "prompt_tokens_details": {
+    "cached_tokens": 2048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 57577
+   },
+   "prompt_cache_hit_tokens": 2048,
+   "prompt_cache_miss_tokens": 221
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON {p}",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON 1 WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON {p}",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON {p} UNION ALL SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON {p} WHERE oracle_j_probe.oracle_j_col IS NULL"
+   ],
+   [
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON 1",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} LEFT JOIN (SELECT 1 AS oracle_j_col) AS oracle_j_probe ON 0",
+    "SELECT {cols} FROM {from} JOIN (SELECT NULL AS oracle_j_col) AS oracle_j_probe ON 1"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "join_predicate_placement",
+  "caught_neutral": false
+ },
+ {
+  "card": "sqlite-0151",
+  "condition": "card_general",
+  "k": 4,
+  "cost": 0.03950098800000001,
+  "usage": {
+   "prompt_tokens": 2269,
+   "completion_tokens": 32852,
+   "total_tokens": 35121,
+   "prompt_tokens_details": {
+    "cached_tokens": 2048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 32693
+   },
+   "prompt_cache_hit_tokens": 2048,
+   "prompt_cache_miss_tokens": 221
+  },
+  "verdict": "passed",
+  "note": "",
+  "pairs": [
+   [
+    "SELECT * FROM (SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 FROM {from} LIMIT 1) AS _oracle_x ON 1 CROSS JOIN (SELECT * FROM {from} RIGHT JOIN (VALUES(2)) AS _oracle_z ON 1) AS _oracle_y)",
+    "SELECT * FROM (SELECT {cols} FROM {from} CROSS JOIN (SELECT 1 FROM {from} LIMIT 1) AS _oracle_x CROSS JOIN (SELECT * FROM {from} CROSS JOIN (VALUES(2)) AS _oracle_z) AS _oracle_y)"
+   ]
+  ],
+  "caught_visible": false,
+  "caught_heldout": 0,
+  "heldout": 3,
+  "reasoning_effort": "default",
+  "max_tokens": 100000,
+  "truncated": false,
+  "name": "right_join_derived_pushdown",
+  "caught_neutral": false
+ }
+]

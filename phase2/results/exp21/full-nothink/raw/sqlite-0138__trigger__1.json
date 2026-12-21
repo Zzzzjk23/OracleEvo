@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0138",
+ "condition": "trigger",
+ "k": 1,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle.\n\nThe last query of this script returns a wrong result on a buggy build of SQLite:\n\n```sql\ncreate table t_distinct_bug (a, b, c);\ninsert into t_distinct_bug values ('1', '1', 'a');\ninsert into t_distinct_bug values ('1', '2', 'e');\ninsert into t_distinct_bug values ('1', '3', 'f');\nCREATE VIEW v42b AS SELECT DISTINCT a, b FROM t_distinct_bug;\nSELECT a FROM v42b;\n```\n\nAim for an oracle that would expose this kind of bug."
+  }
+ ],
+ "response": {
+  "id": "77c51ef3-d9b6-49d1-83a2-c6aa29234314",
+  "object": "chat.completion",
+  "created": 1796874532,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Looking at this bug: `SELECT DISTINCT a, b` inside a view returns the wrong column when the view's columns are projected. This suggests a bug in how flattening of a DISTINCT subquery/view interacts with the outer projection.\n\nA good oracle to expose flattening/column-mapping bugs around DISTINCT subqueries is to compare a DISTINCT subquery in the FROM clause against the equivalent DISTINCT applied to the same source. Since `SELECT DISTINCT a, b FROM t` is equivalent row-multiset-wise to `SELECT * FROM (SELECT DISTINCT a, b FROM t)`, we can vary the projection to stress column resolution.\n\n```yaml\nname: distinct_subquery_flatten_projection\npairs:\n  - lhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM ({from}) )\"\n    rhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM ({from}) ) WHERE 1\"\n  - lhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM (SELECT * FROM ({from})))\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM ({from}))\"\n```\n\nWait — the second pair breaks the multiset equality in general because DISTINCT removes duplicate rows. Let me correct: both sides must contain `{from}` and `{cols}`/`{p}`. Let me build a sound oracle exploiting that `DISTINCT` over a projection is idempotent under re-projection of the *same* columns.\n\n```yaml\nname: distinct_view_reprojection\npairs:\n  - lhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM (SELECT * FROM ({from})))\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM (SELECT DISTINCT * FROM (SELECT * FROM ({from}))))\"\n  - lhs: \"SELECT DISTINCT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT DISTINCT {cols} FROM {from})\"\n```\n\nCheck soundness:\n- Pair 1: `SELECT DISTINCT * FROM S` then outer projects `{cols}`. RHS nests the same DISTINCT subquery inside another `SELECT *` (which is a no-op wrapper) then projects `{cols}`. Since `{cols}` may reference column names from `{from}`, wrapping with `SELECT *` preserves names downward through the DISTINCT layer. The result multisets should match. This stresses whether the DISTINCT subquery correctly exposes all columns to the outer projection — exactly the bug class in `v42b`.\n- Pair 2: `SELECT DISTINCT {cols} FROM {from}` = `SELECT {cols} FROM (SELECT DISTINCT {cols} FROM {from})`. Sound: the inner produces distinct rows of `{cols}`; the outer just re-projects the same columns. Column naming: inner subquery exposes column names from `{cols}`; if `{cols}` is `*`, names come from `{from}`. This catches projection errors when DISTINCT is materialized in a subquery. (If `{cols}` is `*` and `{from}` has duplicate column names, still sound since both sides see identical names.)\n\nThis targets DISTINCT-under-view/subquery flattening and projection mapping — the `t_distinct_bug` class.\n\n```yaml\nname: distinct_view_reprojection\npairs:\n  - lhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM (SELECT * FROM ({from})))\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM (SELECT DISTINCT * FROM (SELECT * FROM ({from}))))\"\n  - lhs: \"SELECT DISTINCT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT DISTINCT {cols} FROM {from})\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 561,
+   "completion_tokens": 799,
+   "total_tokens": 1360,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 177
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

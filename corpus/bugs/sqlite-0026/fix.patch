@@ -1,0 +1,52 @@
+diff --git a/src/expr.c b/src/expr.c
+index f69b2a6217..763c7b8ad9 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -45,7 +45,11 @@ char sqlite3TableColumnAffinity(Table *pTab, int iCol){
+ char sqlite3ExprAffinity(Expr *pExpr){
+   int op;
+   if( pExpr->flags & EP_Generic ) return 0;
+-  pExpr = sqlite3ExprSkipCollate(pExpr);
++  while( ExprHasProperty(pExpr, EP_Skip) ){
++    assert( pExpr->op==TK_COLLATE );
++    pExpr = pExpr->pLeft;
++    assert( pExpr!=0 );
++  }
+   op = pExpr->op;
+   if( op==TK_SELECT ){
+     assert( pExpr->flags&EP_xIsSelect );
+@@ -106,7 +110,7 @@ Expr *sqlite3ExprAddCollateString(Parse *pParse, Expr *pExpr, const char *zC){
+ ** or likelihood() function at the root of an expression.
+ */
+ Expr *sqlite3ExprSkipCollate(Expr *pExpr){
+-  while( pExpr && ExprHasProperty(pExpr, EP_Skip) ){
++  while( pExpr && ExprHasProperty(pExpr, EP_Skip|EP_Unlikely) ){
+     if( ExprHasProperty(pExpr, EP_Unlikely) ){
+       assert( !ExprHasProperty(pExpr, EP_xIsSelect) );
+       assert( pExpr->x.pList->nExpr>0 );
+diff --git a/src/resolve.c b/src/resolve.c
+index 65906da90c..b40a5a39ca 100644
+--- a/src/resolve.c
++++ b/src/resolve.c
+@@ -747,7 +747,7 @@ static int resolveExprStep(Walker *pWalker, Expr *pExpr){
+       }else{
+         is_agg = pDef->xFinalize!=0;
+         if( pDef->funcFlags & SQLITE_FUNC_UNLIKELY ){
+-          ExprSetProperty(pExpr, EP_Unlikely|EP_Skip);
++          ExprSetProperty(pExpr, EP_Unlikely);
+           if( n==2 ){
+             pExpr->iTable = exprProbability(pList->a[1].pExpr);
+             if( pExpr->iTable<0 ){
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index 5c711f952a..664820bf50 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -2516,7 +2516,7 @@ struct Expr {
+ #define EP_Generic   0x000200 /* Ignore COLLATE or affinity on this tree */
+ #define EP_IntValue  0x000400 /* Integer value contained in u.iValue */
+ #define EP_xIsSelect 0x000800 /* x.pSelect is valid (otherwise x.pList is) */
+-#define EP_Skip      0x001000 /* COLLATE, AS, or UNLIKELY */
++#define EP_Skip      0x001000 /* Operator does not contribute to affinity */
+ #define EP_Reduced   0x002000 /* Expr struct EXPR_REDUCEDSIZE bytes only */
+ #define EP_TokenOnly 0x004000 /* Expr struct EXPR_TOKENONLYSIZE bytes only */
+ #define EP_Win       0x008000 /* Contains window functions */

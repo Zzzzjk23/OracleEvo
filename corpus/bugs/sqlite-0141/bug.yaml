@@ -1,0 +1,41 @@
+id: sqlite-0141
+candidate_id: cand-0216
+title: 'Follow-up to [bbaf1f2eb1e1637b]: Make sure subtypes do not cross a subquery boundary even if the
+  function that returned the value with a subtype is buried down inside a larger expression. This fixes
+  …'
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/fe373482552e7b254cf6d3f94ca734014a58250b
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/37dd14a538
+fix:
+  fossil:
+  - e72661eb680ea707a839cb3d5cf6c7ef03706e7b40af1b84760147e59cd61a50
+  git_fixed: fe373482552e7b254cf6d3f94ca734014a58250b
+  git_buggy: 46960e4677ec68a7b4139a9310d5d728bd25ef03
+  date: '2023-03-01T15:21:53+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 13
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeTarget
+features:
+- case
+- cte
+- fn:json
+- fn:json_patch
+- fn:json_quote
+- group_by
+- join
+- join_cross
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/subtype1.test:subtype1-300)

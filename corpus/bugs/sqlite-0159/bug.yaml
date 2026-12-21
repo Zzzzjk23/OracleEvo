@@ -1,0 +1,35 @@
+id: sqlite-0159
+candidate_id: cand-0255
+title: Fix a problem with the fts5 highlight() and snippet() functions when used with tokenizers like
+  "trigram" that output overlapping tokens. Forum post [forum:/forumpost/63735293ec|63735293ec].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d548f7402477840b4f3abc0da5ef86799eaaca28
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/63735293ec
+fix:
+  fossil:
+  - d570aa02f79b1d7d3889e33f9eebab1b7edcf5231b1357451eed9a538607de54
+  git_fixed: d548f7402477840b4f3abc0da5ef86799eaaca28
+  git_buggy: eb9882d7d144ab6f4ab9078ca9eb62251801be19
+  date: '2023-10-24T15:53:02+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_aux.c
+  functions:
+  - ext/fts5/fts5_aux.c:fts5HighlightCb
+  - ext/fts5/fts5_aux.c:fts5HighlightFunction
+  - ext/fts5/fts5_aux.c:fts5SnippetFunction
+features:
+- fn:highlight
+- virtual_table
+split: dev
+notes: test case from regression-test (ext/fts5/test/fts5trigram.test:8.3)

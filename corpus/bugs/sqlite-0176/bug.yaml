@@ -1,0 +1,41 @@
+id: sqlite-0176
+candidate_id: cand-0278
+title: Fix the window-function group_concat() so that it returns an empty string if it has one or more
+  empty string inputs. This fixes a bug introduced by [c6da39115d3e2b0f] on 2019-03-26 (version 3.28.0)
+  a…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e6d3c572045518a70ff20aaa1ed59d77fc759f40
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/bf8f43aa522c2299
+fix:
+  fossil:
+  - cec6bb3fc9932ea78ec8e63d9c2d4e56a4d94b8973b9ea46033cc4baa87c0476
+  git_fixed: e6d3c572045518a70ff20aaa1ed59d77fc759f40
+  git_buggy: 294cd87afca712a3fec0506d5cc3af21b73bbd71
+  date: '2024-05-23T23:26:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:groupConcatValue
+features:
+- aggregate
+- expression_index
+- fn:group_concat
+- fn:likely
+- fn:max
+- fn:quote
+- group_by
+- index
+- subquery
+- window
+split: heldout
+notes: test case from regression-test (test/window1.test:78.1)

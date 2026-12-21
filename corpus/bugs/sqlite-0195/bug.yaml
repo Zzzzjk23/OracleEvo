@@ -1,0 +1,39 @@
+id: sqlite-0195
+candidate_id: cand-0301
+title: When attempting to optimize "expr AND false" to "false" and "expr IN ()" to "false", take care
+  not to delete aggregate functions in the "expr" as doing so can change the meaning of the query. See
+  [fo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d82c6a2cf7394354ed1a17ad26d42b02766bb0d2
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/f4878de3e7dd4764
+fix:
+  fossil:
+  - 77397bd67d918db57d5ac545d6d963194806fdabcdaa8f822b6b09e4cfe8b715
+  git_fixed: d82c6a2cf7394354ed1a17ad26d42b02766bb0d2
+  git_buggy: 99f1aa03fb6cb417bd342b79ee09af61245c212f
+  date: '2025-07-01T12:43:13+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/parse.y
+  functions:
+  - src/expr.c:sqlite3ExprAnd
+  - src/parse.y:expr
+features:
+- alter_table
+- expression_index
+- fn:likelihood
+- in
+- index
+- row_value
+split: heldout
+notes: test case from regression-test (test/altertab3.test:8.2.2)

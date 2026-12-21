@@ -1,0 +1,23 @@
+{
+ "bootstrap": 10000,
+ "confirm_tries": 5,
+ "d2_permutations": 500,
+ "d2_rectangle_draws": 20000,
+ "d2_rectangles": 2000,
+ "d2_sub_row_min": 0.5,
+ "history_arms": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "hr_resamples": 200,
+ "min_functions": 5,
+ "overlap_units": 1000,
+ "protocol": "OracleEvo-3.5D1D2E-v1",
+ "seed": 20261217,
+ "trace_cluster_inputs": 20,
+ "trace_control_units": 2000,
+ "trace_f1_cap": 12
+}

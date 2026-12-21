@@ -1,0 +1,43 @@
+id: sqlite-0233
+candidate_id: cand-0381
+title: Have the fts5term and fts3aux virtual table modules only process constraints on the term column
+  that use binary collation. Report [bugs:/info/2026-08-17T10:17:15Z | 2026-08-17T10:17:15Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0085ea144363b4df8c9a37afbc67a82071b40f0b
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - f26099b7fad1eab2791b574c9371021d4f05fbf824141e77cdff921a2819866a
+  git_fixed: 0085ea144363b4df8c9a37afbc67a82071b40f0b
+  git_buggy: 64459c87cc702d600704fb77ee40ca1782398a52
+  date: '2026-08-17T11:52:13+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS4
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts3/fts3_aux.c
+  - ext/fts5/fts5_vocab.c
+  functions:
+  - ext/fts3/fts3_aux.c:fts3auxDisconnectMethod
+  - ext/fts3/fts3_aux.c:fts3auxBestIndexMethod
+  - ext/fts5/fts5_vocab.c:fts5VocabCreateMethod
+  - ext/fts5/fts5_vocab.c:fts5VocabBestIndexMethod
+features:
+- aggregate
+- collate
+- collate_nocase
+- fn:count
+- join
+- join_cross
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5vocab.test:13.2)

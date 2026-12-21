@@ -1,0 +1,15 @@
+{
+ "columns": [
+  "arm",
+  "role_exact",
+  "role_struct",
+  "novelty",
+  "shown",
+  "slots"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 49,
+ "scope": "H",
+ "unit": "slots",
+ "weighting": "none"
+}

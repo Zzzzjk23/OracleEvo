@@ -1,0 +1,298 @@
+card: sqlite-0151
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0138__whereLoopAddAll__1
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0138
+  - sqlite-0151
+  function: whereLoopAddAll
+  line_in_amalgamation: 178967
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;"
+    new: "      mPrereq |= mPrior;\n      bFirstPastRJ = 0;"
+  explanation: 'Clearing bFirstPastRJ instead of setting it after a RIGHT JOIN removes the prerequisite
+    barrier for following FROM terms, so the planner can reorder a table across the right operand of the
+    RIGHT JOIN '
+  observable_in:
+    databases: 1
+    queries: 6
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0120
+    setup: &id001
+    - CREATE TABLE t0(a TEXT, b TEXT, c TEXT);
+    - CREATE TABLE t1(a TEXT);
+    - INSERT INTO t1 VALUES('1');
+    - CREATE VIEW v0 AS SELECT 'xyz' AS d;
+    - SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';
+    query: SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - NULL,'1',NULL,NULL,NULL
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT "d" IS NULL FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - '1'
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT CAST("c" AS TEXT) FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE
+      b ISNULL
+    baseline: []
+    mutant:
+    - 'NULL'
+- id: patch__sqlite-0150__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0150
+  - sqlite-0151
+  function: generateSortTail
+  line_in_amalgamation: 154819
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '        iRead = iCol--;'
+    new: '        iRead = iCol;'
+  explanation: The code no longer decrements iCol after reading a non-ORDER-BY sorter column, so SELECTs
+    with multiple result columns not supplied by ORDER BY keys reuse the same sorter column and return
+    wrong value
+  observable_in:
+    databases: 4
+    queries: 5
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0001
+    setup:
+    - DROP TABLE IF EXISTS t1;
+    - CREATE TABLE t1(a,b,c);
+    - CREATE INDEX t1bbc ON t1(b, b+c);
+    - INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);
+    query: SELECT * FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - 1,x'0000000000000000',3
+    mutant:
+    - 3,3,3
+  - database_of: sqlite-0149
+    setup: &id002
+    - CREATE TABLE t1(id INTEGER PRIMARY KEY, tag INT);
+    - INSERT INTO t1 VALUES (0, 7), (1, 8);
+    - CREATE TABLE t2(type INT, t1_id  INT, value  INT);
+    - INSERT INTO t2 VALUES (0, 0, 100), (0, 1, 101);
+    - CREATE INDEX t1x ON t1(-tag);
+    query: SELECT * FROM (SELECT * FROM "t2" ORDER BY 1) AS qa
+    baseline:
+    - 0,0,100
+    - 0,1,101
+    mutant:
+    - 100,100,100
+    - 101,101,101
+  - database_of: sqlite-0149
+    setup: *id002
+    query: SELECT qa."t1_id", qa."value" FROM (SELECT * FROM "t2" ORDER BY 1) AS qa WHERE (qa."value"
+      = qa."value") OR (qa."value" IS NULL)
+    baseline:
+    - 0,100
+    - 1,101
+    mutant:
+    - 100,100
+    - 101,101
+- id: patch__sqlite-0151__sqlite3ExprCodeTarget__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0151
+  function: sqlite3ExprCodeTarget
+  line_in_amalgamation: 121151
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      pParse->okConstFactor = 0;   /* note (1) above */\n      sqlite3ExprCode(pParse, pExpr->pLeft,\
+      \ target);"
+    new: "      pParse->okConstFactor = 0;   /* note (1) above */\n      sqlite3ExprCode(pParse, pExpr->pRight,\
+      \ target);"
+  explanation: TK_IF_NULL_ROW now evaluates its normally-NULL right child instead of the actual expression,
+    so expressions from the right side of an outer join become NULL even for matched rows. This makes
+    SELECT qu
+  observable_in:
+    databases: 4
+    queries: 14
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0039
+    setup: &id003
+    - CREATE TABLE t0(c0);
+    - CREATE VIEW v0(c0) AS SELECT TYPEOF(1) FROM t0;
+    - INSERT INTO t0(c0) VALUES (0), (1);
+    query: SELECT * FROM t0 LEFT JOIN v0 ON t0.c0
+    baseline:
+    - 0,NULL
+    - 1,'integer'
+    - 1,'integer'
+    mutant:
+    - 0,NULL
+    - 1,NULL
+    - 1,NULL
+  - database_of: sqlite-0039
+    setup: *id003
+    query: SELECT * FROM t0 LEFT JOIN v0 ON t0.c0 WHERE (NOT(v0.c0 = 'a')) IS NULL
+    baseline:
+    - 0,NULL
+    mutant:
+    - 0,NULL
+    - 1,NULL
+    - 1,NULL
+  - database_of: sqlite-0080
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0 VALUES('0');
+    - CREATE VIEW v0(c0) AS SELECT CAST(0 AS INT) FROM t0;
+    query: SELECT qa."c0", qa."c0" FROM "v0" AS qa FULL JOIN "t0" AS qb ON qa."c0" IS qb."c0"
+    baseline:
+    - 0,0
+    mutant:
+    - NULL,NULL
+    - NULL,NULL
+- id: patch__sqlite-0151__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0151
+  function: whereLoopAddAll
+  line_in_amalgamation: 178945
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+    new: "    if( (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+  explanation: The planner no longer prevents tables after the right operand of a RIGHT JOIN from being
+    reordered to the left of that right operand. This can apply an inner-join ON clause before the RIGHT
+    JOIN, chan
+  observable_in:
+    databases: 1
+    queries: 6
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - NULL,'1',NULL,NULL,NULL
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT "d" IS NULL FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - '1'
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT CAST("c" AS TEXT) FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE
+      b ISNULL
+    baseline: []
+    mutant:
+    - 'NULL'
+- id: r2__patch__sqlite-0151__disableUnusedSubqueryResultColumns__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0151
+  function: disableUnusedSubqueryResultColumns
+  line_in_amalgamation: 158600
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '        colUsed |= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);'
+    new: '        colUsed = ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);'
+  explanation: When the subquery has an ORDER BY, this overwrites the mask of outer-used columns instead
+    of adding the ORDER BY column to it. As a result, a genuinely used result column can be replaced with
+    NULL, ma
+  observable_in:
+    databases: 2
+    queries: 2
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0137
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES (0);
+    - "CREATE VIEW v1(c0, c1) AS \n    SELECT CAST(0.0 AS NUMERIC), COUNT(*) OVER () FROM t0;"
+    query: SELECT typeof(qa."c1"), qa."c1" FROM (SELECT * FROM "v1" ORDER BY 1) AS qa WHERE (qa."c1" <>
+      -1) OR (qa."c0" IS NOT NULL)
+    baseline:
+    - '''integer'',1'
+    mutant:
+    - '''null'',NULL'
+  - database_of: sqlite-0145
+    setup:
+    - CREATE TABLE t1(x TEXT, y INT, z TEXT);
+    - INSERT INTO t1(rowid,x,y,z) VALUES(12,'aa','bb','aa');
+    - CREATE INDEX i1x ON t1(1 IS true,z);
+    - CREATE TABLE t0(x TEXT);
+    - INSERT INTO t0(rowid,x) VALUES(4,'aa');
+    - ANALYZE sqlite_schema;
+    - INSERT INTO sqlite_stat1 VALUES('t0',NULL,'20');
+    - INSERT INTO sqlite_stat1 VALUES('t1','i1x','18 18 2');
+    - ANALYZE sqlite_schema;
+    query: SELECT typeof(qa."y"), qa."y" FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - '''text'',''bb'''
+    mutant:
+    - '''null'',NULL'
+- id: r2__patch__sqlite-0151__sqlite3ExprAnd__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0151
+  function: sqlite3ExprAnd
+  line_in_amalgamation: 116271
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse'
+    new: '    if( (f&(EP_IsFalse|EP_HasFunc))==EP_IsFalse'
+  explanation: 'The false-conjunct simplification no longer checks EP_OuterON/EP_InnerON, so an ON/USING
+    term can be replaced by a bare false constant and lose its join-origin marker. A later push-down can
+    then move '
+  observable_in:
+    databases: 34
+    queries: 53
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0044
+    setup:
+    - CREATE TABLE t0(c0 INT UNIQUE);
+    - INSERT INTO t0(c0) VALUES (1);
+    query: SELECT qb."c0" + 0 FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0 WHERE qa."c0" IS NULL
+    baseline:
+    - '1'
+    mutant: []
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" IS NULL FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0 WHERE qb."c0" >= 'a'
+    baseline:
+    - '1'
+    mutant: []
+  - database_of: sqlite-0017
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT coalesce(qa."c0", qb."c0") FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0 WHERE NOT qb."c0"
+    baseline:
+    - '''val'''
+    mutant: []

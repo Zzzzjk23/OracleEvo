@@ -1,0 +1,13 @@
+diff --git a/ext/rtree/rtree.c b/ext/rtree/rtree.c
+index da5e2a97a8..d24e9eb84c 100644
+--- a/ext/rtree/rtree.c
++++ b/ext/rtree/rtree.c
+@@ -2051,7 +2051,7 @@ static int rtreeBestIndex(sqlite3_vtab *tab, sqlite3_index_info *pIdxInfo){
+         zIdxStr[iIdx++] = op;
+         zIdxStr[iIdx++] = (char)(p->iColumn - 1 + '0');
+         pIdxInfo->aConstraintUsage[ii].argvIndex = (iIdx/2);
+-        pIdxInfo->aConstraintUsage[ii].omit = 1;
++        pIdxInfo->aConstraintUsage[ii].omit = (op!=RTREE_EQ);
+       }
+     }
+   }

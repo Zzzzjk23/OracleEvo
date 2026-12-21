@@ -1,0 +1,75 @@
+id: sqlite-0151
+title: Incorrect results caused by complex JOIN tables
+location:
+  functions:
+  - src/select.c:pushDownWhereTerms
+  - src/select.c:sqlite3Select
+  hottest_function: src/select.c:sqlite3Select
+  patch: corpus/bugs/sqlite-0151/fix.patch
+mechanism:
+  from: 修复提交信息原文，88a99437b96b5dde81c45bd311d4127966b97339
+  text: 'New restriction on the push-down optimization to prevent an ON or USING clause
+
+    on the left side of a RIGHT JOIN from being pushed down into a subquery that
+
+    is on the right side of that RIGHT JOIN.
+
+    [forum:/forumpost/a7d4be7fb6|Forum post a7d4be7fb6].
+
+    Also add comments to describe previously undocumented push-down optimization
+
+    restrictions.'
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - NULL,NULL,3,NULL,5
+  buggy: []
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: caught
+build:
+  git_buggy: 5fbb2adf7d54594e167d46477cad08b2d21c227a
+  git_fixed: 88a99437b96b5dde81c45bd311d4127966b97339
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t1(a INT);
+  - CREATE TABLE t2(b INT);
+  - CREATE TABLE t3(c INT);
+  - INSERT INTO t3(c) VALUES(3);
+  - CREATE TABLE t4(d INT);
+  - CREATE TABLE t5(e INT);
+  - INSERT INTO t5(e) VALUES(5);
+  - CREATE VIEW v6(f,g) AS SELECT d, e FROM t4 RIGHT JOIN t5 ON true;
+  query: SELECT * FROM  t1 JOIN t2 ON false RIGHT JOIN t3 ON true CROSS JOIN v6;
+heldout:
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM t1 JOIN t2 ON false RIGHT JOIN t3 ON true CROSS JOIN v6;
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t1(a INT);
+  - CREATE TABLE t2(b INT);
+  - CREATE TABLE t3(c INT);
+  - INSERT INTO t3 DEFAULT VALUES;
+  - INSERT INTO t3(c) VALUES(3);
+  - CREATE TABLE t4(d INT);
+  - CREATE TABLE t5(e INT);
+  - INSERT INTO t5(e) VALUES(5);
+  - CREATE VIEW v6(f,g) AS SELECT d, e FROM t4 RIGHT JOIN t5 ON true;
+  query: SELECT * FROM  t1 JOIN t2 ON false RIGHT JOIN t3 ON true CROSS JOIN v6;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t1(a INT);
+  - CREATE TABLE t2(b INT);
+  - CREATE TABLE t3(c INT);
+  - INSERT INTO t3(c) VALUES(3);
+  - INSERT INTO t3(c) VALUES(3);
+  - CREATE TABLE t4(d INT);
+  - CREATE TABLE t5(e INT);
+  - INSERT INTO t5(e) VALUES(5);
+  - CREATE VIEW v6(f,g) AS SELECT d, e FROM t4 RIGHT JOIN t5 ON true;
+  query: SELECT * FROM  t1 JOIN t2 ON false RIGHT JOIN t3 ON true CROSS JOIN v6;

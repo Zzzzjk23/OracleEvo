@@ -1,0 +1,2840 @@
+{
+ "summary": {
+  "extract": {
+   "replies": 297,
+   "truncated": 16
+  },
+  "rejected": [
+   {
+    "stem": "free__disableUnusedSubqueryResultColumns__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__disableUnusedSubqueryResultColumns__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__disableUnusedSubqueryResultColumns__5",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__generateSortTail__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__generateSortTail__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__generateSortTail__5",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__sqlite3ExprCodeTarget__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__sqlite3ExprCodeTarget__2",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__sqlite3ExprCodeTarget__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__sqlite3ExprCodeTarget__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__sqlite3ExprCodeTarget__5",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__whereLoopAddAll__2",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__whereLoopAddAll__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "free__whereLoopAddAll__5",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0022__generateSortTail__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0022__whereLoopAddAll__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0031__generateSortTail__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0031__sqlite3ExprCodeTarget__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0036__disableUnusedSubqueryResultColumns__1",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "patch__sqlite-0036__generateSortTail__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0036__whereLoopAddAll__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0105__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0105__whereLoopAddAll__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0108__disableUnusedSubqueryResultColumns__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0108__generateSortTail__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0108__sqlite3ExprCodeTarget__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0108__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0113__disableUnusedSubqueryResultColumns__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0128__disableUnusedSubqueryResultColumns__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0128__disableUnusedSubqueryResultColumns__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0128__generateSortTail__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0128__generateSortTail__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0138__sqlite3ExprCodeTarget__1",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0150__generateSortTail__1",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0150__sqlite3ExprCodeTarget__1",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0150__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0150__whereLoopAddAll__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0151__disableUnusedSubqueryResultColumns__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "patch__sqlite-0151__generateSortTail__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "patch__sqlite-0151__whereLoopAddAll__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__free__resolveExprStep__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__free__resolveExprStep__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__free__sqlite3ExprCompare__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__free__sqlite3GenerateIndexKey__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0022__sqlite3ExprCodeTarget__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0031__sqlite3ExprAnd__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0031__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0036__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0105__disableUnusedSubqueryResultColumns__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0105__sqlite3ExprAnd__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0108__sqlite3GenerateIndexKey__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0113__resolveExprStep__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0113__sqlite3ExprAnd__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0113__sqlite3ExprCompare__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0128__sqlite3ExprCodeTarget__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0128__sqlite3GenerateIndexKey__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0138__sqlite3ExprCodeTarget__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0138__sqlite3ExprCompare__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0138__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0150__disableUnusedSubqueryResultColumns__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0150__resolveExprStep__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0150__sqlite3ExprCompare__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0150__sqlite3GenerateIndexKey__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0150__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0151__generateSortTail__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0151__resolveExprStep__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0151__sqlite3ExprCodeTarget__0",
+    "why": "回复里没有可解析的改动"
+   },
+   {
+    "stem": "r2__patch__sqlite-0151__sqlite3ExprCompare__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r2__patch__sqlite-0151__whereLoopAddAll__0",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__generateSortTail__2",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__generateSortTail__7",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__roundFunc__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__roundFunc__6",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__selectInnerLoop__0",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__selectInnerLoop__1",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__selectInnerLoop__4",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3CodeSubselect__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3CodeSubselect__6",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprAffinity__1",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprAffinity__4",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprAffinity__6",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprCodeIN__3",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprCodeIN__5",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3ExprCollSeq__6",
+    "why": "和已有变异体重复"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__0",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__1",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__2",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__3",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__4",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__5",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__6",
+    "why": "原文在函数里出现 0 次"
+   },
+   {
+    "stem": "r3__free__sqlite3IndexAffinityStr__7",
+    "why": "原文在函数里出现 0 次"
+   }
+  ]
+ },
+ "mutants": [
+  {
+   "id": "free__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158580,
+   "start": 5772726,
+   "end": 5772765,
+   "new": "    if( pX->pPrior && pX->op==TK_ALL ){",
+   "old": "    if( pX->pPrior && pX->op!=TK_ALL ){",
+   "context": "The compound-select guard now rejects UNION ALL but permits UNION/INTERSECT/EXCEPT, so unused columns in a UNION subquery can be NULLed. Since UNION duplicate elimination then collapses rows that diff"
+  },
+  {
+   "id": "free__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158593,
+   "start": 5773110,
+   "end": 5773137,
+   "new": "  colUsed = 0;",
+   "old": "  colUsed = pItem->colUsed;",
+   "context": "The function no longer respects columns actually used by the outer query, so it can replace used subquery result columns with NULL and cause SELECTs to return wrong values."
+  },
+  {
+   "id": "free__disableUnusedSubqueryResultColumns__2",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158607,
+   "start": 5773489,
+   "end": 5773525,
+   "new": "    if( (m & colUsed)==0 ) continue;",
+   "old": "    if( (m & colUsed)!=0 ) continue;",
+   "context": "The condition is inverted, so columns that are actually used by the outer query are rewritten to NULL while unused columns are left alone. SELECTs reading those used columns can return NULL instead of"
+  },
+  {
+   "id": "free__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154817,
+   "start": 5633094,
+   "end": 5633138,
+   "new": "        iRead = aOutEx[i].u.x.iOrderByCol;",
+   "old": "        iRead = aOutEx[i].u.x.iOrderByCol-1;",
+   "context": "The ORDER BY column index is now treated as zero-based instead of one-based, so result columns that are also ORDER BY terms are read from the next sorter column and can return wrong values."
+  },
+  {
+   "id": "free__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154816,
+   "start": 5633055,
+   "end": 5633151,
+   "new": "      if( aOutEx[i].u.x.iOrderByCol ){\n        iRead = aOutEx[i].u.x.iOrderByCol;\n      }else{",
+   "old": "      if( aOutEx[i].u.x.iOrderByCol ){\n        iRead = aOutEx[i].u.x.iOrderByCol-1;\n      }else{",
+   "context": "The code now treats the 1-based iOrderByCol value as a 0-based sorter column index. Result columns that are part of the ORDER BY are read from the wrong sorter column (often the next key/data column o"
+  },
+  {
+   "id": "free__generateSortTail__2",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154808,
+   "start": 5632852,
+   "end": 5632882,
+   "new": "  for(i=nColumn-1; i>0; i--){",
+   "old": "  for(i=nColumn-1; i>=0; i--){",
+   "context": "The loop now skips index 0, so the first result column is never copied into the output row or destination. SELECTs that use ORDER BY can therefore return a wrong value in their first output column."
+  },
+  {
+   "id": "free__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120754,
+   "start": 4431693,
+   "end": 4431740,
+   "new": "      sqlite3VdbeAddOp3(v, op, r1, r2, target);",
+   "old": "      sqlite3VdbeAddOp3(v, op, r2, r1, target);",
+   "context": "The operands to binary arithmetic and concatenation operators are now passed in reverse order, so non-commutative operations such as subtraction, division, remainder, shifts, and concatenation produce"
+  },
+  {
+   "id": "free__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 178946,
+   "start": 6534344,
+   "end": 6534406,
+   "new": "     || (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0",
+   "old": "     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0",
+   "context": "Outer joins are no longer treated as barriers to reordering, so the query planner can move a LEFT JOIN's right-hand table ahead of its left-hand table and produce incorrect rows or NULL handling."
+  },
+  {
+   "id": "free__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 179000,
+   "start": 6536593,
+   "end": 6536622,
+   "new": "    mPrior = pNew->maskSelf;",
+   "old": "    mPrior |= pNew->maskSelf;",
+   "context": "mPrior now records only the most recently processed table instead of accumulating all prior table masks. Later outer/cross joins therefore get incomplete prerequisites, allowing the planner to reorder"
+  },
+  {
+   "id": "free__whereLoopAddAll__3",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 179000,
+   "start": 6536593,
+   "end": 6536622,
+   "new": "    mPrior &= pNew->maskSelf;",
+   "old": "    mPrior |= pNew->maskSelf;",
+   "context": "Since mPrior starts at 0, changing the accumulation to &= leaves it permanently zero, so outer-join prerequisites are never added and the planner may reorder tables across LEFT/RIGHT JOIN boundaries. "
+  },
+  {
+   "id": "patch__sqlite-0022__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 158597,
+   "start": 5773235,
+   "end": 5773316,
+   "new": "      u16 iCol = pList->a[j].u.x.iOrderByCol;\n      if( iCol>1 ){\n        iCol--;",
+   "old": "      u16 iCol = pList->a[j].u.x.iOrderByCol;\n      if( iCol>0 ){\n        iCol--;",
+   "context": "The first result column referenced by the subquery's ORDER BY is no longer marked as used, so disableUnusedSubqueryResultColumns can replace it with NULL. This can break ordering or LIMIT behavior and"
+  },
+  {
+   "id": "patch__sqlite-0022__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 158606,
+   "start": 5773442,
+   "end": 5773488,
+   "new": "    Bitmask m = j<BMS-2 ? MASKBIT(j) : TOPBIT;",
+   "old": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;",
+   "context": "The off-by-one boundary makes the second-to-last bitmapped subquery result column use TOPBIT instead of its own bit. If that column is referenced but no higher column is used, it is incorrectly treate"
+  },
+  {
+   "id": "patch__sqlite-0022__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 154808,
+   "start": 5632852,
+   "end": 5632882,
+   "new": "  for(i=nColumn-2; i>=0; i--){",
+   "old": "  for(i=nColumn-1; i>=0; i--){",
+   "context": "The loop now starts one result column too low, so the last output column is never read from the sorter. ORDER BY queries can therefore return a stale or wrong value in that column."
+  },
+  {
+   "id": "patch__sqlite-0022__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 120529,
+   "start": 4423209,
+   "end": 4423243,
+   "new": "        if( aff>SQLITE_AFF_NUMERIC ){",
+   "old": "        if( aff>SQLITE_AFF_BLOB ){",
+   "context": "The fixed-column constant propagation now skips applying NUMERIC and TEXT affinity to constants substituted for constrained columns. A SELECT that depends on those fixed-column constants can therefore"
+  },
+  {
+   "id": "patch__sqlite-0022__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 120668,
+   "start": 4428265,
+   "end": 4428374,
+   "new": "      sqlite3VdbeAddOp2(v, OP_Cast, target,\n                        sqlite3AffinityType(pExpr->u.zToken, 0)==SQLITE_AFF_NUMERIC\n                        ? SQLITE_AFF_INTEGER : sqlite3AffinityType(pExpr->u.zToken, 0));",
+   "old": "      sqlite3VdbeAddOp2(v, OP_Cast, target,\n                        sqlite3AffinityType(pExpr->u.zToken, 0));",
+   "context": "The TK_CAST case now maps NUMERIC affinity to INTEGER affinity, so CAST(... AS NUMERIC) truncates non-integral values to integers even when they cannot be losslessly represented, returning wrong value"
+  },
+  {
+   "id": "patch__sqlite-0022__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 178945,
+   "start": 6534323,
+   "end": 6534413,
+   "new": "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0\n    ){",
+   "old": "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){",
+   "context": "The prerequisite mask is no longer applied for ordinary outer joins, so the planner can reorder tables across a LEFT JOIN and some SELECT statements can return incorrect rows."
+  },
+  {
+   "id": "patch__sqlite-0031__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 158606,
+   "start": 5773442,
+   "end": 5773563,
+   "new": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;\n    if( (m & colUsed)!=0 && pSub->pEList->a[j].pExpr->op!=TK_COLLATE ) continue;\n    for(pX=pSub; pX; pX=pX->pPrior) {",
+   "old": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;\n    if( (m & colUsed)!=0 ) continue;\n    for(pX=pSub; pX; pX=pX->pPrior) {",
+   "context": "The used-column guard is incorrectly bypassed when the subquery result expression is a TK_COLLATE node, so a result column that the outer query actually uses can be replaced with NULL and return wrong"
+  },
+  {
+   "id": "patch__sqlite-0031__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 158597,
+   "start": 5773235,
+   "end": 5773280,
+   "new": "      u16 iCol = pList->a[j].pExpr->op==TK_COLLATE ? 0 : pList->a[j].u.x.iOrderByCol;",
+   "old": "      u16 iCol = pList->a[j].u.x.iOrderByCol;",
+   "context": "ORDER BY terms wrapped in COLLATE are treated as not referencing any result column. A subquery result column used only as such an ORDER BY key can therefore be replaced by NULL, breaking the subquery "
+  },
+  {
+   "id": "patch__sqlite-0031__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 154775,
+   "start": 5631727,
+   "end": 5631773,
+   "new": "    if( aOutEx[i].u.x.iOrderByCol==0\n     && sqlite3ExprSkipCollate(aOutEx[i].pExpr)==aOutEx[i].pExpr ) iCol++;",
+   "old": "    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;",
+   "context": "The added guard skips the sorter-slot accounting whenever a result expression is wrapped in COLLATE. This leaves iCol one slot too low, so OP_Column reads the neighboring sorter slot (for example the "
+  },
+  {
+   "id": "patch__sqlite-0031__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 121206,
+   "start": 4449219,
+   "end": 4449296,
+   "new": "        r1 = exprCodeVector(pParse, pDel, &regFree1);\n        pDel->op2 = pDel->op;\n        pDel->op = TK_REGISTER;\n        pDel->iTable = r1;",
+   "old": "        sqlite3ExprToRegister(pDel, exprCodeVector(pParse, pDel, &regFree1));",
+   "context": "The CASE expression now converts the duplicated left operand node itself to TK_REGISTER, even when that node is a TK_COLLATE wrapper. This loses the intended collation behavior for CASE comparisons ag"
+  },
+  {
+   "id": "patch__sqlite-0031__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 178946,
+   "start": 6534352,
+   "end": 6534406,
+   "new": "(pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0",
+   "old": "(pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0",
+   "context": "The JT_OUTER flag is no longer considered when adding join-order prerequisites, so outer-join operands can be reordered and a LEFT or RIGHT JOIN can return incorrect rows."
+  },
+  {
+   "id": "patch__sqlite-0031__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 179000,
+   "start": 6536593,
+   "end": 6536622,
+   "new": "    mPrior |= pItem->fg.jointype;",
+   "old": "    mPrior |= pNew->maskSelf;",
+   "context": "mPrior is supposed to accumulate the cursor bitmask of already-processed FROM terms, but it now records join-type flag bits instead. Later outer-join prerequisite masks are therefore incomplete, allow"
+  },
+  {
+   "id": "patch__sqlite-0036__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 158606,
+   "start": 5773442,
+   "end": 5773488,
+   "new": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : MASKBIT(BMS-2);",
+   "old": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;",
+   "context": "Columns at or beyond BMS-1 are now mapped to bit BMS-2 instead of the sentinel TOPBIT. A query that references a high-numbered result column sets TOPBIT in colUsed, so this code can mistake the used c"
+  },
+  {
+   "id": "patch__sqlite-0036__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 154775,
+   "start": 5631727,
+   "end": 5631773,
+   "new": "    if( aOutEx[i].u.x.iOrderByCol!=0 ) iCol++;",
+   "old": "    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;",
+   "context": "The sorter read index is now advanced for ORDER BY columns instead of ordinary result columns, so sorted SELECTs can read values from the wrong sorter column and return incorrect column values."
+  },
+  {
+   "id": "patch__sqlite-0036__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 178968,
+   "start": 6535479,
+   "end": 6535535,
+   "new": "      bFirstPastRJ = (pItem->fg.jointype & JT_LEFT)!=0;",
+   "old": "      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;",
+   "context": "The planner now records the post-RIGHT-JOIN boundary using JT_LEFT instead of JT_RIGHT, so RIGHT JOIN boundaries are not protected from reordering. Later FROM terms can be swapped across a RIGHT JOIN,"
+  },
+  {
+   "id": "patch__sqlite-0105__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 158575,
+   "start": 5772553,
+   "end": 5772610,
+   "new": "    if( (pX->selFlags & SF_Aggregate)!=0 ){",
+   "old": "    if( (pX->selFlags & (SF_Distinct|SF_Aggregate))!=0 ){",
+   "context": "The DISTINCT guard was removed, so unused result columns inside a DISTINCT subquery can be replaced by NULL. That changes DISTINCT equivalence and can make an outer SELECT drop or alter rows that shou"
+  },
+  {
+   "id": "patch__sqlite-0105__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 158597,
+   "start": 5773235,
+   "end": 5773300,
+   "new": "      u16 iCol = pList->a[j].u.x.iOrderByCol;\n      if( iCol>1 ){",
+   "old": "      u16 iCol = pList->a[j].u.x.iOrderByCol;\n      if( iCol>0 ){",
+   "context": "The first subquery result column referenced by ORDER BY is no longer marked as used, so disableUnusedSubqueryResultColumns can replace it with NULL. With ORDER BY (especially together with LIMIT), thi"
+  },
+  {
+   "id": "patch__sqlite-0105__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 154816,
+   "start": 5633055,
+   "end": 5633183,
+   "new": "      if( aOutEx[i].u.x.iOrderByCol && aOutEx[i].pExpr->op==TK_COLUMN ){\n        iRead = aOutEx[i].u.x.iOrderByCol-1;\n      }else{\n        iRead = iCol--;\n      }",
+   "old": "      if( aOutEx[i].u.x.iOrderByCol ){\n        iRead = aOutEx[i].u.x.iOrderByCol-1;\n      }else{\n        iRead = iCol--;\n      }",
+   "context": "The sorter key-reuse optimization is now restricted to simple TK_COLUMN result expressions. If an expression result that is also an ORDER BY term appears among several output columns, it is read from "
+  },
+  {
+   "id": "patch__sqlite-0105__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 154811,
+   "start": 5632957,
+   "end": 5633014,
+   "new": "      sqlite3ExprCode(pParse, aOutEx[i].pExpr, regRow+i);\n      sqlite3VdbeDeletePriorOpcode(v, OP_RealAffinity);",
+   "old": "      sqlite3ExprCode(pParse, aOutEx[i].pExpr, regRow+i);",
+   "context": "This unconditionally removes OP_RealAffinity for a sorter-reference expression, so a REAL-affinity expression whose value has no fractional part can be emitted as an integer instead of a REAL. The opt"
+  },
+  {
+   "id": "patch__sqlite-0105__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 120500,
+   "start": 4421966,
+   "end": 4422034,
+   "new": "          if( pTab->aCol[pCol->iColumn].affinity==SQLITE_AFF_REAL\n           && pCol->iColumn>0 ){",
+   "old": "          if( pTab->aCol[pCol->iColumn].affinity==SQLITE_AFF_REAL ){",
+   "context": "The REAL-affinity conversion for aggregate columns read from the sorting index is now emitted only for columns whose table-column index is greater than zero. A REAL value in the first column that was "
+  },
+  {
+   "id": "patch__sqlite-0105__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 120576,
+   "start": 4425095,
+   "end": 4425143,
+   "new": "          if( pCol->affinity==SQLITE_AFF_REAL && iCol>0 ){",
+   "old": "          if( pCol->affinity==SQLITE_AFF_REAL ){",
+   "context": "The REAL-affinity conversion is skipped for the first column in this self-table/index-expression path, so an INTEGER storage representation of a REAL value escapes without OP_RealAffinity. Queries tha"
+  },
+  {
+   "id": "patch__sqlite-0108__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 158598,
+   "start": 5773281,
+   "end": 5773300,
+   "new": "      if( 0 && iCol>0 ){",
+   "old": "      if( iCol>0 ){",
+   "context": "The optimization no longer marks result columns referenced only by the subquery ORDER BY as used, so it can replace them with NULL. As with the original ON/USING mistake, a special clause (ORDER BY he"
+  },
+  {
+   "id": "patch__sqlite-0108__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 154775,
+   "start": 5631727,
+   "end": 5631773,
+   "new": "    if( aOutEx[i].u.x.iOrderByCol==0 && pSort->nOBSat==0 ) iCol++;",
+   "old": "    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;",
+   "context": "This wrongly skips the sorter-column adjustment for result columns that are not in ORDER BY whenever some ORDER BY terms were already satisfied by an index (nOBSat > 0). Such result values are then re"
+  },
+  {
+   "id": "patch__sqlite-0108__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 120855,
+   "start": 4435355,
+   "end": 4435448,
+   "new": "      if( ConstFactorOk(pParse)\n       && sqlite3ExprIsConstantOrFunction(pParse,pExpr,0)\n      ){",
+   "old": "      if( ConstFactorOk(pParse)\n       && sqlite3ExprIsConstantNotJoin(pParse,pExpr)\n      ){",
+   "context": "The join-aware constant-factoring guard is replaced by a broader constant-or-function test, so function expressions originating in ON/USING clauses can be evaluated once and cached even when they must"
+  },
+  {
+   "id": "patch__sqlite-0108__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 178980,
+   "start": 6535979,
+   "end": 6536014,
+   "new": "    }else if( hasRightCrossJoin || !hasRightCrossJoin ){",
+   "old": "    }else if( !hasRightCrossJoin ){",
+   "context": "The mPrereq-reset optimization now ignores the hasRightCrossJoin guard, so FROM-clause terms after a CROSS/right-join context can be reordered to the other side of that join. This can change join sema"
+  },
+  {
+   "id": "patch__sqlite-0113__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 158594,
+   "start": 5773138,
+   "end": 5773199,
+   "new": "  if( pSub->pOrderBy && pSub->iOffset==0 ){\n    ExprList *pList = pSub->pOrderBy;",
+   "old": "  if( pSub->pOrderBy ){\n    ExprList *pList = pSub->pOrderBy;",
+   "context": "When a subquery has OFFSET, its ORDER BY columns are no longer marked as used, so unused-column elimination can replace a sort key with NULL. This can change the ordering and therefore which rows surv"
+  },
+  {
+   "id": "patch__sqlite-0113__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 121002,
+   "start": 4441193,
+   "end": 4441430,
+   "new": "    case TK_IN: {\n      int destIfFalse = sqlite3VdbeMakeLabel(pParse);\n      int destIfNull = sqlite3VdbeMakeLabel(pParse);\n      sqlite3ExprCodeIN(pParse, pExpr, destIfFalse, destIfNull);",
+   "old": "    case TK_IN: {\n      int destIfFalse = sqlite3VdbeMakeLabel(pParse);\n      int destIfNull = sqlite3VdbeMakeLabel(pParse);\n      sqlite3VdbeAddOp2(v, OP_Null, 0, target);\n      sqlite3ExprCodeIN(pParse, pExpr, destIfFalse, destIfNull);",
+   "context": "The destination register for TK_IN is no longer initialized to NULL before sqlite3ExprCodeIN. When the IN operator produces NULL, execution can jump to destIfNull without writing target, so the result"
+  },
+  {
+   "id": "patch__sqlite-0113__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 121235,
+   "start": 4450421,
+   "end": 4450491,
+   "new": "      }else{\n      }",
+   "old": "      }else{\n        sqlite3VdbeAddOp2(v, OP_Null, 0, target);\n      }",
+   "context": "The CASE-without-ELSE path no longer writes NULL into target when no WHEN branch matches, so a reused result register can retain the previous row's value instead of returning NULL."
+  },
+  {
+   "id": "patch__sqlite-0113__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 178967,
+   "start": 6535454,
+   "end": 6535535,
+   "new": "      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;",
+   "old": "      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;",
+   "context": "The prior tables are no longer added as prerequisites when crossing an outer/cross join boundary, so the planner may reorder the right side of a LEFT/CROSS JOIN ahead of its left side. That can violat"
+  },
+  {
+   "id": "patch__sqlite-0113__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 179000,
+   "start": 6536593,
+   "end": 6536622,
+   "new": "",
+   "old": "    mPrior |= pNew->maskSelf;",
+   "context": "mPrior is never updated to include tables already processed, so later outer/cross joins do not get the prerequisite masks that keep their FROM terms on the correct side. This can let the planner reord"
+  },
+  {
+   "id": "patch__sqlite-0128__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 120990,
+   "start": 4440704,
+   "end": 4440772,
+   "new": "      if( pLeft->iTable==0 || pParse->withinRJSubrtn < pLeft->op2 ){",
+   "old": "      if( pLeft->iTable==0 || pParse->withinRJSubrtn > pLeft->op2 ){",
+   "context": "The RIGHT JOIN subquery-boundary check is inverted, so a cached TK_SELECT_COLUMN expression can be reused after entering a deeper RIGHT JOIN context instead of being recoded. This can make a SELECT re"
+  },
+  {
+   "id": "patch__sqlite-0128__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 120990,
+   "start": 4440704,
+   "end": 4440886,
+   "new": "      if( pLeft->iTable==0 ){\n        pLeft->iTable = sqlite3CodeSubselect(pParse, pLeft);\n        pLeft->op2 = pParse->withinRJSubrtn;\n      }",
+   "old": "      if( pLeft->iTable==0 || pParse->withinRJSubrtn > pLeft->op2 ){\n        pLeft->iTable = sqlite3CodeSubselect(pParse, pLeft);\n        pLeft->op2 = pParse->withinRJSubrtn;\n      }",
+   "context": "The subselect result register is now reused across different RIGHT JOIN subroutine contexts. A SELECT_COLUMN expression evaluated under one RIGHT JOIN null-row context can return a stale value instead"
+  },
+  {
+   "id": "patch__sqlite-0138__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 154775,
+   "start": 5631727,
+   "end": 5631773,
+   "new": "    iCol++;",
+   "old": "    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;",
+   "context": "The data-column index is now advanced for every output column, including those already stored in the sorter key as ORDER BY terms, so non-ORDER BY columns are read from the wrong sorter slot and can r"
+  },
+  {
+   "id": "patch__sqlite-0138__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 154775,
+   "start": 5631727,
+   "end": 5631773,
+   "new": "    if( aOutEx[i].u.x.iOrderByCol==0 && (p->selFlags & SF_Distinct)==0 ) iCol++;",
+   "old": "    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;",
+   "context": "For DISTINCT queries the column-mapping loop now fails to advance iCol for non-ORDER BY output columns, so those columns are read from the wrong sorter slot and SELECT DISTINCT ... ORDER BY can return"
+  },
+  {
+   "id": "patch__sqlite-0138__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 121151,
+   "start": 4446915,
+   "end": 4446970,
+   "new": "      pParse->okConstFactor = 1;   /* note (1) above */",
+   "old": "      pParse->okConstFactor = 0;   /* note (1) above */",
+   "context": "This no longer disables constant factoring while coding a TK_IF_NULL_ROW expression. A constant subexpression can then be factored and copied into the result register in a LEFT/RIGHT JOIN null-row con"
+  },
+  {
+   "id": "patch__sqlite-0138__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 178980,
+   "start": 6535979,
+   "end": 6536039,
+   "new": "    }else{\n      mPrereq = 0;\n    }",
+   "old": "    }else if( !hasRightCrossJoin ){\n      mPrereq = 0;\n    }",
+   "context": "The guard that keeps FROM-clause terms from being reordered across a prior LEFT/CROSS join has been removed, so later inner-join terms can be moved left of the outer join, producing incorrect rows."
+  },
+  {
+   "id": "patch__sqlite-0138__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 178967,
+   "start": 6535454,
+   "end": 6535535,
+   "new": "      mPrereq |= mPrior;\n      bFirstPastRJ = 0;",
+   "old": "      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;",
+   "context": "Clearing bFirstPastRJ instead of setting it after a RIGHT JOIN removes the prerequisite barrier for following FROM terms, so the planner can reorder a table across the right operand of the RIGHT JOIN "
+  },
+  {
+   "id": "patch__sqlite-0150__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 158575,
+   "start": 5772553,
+   "end": 5772610,
+   "new": "    if( (pX->selFlags & SF_Distinct)!=0 ){",
+   "old": "    if( (pX->selFlags & (SF_Distinct|SF_Aggregate))!=0 ){",
+   "context": "The aggregate-subquery guard is removed, so unused result columns of an aggregate subquery can be replaced by NULL. For example, a GROUP BY ordinal that references such a result column can then group "
+  },
+  {
+   "id": "patch__sqlite-0150__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 158580,
+   "start": 5772726,
+   "end": 5772765,
+   "new": "    if( pX->pPrior && pX->op!=TK_UNION ){",
+   "old": "    if( pX->pPrior && pX->op!=TK_ALL ){",
+   "context": "The unused-column optimization now proceeds for compound subqueries using UNION (distinct) instead of being disabled. Nulling out unused result columns can make rows that differ only in those columns "
+  },
+  {
+   "id": "patch__sqlite-0150__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 154819,
+   "start": 5633152,
+   "end": 5633175,
+   "new": "        iRead = iCol;",
+   "old": "        iRead = iCol--;",
+   "context": "The code no longer decrements iCol after reading a non-ORDER-BY sorter column, so SELECTs with multiple result columns not supplied by ORDER BY keys reuse the same sorter column and return wrong value"
+  },
+  {
+   "id": "patch__sqlite-0150__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 121151,
+   "start": 4446915,
+   "end": 4446947,
+   "new": "      pParse->okConstFactor = okConstFactor;",
+   "old": "      pParse->okConstFactor = 0;",
+   "context": "The TK_IF_NULL_ROW case no longer disables constant factoring while coding pExpr->pLeft. A constant expression from the null-extended side of an outer join can be factored into a different register, s"
+  },
+  {
+   "id": "patch__sqlite-0151__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 158566,
+   "start": 5772283,
+   "end": 5772333,
+   "new": "  if( pItem->fg.isCorrelated ){",
+   "old": "  if( pItem->fg.isCorrelated || pItem->fg.isCte ){",
+   "context": "The guard that prevents disabling columns in a CTE is removed, so an unused column in one reference to a CTE can be set to NULL in the shared CTE definition. Another join reference that uses that colu"
+  },
+  {
+   "id": "patch__sqlite-0151__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 154817,
+   "start": 5633094,
+   "end": 5633138,
+   "new": "        iRead = (aOutEx[i].u.x.iOrderByCol>1) ? aOutEx[i].u.x.iOrderByCol-2 : aOutEx[i].u.x.iOrderByCol-1;",
+   "old": "        iRead = aOutEx[i].u.x.iOrderByCol-1;",
+   "context": "For an output expression matching a non-first ORDER BY term, generateSortTail now reads the preceding sorter key column instead of its own key column, so multi-term ORDER BY queries can return values "
+  },
+  {
+   "id": "patch__sqlite-0151__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 121151,
+   "start": 4446915,
+   "end": 4447023,
+   "new": "      pParse->okConstFactor = 0;   /* note (1) above */\n      sqlite3ExprCode(pParse, pExpr->pRight, target);",
+   "old": "      pParse->okConstFactor = 0;   /* note (1) above */\n      sqlite3ExprCode(pParse, pExpr->pLeft, target);",
+   "context": "TK_IF_NULL_ROW now evaluates its normally-NULL right child instead of the actual expression, so expressions from the right side of an outer join become NULL even for matched rows. This makes SELECT qu"
+  },
+  {
+   "id": "patch__sqlite-0151__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 120990,
+   "start": 4440704,
+   "end": 4440886,
+   "new": "      if( pLeft->iTable==0 || pParse->withinRJSubrtn < pLeft->op2 ){\n        pLeft->iTable = sqlite3CodeSubselect(pParse, pLeft);\n        pLeft->op2 = pParse->withinRJSubrtn;\n      }",
+   "old": "      if( pLeft->iTable==0 || pParse->withinRJSubrtn > pLeft->op2 ){\n        pLeft->iTable = sqlite3CodeSubselect(pParse, pLeft);\n        pLeft->op2 = pParse->withinRJSubrtn;\n      }",
+   "context": "The guard that re-codes a cached subquery column when the RIGHT JOIN subquery nesting level increases now uses the wrong comparison, so a result computed at a lower nesting level can be reused in a de"
+  },
+  {
+   "id": "patch__sqlite-0151__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 178945,
+   "start": 6534323,
+   "end": 6534413,
+   "new": "    if( (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){",
+   "old": "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){",
+   "context": "The planner no longer prevents tables after the right operand of a RIGHT JOIN from being reordered to the left of that right operand. This can apply an inner-join ON clause before the RIGHT JOIN, chan"
+  },
+  {
+   "id": "r2__free__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158599,
+   "start": 5773309,
+   "end": 5773316,
+   "new": "iCol++;",
+   "old": "iCol--;",
+   "context": "The ORDER BY result-column index is incremented instead of decremented, so the code marks the wrong column as used and may NULL the actual ORDER BY column, changing ordering and any LIMIT results."
+  },
+  {
+   "id": "r2__free__disableUnusedSubqueryResultColumns__1",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158599,
+   "start": 5773301,
+   "end": 5773316,
+   "new": "        iCol++;",
+   "old": "        iCol--;",
+   "context": "Changing the decrement to an increment shifts the ORDER BY column index by two instead of converting it from 1-based to 0-based. The actual ORDER BY result column is no longer marked as used, so it ca"
+  },
+  {
+   "id": "r2__free__disableUnusedSubqueryResultColumns__2",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158600,
+   "start": 5773317,
+   "end": 5773377,
+   "new": "        colUsed &= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);",
+   "old": "        colUsed |= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);",
+   "context": "When the subquery has an ORDER BY, this clears the bits for columns used elsewhere in the outer query instead of adding the ORDER BY column to colUsed. Those used result columns are then treated as un"
+  },
+  {
+   "id": "r2__free__disableUnusedSubqueryResultColumns__3",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "free",
+   "card": null,
+   "line": 158566,
+   "start": 5772283,
+   "end": 5772333,
+   "new": "  if( pItem->fg.isCorrelated && pItem->fg.isCte ){",
+   "old": "  if( pItem->fg.isCorrelated || pItem->fg.isCte ){",
+   "context": "The guard now skips only subqueries that are both correlated and CTEs, so correlated or CTE subqueries may have needed result-set expressions replaced by NULL, producing wrong values."
+  },
+  {
+   "id": "r2__free__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154764,
+   "start": 5631427,
+   "end": 5631467,
+   "new": "codeOffset(v, p->iLimit, addrContinue);",
+   "old": "codeOffset(v, p->iOffset, addrContinue);",
+   "context": "The OFFSET-skipping logic now uses the LIMIT counter register instead of the OFFSET counter, so sorted SELECTs with LIMIT/OFFSET can skip the wrong number of rows or return the wrong subset of rows."
+  },
+  {
+   "id": "r2__free__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154768,
+   "start": 5631527,
+   "end": 5631580,
+   "new": "      sqlite3VdbeAddOp2(v, OP_AddImm, p->iLimit, 1);",
+   "old": "      sqlite3VdbeAddOp2(v, OP_AddImm, p->iLimit, -1);",
+   "context": "The LIMIT counter is incremented instead of decremented after applying OFFSET, so ORDER BY queries using the temp B-tree path can emit too many rows and fail to enforce LIMIT."
+  },
+  {
+   "id": "r2__free__generateSortTail__2",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154821,
+   "start": 5633184,
+   "end": 5633249,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);",
+   "context": "The output-column copy no longer offsets the destination register by i, so every result column is written into the first result slot. Multi-column SELECTs that use ORDER BY will return wrong or stale "
+  },
+  {
+   "id": "r2__free__generateSortTail__3",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154766,
+   "start": 5631489,
+   "end": 5631502,
+   "new": "    bSeq = 0;",
+   "old": "    bSeq = 1;",
+   "context": "The non-sorter ORDER BY path still stores a sequence number in each sorter record, but setting bSeq to 0 tells the output loop that no such field exists. Output columns are therefore read from the wro"
+  },
+  {
+   "id": "r2__free__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "free",
+   "card": null,
+   "line": 113739,
+   "start": 4178995,
+   "end": 4179043,
+   "new": "      pExpr->u.iValue = (pExpr->op==TK_ISNULL);",
+   "old": "      pExpr->u.iValue = (pExpr->op==TK_NOTNULL);",
+   "context": "The NOT NULL strength reduction now stores the inverse truth value, so `x IS NULL` and `x IS NOT NULL` conditions on NOT NULL columns in WHERE clauses can be rewritten incorrectly and return the wrong"
+  },
+  {
+   "id": "r2__free__resolveExprStep__2",
+   "function": "resolveExprStep",
+   "op": "free",
+   "card": null,
+   "line": 113724,
+   "start": 4178469,
+   "end": 4178510,
+   "new": "        if( (p->ncFlags & NC_Where)!=0 ){",
+   "old": "        if( (p->ncFlags & NC_Where)==0 ){",
+   "context": "The NOT NULL strength-reduction guard is inverted, so expressions like x IS NULL can be folded to constants outside a WHERE clause, such as in aggregate SELECTs, while being skipped inside WHERE. This"
+  },
+  {
+   "id": "r2__free__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "free",
+   "card": null,
+   "line": 116277,
+   "start": 4268810,
+   "end": 4268844,
+   "new": "      p = sqlite3ExprInt32(db, 1);",
+   "old": "      p = sqlite3ExprInt32(db, 0);",
+   "context": "The constant-false result of folding an AND expression is now built as an integer 1 instead of 0. Queries such as `WHERE 0 AND col` can therefore evaluate as true and return rows that should be filter"
+  },
+  {
+   "id": "r2__free__sqlite3ExprAnd__1",
+   "function": "sqlite3ExprAnd",
+   "op": "free",
+   "card": null,
+   "line": 116281,
+   "start": 4268898,
+   "end": 4268955,
+   "new": "      return sqlite3PExpr(pParse, TK_OR, pLeft, pRight);",
+   "old": "      return sqlite3PExpr(pParse, TK_AND, pLeft, pRight);",
+   "context": "The function now combines expressions with OR instead of AND, so queries with non-optimized AND conditions can match rows that should be filtered out."
+  },
+  {
+   "id": "r2__free__sqlite3ExprAnd__2",
+   "function": "sqlite3ExprAnd",
+   "op": "free",
+   "card": null,
+   "line": 116277,
+   "start": 4268810,
+   "end": 4268886,
+   "new": "      p = sqlite3ExprInt32(db, 1);\n      if( p ) p->op2 = 1;\n      return p;",
+   "old": "      p = sqlite3ExprInt32(db, 0);\n      if( p ) p->op2 = 1;\n      return p;",
+   "context": "The short-circuit simplification now returns a constant true instead of false, so expressions such as \"0 AND x\" evaluate to true and can cause SELECT statements to return wrong rows."
+  },
+  {
+   "id": "r2__free__sqlite3ExprAnd__3",
+   "function": "sqlite3ExprAnd",
+   "op": "free",
+   "card": null,
+   "line": 116277,
+   "start": 4268810,
+   "end": 4268870,
+   "new": "      p = sqlite3ExprInt32(db, 1);\n      if( p ) p->op2 = 1;",
+   "old": "      p = sqlite3ExprInt32(db, 0);\n      if( p ) p->op2 = 1;",
+   "context": "The constant expression created when an AND is known to be false is now the integer 1 instead of 0, so queries such as SELECT 0 AND 1 return true and yield wrong values."
+  },
+  {
+   "id": "r2__free__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 121209,
+   "start": 4449388,
+   "end": 4449409,
+   "new": "opCompare.op = TK_NE;",
+   "old": "opCompare.op = TK_EQ;",
+   "context": "CASE expressions of the form CASE x WHEN e THEN ... now test x != e instead of x = e for each WHEN clause. This causes the wrong WHEN branch to be selected, so some SELECT statements return incorrect "
+  },
+  {
+   "id": "r2__free__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 121233,
+   "start": 4450328,
+   "end": 4450353,
+   "new": "      if( (nExpr&1)==0 ){",
+   "old": "      if( (nExpr&1)!=0 ){",
+   "context": "The CASE ELSE detection is inverted, so a CASE with an ELSE branch emits NULL instead of the ELSE result, while a CASE without ELSE may evaluate the last THEN result as the default."
+  },
+  {
+   "id": "r2__free__sqlite3ExprCodeTarget__2",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120821,
+   "start": 4434134,
+   "end": 4434184,
+   "new": "      sqlite3VdbeAddOp2(v, OP_Integer, 1, target);",
+   "old": "      sqlite3VdbeAddOp2(v, OP_Integer, 0, target);",
+   "context": "The false-result branch for IS NULL and NOT NULL now writes 1 instead of 0, so both operators effectively always evaluate to true, making expressions like `x IS NULL` return wrong values for non-NULL "
+  },
+  {
+   "id": "r2__free__sqlite3ExprCodeTarget__3",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120815,
+   "start": 4433863,
+   "end": 4433978,
+   "new": "      sqlite3VdbeAddOp2(v, OP_Integer, 0, target);\n      r1 = sqlite3ExprCodeTemp(pParse, pExpr->pLeft, &regFree1);",
+   "old": "      sqlite3VdbeAddOp2(v, OP_Integer, 1, target);\n      r1 = sqlite3ExprCodeTemp(pParse, pExpr->pLeft, &regFree1);",
+   "context": "The true-result initialization for TK_ISNULL/TK_NOTNULL is zeroed, so the true branch leaves 0 instead of 1. Expressions such as `x IS NULL` and `x IS NOT NULL` can therefore evaluate to 0 even when t"
+  },
+  {
+   "id": "r2__free__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "free",
+   "card": null,
+   "line": 122144,
+   "start": 4482335,
+   "end": 4482381,
+   "new": "      if( pA->iColumn==pB->iColumn ) return 2;",
+   "old": "      if( pA->iColumn!=pB->iColumn ) return 2;",
+   "context": "The column-index comparison is inverted, so expressions for different result columns can compare equal while identical columns can report a difference. This can cause GROUP BY/ORDER BY resolution or i"
+  },
+  {
+   "id": "r2__free__sqlite3ExprCompare__2",
+   "function": "sqlite3ExprCompare",
+   "op": "free",
+   "card": null,
+   "line": 122083,
+   "start": 4480332,
+   "end": 4480431,
+   "new": "    if( (pA->flags&pB->flags&EP_IntValue)!=0 && pA->u.iValue!=pB->u.iValue ){\n      return 0;\n    }",
+   "old": "    if( (pA->flags&pB->flags&EP_IntValue)!=0 && pA->u.iValue==pB->u.iValue ){\n      return 0;\n    }",
+   "context": "The integer-literal equality test is inverted, so two different integer constants are reported as identical expressions. This can make the query planner treat predicates with different constants as eq"
+  },
+  {
+   "id": "r2__free__sqlite3ExprCompare__3",
+   "function": "sqlite3ExprCompare",
+   "op": "free",
+   "card": null,
+   "line": 122144,
+   "start": 4482335,
+   "end": 4482381,
+   "new": "      if( pA->iColumn!=pB->iColumn && pA->op!=TK_COLUMN ) return 2;",
+   "old": "      if( pA->iColumn!=pB->iColumn ) return 2;",
+   "context": "The iColumn comparison is now skipped for TK_COLUMN expressions, so two different columns of the same table can compare equal. This can let the planner match an index on one column to a WHERE constrai"
+  },
+  {
+   "id": "r2__free__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "free",
+   "card": null,
+   "line": 137130,
+   "start": 4991132,
+   "end": 4991195,
+   "new": "    sqlite3VdbeAddOp3(v, OP_MakeRecord, regBase, nCol-1, regOut);",
+   "old": "    sqlite3VdbeAddOp3(v, OP_MakeRecord, regBase, nCol, regOut);",
+   "context": "The index record is built with one fewer field than the generated key, so the trailing column (usually the rowid) is omitted. Index scans can then resolve to the wrong row or return missing values."
+  },
+  {
+   "id": "r2__free__sqlite3GenerateIndexKey__1",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "free",
+   "card": null,
+   "line": 137106,
+   "start": 4990125,
+   "end": 4990199,
+   "new": "  if( pPrior && (regBase!=regPrior && pPrior->pPartIdxWhere) ) pPrior = 0;",
+   "old": "  if( pPrior && (regBase!=regPrior || pPrior->pPartIdxWhere) ) pPrior = 0;",
+   "context": "The guard that clears the cached prior index key now only fires when both the register ranges differ and the prior index has a partial-index WHERE clause. When keys are generated into different regist"
+  },
+  {
+   "id": "r2__free__sqlite3GenerateIndexKey__2",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "free",
+   "card": null,
+   "line": 137109,
+   "start": 4990242,
+   "end": 4990347,
+   "new": "    if( pPrior\n     && pPrior->aiColumn[j]!=pIdx->aiColumn[j]\n     && pPrior->aiColumn[j]!=XN_EXPR\n    ){",
+   "old": "    if( pPrior\n     && pPrior->aiColumn[j]==pIdx->aiColumn[j]\n     && pPrior->aiColumn[j]!=XN_EXPR\n    ){",
+   "context": "The register-cache test now skips loading a column when the previous and current index columns differ, so multi-index writes can assemble index keys using the wrong register values. SELECTs using thos"
+  },
+  {
+   "id": "r2__free__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 178995,
+   "start": 6536426,
+   "end": 6536474,
+   "new": "      rc = whereLoopAddBtree(pBuilder, 0);",
+   "old": "      rc = whereLoopAddBtree(pBuilder, mPrereq);",
+   "context": "The btree loop builder no longer receives the accumulated prerequisite mask, so the query planner can reorder tables across outer joins and may return incorrect rows."
+  },
+  {
+   "id": "r2__free__whereLoopAddAll__1",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 178965,
+   "start": 6535423,
+   "end": 6535445,
+   "new": "hasRightCrossJoin = 0;",
+   "old": "hasRightCrossJoin = 1;",
+   "context": "The flag that prevents FROM-clause terms from being moved from the right side of a LEFT JOIN or CROSS JOIN to the left side is never set. This can allow illegal join reordering and make some LEFT JOIN"
+  },
+  {
+   "id": "r2__free__whereLoopAddAll__2",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 178976,
+   "start": 6535845,
+   "end": 6535970,
+   "new": "        if( (pNew->maskSelf & pTerm->prereqAll)==0 ){\n          mPrereq |= (pTerm->prereqAll & (pNew->maskSelf-1));\n        }",
+   "old": "        if( (pNew->maskSelf & pTerm->prereqAll)!=0 ){\n          mPrereq |= (pTerm->prereqAll & (pNew->maskSelf-1));\n        }",
+   "context": "The EXISTS-to-JOIN dependency check is inverted, so tables introduced by that optimization no longer get the prerequisites from the terms they participate in. This can let the planner reorder such a t"
+  },
+  {
+   "id": "r2__free__whereLoopAddAll__3",
+   "function": "whereLoopAddAll",
+   "op": "free",
+   "card": null,
+   "line": 178975,
+   "start": 6535787,
+   "end": 6535978,
+   "new": "      for(i=pWC->nBase, pTerm=pWC->a; i>0; i--, pTerm++){\n        if( (pNew->maskSelf & pTerm->prereqAll)==0 ){\n          mPrereq |= (pTerm->prereqAll & (pNew->maskSelf-1));\n        }\n      }",
+   "old": "      for(i=pWC->nBase, pTerm=pWC->a; i>0; i--, pTerm++){\n        if( (pNew->maskSelf & pTerm->prereqAll)!=0 ){\n          mPrereq |= (pTerm->prereqAll & (pNew->maskSelf-1));\n        }\n      }",
+   "context": "The EXISTS-to-JOIN dependency test is inverted, so prerequisites are skipped for WHERE terms that actually reference the derived table and unrelated terms are used instead. This can let an EXISTS-deri"
+  },
+  {
+   "id": "r2__patch__sqlite-0022__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 158606,
+   "start": 5773442,
+   "end": 5773488,
+   "new": "    Bitmask m = j<BMS-1 ? MASKBIT(j+1) : TOPBIT;",
+   "old": "    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;",
+   "context": "The \"is this column referenced\" test now uses the bit of the next column instead of column j, so a referenced column is treated as unused whenever its right-hand neighbor is unused and its expression "
+  },
+  {
+   "id": "r2__patch__sqlite-0022__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 154771,
+   "start": 5631591,
+   "end": 5631636,
+   "new": "  for(i=0, iCol=nKey+bSeq-2; i<nColumn; i++){",
+   "old": "  for(i=0, iCol=nKey+bSeq-1; i<nColumn; i++){",
+   "context": "The starting sorter column index is one too low, so output columns that are not part of the ORDER BY key are read from the preceding key or sequence slot instead of their actual sorter data slot, retu"
+  },
+  {
+   "id": "r2__patch__sqlite-0022__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 113718,
+   "start": 4178265,
+   "end": 4178312,
+   "new": "      if( !sqlite3ExprCanBeNull(pExpr->pLeft) ){",
+   "old": "      if( sqlite3ExprCanBeNull(pExpr->pLeft) ){",
+   "context": "The nullability guard for the IS NULL/IS NOT NULL strength reduction is inverted, so expressions that may be NULL can be replaced by a constant in a WHERE clause and the query returns the wrong rows."
+  },
+  {
+   "id": "r2__patch__sqlite-0022__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 116271,
+   "start": 4268595,
+   "end": 4268664,
+   "new": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_OuterON",
+   "old": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "context": "The AND simplification now tests for EP_OuterON instead of EP_IsFalse, so an AND expression inside an outer-join ON clause can be replaced by constant false even though neither side is known false. Th"
+  },
+  {
+   "id": "r2__patch__sqlite-0022__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 122083,
+   "start": 4480332,
+   "end": 4480431,
+   "new": "    if( (pA->flags&pB->flags&EP_IntValue)!=0\n     && (double)pA->u.iValue==(double)pB->u.iValue ){\n      return 0;\n    }",
+   "old": "    if( (pA->flags&pB->flags&EP_IntValue)!=0 && pA->u.iValue==pB->u.iValue ){\n      return 0;\n    }",
+   "context": "The EP_IntValue equality test now compares integer literals after converting them to double, so distinct large 64-bit integers that round to the same double are treated as identical expressions. This "
+  },
+  {
+   "id": "r2__patch__sqlite-0022__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 137117,
+   "start": 4990511,
+   "end": 4990626,
+   "new": "    if( (iTabCol = pIdx->aiColumn[j])>=0\n     && (pIdx->pTable->aCol[iTabCol].colFlags & COLFLAG_VIRTUAL)!=0\n    ){",
+   "old": "    if( (iTabCol = pIdx->aiColumn[j])>=0\n     && (pIdx->pTable->aCol[iTabCol].colFlags & COLFLAG_VIRTUAL)==0\n    ){",
+   "context": "This leaves OP_RealAffinity in place for ordinary columns instead of deleting it, so integer-valued REAL-affinity columns are assembled into index keys as REAL rather than converted back to INTEGER. F"
+  },
+  {
+   "id": "r2__patch__sqlite-0022__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0022",
+   "line": 178962,
+   "start": 6535259,
+   "end": 6535312,
+   "new": "      if( pItem->fg.jointype & JT_CROSS ){",
+   "old": "      if( pItem->fg.jointype & (JT_LTORJ|JT_CROSS) ){",
+   "context": "The hasRightCrossJoin flag is no longer set for JT_LTORJ terms, so the planner can move FROM-clause terms across a RIGHT JOIN boundary. This violates the join order constraint and can make some SELECT"
+  },
+  {
+   "id": "r2__patch__sqlite-0031__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 158593,
+   "start": 5773110,
+   "end": 5773161,
+   "new": "  colUsed = pItem->colUsed;\n  if( pSub->pEList->a[0].pExpr->op==TK_COLLATE ){\n    colUsed &= ~MASKBIT(0);\n  }\n  if( pSub->pOrderBy ){",
+   "old": "  colUsed = pItem->colUsed;\n  if( pSub->pOrderBy ){",
+   "context": "The code now clears the usage bit for the first result column whenever its expression is wrapped in TK_COLLATE. If the outer query actually uses that column, it is replaced by NULL and the SELECT retu"
+  },
+  {
+   "id": "r2__patch__sqlite-0031__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 154817,
+   "start": 5633094,
+   "end": 5633138,
+   "new": "        iRead = aOutEx[i].u.x.iOrderByCol-1 + (aOutEx[i].pExpr->op==TK_COLLATE);",
+   "old": "        iRead = aOutEx[i].u.x.iOrderByCol-1;",
+   "context": "A COLLATE-wrapped ORDER BY result column is given an extra sorter-column offset, so it reads the neighboring sorter column (often the sequence number) instead of its actual key value. SELECTs ordering"
+  },
+  {
+   "id": "r2__patch__sqlite-0031__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 114105,
+   "start": 4193521,
+   "end": 4193589,
+   "new": "      Expr *pRight = pExpr->pRight;",
+   "old": "      Expr *pRight = sqlite3ExprSkipCollateAndLikely(pExpr->pRight);",
+   "context": "The TK_IS/TK_ISNOT handler no longer skips a COLLATE wrapper on the right operand. Thus expressions like `2 IS (TRUE COLLATE nocase)` are not converted to TK_TRUTH and fall back to ordinary numeric co"
+  },
+  {
+   "id": "r2__patch__sqlite-0031__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 120683,
+   "start": 4428657,
+   "end": 4428734,
+   "new": "    case TK_EQ: {\n      Expr *pLeft = sqlite3ExprSkipCollate(pExpr->pLeft);\n      int addrIsNull = 0;",
+   "old": "    case TK_EQ: {\n      Expr *pLeft = pExpr->pLeft;\n      int addrIsNull = 0;",
+   "context": "The left operand of a comparison is stripped of any COLLATE wrapper before codeCompare() chooses the collating sequence, so explicit collations are ignored for comparisons such as `a COLLATE NOCASE = "
+  },
+  {
+   "id": "r2__patch__sqlite-0031__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 122122,
+   "start": 4481515,
+   "end": 4481582,
+   "new": "      if( sqlite3_stricmp(pA->u.zToken,pB->u.zToken)==0 ) return 2;",
+   "old": "      if( sqlite3_stricmp(pA->u.zToken,pB->u.zToken)!=0 ) return 2;",
+   "context": "The collation-name comparison is inverted, so TK_COLLATE expressions with different collations can compare equal. The query planner may then match an index or constraint using the wrong collation, ret"
+  },
+  {
+   "id": "r2__patch__sqlite-0031__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0031",
+   "line": 137109,
+   "start": 4990242,
+   "end": 4990347,
+   "new": "    if( pPrior\n     && pPrior->aiColumn[j]==pIdx->aiColumn[j]\n    ){",
+   "old": "    if( pPrior\n     && pPrior->aiColumn[j]==pIdx->aiColumn[j]\n     && pPrior->aiColumn[j]!=XN_EXPR\n    ){",
+   "context": "The pPrior cache no longer excludes expression-index columns, whose aiColumn entry is the XN_EXPR sentinel. Two different expression indexes are therefore treated as sharing the same expression at a c"
+  },
+  {
+   "id": "r2__patch__sqlite-0036__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 158608,
+   "start": 5773526,
+   "end": 5773604,
+   "new": "    for(pX=pSub; pX; pX=pX->pPrior) {\n      Expr *pY = pX->pEList->a[0].pExpr;",
+   "old": "    for(pX=pSub; pX; pX=pX->pPrior) {\n      Expr *pY = pX->pEList->a[j].pExpr;",
+   "context": "The loop now reuses the first result-column expression for every unused column index. When a later column is unused, a used first column can be replaced by NULL, so SELECTs can return wrong values."
+  },
+  {
+   "id": "r2__patch__sqlite-0036__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 154821,
+   "start": 5633184,
+   "end": 5633249,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      sqlite3VdbeAddOp1(v, OP_RealAffinity, regRow+i);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);",
+   "context": "The output loop now forcibly applies REAL affinity to every sorter column after reading it. Integer results from expressions with no affinity are converted to floating point, so SELECT ... ORDER BY ca"
+  },
+  {
+   "id": "r2__patch__sqlite-0036__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 114059,
+   "start": 4192004,
+   "end": 4192137,
+   "new": "      /* FIX ME:  Compute pExpr->affinity based on the expected return\n      ** type of the function\n      */\n      pExpr->affExpr = SQLITE_AFF_TEXT;\n      return WRC_Prune;",
+   "old": "      /* FIX ME:  Compute pExpr->affinity based on the expected return\n      ** type of the function\n      */\n      return WRC_Prune;",
+   "context": "Every function expression is now given TEXT affinity even though most functions have no affinity. Comparisons such as length(x) = '3' can therefore coerce the integer function result to text and retur"
+  },
+  {
+   "id": "r2__patch__sqlite-0036__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 116271,
+   "start": 4268595,
+   "end": 4268697,
+   "new": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))!=0\n     && !IN_RENAME_OBJECT\n    ){",
+   "old": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n    ){",
+   "context": "The mask now treats any nonzero flag as if it were exactly EP_IsFalse, so an AND involving a function or ON-clause flag is folded to constant false even when it is not known false. For example, a WHER"
+  },
+  {
+   "id": "r2__patch__sqlite-0036__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 122144,
+   "start": 4482335,
+   "end": 4482381,
+   "new": "      if( pA->iColumn!=pB->iColumn && pA->iColumn && pB->iColumn ) return 2;",
+   "old": "      if( pA->iColumn!=pB->iColumn ) return 2;",
+   "context": "The comparison now treats iColumn==0, which is the first real table column, as if it were a no-column sentinel. As a result, two different columns can compare equal, allowing ORDER BY/GROUP BY resolut"
+  },
+  {
+   "id": "r2__patch__sqlite-0036__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0036",
+   "line": 137118,
+   "start": 4990552,
+   "end": 4990619,
+   "new": "     && pIdx->pTable->aCol[iTabCol].affinity!=SQLITE_AFF_BLOB",
+   "old": "     && (pIdx->pTable->aCol[iTabCol].colFlags & COLFLAG_VIRTUAL)==0",
+   "context": "The OP_RealAffinity removal is now applied to virtual generated columns with non-BLOB affinity. An index on such a column can therefore store an integer where the column's declared affinity requires R"
+  },
+  {
+   "id": "r2__patch__sqlite-0105__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 154821,
+   "start": 5633184,
+   "end": 5633297,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      sqlite3VdbeAddOp1(v, OP_RealAffinity, regRow+i);\n      VdbeComment((v, \"%s\", aOutEx[i].zEName));",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      VdbeComment((v, \"%s\", aOutEx[i].zEName));",
+   "context": "The output loop now forces every value read from the sorter to REAL affinity. Integer-valued result columns in ORDER BY queries are changed to floating-point values, so some SELECT statements return w"
+  },
+  {
+   "id": "r2__patch__sqlite-0105__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 113724,
+   "start": 4178469,
+   "end": 4178510,
+   "new": "        if( (p->ncFlags & NC_Where)==0 && (p->ncFlags & NC_AllowAgg)==0 ){",
+   "old": "        if( (p->ncFlags & NC_Where)==0 ){",
+   "context": "The NOT NULL strength-reduction optimization is now allowed in aggregate contexts, where a bare NOT NULL column can still become NULL for an empty aggregate. Queries such as SELECT a, a IS NULL, count"
+  },
+  {
+   "id": "r2__patch__sqlite-0105__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 121107,
+   "start": 4445214,
+   "end": 4445280,
+   "new": "      if( iCol>=0 && pExpr->iTable==0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){",
+   "old": "      if( iCol>=0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){",
+   "context": "The OP_RealAffinity fix-up that restores the REAL type of a compactly-stored integer value is now emitted only for OLD.* row references, so a REAL column value read from NEW.* in a trigger keeps its i"
+  },
+  {
+   "id": "r2__patch__sqlite-0105__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 122144,
+   "start": 4482335,
+   "end": 4482381,
+   "new": "      if( pA->op==TK_COLUMN && pA->iColumn!=pB->iColumn ) return 2;",
+   "old": "      if( pA->iColumn!=pB->iColumn ) return 2;",
+   "context": "The iColumn comparison is now limited to TK_COLUMN nodes, so expression-style nodes such as TK_AGG_COLUMN that differ only in column position can compare equal. This can make distinct expressions or i"
+  },
+  {
+   "id": "r2__patch__sqlite-0105__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0105",
+   "line": 178962,
+   "start": 6535259,
+   "end": 6535312,
+   "new": "      if( pItem->fg.jointype & (JT_CROSS) ){",
+   "old": "      if( pItem->fg.jointype & (JT_LTORJ|JT_CROSS) ){",
+   "context": "hasRightCrossJoin is no longer set for LEFT/RIGHT joins, so later FROM-clause terms can be reordered across the join boundary. This can make a query with a LEFT or RIGHT JOIN return wrong rows."
+  },
+  {
+   "id": "r2__patch__sqlite-0108__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 158620,
+   "start": 5773955,
+   "end": 5773989,
+   "new": "    pSub->selFlags &= ~SF_PushDown;",
+   "old": "    pSub->selFlags |= SF_PushDown;",
+   "context": "When result columns are converted to NULL, the SELECT is no longer marked as modified. Another reference to the same view/subquery may reuse its materialization and see NULL values instead of the orig"
+  },
+  {
+   "id": "r2__patch__sqlite-0108__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 154697,
+   "start": 5629011,
+   "end": 5629052,
+   "new": "  nKey = pOrderBy->nExpr - (pSort->nOBSat ? pSort->nOBSat : 1);",
+   "old": "  nKey = pOrderBy->nExpr - pSort->nOBSat;",
+   "context": "When no ORDER BY terms are already satisfied by the index (nOBSat==0), this subtracts one sorter key column as though the partial-sort optimization applied. The sorter key/data layout is then misalign"
+  },
+  {
+   "id": "r2__patch__sqlite-0108__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 116271,
+   "start": 4268595,
+   "end": 4268664,
+   "new": "    if( (f&(EP_OuterON|EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "old": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "context": "By dropping EP_InnerON from the mask, an AND expression in an inner ON/USING clause can be folded to constant false when one side is marked false. Such terms can reference columns that are NULL becaus"
+  },
+  {
+   "id": "r2__patch__sqlite-0108__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 120810,
+   "start": 4433669,
+   "end": 4433727,
+   "new": "    case TK_ISNULL:\n    case TK_NOTNULL: {\n      int addr;\n      if( 0==sqlite3ExprCanBeNull(pExpr->pLeft) ){\n        sqlite3VdbeAddOp2(v, OP_Integer, op==TK_NOTNULL, target);\n        return target;\n      }",
+   "old": "    case TK_ISNULL:\n    case TK_NOTNULL: {\n      int addr;",
+   "context": "The TK_ISNULL/TK_NOTNULL code generation now short-circuits to a constant whenever the left operand cannot be NULL, without checking whether the term came from an ON/USING clause. Such a term can be e"
+  },
+  {
+   "id": "r2__patch__sqlite-0108__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 122132,
+   "start": 4481751,
+   "end": 4481856,
+   "new": "  if( (pA->flags & (EP_Commuted))\n     != (pB->flags & (EP_Commuted)) ) return 2;",
+   "old": "  if( (pA->flags & (EP_Distinct|EP_Commuted))\n     != (pB->flags & (EP_Distinct|EP_Commuted)) ) return 2;",
+   "context": "The comparison now ignores EP_Distinct, so expressions such as count(x) and count(DISTINCT x) can be treated as identical. This can cause SQLite to reuse the wrong aggregate accumulator and return inc"
+  },
+  {
+   "id": "r2__patch__sqlite-0108__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0108",
+   "line": 178945,
+   "start": 6534323,
+   "end": 6534413,
+   "new": "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))==0\n    ){",
+   "old": "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){",
+   "context": "The outer-join prerequisite test is inverted, so LEFT/OUTER/CROSS join terms skip the mPrereq |= mPrior restriction. The query planner can then reorder tables across an outer join, causing some SELECT"
+  },
+  {
+   "id": "r2__patch__sqlite-0113__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 158609,
+   "start": 5773570,
+   "end": 5773604,
+   "new": "Expr *pY = pX->pEList->a[0].pExpr;",
+   "old": "Expr *pY = pX->pEList->a[j].pExpr;",
+   "context": "When nulling an unused result column j, the code now always targets the first expression in each compound SELECT. If column 0 is used by the outer query, it is incorrectly overwritten with NULL, causi"
+  },
+  {
+   "id": "r2__patch__sqlite-0113__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 121233,
+   "start": 4450328,
+   "end": 4450491,
+   "new": "      if( (nExpr&1)!=0 ){\n        sqlite3ExprCode(pParse, pEList->a[nExpr-1].pExpr, target);\n      }else{\n        sqlite3VdbeAddOp2(v, OP_AddImm, target, 0);\n      }",
+   "old": "      if( (nExpr&1)!=0 ){\n        sqlite3ExprCode(pParse, pEList->a[nExpr-1].pExpr, target);\n      }else{\n        sqlite3VdbeAddOp2(v, OP_Null, 0, target);\n      }",
+   "context": "A CASE expression with no ELSE and no matching WHEN no longer NULLs the destination register; it leaves any prior value in that register, so stale results can leak into SELECT output."
+  },
+  {
+   "id": "r2__patch__sqlite-0113__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 137106,
+   "start": 4990125,
+   "end": 4990199,
+   "new": "  if( pPrior && pPrior->pPartIdxWhere ) pPrior = 0;",
+   "old": "  if( pPrior && (regBase!=regPrior || pPrior->pPartIdxWhere) ) pPrior = 0;",
+   "context": "The index-key cache is no longer invalidated when the new key is assembled into different registers than the prior key. Shared columns are then skipped, leaving some registers uninitialized/stale and "
+  },
+  {
+   "id": "r2__patch__sqlite-0113__whereLoopAddAll__0",
+   "function": "whereLoopAddAll",
+   "op": "patch",
+   "card": "sqlite-0113",
+   "line": 178965,
+   "start": 6535415,
+   "end": 6535445,
+   "new": "        hasRightCrossJoin = 0;",
+   "old": "        hasRightCrossJoin = 1;",
+   "context": "The planner no longer records that it has passed a LEFT/CROSS join, so later FROM-clause terms can be moved across that join. This can change the evaluation of outer joins and return wrong rows."
+  },
+  {
+   "id": "r2__patch__sqlite-0128__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 158596,
+   "start": 5773200,
+   "end": 5773234,
+   "new": "    for(j=0; j<pList->nExpr-1; j++){",
+   "old": "    for(j=0; j<pList->nExpr; j++){",
+   "context": "The loop now skips the last ORDER BY term when marking result columns as used. If that column is otherwise unused by the outer query, it can be replaced by NULL, changing subquery ordering and causing"
+  },
+  {
+   "id": "r2__patch__sqlite-0128__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 154697,
+   "start": 5629011,
+   "end": 5629052,
+   "new": "  nKey = pOrderBy->nExpr;",
+   "old": "  nKey = pOrderBy->nExpr - pSort->nOBSat;",
+   "context": "The sorter key count now ignores nOBSat, so when an ORDER BY is partially satisfied, output columns are read from shifted sorter positions and SELECT can return wrong values."
+  },
+  {
+   "id": "r2__patch__sqlite-0128__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 113718,
+   "start": 4178265,
+   "end": 4178312,
+   "new": "      if( sqlite3ExprCanBeNull(pExpr->pLeft) && pExpr->op==TK_ISNULL ){",
+   "old": "      if( sqlite3ExprCanBeNull(pExpr->pLeft) ){",
+   "context": "The nullability guard now only stops the strength reduction for IS NULL, so IS NOT NULL on a nullable expression is incorrectly folded to TRUE in a WHERE clause. Queries such as WHERE a IS NOT NULL ca"
+  },
+  {
+   "id": "r2__patch__sqlite-0128__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 116271,
+   "start": 4268595,
+   "end": 4268697,
+   "new": "    if( (f&(EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n    ){",
+   "old": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n    ){",
+   "context": "The EP_OuterON guard was dropped, so sqlite3ExprAnd can collapse a false term inside an outer-join ON clause to a plain false constant while losing the ON-clause metadata. That can make a LEFT/RIGHT/F"
+  },
+  {
+   "id": "r2__patch__sqlite-0128__sqlite3ExprCompare__0",
+   "function": "sqlite3ExprCompare",
+   "op": "patch",
+   "card": "sqlite-0128",
+   "line": 122132,
+   "start": 4481751,
+   "end": 4481856,
+   "new": "  if( (pA->flags & EP_Commuted)\n     != (pB->flags & EP_Commuted) ) return 2;",
+   "old": "  if( (pA->flags & (EP_Distinct|EP_Commuted))\n     != (pB->flags & (EP_Distinct|EP_Commuted)) ) return 2;",
+   "context": "The EP_Distinct flag is no longer included in the flag comparison, so count(x) and count(DISTINCT x) can be treated as the same aggregate expression and share a result column, causing SELECT to return"
+  },
+  {
+   "id": "r2__patch__sqlite-0138__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 154816,
+   "start": 5633055,
+   "end": 5633183,
+   "new": "      if( aOutEx[i].u.x.iOrderByCol && (p->selFlags & SF_Distinct)==0 ){\n        iRead = aOutEx[i].u.x.iOrderByCol-1;\n      }else{\n        iRead = iCol--;\n      }",
+   "old": "      if( aOutEx[i].u.x.iOrderByCol ){\n        iRead = aOutEx[i].u.x.iOrderByCol-1;\n      }else{\n        iRead = iCol--;\n      }",
+   "context": "For DISTINCT queries with ORDER BY, output columns that are also sort keys are now read from the trailing result-column area instead of the sorter key area, so the query can return wrong values (often"
+  },
+  {
+   "id": "r2__patch__sqlite-0138__resolveExprStep__0",
+   "function": "resolveExprStep",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 113724,
+   "start": 4178469,
+   "end": 4178599,
+   "new": "        if( 0 ){\n          return WRC_Prune;  /* Not in a WHERE clause.  Unsafe to optimize. */\n        }",
+   "old": "        if( (p->ncFlags & NC_Where)==0 ){\n          return WRC_Prune;  /* Not in a WHERE clause.  Unsafe to optimize. */\n        }",
+   "context": "The NC_Where safety check is disabled, so NOT NULL strength reduction is applied outside WHERE clauses. For an aggregate query over empty input, a bare NOT NULL column can still evaluate to NULL, but "
+  },
+  {
+   "id": "r2__patch__sqlite-0138__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 116270,
+   "start": 4268553,
+   "end": 4268664,
+   "new": "    u32 f = pLeft->flags | pRight->flags;\n    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))!=0",
+   "old": "    u32 f = pLeft->flags | pRight->flags;\n    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "context": "The constant-false AND optimization now fires whenever any operand carries an ON-clause or function flag, instead of only when one operand is known false. This wrongly replaces ordinary true AND expre"
+  },
+  {
+   "id": "r2__patch__sqlite-0138__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0138",
+   "line": 137098,
+   "start": 4989821,
+   "end": 4989838,
+   "new": "      pPrior = pPrior;",
+   "old": "      pPrior = 0;",
+   "context": "The code no longer disables the prior-index key-reuse optimization when evaluating a partial-index WHERE clause may have corrupted the regPrior registers. This can cause stale register values to be re"
+  },
+  {
+   "id": "r2__patch__sqlite-0150__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 154817,
+   "start": 5633094,
+   "end": 5633138,
+   "new": "        iRead = aOutEx[i].u.x.iOrderByCol-1 + (pSort->nOBSat>0);",
+   "old": "        iRead = aOutEx[i].u.x.iOrderByCol-1;",
+   "context": "The sorter column index is shifted whenever an index satisfies part of the ORDER BY. Since iOrderByCol is already relative to the sorter key, this makes queries with a partially index-satisfied ORDER "
+  },
+  {
+   "id": "r2__patch__sqlite-0150__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "patch",
+   "card": "sqlite-0150",
+   "line": 120721,
+   "start": 4430381,
+   "end": 4430503,
+   "new": "    case TK_AND:\n    case TK_OR: {\n      inReg = exprCodeTargetAndOr(pParse, pExpr, target, &regFree1);\n      if( pExpr->op==TK_AND\n       && (ExprHasProperty(pExpr->pLeft, EP_OuterON|EP_InnerON)\n           || ExprHasProperty(pExpr->pRight, EP_OuterON|EP_InnerON))\n      ){\n        sqlite3VdbeAddOp2(v, OP_Integer, 0, target);\n        inReg = target;\n      }\n      break;\n    }",
+   "old": "    case TK_AND:\n    case TK_OR: {\n      inReg = exprCodeTargetAndOr(pParse, pExpr, target, &regFree1);\n      break;\n    }",
+   "context": "AND expressions with an operand from a join ON clause are now unconditionally forced to false, effectively applying an AND-false simplification to ON predicates. This makes join ON conditions with AND"
+  },
+  {
+   "id": "r2__patch__sqlite-0151__disableUnusedSubqueryResultColumns__0",
+   "function": "disableUnusedSubqueryResultColumns",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 158600,
+   "start": 5773317,
+   "end": 5773377,
+   "new": "        colUsed = ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);",
+   "old": "        colUsed |= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);",
+   "context": "When the subquery has an ORDER BY, this overwrites the mask of outer-used columns instead of adding the ORDER BY column to it. As a result, a genuinely used result column can be replaced with NULL, ma"
+  },
+  {
+   "id": "r2__patch__sqlite-0151__sqlite3ExprAnd__0",
+   "function": "sqlite3ExprAnd",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 116271,
+   "start": 4268595,
+   "end": 4268664,
+   "new": "    if( (f&(EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "old": "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse",
+   "context": "The false-conjunct simplification no longer checks EP_OuterON/EP_InnerON, so an ON/USING term can be replaced by a bare false constant and lose its join-origin marker. A later push-down can then move "
+  },
+  {
+   "id": "r2__patch__sqlite-0151__sqlite3GenerateIndexKey__0",
+   "function": "sqlite3GenerateIndexKey",
+   "op": "patch",
+   "card": "sqlite-0151",
+   "line": 137109,
+   "start": 4990242,
+   "end": 4990347,
+   "new": "    if( pPrior\n     && pPrior->aiColumn[j]!=XN_EXPR\n    ){",
+   "old": "    if( pPrior\n     && pPrior->aiColumn[j]==pIdx->aiColumn[j]\n     && pPrior->aiColumn[j]!=XN_EXPR\n    ){",
+   "context": "The index-key cache now treats any non-expression column from the previous index as already loaded, even when the current index column is different. This can build an index key using stale values from"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__0",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122220,
+   "start": 4484892,
+   "end": 4485085,
+   "new": "    case TK_BETWEEN: {\n      ExprList *pList;\n      assert( ExprUseXList(p) );\n      pList = p->x.pList;\n      assert( pList!=0 );\n      assert( pList->nExpr==2 );\n      if( seenNot && pNN->op!=TK_NULL ) return 0;",
+   "old": "    case TK_BETWEEN: {\n      ExprList *pList;\n      assert( ExprUseXList(p) );\n      pList = p->x.pList;\n      assert( pList!=0 );\n      assert( pList->nExpr==2 );\n      if( seenNot ) return 0;",
+   "context": "The guard now only bails out when the target is not NULL, so in a seenNot context with pNN being NULL, the BETWEEN case proceeds and can incorrectly claim the expression implies pNN is not NULL, allow"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__1",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122216,
+   "start": 4484678,
+   "end": 4484743,
+   "new": "      if( ExprHasProperty(p, EP_xIsSelect) ) return 0;",
+   "old": "      if( seenNot && ExprHasProperty(p, EP_xIsSelect) ) return 0;",
+   "context": "Dropping the seenNot guard makes a non-NULL IN expression whose left operand is a subquery-linked expression incorrectly fail to imply NOT NULL, so the NOT NULL optimization is no longer applied and q"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__2",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122262,
+   "start": 4485993,
+   "end": 4486123,
+   "new": "      if( seenNot ) return 0;\n      if( p->op2!=TK_IS ) return 1;\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, 1);",
+   "old": "      if( seenNot ) return 0;\n      if( p->op2!=TK_IS ) return 0;\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, 1);",
+   "context": "When the operand of TK_TRUTH is not TK_IS (e.g. IS NOT, ISNULL, NOTNULL), the function now wrongly claims the expression implies NOT NULL, so the NOT NULL optimizer may drop a needed NULL check and re"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__3",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122227,
+   "start": 4485086,
+   "end": 4485325,
+   "new": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       && exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, 1);",
+   "old": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       || exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, 1);",
+   "context": "Changing the OR to AND in the BETWEEN case makes the function require both bounds to imply non-NULLness, dropping valid NOT NULL deductions that only one bound supports. Optimizations relying on this "
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__4",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122227,
+   "start": 4485086,
+   "end": 4485260,
+   "new": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       && exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }",
+   "old": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       || exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }",
+   "context": "Using && instead of || requires BOTH BETWEEN bounds to imply pNN is not NULL, but actually either bound alone suffices, so the function now under-reports non-NULL inference and correlated WHERE clause"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__5",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122266,
+   "start": 4486130,
+   "end": 4486239,
+   "new": "    case TK_BITNOT:\n    case TK_NOT: {\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, seenNot);\n    }",
+   "old": "    case TK_BITNOT:\n    case TK_NOT: {\n      return exprImpliesNotNull(pParse, p->pLeft, pNN, iTab, 1);\n    }",
+   "context": "For NOT/bitwise-NOT the recursive call must force seenNot=1, since the operand can be any non-NULL value when the result is non-NULL. Propagating the outer seenNot allows the optimizer to wrongly conc"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__6",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122226,
+   "start": 4485056,
+   "end": 4485260,
+   "new": "      if( seenNot ) return 0;\n      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       && exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }",
+   "old": "      if( seenNot ) return 0;\n      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       || exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)\n      ){\n        return 1;\n      }",
+   "context": "Changing the OR to AND in the TK_BETWEEN case means a BETWEEN expression only implies NOT NULL when both bounds imply it, instead of either bound; this can wrongly conclude a value may be NULL and cha"
+  },
+  {
+   "id": "r3__free__exprImpliesNotNull__7",
+   "function": "exprImpliesNotNull",
+   "op": "free",
+   "card": null,
+   "line": 122227,
+   "start": 4485086,
+   "end": 4485225,
+   "new": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       && exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)",
+   "old": "      if( exprImpliesNotNull(pParse, pList->a[0].pExpr, pNN, iTab, 1)\n       || exprImpliesNotNull(pParse, pList->a[1].pExpr, pNN, iTab, 1)",
+   "context": "Changing || to && makes BETWEEN report non-NULL only when both bounds imply non-NULL, whereas a single non-NULL bound is enough. This causes the optimizer to wrongly treat the expression as possibly N"
+  },
+  {
+   "id": "r3__free__generateSortTail__0",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154796,
+   "start": 5632428,
+   "end": 5632539,
+   "new": "        for(k=0; k<nKey-1; k++){\n          sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iKey++, regKey+k);\n        }",
+   "old": "        for(k=0; k<nKey; k++){\n          sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iKey++, regKey+k);\n        }",
+   "context": "For WITHOUT ROWID deferred sorter-reference tables, the last of the nKey primary-key columns is no longer loaded into regKey, so OP_SeekGE/OP_IdxLE seek using a stale register value and return the wro"
+  },
+  {
+   "id": "r3__free__generateSortTail__1",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154829,
+   "start": 5633435,
+   "end": 5633624,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, nKey+bSeq-1, regRow);\n      sqlite3VdbeAddOp2(v, OP_NewRowid, iParm, regRowid);\n      sqlite3VdbeAddOp3(v, OP_Insert, iParm, regRow, regRowid);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, nKey+bSeq, regRow);\n      sqlite3VdbeAddOp2(v, OP_NewRowid, iParm, regRowid);\n      sqlite3VdbeAddOp3(v, OP_Insert, iParm, regRow, regRowid);",
+   "context": "For SRT_Table/SRT_EphemTab destinations the rowid stored after the sort key is read from column nKey+bSeq; using nKey+bSeq-1 reads the last sort-key/data column instead, so INSERT...SELECT...ORDER BY "
+  },
+  {
+   "id": "r3__free__generateSortTail__3",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154821,
+   "start": 5633184,
+   "end": 5633249,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i-i);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);",
+   "context": "The destination register is computed as regRow+i-i, so every result column is loaded into regRow instead of regRow+i. Rows returned from the sorter have all output columns overwritten by the last-eval"
+  },
+  {
+   "id": "r3__free__generateSortTail__4",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154819,
+   "start": 5633154,
+   "end": 5633175,
+   "new": "      iRead = iCol++;",
+   "old": "      iRead = iCol--;",
+   "context": "When reading output columns that don't have an iOrderByCol mapping, the column index now increments instead of decrementing, so it reads the wrong sorter-record column for those result columns, produc"
+  },
+  {
+   "id": "r3__free__generateSortTail__5",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154829,
+   "start": 5633435,
+   "end": 5633502,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, nKey, regRow);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, nKey+bSeq, regRow);",
+   "context": "The rowid/data column for SRT_Table/SRT_EphemTab insert is read from the wrong sorter column (nKey instead of nKey+bSeq), so the inserted rowid or record content is taken from the last ORDER BY key va"
+  },
+  {
+   "id": "r3__free__generateSortTail__6",
+   "function": "generateSortTail",
+   "op": "free",
+   "card": null,
+   "line": 154863,
+   "start": 5634632,
+   "end": 5634729,
+   "new": "      if( eDest==SRT_Output ){\n        sqlite3VdbeAddOp2(v, OP_ResultRow, pDest->iSdst, (nColumn>1 ? nColumn-1 : nColumn));",
+   "old": "      if( eDest==SRT_Output ){\n        sqlite3VdbeAddOp2(v, OP_ResultRow, pDest->iSdst, nColumn);",
+   "context": "The result row is emitted with one fewer column than the SELECT's output column count for multi-column queries, so queries using an ORDER BY that forces a sorter emit truncated/incorrect rows."
+  },
+  {
+   "id": "r3__free__roundFunc__0",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137649,
+   "start": 5006029,
+   "end": 5006072,
+   "new": "    if( n>30 ) n = 30;\n    if( n<-1 ) n = 0;",
+   "old": "    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;",
+   "context": "Negative precision values of -1 are no longer clamped to 0, so round(x,-1) is passed to printf and rounds to the tens place instead of rounding to an integer, producing incorrect results."
+  },
+  {
+   "id": "r3__free__roundFunc__1",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137649,
+   "start": 5006029,
+   "end": 5006072,
+   "new": "    if( n>30 ) n = 30;\n    if( n<1 ) n = 1;",
+   "old": "    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;",
+   "context": "Changing the lower clamp from 0 to 1 makes round(X,0) take the printf-based branch instead of the direct-integer branch, which for many values produces a different (incorrectly rounded) result."
+  },
+  {
+   "id": "r3__free__roundFunc__2",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137648,
+   "start": 5005991,
+   "end": 5006072,
+   "new": "    n = sqlite3_value_int64(argv[1]);\n    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;\n    n = n - 1;",
+   "old": "    n = sqlite3_value_int64(argv[1]);\n    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;",
+   "context": "The number of decimal digits requested is decremented by one, so round(x, n) rounds to n-1 digits instead of n, producing wrong values (and round(x,1) behaves like round(x,0))."
+  },
+  {
+   "id": "r3__free__roundFunc__3",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137663,
+   "start": 5006481,
+   "end": 5006551,
+   "new": "    if( f>=0.5 ){\n      i++;\n    }else if( f<-0.5 ){\n      i--;\n    }",
+   "old": "    if( f>=0.5 ){\n      i++;\n    }else if( f<=-0.5 ){\n      i--;\n    }",
+   "context": "Changed the negative half-way comparison from <=-0.5 to <-0.5, so round(-0.5) now returns 0 instead of -1 (drop-in replacement of the tie-breaking behavior)."
+  },
+  {
+   "id": "r3__free__roundFunc__5",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137658,
+   "start": 5006283,
+   "end": 5006338,
+   "new": "  if( r<-4503599627370496.0 || r>=+4503599627370496.0 ){",
+   "old": "  if( r<-4503599627370496.0 || r>+4503599627370496.0 ){",
+   "context": "Changing the upper bound comparison from > to >= causes values exactly equal to 4503599627370496.0 to skip direct integer rounding; combined with the printf fallback this can produce incorrect rounded"
+  },
+  {
+   "id": "r3__free__roundFunc__7",
+   "function": "roundFunc",
+   "op": "free",
+   "card": null,
+   "line": 137649,
+   "start": 5006029,
+   "end": 5006072,
+   "new": "    if( n>30 ) n = 30;\n    if( n<1 ) n = 0;",
+   "old": "    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;",
+   "context": "Changing the lower clamp from n<0 to n<1 makes round(X, 0) take the integer-shortcut path instead of the printf path for n==0, but more importantly it maps an explicit negative precision request incor"
+  },
+  {
+   "id": "r3__free__selectInnerLoop__2",
+   "function": "selectInnerLoop",
+   "op": "free",
+   "card": null,
+   "line": 154307,
+   "start": 5615038,
+   "end": 5615118,
+   "new": "      sqlite3VdbeAddOp3(v, OP_MakeRecord, regResult, nResultCol-1, r1+nPrefixReg);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_MakeRecord, regResult, nResultCol, r1+nPrefixReg);",
+   "context": "In the SRT_Table/SRT_EphemTab/SRT_Fifo path, the record built for insertion is one column too short, so the last output column is dropped (or the row becomes misaligned), producing wrong row values fo"
+  },
+  {
+   "id": "r3__free__selectInnerLoop__3",
+   "function": "selectInnerLoop",
+   "op": "free",
+   "card": null,
+   "line": 154171,
+   "start": 5609924,
+   "end": 5609986,
+   "new": "      sqlite3VdbeAddOp3(v, OP_Column, srcTab, i, regResult+i+1);",
+   "old": "      sqlite3VdbeAddOp3(v, OP_Column, srcTab, i, regResult+i);",
+   "context": "When pulling columns from a source table (e.g. a subquery or table-valued function), each column is now written one register too far, corrupting the result row values and potentially overwriting a nei"
+  },
+  {
+   "id": "r3__free__selectInnerLoop__5",
+   "function": "selectInnerLoop",
+   "op": "free",
+   "card": null,
+   "line": 154170,
+   "start": 5609891,
+   "end": 5609986,
+   "new": "    for(i=0; i<nResultCol; i++){\n      sqlite3VdbeAddOp3(v, OP_Column, srcTab, i+1, regResult+i);",
+   "old": "    for(i=0; i<nResultCol; i++){\n      sqlite3VdbeAddOp3(v, OP_Column, srcTab, i, regResult+i);",
+   "context": "When pulling results from a source table (e.g. subquery flattened into a coroutine/ephemeral table), off-by-one column index selects the wrong source column, returning shifted/wrong values for every r"
+  },
+  {
+   "id": "r3__free__selectInnerLoop__6",
+   "function": "selectInnerLoop",
+   "op": "free",
+   "card": null,
+   "line": 154387,
+   "start": 5618495,
+   "end": 5618688,
+   "new": "        sqlite3VdbeAddOp4(v, OP_MakeRecord, regResult, nResultCol,\n            r1, pDest->zAffSdst, nResultCol);\n        sqlite3VdbeAddOp4Int(v, OP_IdxInsert, iParm, r1, regResult, nResultCol-1);",
+   "old": "        sqlite3VdbeAddOp4(v, OP_MakeRecord, regResult, nResultCol,\n            r1, pDest->zAffSdst, nResultCol);\n        sqlite3VdbeAddOp4Int(v, OP_IdxInsert, iParm, r1, regResult, nResultCol);",
+   "context": "For IN (SELECT ...) set membership, the index insert now declares one fewer key column than the record actually built, so the last result column is dropped from the set key. This can make equality/IN "
+  },
+  {
+   "id": "r3__free__selectInnerLoop__7",
+   "function": "selectInnerLoop",
+   "op": "free",
+   "card": null,
+   "line": 154422,
+   "start": 5619761,
+   "end": 5619985,
+   "new": "        if( regResult!=iParm ){\n          /* This occurs in cases where the SELECT had both a DISTINCT and\n          ** an OFFSET clause.  */\n          sqlite3VdbeAddOp3(v, OP_Copy, regResult, iParm, nResultCol);\n        }",
+   "old": "        if( regResult!=iParm ){\n          /* This occurs in cases where the SELECT had both a DISTINCT and\n          ** an OFFSET clause.  */\n          sqlite3VdbeAddOp3(v, OP_Copy, regResult, iParm, nResultCol-1);\n        }",
+   "context": "The OP_Copy count now copies nResultCol registers instead of nResultCol-1, i.e. one cell too many, so scalar SELECT results may include a spurious extra column value."
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__0",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39051,
+   "start": 1584742,
+   "end": 1584899,
+   "new": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += exp & ((1ULL<<48)-1);",
+   "old": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1));",
+   "context": "The sign of the exponent is no longer applied, so negative exponents are added as positive magnitudes. Inputs like '1e-3' are parsed as 1000 instead of 0.001."
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__1",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39051,
+   "start": 1584742,
+   "end": 1584899,
+   "new": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1)) * 2;",
+   "old": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1));",
+   "context": "Multiplying the exponent by 2 doubles the decimal exponent, so values with an 'eNNN' clause are scaled by pow(10, 2*NNN) instead of pow(10, NNN), producing wrong results from sqlite3AtoF for literals "
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__2",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39009,
+   "start": 1583917,
+   "end": 1584051,
+   "new": "        if( s<(LARGEST_UINT64-9)/10 ){\n          s = s*10 + z[0] - '0';\n        }else{\n          mState = 11;\n        }",
+   "old": "        if( s<(LARGEST_UINT64-9)/10 ){\n          s = s*10 + z[0] - '0';\n          d--;\n        }else{\n          mState = 11;\n        }",
+   "context": "The decrement of the accumulated exponent d for fractional digits was removed, so numbers with a fractional part are scaled as if the digits after the decimal point were integer digits, producing valu"
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__3",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39009,
+   "start": 1583917,
+   "end": 1584003,
+   "new": "        if( s<(LARGEST_UINT64-9)/10 ){\n          s = s*10 + z[0] - '0';\n          d++;",
+   "old": "        if( s<(LARGEST_UINT64-9)/10 ){\n          s = s*10 + z[0] - '0';\n          d--;",
+   "context": "The fractional-digit loop now increments d instead of decrementing it, so digits after the decimal point are treated as increasing the power of ten rather than reducing it. Values like 1.5 are parsed "
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__4",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39055,
+   "start": 1584859,
+   "end": 1584899,
+   "new": "      d += esign*(exp & ((1ULL<<32)-1));",
+   "old": "      d += esign*(exp & ((1ULL<<48)-1));",
+   "context": "The exponent mask is truncated to 32 bits instead of 48, so exponents larger than 4294967295 wrap and produce a wrong magnitude (e.g. '1e5000000000' parses as '1e705032704'), yielding incorrect numeri"
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__5",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39051,
+   "start": 1584742,
+   "end": 1584899,
+   "new": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp % 1000000000);",
+   "old": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1));",
+   "context": "The exponent is masked with a 9-digit modulus instead of the intended 48-bit mask, so large exponents wrap around and produce a wrong magnitude. This makes values like 1e1000000000 silently parse as i"
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__6",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39051,
+   "start": 1584742,
+   "end": 1584899,
+   "new": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += (exp & ((1ULL<<48)-1)) / esign;",
+   "old": "      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1));",
+   "context": "The exponent is applied by dividing by the sign instead of multiplying by it, so negative exponents are applied with the wrong sign (and multiply/divide by +1 for positive exponents just multiplies by"
+  },
+  {
+   "id": "r3__free__sqlite3AtoF__7",
+   "function": "sqlite3AtoF",
+   "op": "free",
+   "card": null,
+   "line": 39037,
+   "start": 1584493,
+   "end": 1584617,
+   "new": "    if( *z=='-' ){\n      esign = -1;\n      z++;\n    }else{\n      esign = +1;\n    }",
+   "old": "    if( *z=='-' ){\n      esign = -1;\n      z++;\n    }else{\n      esign = +1;\n      if( *z=='+' ){\n        z++;\n      }\n    }",
+   "context": "The explicit '+' sign in an exponent (e.g. '1e+5') is no longer skipped, so parsing stops at '+' and the exponent is never applied, making such literals evaluate to a different value."
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__0",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119332,
+   "start": 4379322,
+   "end": 4379387,
+   "new": "    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, dest.iSDParm+nReg-1);",
+   "old": "    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, pParse->nMem);",
+   "context": "The OP_Null P2 range is now based on the destination register instead of pParse->nMem, so the result registers are no longer fully initialized to NULL. This can leave stale values in the subquery resu"
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__1",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119359,
+   "start": 4380342,
+   "end": 4380449,
+   "new": "    pLimit = sqlite3ExprInt32(pParse->db, 2);\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);",
+   "old": "    pLimit = sqlite3ExprInt32(pParse->db, 1);\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);",
+   "context": "The auto-added LIMIT for a scalar subquery is 2 instead of 1, so the subquery can populate more rows/values than the single-row scalar semantics require, causing scalar subquery expressions and EXISTS"
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__2",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119359,
+   "start": 4380342,
+   "end": 4380449,
+   "new": "    pLimit = sqlite3ExprInt32(pParse->db, 0);\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);",
+   "old": "    pLimit = sqlite3ExprInt32(pParse->db, 1);\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);",
+   "context": "The synthetic LIMIT added to a scalar subquery/EXISTS is set to 0 instead of 1, so the subquery never produces a row even when one exists. Scalar subqueries then return NULL and EXISTS evaluates to 0 "
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__3",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119331,
+   "start": 4379299,
+   "end": 4379387,
+   "new": "    dest.nSdst = nReg;\n    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, dest.iSDParm+nReg-1);",
+   "old": "    dest.nSdst = nReg;\n    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, pParse->nMem);",
+   "context": "OP_Null initializes registers P2..P3; using dest.iSDParm+nReg-1 as the end instead of pParse->nMem nulls the wrong range, leaving later result columns uninitialized (and possibly clobbering other regi"
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__5",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119351,
+   "start": 4380071,
+   "end": 4380166,
+   "new": "        pLimit = sqlite3PExpr(pParse, TK_EQ,\n            sqlite3ExprDup(db, pLeft, 0), pLimit);",
+   "old": "        pLimit = sqlite3PExpr(pParse, TK_NE,\n            sqlite3ExprDup(db, pLeft, 0), pLimit);",
+   "context": "When a scalar subquery already has a non-constant LIMIT, the code is supposed to rewrite it as 'oldLimit <> 0' so the effective limit stays 1 or 0. Using '=' instead makes the new LIMIT equal to 'oldL"
+  },
+  {
+   "id": "r3__free__sqlite3CodeSubselect__7",
+   "function": "sqlite3CodeSubselect",
+   "op": "free",
+   "card": null,
+   "line": 119332,
+   "start": 4379322,
+   "end": 4379433,
+   "new": "    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, dest.iSDParm+nReg-1);\n    VdbeComment((v, \"Init subquery result\"));",
+   "old": "    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, pParse->nMem);\n    VdbeComment((v, \"Init subquery result\"));",
+   "context": "The OP_Null range end was changed from pParse->nMem to dest.iSDParm+nReg-1, which NULL-fills the wrong set of registers when temporary registers were allocated below pParse->nMem, so the scalar subque"
+  },
+  {
+   "id": "r3__free__sqlite3ExprAffinity__0",
+   "function": "sqlite3ExprAffinity",
+   "op": "free",
+   "card": null,
+   "line": 115134,
+   "start": 4231335,
+   "end": 4231462,
+   "new": "      char aff = sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\n      return aff==SQLITE_AFF_NUMERIC ? SQLITE_AFF_REAL : aff;",
+   "old": "      char aff = sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\n      return aff==SQLITE_AFF_REAL ? SQLITE_AFF_NUMERIC : aff;",
+   "context": "The REAL-to-NUMERIC downgrade for the USING column of a FULL JOIN is reversed, so a REAL column's coalesced USING value is reported as REAL instead of NUMERIC and a NUMERIC one as REAL. This can chang"
+  },
+  {
+   "id": "r3__free__sqlite3ExprAffinity__2",
+   "function": "sqlite3ExprAffinity",
+   "op": "free",
+   "card": null,
+   "line": 115122,
+   "start": 4230824,
+   "end": 4230933,
+   "new": "      return sqlite3ExprAffinity(\n          pExpr->pLeft->x.pSelect->pEList->a[0].pExpr\n      );",
+   "old": "      return sqlite3ExprAffinity(\n          pExpr->pLeft->x.pSelect->pEList->a[pExpr->iColumn].pExpr\n      );",
+   "context": "For a SELECT_COLUMN expression selecting one column of a subquery's result, the affinity is taken from the first result column instead of the referenced column iColumn, so subqueries returning multipl"
+  },
+  {
+   "id": "r3__free__sqlite3ExprAffinity__3",
+   "function": "sqlite3ExprAffinity",
+   "op": "free",
+   "card": null,
+   "line": 115135,
+   "start": 4231401,
+   "end": 4231462,
+   "new": "      return aff==SQLITE_AFF_NUMERIC ? SQLITE_AFF_REAL : aff;",
+   "old": "      return aff==SQLITE_AFF_REAL ? SQLITE_AFF_NUMERIC : aff;",
+   "context": "The REAL-to-NUMERIC conversion for a FULL JOIN USING column is inverted: a REAL affinity now becomes REAL (should be NUMERIC), and NUMERIC wrongly becomes REAL. This yields wrong affinity for the coal"
+  },
+  {
+   "id": "r3__free__sqlite3ExprAffinity__5",
+   "function": "sqlite3ExprAffinity",
+   "op": "free",
+   "card": null,
+   "line": 115114,
+   "start": 4230504,
+   "end": 4230557,
+   "new": "      return sqlite3AffinityType(pExpr->u.zToken, 1);",
+   "old": "      return sqlite3AffinityType(pExpr->u.zToken, 0);",
+   "context": "Passing 1 as the second argument to sqlite3AffinityType (the 'affinity' hint) makes a CAST expression report the hinted affinity instead of the actual affinity of the cast target type, so queries rely"
+  },
+  {
+   "id": "r3__free__sqlite3ExprAffinity__7",
+   "function": "sqlite3ExprAffinity",
+   "op": "free",
+   "card": null,
+   "line": 115109,
+   "start": 4230324,
+   "end": 4230395,
+   "new": "      return sqlite3ExprAffinity(pExpr->x.pSelect->pEList->a[pExpr->x.pSelect->pEList->nExpr-1].pExpr);",
+   "old": "      return sqlite3ExprAffinity(pExpr->x.pSelect->pEList->a[0].pExpr);",
+   "context": "For a TK_SELECT expression, the affinity should come from the first result column of the subquery, but this now uses the last result column. A scalar subquery or IN-test whose first and last columns h"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__0",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119560,
+   "start": 4388626,
+   "end": 4388824,
+   "new": "        int op = rLhs!=r2 ? OP_Ne : OP_IsNull;\n        assert( destIfNull==destIfFalse );\n        sqlite3VdbeAddOp4(v, op, rLhs, destIfNull, r2,\n                          (void*)pColl, P4_COLLSEQ);",
+   "old": "        int op = rLhs!=r2 ? OP_Ne : OP_IsNull;\n        assert( destIfNull==destIfFalse );\n        sqlite3VdbeAddOp4(v, op, rLhs, destIfFalse, r2,\n                          (void*)pColl, P4_COLLSEQ);",
+   "context": "In the final (destIfNull==destIfFalse) comparison of an IN-list, the jump target was changed from destIfFalse to destIfNull, so when LHS != RHS the code jumps to the NULL destination instead of FALSE,"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__1",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119718,
+   "start": 4394773,
+   "end": 4394893,
+   "new": "    sqlite3VdbeAddOp3(v, OP_Column, iTab, i, r3);\n    sqlite3VdbeAddOp4(v, OP_Ne, rLhs+aiMap[i], destNotNull, r3,",
+   "old": "    sqlite3VdbeAddOp3(v, OP_Column, iTab, aiMap[i], r3);\n    sqlite3VdbeAddOp4(v, OP_Ne, rLhs+aiMap[i], destNotNull, r3,",
+   "context": "Reading RHS column i instead of aiMap[i] in Step 6 mismatches RHS columns with LHS vector fields when the RHS index order differs from the LHS order, causing comparisons against the wrong column and i"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__2",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119551,
+   "start": 4388171,
+   "end": 4388218,
+   "new": "        int op = rLhs!=r2 ? OP_Ne : OP_NotNull;",
+   "old": "        int op = rLhs!=r2 ? OP_Eq : OP_NotNull;",
+   "context": "In the IN_INDEX_NOOP path (e.g. \"x IN (1,2,3)\"), the comparison against each list element jumps to labelOk when it should only jump when equal. Using OP_Ne instead of OP_Eq makes the IN operator jump "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__4",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119719,
+   "start": 4394830,
+   "end": 4394942,
+   "new": "    sqlite3VdbeAddOp4(v, OP_Eq, rLhs+aiMap[i], destNotNull, r3,\n                      (void*)pColl, P4_COLLSEQ);",
+   "old": "    sqlite3VdbeAddOp4(v, OP_Ne, rLhs+aiMap[i], destNotNull, r3,\n                      (void*)pColl, P4_COLLSEQ);",
+   "context": "Changing OP_Ne to OP_Eq inverts the step-6 NULL-detection comparison, so the loop jumps out (toward FALSE) when a column matches and continues to yield NULL when it differs, making IN subquery results"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__6",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119718,
+   "start": 4394773,
+   "end": 4394942,
+   "new": "    sqlite3VdbeAddOp3(v, OP_Column, iTab, i, r3);\n    sqlite3VdbeAddOp4(v, OP_Ne, rLhs+aiMap[i], destNotNull, r3,\n                      (void*)pColl, P4_COLLSEQ);",
+   "old": "    sqlite3VdbeAddOp3(v, OP_Column, iTab, aiMap[i], r3);\n    sqlite3VdbeAddOp4(v, OP_Ne, rLhs+aiMap[i], destNotNull, r3,\n                      (void*)pColl, P4_COLLSEQ);",
+   "context": "Reading the RHS column using the loop index i instead of the aiMap-remapped index means the NULL-detection loop compares LHS fields against the wrong RHS columns, so IN with a vector LHS and an index "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeIN__7",
+   "function": "sqlite3ExprCodeIN",
+   "op": "free",
+   "card": null,
+   "line": 119570,
+   "start": 4389001,
+   "end": 4389118,
+   "new": "      sqlite3VdbeAddOp2(v, OP_NotNull, regCkNull, destIfNull); VdbeCoverage(v);\n      sqlite3VdbeGoto(v, destIfFalse);",
+   "old": "      sqlite3VdbeAddOp2(v, OP_IsNull, regCkNull, destIfNull); VdbeCoverage(v);\n      sqlite3VdbeGoto(v, destIfFalse);",
+   "context": ""
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__0",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 121107,
+   "start": 4445214,
+   "end": 4445343,
+   "new": "      if( iCol>0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){\n        sqlite3VdbeAddOp1(v, OP_RealAffinity, target);\n      }",
+   "old": "      if( iCol>=0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){\n        sqlite3VdbeAddOp1(v, OP_RealAffinity, target);\n      }",
+   "context": "The OP_RealAffinity fix-up is skipped for column index 0, so a REAL-affinity first column in a trigger's old.*/new.* reference may be returned as an integer instead of a real value."
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__1",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120529,
+   "start": 4423209,
+   "end": 4423305,
+   "new": "        if( aff>=SQLITE_AFF_BLOB ){\n          static const char zAff[] = \"B\\000C\\000D\\000E\\000F\";",
+   "old": "        if( aff>SQLITE_AFF_BLOB ){\n          static const char zAff[] = \"B\\000C\\000D\\000E\\000F\";",
+   "context": "The affinity fix-up for a fixed column now also fires for BLOB affinity, where indexing zAff with (aff-'B') becomes negative and reads out-of-bounds bytes, applying a bogus affinity conversion to the "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__2",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120815,
+   "start": 4433869,
+   "end": 4434052,
+   "new": "sqlite3VdbeAddOp2(v, OP_Integer, 0, target);\n      r1 = sqlite3ExprCodeTemp(pParse, pExpr->pLeft, &regFree1);\n      testcase( regFree1==0 );\n      addr = sqlite3VdbeAddOp1(v, op, r1);",
+   "old": "sqlite3VdbeAddOp2(v, OP_Integer, 1, target);\n      r1 = sqlite3ExprCodeTemp(pParse, pExpr->pLeft, &regFree1);\n      testcase( regFree1==0 );\n      addr = sqlite3VdbeAddOp1(v, op, r1);",
+   "context": "For ISNULL/NOTNULL expressions the initial default result is now 0 instead of 1, so the branch that jumps over the reset-to-0 leaves the wrong value when the test succeeds (e.g. 'x IS NULL' returns 0 "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__3",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120491,
+   "start": 4421583,
+   "end": 4421708,
+   "new": "        sqlite3VdbeAddOp3(v, OP_Column, pAggInfo->sortingIdxPTab,\n                              pCol->iColumn, target);",
+   "old": "        sqlite3VdbeAddOp3(v, OP_Column, pAggInfo->sortingIdxPTab,\n                              pCol->iSorterColumn, target);",
+   "context": "When an aggregate query uses a sorting index, the code now reads the original table column number instead of the sorter column number, so it fetches the wrong value from the sorter record. This makes "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__4",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 121107,
+   "start": 4445220,
+   "end": 4445343,
+   "new": "if( iCol>0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){\n        sqlite3VdbeAddOp1(v, OP_RealAffinity, target);\n      }",
+   "old": "if( iCol>=0 && pTab->aCol[iCol].affinity==SQLITE_AFF_REAL ){\n        sqlite3VdbeAddOp1(v, OP_RealAffinity, target);\n      }",
+   "context": "A REAL-affinity column at index 0 of the table referenced in a trigger program (old.*/new.*) no longer gets OP_RealAffinity applied, so an integer-stored value is returned as an integer instead of a f"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__5",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120777,
+   "start": 4432460,
+   "end": 4432579,
+   "new": "      }else{\n        tempX.op = TK_INTEGER;\n        tempX.flags = EP_IntValue|EP_TokenOnly;\n        tempX.u.iValue = 1;",
+   "old": "      }else{\n        tempX.op = TK_INTEGER;\n        tempX.flags = EP_IntValue|EP_TokenOnly;\n        tempX.u.iValue = 0;",
+   "context": "The constant zero used to negate a non-literal operand of unary minus is now 1, so `-x` computes `1 - x` instead of `0 - x`, producing wrong values for numeric negations of expressions."
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__6",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120954,
+   "start": 4439594,
+   "end": 4439775,
+   "new": "      if( pDef->funcFlags & SQLITE_FUNC_NEEDCOLL ){\n        if( pColl ) pColl = db->pDfltColl;\n        sqlite3VdbeAddOp4(v, OP_CollSeq, 0, 0, 0, (char *)pColl, P4_COLLSEQ);\n      }",
+   "old": "      if( pDef->funcFlags & SQLITE_FUNC_NEEDCOLL ){\n        if( !pColl ) pColl = db->pDfltColl;\n        sqlite3VdbeAddOp4(v, OP_CollSeq, 0, 0, 0, (char *)pColl, P4_COLLSEQ);\n      }",
+   "context": "The collation passed to the function call is now always the default collation instead of the collation derived from the arguments, so functions that depend on collation (e.g. min/max, comparison-relat"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCodeTarget__7",
+   "function": "sqlite3ExprCodeTarget",
+   "op": "free",
+   "card": null,
+   "line": 120709,
+   "start": 4430000,
+   "end": 4430061,
+   "new": "          sqlite3VdbeAddOp3(v, OP_ZeroOrNull, r2, inReg, r1);",
+   "old": "          sqlite3VdbeAddOp3(v, OP_ZeroOrNull, r1, inReg, r2);",
+   "context": "Swapping the operand registers for OP_ZeroOrNull makes the NULL/zero-coercion result of a comparison depend on the wrong operand, so comparisons involving NULL return wrong values."
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__0",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115343,
+   "start": 4237542,
+   "end": 4237574,
+   "new": "      if( (j = p->iColumn)>0 ){",
+   "old": "      if( (j = p->iColumn)>=0 ){",
+   "context": "The column index check now excludes column 0 (the first column), so a plain column with index 0 falls through and returns the wrong collation (default) instead of the column's declared collating seque"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__1",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115344,
+   "start": 4237575,
+   "end": 4237701,
+   "new": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 1);",
+   "old": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);",
+   "context": "Passing createFlag=1 makes sqlite3FindCollSeq create and return a new default collating sequence when the requested one is not found, instead of returning NULL. The expression is then assigned the wro"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__2",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115344,
+   "start": 4237575,
+   "end": 4237701,
+   "new": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[0]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);",
+   "old": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);",
+   "context": "The collation is looked up using the first column of the table instead of the referenced column j, so an expression on a column whose own collation differs from column 0's gets the wrong collating seq"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__3",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115344,
+   "start": 4237575,
+   "end": 4237642,
+   "new": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[0]);",
+   "old": "        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);",
+   "context": "The collation sequence for the referenced column is now always looked up from the first column of the table rather than column j, so expressions on columns whose collation differs from the table's fir"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__4",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115343,
+   "start": 4237542,
+   "end": 4237722,
+   "new": "      if( (j = p->iColumn)>0 ){\n        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);\n      }\n      break;",
+   "old": "      if( (j = p->iColumn)>=0 ){\n        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);\n      }\n      break;",
+   "context": "Changing >=0 to >0 means column index 0 (the first column, including the rowid/INTEGER PRIMARY KEY) is not assigned its column's declared collation, so comparisons/ordering involving that column fall "
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__5",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115343,
+   "start": 4237542,
+   "end": 4237722,
+   "new": "      if( (j = p->iColumn)>=0 ){\n        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 1);\n      }\n      break;",
+   "old": "      if( (j = p->iColumn)>=0 ){\n        const char *zColl = sqlite3ColumnColl(&p->y.pTab->aCol[j]);\n        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);\n      }\n      break;",
+   "context": "Changing the createFlag argument from 0 to 1 to sqlite3FindCollSeq causes a missing column collation to be auto-created (BINARY) rather than returning NULL, so expressions that should have no collatio"
+  },
+  {
+   "id": "r3__free__sqlite3ExprCollSeq__7",
+   "function": "sqlite3ExprCollSeq",
+   "op": "free",
+   "card": null,
+   "line": 115345,
+   "start": 4237643,
+   "end": 4237701,
+   "new": "        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 1);",
+   "old": "        pColl = sqlite3FindCollSeq(db, ENC(db), zColl, 0);",
+   "context": "Passing createFlag=1 instead of 0 makes sqlite3FindCollSeq create a default BINARY collation when the column's collation name is unknown/non-existent, so expressions that should have no defined collat"
+  },
+  {
+   "id": "r3__free__substExpr__0",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156968,
+   "start": 5712288,
+   "end": 5712470,
+   "new": "        if( pNew->op==TK_TRUEFALSE ){\n          pNew->u.iValue = sqlite3ExprTruthValue(pNew);\n          pNew->op = TK_FLOAT;\n          ExprSetProperty(pNew, EP_IntValue);\n        }",
+   "old": "        if( pNew->op==TK_TRUEFALSE ){\n          pNew->u.iValue = sqlite3ExprTruthValue(pNew);\n          pNew->op = TK_INTEGER;\n          ExprSetProperty(pNew, EP_IntValue);\n        }",
+   "context": "Converting an integer truth value into a TK_FLOAT node while still marking it EP_IntValue changes the value/affinity of TRUE/FALSE literals, so queries flattening a subquery that yields TRUE/FALSE can"
+  },
+  {
+   "id": "r3__free__substExpr__1",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156978,
+   "start": 5712702,
+   "end": 5712903,
+   "new": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[0].pExpr\n          );\n          if( pNat!=pColl || (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){",
+   "old": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[iColumn].pExpr\n          );\n          if( pNat!=pColl || (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){",
+   "context": "The collation of the substituted expression is now always taken from the first column of the subquery's collation list instead of the column being substituted, so expressions from other columns get th"
+  },
+  {
+   "id": "r3__free__substExpr__2",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156977,
+   "start": 5712634,
+   "end": 5712825,
+   "new": "          CollSeq *pNat = sqlite3ExprCollSeq(pSubst->pParse, pNew);\n          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pEList->a[iColumn].pExpr\n          );",
+   "old": "          CollSeq *pNat = sqlite3ExprCollSeq(pSubst->pParse, pNew);\n          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[iColumn].pExpr\n          );",
+   "context": "The implicit collation of the substituted column is now looked up from the result-set expression list (pEList) instead of the original column list (pCList), so comparisons using that view/subquery col"
+  },
+  {
+   "id": "r3__free__substExpr__3",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156978,
+   "start": 5712702,
+   "end": 5712825,
+   "new": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pEList->a[iColumn].pExpr\n          );",
+   "old": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[iColumn].pExpr\n          );",
+   "context": "The collation of the substituted expression is now looked up from the outer result expression list instead of the column list, so the copied subquery column may be given the wrong default collation an"
+  },
+  {
+   "id": "r3__free__substExpr__4",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156987,
+   "start": 5713060,
+   "end": 5713104,
+   "new": "        ExprClearProperty(pNew, EP_Collate|EP_IntValue);",
+   "old": "        ExprClearProperty(pNew, EP_Collate);",
+   "context": "Clearing EP_IntValue from the duplicated expression makes a copied TK_INTEGER literal (or similar) lose its 'value stored in u.iValue' flag, so it may be re-read/reparsed as text with different affini"
+  },
+  {
+   "id": "r3__free__substExpr__5",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156978,
+   "start": 5712702,
+   "end": 5712825,
+   "new": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[0].pExpr\n          );",
+   "old": "          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[iColumn].pExpr\n          );",
+   "context": "The collation is now taken from the first column of the subquery's result list instead of the column being substituted, so expressions referring to other columns inherit the wrong collation and may co"
+  },
+  {
+   "id": "r3__free__substExpr__6",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156987,
+   "start": 5713060,
+   "end": 5713104,
+   "new": "        ExprClearProperty(pNew, EP_Collate);\n        pNew->op = TK_COLUMN;",
+   "old": "        ExprClearProperty(pNew, EP_Collate);",
+   "context": "Forcing the substituted expression's op to TK_COLUMN discards its real operator (e.g. a function, arithmetic, or literal), so the expression evaluates as a column reference and produces wrong values."
+  },
+  {
+   "id": "r3__free__substExpr__7",
+   "function": "substExpr",
+   "op": "free",
+   "card": null,
+   "line": 156981,
+   "start": 5712826,
+   "end": 5712903,
+   "new": "          if( pNat!=pColl && (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){",
+   "old": "          if( pNat!=pColl || (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){",
+   "context": "Changing the collation condition from || to && means the explicit collation of the subquery/view column is only re-applied when both the natural collations differ AND the new expression is not a colum"
+  }
+ ]
+}

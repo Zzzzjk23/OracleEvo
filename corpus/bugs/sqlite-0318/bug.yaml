@@ -1,0 +1,39 @@
+id: sqlite-0318
+candidate_id: cand-0562
+title: 'Fix problems with the SQLITE_ENABLE_SORTER_REFERENCES compile-time option: WITHOUT ROWID tables
+  that have composite primary keys allocate a larger sorter KeyInfo rather than overflowing the existing
+  …'
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/07c55dd5c2cbd0bb2179369914299a0b0e4853c6
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 1a4ce7f874be4adf5dd9d862dd2246b95891d397ff2cbf412dad0c41529e3e28
+  git_fixed: 07c55dd5c2cbd0bb2179369914299a0b0e4853c6
+  git_buggy: c767eec58097e7c2f92065f2b3ac50401ba57c3b
+  date: '2026-12-04T13:58:21+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_SORTER_REFERENCES
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:fixDistinctOpenEph
+  - src/select.c:selectExprDefer
+  - src/select.c:selectInnerLoop
+  - src/select.c:generateSortTail
+features:
+- join
+- join_cross
+- order_by
+- without_rowid
+split: heldout
+notes: test case from regression-test (test/sorterref.test:5.2)

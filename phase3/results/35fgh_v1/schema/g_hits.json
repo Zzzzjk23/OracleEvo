@@ -1,0 +1,21 @@
+{
+ "columns": [
+  "cohort",
+  "relation",
+  "targets",
+  "databases",
+  "hit_cells",
+  "confirmed_cells",
+  "neutral_targets",
+  "alarm_targets",
+  "in_five_slot_sets_of",
+  "source",
+  "lhs",
+  "rhs"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 4,
+ "scope": "G",
+ "unit": "relations",
+ "weighting": "none"
+}

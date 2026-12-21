@@ -1,0 +1,15 @@
+cohort,target_id,inputs_with_f2,databases,templates_with_f2,f2_cells,inputs_with_f2_and_hit,inputs_with_f2_no_hit
+G14,mech2:computeNumericType#013,43,8,84,2372,0,43
+G14,mech2:computeNumericType#015,43,8,84,2372,0,43
+G14,mech2:computeNumericType#018,43,8,84,2372,0,43
+G14,mech2:sqlite3AtoF#024,2,1,74,106,0,2
+G14,mech2:sqlite3AtoF#025,2,1,74,106,0,2
+G14,mech2:sqlite3AtoF#035,14,3,82,382,0,14
+G14,mech2:sqlite3AtoF#036,19,3,78,622,0,19
+G14,mech2:sqlite3AtoF#042,28,3,84,872,0,28
+G14,mech2:sqlite3AtoF#047,17,6,78,816,0,17
+G5V,mech2:allocateIndexInfo#002,761,8,85,35990,232,529
+G5V,mech2:allocateIndexInfo#003,761,8,85,35990,232,529
+G5V,mech2:allocateIndexInfo#004,761,8,85,38543,103,658
+G5V,mech2:allocateIndexInfo#005,761,8,85,38543,103,658
+G5V,mech2:allocateIndexInfo#037,761,8,85,38543,103,658

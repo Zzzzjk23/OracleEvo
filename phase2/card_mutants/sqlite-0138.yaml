@@ -1,0 +1,143 @@
+card: sqlite-0138
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0138__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0138
+  function: generateSortTail
+  line_in_amalgamation: 154775
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;'
+    new: '    iCol++;'
+  explanation: The data-column index is now advanced for every output column, including those already
+    stored in the sorter key as ORDER BY terms, so non-ORDER BY columns are read from the wrong sorter
+    slot and can r
+  observable_in:
+    databases: 2
+    queries: 2
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0137
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES (0);
+    - "CREATE VIEW v1(c0, c1) AS \n    SELECT CAST(0.0 AS NUMERIC), COUNT(*) OVER () FROM t0;"
+    query: SELECT typeof(qa."c1"), qa."c1" FROM (SELECT * FROM "v1" ORDER BY 1) AS qa WHERE (qa."c1" <>
+      -1) OR (qa."c0" IS NOT NULL)
+    baseline:
+    - '''integer'',1'
+    mutant:
+    - '''null'',NULL'
+  - database_of: sqlite-0145
+    setup:
+    - CREATE TABLE t1(x TEXT, y INT, z TEXT);
+    - INSERT INTO t1(rowid,x,y,z) VALUES(12,'aa','bb','aa');
+    - CREATE INDEX i1x ON t1(1 IS true,z);
+    - CREATE TABLE t0(x TEXT);
+    - INSERT INTO t0(rowid,x) VALUES(4,'aa');
+    - ANALYZE sqlite_schema;
+    - INSERT INTO sqlite_stat1 VALUES('t0',NULL,'20');
+    - INSERT INTO sqlite_stat1 VALUES('t1','i1x','18 18 2');
+    - ANALYZE sqlite_schema;
+    query: SELECT typeof(qa."y"), qa."y" FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - '''text'',''bb'''
+    mutant:
+    - '''null'',NULL'
+- id: patch__sqlite-0138__whereLoopAddAll__1
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0138
+  - sqlite-0151
+  function: whereLoopAddAll
+  line_in_amalgamation: 178967
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;"
+    new: "      mPrereq |= mPrior;\n      bFirstPastRJ = 0;"
+  explanation: 'Clearing bFirstPastRJ instead of setting it after a RIGHT JOIN removes the prerequisite
+    barrier for following FROM terms, so the planner can reorder a table across the right operand of the
+    RIGHT JOIN '
+  observable_in:
+    databases: 1
+    queries: 6
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0120
+    setup: &id001
+    - CREATE TABLE t0(a TEXT, b TEXT, c TEXT);
+    - CREATE TABLE t1(a TEXT);
+    - INSERT INTO t1 VALUES('1');
+    - CREATE VIEW v0 AS SELECT 'xyz' AS d;
+    - SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';
+    query: SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - NULL,'1',NULL,NULL,NULL
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT "d" IS NULL FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - '1'
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT CAST("c" AS TEXT) FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE
+      b ISNULL
+    baseline: []
+    mutant:
+    - 'NULL'
+- id: r2__patch__sqlite-0138__sqlite3ExprAnd__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0138
+  function: sqlite3ExprAnd
+  line_in_amalgamation: 116270
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    u32 f = pLeft->flags | pRight->flags;\n    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse"
+    new: "    u32 f = pLeft->flags | pRight->flags;\n    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))!=0"
+  explanation: The constant-false AND optimization now fires whenever any operand carries an ON-clause
+    or function flag, instead of only when one operand is known false. This wrongly replaces ordinary
+    true AND expre
+  observable_in:
+    databases: 88
+    queries: 407
+  caught_by_existing_oracles:
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0004
+    setup: &id002
+    - CREATE TABLE sqlite1234 (id integer);
+    - ALTER TABLE sqlite1234 RENAME TO User;
+    query: SELECT * FROM sqlite_master
+    baseline:
+    - '''table'',''User'',''User'',2,''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''table'',''sqlite1234'',''sqlite1234'',2,''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0004
+    setup: *id002
+    query: SELECT name, sql FROM sqlite_master
+    baseline:
+    - '''User'',''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''sqlite1234'',''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0055
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0 VALUES (-1);
+    query: SELECT * FROM t0 WHERE (t0.c0 GLOB '-*') AND ("c0" IS NOT NULL)
+    baseline:
+    - '-1'
+    mutant: []

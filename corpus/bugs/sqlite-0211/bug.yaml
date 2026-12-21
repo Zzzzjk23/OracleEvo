@@ -1,0 +1,38 @@
+id: sqlite-0211
+candidate_id: cand-0326
+title: Ensure that collation sequences on non-PK columns of a WITHOUT ROWID table are used correctly when
+  they are part of a row value comparison. Fix for forum post [forum:7a308e933d | 7a308e933d].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bd580270a5b0f032026f5c2b850b62e41db99d63
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/7a308e933d
+fix:
+  fossil:
+  - 078b3162d0d3d3035f4d3ad88664066d99c218a731ac481b9f1172529e26e4eb
+  git_fixed: bd580270a5b0f032026f5c2b850b62e41db99d63
+  git_buggy: de4ef2dc7042803f85cd5187d746258921651579
+  date: '2026-03-20T11:35:15+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 23
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  functions:
+  - src/build.c:convertToWithoutRowidTable
+features:
+- collate
+- collate_nocase
+- in
+- index
+- join
+- join_cross
+- row_value
+- without_rowid
+split: heldout
+notes: test case from regression-test (test/rowvalueA.test:4.1)

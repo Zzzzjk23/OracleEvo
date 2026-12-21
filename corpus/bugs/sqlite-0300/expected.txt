@@ -1,0 +1,10 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+'a',0
+'a','*'
+'x',0
+'x','*'

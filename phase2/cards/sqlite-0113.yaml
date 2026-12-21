@@ -1,0 +1,65 @@
+id: sqlite-0113
+title: When the result of a subquery is to be stored in a register and that subquery has an ORDER BY clause
+  and an OFFSET, NULL out the destination register before starting the ORDER BY so that the register…
+location:
+  functions:
+  - src/select.c:generateSortTail
+  hottest_function: src/select.c:generateSortTail
+  patch: corpus/bugs/sqlite-0113/fix.patch
+mechanism:
+  from: 修复提交信息原文，8efc6a8c09b359fd3c231df6884c4df6198d7de6
+  text: 'When the result of a subquery is to be stored in a register and that
+
+    subquery has an ORDER BY clause and an OFFSET, NULL out the destination
+
+    register before starting the ORDER BY so that the register will be set
+
+    correctly even if the OFFSET is larger than the number of output rows.
+
+    Fix for the problem reported in
+
+    [forum:/forumpost/0ec80f12d02acb3f|forum post 0ec80f12d02acb3f].'
+error_shape:
+  kind: values
+  meaning: 行数对但值错
+  correct:
+  - 'NULL'
+  - 'NULL'
+  - 'NULL'
+  buggy:
+  - '1'
+  - '1'
+  - '1'
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: no_divergence
+build:
+  git_buggy: 04f97602e2c48db69e7ca7ac28ac570ae4587a59
+  git_fixed: 8efc6a8c09b359fd3c231df6884c4df6198d7de6
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t1(x);
+  - INSERT INTO t1 VALUES(1),(1),(1);
+  query: SELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 1 OFFSET 100) FROM t1;
+heldout:
+- mutation: const
+  setup: *id001
+  query: SELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 2 OFFSET 100) FROM t1;
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t1(x);
+  - INSERT INTO t1 DEFAULT VALUES;
+  - INSERT INTO t1 VALUES(1),(1),(1);
+  query: SELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 1 OFFSET 100) FROM t1;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t1(x);
+  - INSERT INTO t1 VALUES(1),(1),(1);
+  - INSERT INTO t1 VALUES(1),(1),(1);
+  query: SELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 1 OFFSET 100) FROM t1;
+- mutation: const
+  setup: *id001
+  query: SELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 1 OFFSET 101) FROM t1;

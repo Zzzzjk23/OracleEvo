@@ -1,0 +1,101 @@
+{
+ "copy_new_cells": 104406,
+ "copy_new_templates": {
+  "0": 2,
+  "1": 0,
+  "2": 0,
+  "3": 3,
+  "4": 3
+ },
+ "copy_subsets": 195,
+ "rebuild": {
+  "archived_rows": 2928,
+  "different": 0,
+  "empty_m0": 6,
+  "rows": 2928,
+  "strict_by_arm": {
+   "M0": 3,
+   "M1": 3,
+   "M2": 4,
+   "M3": 2,
+   "M3S": 2,
+   "M4": 7,
+   "M5": 2,
+   "M5S": 1
+  },
+  "strict_targets": 7,
+  "templates": 238,
+  "valid_slots": 457
+ },
+ "roles": {
+  "failure_only": 29,
+  "new": 153,
+  "not_eligible": 56,
+  "other_old": 16,
+  "success_and_failure": 13,
+  "success_only": 108
+ },
+ "shown": {
+  "both": 14,
+  "failure": 46,
+  "not_eligible": 143,
+  "not_shown": 257,
+  "success": 140
+ },
+ "shown_by_arm": {
+  "Copy5": {
+   "source": 97
+  },
+  "M0": {
+   "not_eligible": 57,
+   "not_shown": 18
+  },
+  "M1": {
+   "not_eligible": 13,
+   "not_shown": 36,
+   "success": 26
+  },
+  "M2": {
+   "both": 2,
+   "failure": 10,
+   "not_eligible": 10,
+   "not_shown": 40,
+   "success": 13
+  },
+  "M3": {
+   "both": 1,
+   "failure": 10,
+   "not_eligible": 12,
+   "not_shown": 32,
+   "success": 20
+  },
+  "M3S": {
+   "both": 2,
+   "failure": 9,
+   "not_eligible": 11,
+   "not_shown": 36,
+   "success": 17
+  },
+  "M4": {
+   "both": 3,
+   "failure": 3,
+   "not_eligible": 8,
+   "not_shown": 31,
+   "success": 30
+  },
+  "M5": {
+   "both": 3,
+   "failure": 6,
+   "not_eligible": 13,
+   "not_shown": 30,
+   "success": 23
+  },
+  "M5S": {
+   "both": 3,
+   "failure": 8,
+   "not_eligible": 19,
+   "not_shown": 34,
+   "success": 11
+  }
+ }
+}

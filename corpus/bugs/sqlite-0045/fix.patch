@@ -1,0 +1,888 @@
+diff --git a/src/build.c b/src/build.c
+index 1c8ef33c9c..106b995d31 100644
+--- a/src/build.c
++++ b/src/build.c
+@@ -1443,7 +1443,7 @@ void sqlite3AddPrimaryKey(
+     pTab->keyConf = (u8)onError;
+     assert( autoInc==0 || autoInc==1 );
+     pTab->tabFlags |= autoInc*TF_Autoincrement;
+-    if( pList ) pParse->iPkSortOrder = pList->a[0].sortOrder;
++    if( pList ) pParse->iPkSortOrder = pList->a[0].sortFlags;
+   }else if( autoInc ){
+ #ifndef SQLITE_OMIT_AUTOINCREMENT
+     sqlite3ErrorMsg(pParse, "AUTOINCREMENT is only allowed on an "
+@@ -1894,7 +1894,7 @@ static void convertToWithoutRowidTable(Parse *pParse, Table *pTab){
+     if( IN_RENAME_OBJECT ){
+       sqlite3RenameTokenRemap(pParse, pList->a[0].pExpr, &pTab->iPKey);
+     }
+-    pList->a[0].sortOrder = pParse->iPkSortOrder;
++    pList->a[0].sortFlags = pParse->iPkSortOrder;
+     assert( pParse->pNewTable==pTab );
+     pTab->iPKey = -1;
+     sqlite3CreateIndex(pParse, 0, 0, 0, pList, pTab->keyConf, 0, 0, 0, 0,
+@@ -3153,6 +3153,27 @@ Index *sqlite3AllocateIndexObject(
+   return p;
+ }
+ 
++/*
++** If expression list pList contains an expression that was parsed with
++** an explicit "NULLS FIRST" or "NULLS LAST" clause, leave an error in
++** pParse and return non-zero. Otherwise, return zero.
++*/
++int sqlite3HasExplicitNulls(Parse *pParse, ExprList *pList){
++  if( pList ){
++    int i;
++    for(i=0; i<pList->nExpr; i++){
++      if( pList->a[i].bNulls ){
++        u8 sf = pList->a[i].sortFlags;
++        sqlite3ErrorMsg(pParse, "unsupported use of NULLS %s", 
++            (sf==0 || sf==3) ? "FIRST" : "LAST"
++        );
++        return 1;
++      }
++    }
++  }
++  return 0;
++}
++
+ /*
+ ** Create a new index for an SQL table.  pName1.pName2 is the name of the index 
+ ** and pTblList is the name of the table that is to be indexed.  Both will 
+@@ -3204,6 +3225,9 @@ void sqlite3CreateIndex(
+   if( SQLITE_OK!=sqlite3ReadSchema(pParse) ){
+     goto exit_create_index;
+   }
++  if( sqlite3HasExplicitNulls(pParse, pList) ){
++    goto exit_create_index;
++  }
+ 
+   /*
+   ** Find the table that is to be indexed.  Return early if not found.
+@@ -3368,7 +3392,7 @@ void sqlite3CreateIndex(
+               sqlite3ExprAlloc(db, TK_ID, &prevCol, 0));
+     if( pList==0 ) goto exit_create_index;
+     assert( pList->nExpr==1 );
+-    sqlite3ExprListSetSortOrder(pList, sortOrder);
++    sqlite3ExprListSetSortOrder(pList, sortOrder, SQLITE_SO_UNDEFINED);
+   }else{
+     sqlite3ExprListCheckLength(pParse, pList, "index");
+     if( pParse->nErr ) goto exit_create_index;
+@@ -3486,7 +3510,7 @@ void sqlite3CreateIndex(
+       goto exit_create_index;
+     }
+     pIndex->azColl[i] = zColl;
+-    requestedSortOrder = pListItem->sortOrder & sortOrderMask;
++    requestedSortOrder = pListItem->sortFlags & sortOrderMask;
+     pIndex->aSortOrder[i] = (u8)requestedSortOrder;
+   }
+ 
+@@ -4704,7 +4728,8 @@ KeyInfo *sqlite3KeyInfoOfIndex(Parse *pParse, Index *pIdx){
+       const char *zColl = pIdx->azColl[i];
+       pKey->aColl[i] = zColl==sqlite3StrBINARY ? 0 :
+                         sqlite3LocateCollSeq(pParse, zColl);
+-      pKey->aSortOrder[i] = pIdx->aSortOrder[i];
++      pKey->aSortFlags[i] = pIdx->aSortOrder[i];
++      assert( 0==(pKey->aSortFlags[i] & KEYINFO_ORDER_BIGNULL) );
+     }
+     if( pParse->nErr ){
+       assert( pParse->rc==SQLITE_ERROR_MISSING_COLLSEQ );
+diff --git a/src/expr.c b/src/expr.c
+index fbb5ffafaf..365f60665f 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -1409,8 +1409,9 @@ ExprList *sqlite3ExprListDup(sqlite3 *db, ExprList *p, int flags){
+     }
+     pItem->zName = sqlite3DbStrDup(db, pOldItem->zName);
+     pItem->zSpan = sqlite3DbStrDup(db, pOldItem->zSpan);
+-    pItem->sortOrder = pOldItem->sortOrder;
++    pItem->sortFlags = pOldItem->sortFlags;
+     pItem->done = 0;
++    pItem->bNulls = pOldItem->bNulls;
+     pItem->bSpanIsTab = pOldItem->bSpanIsTab;
+     pItem->bSorterRef = pOldItem->bSorterRef;
+     pItem->u = pOldItem->u;
+@@ -1666,15 +1667,34 @@ vector_append_error:
+ /*
+ ** Set the sort order for the last element on the given ExprList.
+ */
+-void sqlite3ExprListSetSortOrder(ExprList *p, int iSortOrder){
++void sqlite3ExprListSetSortOrder(ExprList *p, int iSortOrder, int eNulls){
++  struct ExprList_item *pItem;
+   if( p==0 ) return;
+-  assert( SQLITE_SO_UNDEFINED<0 && SQLITE_SO_ASC>=0 && SQLITE_SO_DESC>0 );
+   assert( p->nExpr>0 );
+-  if( iSortOrder<0 ){
+-    assert( p->a[p->nExpr-1].sortOrder==SQLITE_SO_ASC );
+-    return;
++
++  assert( SQLITE_SO_UNDEFINED<0 && SQLITE_SO_ASC==0 && SQLITE_SO_DESC>0 );
++  assert( iSortOrder==SQLITE_SO_UNDEFINED 
++       || iSortOrder==SQLITE_SO_ASC 
++       || iSortOrder==SQLITE_SO_DESC 
++  );
++  assert( eNulls==SQLITE_SO_UNDEFINED 
++       || eNulls==SQLITE_SO_ASC 
++       || eNulls==SQLITE_SO_DESC 
++  );
++
++  pItem = &p->a[p->nExpr-1];
++  assert( pItem->bNulls==0 );
++  if( iSortOrder==SQLITE_SO_UNDEFINED ){
++    iSortOrder = SQLITE_SO_ASC;
++  }
++  pItem->sortFlags = (u8)iSortOrder;
++
++  if( eNulls!=SQLITE_SO_UNDEFINED ){
++    pItem->bNulls = 1;
++    if( iSortOrder!=eNulls ){
++      pItem->sortFlags |= KEYINFO_ORDER_BIGNULL;
++    }
+   }
+-  p->a[p->nExpr-1].sortOrder = (u8)iSortOrder;
+ }
+ 
+ /*
+@@ -4935,7 +4955,7 @@ int sqlite3ExprListCompare(ExprList *pA, ExprList *pB, int iTab){
+   for(i=0; i<pA->nExpr; i++){
+     Expr *pExprA = pA->a[i].pExpr;
+     Expr *pExprB = pB->a[i].pExpr;
+-    if( pA->a[i].sortOrder!=pB->a[i].sortOrder ) return 1;
++    if( pA->a[i].sortFlags!=pB->a[i].sortFlags ) return 1;
+     if( sqlite3ExprCompare(0, pExprA, pExprB, iTab) ) return 1;
+   }
+   return 0;
+diff --git a/src/insert.c b/src/insert.c
+index 53d7e89b2a..04d3d580f5 100644
+--- a/src/insert.c
++++ b/src/insert.c
+@@ -833,6 +833,9 @@ void sqlite3Insert(
+               pTab->zName);
+       goto insert_cleanup;
+     }
++    if( sqlite3HasExplicitNulls(pParse, pUpsert->pUpsertTarget) ){
++      goto insert_cleanup;
++    }
+     pTabList->a[0].iCursor = iDataCur;
+     pUpsert->pUpsertSrc = pTabList;
+     pUpsert->regData = regData;
+diff --git a/src/parse.y b/src/parse.y
+index e84a9a18e6..e7bbc738fe 100644
+--- a/src/parse.y
++++ b/src/parse.y
+@@ -211,6 +211,7 @@ columnname(A) ::= nm(A) typetoken(Y). {sqlite3AddColumn(pParse,&A,&Y);}
+   IGNORE IMMEDIATE INITIALLY INSTEAD LIKE_KW MATCH NO PLAN
+   QUERY KEY OF OFFSET PRAGMA RAISE RECURSIVE RELEASE REPLACE RESTRICT ROW ROWS
+   ROLLBACK SAVEPOINT TEMP TRIGGER VACUUM VIEW VIRTUAL WITH WITHOUT
++  NULLS FIRST LAST
+ %ifdef SQLITE_OMIT_COMPOUND_SELECT
+   EXCEPT INTERSECT UNION
+ %endif SQLITE_OMIT_COMPOUND_SELECT
+@@ -781,13 +782,13 @@ using_opt(U) ::= .                        {U = 0;}
+ 
+ orderby_opt(A) ::= .                          {A = 0;}
+ orderby_opt(A) ::= ORDER BY sortlist(X).      {A = X;}
+-sortlist(A) ::= sortlist(A) COMMA expr(Y) sortorder(Z). {
++sortlist(A) ::= sortlist(A) COMMA expr(Y) sortorder(Z) nulls(X). {
+   A = sqlite3ExprListAppend(pParse,A,Y);
+-  sqlite3ExprListSetSortOrder(A,Z);
++  sqlite3ExprListSetSortOrder(A,Z,X);
+ }
+-sortlist(A) ::= expr(Y) sortorder(Z). {
++sortlist(A) ::= expr(Y) sortorder(Z) nulls(X). {
+   A = sqlite3ExprListAppend(pParse,0,Y); /*A-overwrites-Y*/
+-  sqlite3ExprListSetSortOrder(A,Z);
++  sqlite3ExprListSetSortOrder(A,Z,X);
+ }
+ 
+ %type sortorder {int}
+@@ -796,6 +797,11 @@ sortorder(A) ::= ASC.           {A = SQLITE_SO_ASC;}
+ sortorder(A) ::= DESC.          {A = SQLITE_SO_DESC;}
+ sortorder(A) ::= .              {A = SQLITE_SO_UNDEFINED;}
+ 
++%type nulls {int}
++nulls(A) ::= NULLS FIRST.       {A = SQLITE_SO_ASC;}
++nulls(A) ::= NULLS LAST.        {A = SQLITE_SO_DESC;}
++nulls(A) ::= .                  {A = SQLITE_SO_UNDEFINED;}
++
+ %type groupby_opt {ExprList*}
+ %destructor groupby_opt {sqlite3ExprListDelete(pParse->db, $$);}
+ groupby_opt(A) ::= .                      {A = 0;}
+@@ -1740,12 +1746,12 @@ filter_clause(A) ::= FILTER LP WHERE expr(X) RP.  { A = X; }
+ ** are synthesized and do not actually appear in the grammar:
+ */
+ %token
+-  TRUEFALSE       /* True or false keyword */
+-  ISNOT           /* Combination of IS and NOT */
+-  FUNCTION        /* A function invocation */
+   COLUMN          /* Reference to a table column */
+   AGG_FUNCTION    /* An aggregate function */
+   AGG_COLUMN      /* An aggregated column */
++  TRUEFALSE       /* True or false keyword */
++  ISNOT           /* Combination of IS and NOT */
++  FUNCTION        /* A function invocation */
+   UMINUS          /* Unary minus */
+   UPLUS           /* Unary plus */
+   TRUTH           /* IS TRUE or IS FALSE or IS NOT TRUE or IS NOT FALSE */
+diff --git a/src/select.c b/src/select.c
+index af87e4d2be..0bf5451834 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -664,7 +664,7 @@ static void pushOntoSorter(
+     if( pParse->db->mallocFailed ) return;
+     pOp->p2 = nKey + nData;
+     pKI = pOp->p4.pKeyInfo;
+-    memset(pKI->aSortOrder, 0, pKI->nKeyField); /* Makes OP_Jump testable */
++    memset(pKI->aSortFlags, 0, pKI->nKeyField); /* Makes OP_Jump testable */
+     sqlite3VdbeChangeP4(v, -1, (char*)pKI, P4_KEYINFO);
+     testcase( pKI->nAllField > pKI->nKeyField+2 );
+     pOp->p4.pKeyInfo = sqlite3KeyInfoFromExprList(pParse,pSort->pOrderBy,nOBSat,
+@@ -1275,7 +1275,7 @@ KeyInfo *sqlite3KeyInfoAlloc(sqlite3 *db, int N, int X){
+   int nExtra = (N+X)*(sizeof(CollSeq*)+1) - sizeof(CollSeq*);
+   KeyInfo *p = sqlite3DbMallocRawNN(db, sizeof(KeyInfo) + nExtra);
+   if( p ){
+-    p->aSortOrder = (u8*)&p->aColl[N+X];
++    p->aSortFlags = (u8*)&p->aColl[N+X];
+     p->nKeyField = (u16)N;
+     p->nAllField = (u16)(N+X);
+     p->enc = ENC(db);
+@@ -1352,7 +1352,7 @@ KeyInfo *sqlite3KeyInfoFromExprList(
+     assert( sqlite3KeyInfoIsWriteable(pInfo) );
+     for(i=iStart, pItem=pList->a+iStart; i<nExpr; i++, pItem++){
+       pInfo->aColl[i-iStart] = sqlite3ExprNNCollSeq(pParse, pItem->pExpr);
+-      pInfo->aSortOrder[i-iStart] = pItem->sortOrder;
++      pInfo->aSortFlags[i-iStart] = pItem->sortFlags;
+     }
+   }
+   return pInfo;
+@@ -2253,7 +2253,7 @@ static KeyInfo *multiSelectOrderByKeyInfo(Parse *pParse, Select *p, int nExtra){
+       }
+       assert( sqlite3KeyInfoIsWriteable(pRet) );
+       pRet->aColl[i] = pColl;
+-      pRet->aSortOrder[i] = pOrderBy->a[i].sortOrder;
++      pRet->aSortFlags[i] = pOrderBy->a[i].sortFlags;
+     }
+   }
+ 
+@@ -3228,7 +3228,7 @@ static int multiSelectOrderBy(
+       assert( sqlite3KeyInfoIsWriteable(pKeyDup) );
+       for(i=0; i<nExpr; i++){
+         pKeyDup->aColl[i] = multiSelectCollSeq(pParse, p, i);
+-        pKeyDup->aSortOrder[i] = 0;
++        pKeyDup->aSortFlags[i] = 0;
+       }
+     }
+   }
+@@ -4402,7 +4402,7 @@ static u8 minMaxQuery(sqlite3 *db, Expr *pFunc, ExprList **ppMinMax){
+   ExprList *pEList = pFunc->x.pList;    /* Arguments to agg function */
+   const char *zFunc;                    /* Name of aggregate function pFunc */
+   ExprList *pOrderBy;
+-  u8 sortOrder;
++  u8 sortFlags;
+ 
+   assert( *ppMinMax==0 );
+   assert( pFunc->op==TK_AGG_FUNCTION );
+@@ -4413,16 +4413,16 @@ static u8 minMaxQuery(sqlite3 *db, Expr *pFunc, ExprList **ppMinMax){
+   zFunc = pFunc->u.zToken;
+   if( sqlite3StrICmp(zFunc, "min")==0 ){
+     eRet = WHERE_ORDERBY_MIN;
+-    sortOrder = SQLITE_SO_ASC;
++    sortFlags = KEYINFO_ORDER_BIGNULL;
+   }else if( sqlite3StrICmp(zFunc, "max")==0 ){
+     eRet = WHERE_ORDERBY_MAX;
+-    sortOrder = SQLITE_SO_DESC;
++    sortFlags = KEYINFO_ORDER_DESC;
+   }else{
+     return eRet;
+   }
+   *ppMinMax = pOrderBy = sqlite3ExprListDup(db, pEList, 0);
+   assert( pOrderBy!=0 || db->mallocFailed );
+-  if( pOrderBy ) pOrderBy->a[0].sortOrder = sortOrder;
++  if( pOrderBy ) pOrderBy->a[0].sortFlags = sortFlags;
+   return eRet;
+ }
+ 
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index 70b2f0ba77..d3f7ffe260 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -2138,10 +2138,13 @@ struct KeyInfo {
+   u16 nKeyField;      /* Number of key columns in the index */
+   u16 nAllField;      /* Total columns, including key plus others */
+   sqlite3 *db;        /* The database connection */
+-  u8 *aSortOrder;     /* Sort order for each column. */
++  u8 *aSortFlags;     /* Sort order for each column. */
+   CollSeq *aColl[1];  /* Collating sequence for each term of the key */
+ };
+ 
++#define KEYINFO_ORDER_DESC    0x01
++#define KEYINFO_ORDER_BIGNULL 0x02
++
+ /*
+ ** This object holds a record which has been parsed out into individual
+ ** fields, for the purposes of doing a comparison.
+@@ -2603,11 +2606,12 @@ struct ExprList {
+     Expr *pExpr;            /* The parse tree for this expression */
+     char *zName;            /* Token associated with this expression */
+     char *zSpan;            /* Original text of the expression */
+-    u8 sortOrder;           /* 1 for DESC or 0 for ASC */
++    u8 sortFlags;           /* Mask of KEYINFO_ORDER_* flags */
+     unsigned done :1;       /* A flag to indicate when processing is finished */
+     unsigned bSpanIsTab :1; /* zSpan holds DB.TABLE.COLUMN */
+     unsigned reusable :1;   /* Constant expression is reusable */
+     unsigned bSorterRef :1; /* Defer evaluation until after sorting */
++    unsigned bNulls: 1;     /* True if explicit "NULLS FIRST/LAST" */
+     union {
+       struct {
+         u16 iOrderByCol;      /* For ORDER BY, column number in result set */
+@@ -3888,7 +3892,7 @@ void sqlite3ExprDelete(sqlite3*, Expr*);
+ void sqlite3ExprUnmapAndDelete(Parse*, Expr*);
+ ExprList *sqlite3ExprListAppend(Parse*,ExprList*,Expr*);
+ ExprList *sqlite3ExprListAppendVector(Parse*,ExprList*,IdList*,Expr*);
+-void sqlite3ExprListSetSortOrder(ExprList*,int);
++void sqlite3ExprListSetSortOrder(ExprList*,int,int);
+ void sqlite3ExprListSetName(Parse*,ExprList*,Token*,int);
+ void sqlite3ExprListSetSpan(Parse*,ExprList*,const char*,const char*);
+ void sqlite3ExprListDelete(sqlite3*, ExprList*);
+@@ -4365,6 +4369,7 @@ void sqlite3KeyInfoUnref(KeyInfo*);
+ KeyInfo *sqlite3KeyInfoRef(KeyInfo*);
+ KeyInfo *sqlite3KeyInfoOfIndex(Parse*, Index*);
+ KeyInfo *sqlite3KeyInfoFromExprList(Parse*, ExprList*, int, int);
++int sqlite3HasExplicitNulls(Parse*, ExprList*);
+ 
+ #ifdef SQLITE_DEBUG
+ int sqlite3KeyInfoIsWriteable(KeyInfo*);
+diff --git a/src/trigger.c b/src/trigger.c
+index 16cc57b40c..83685a0aae 100644
+--- a/src/trigger.c
++++ b/src/trigger.c
+@@ -463,6 +463,9 @@ TriggerStep *sqlite3TriggerInsertStep(
+     pTriggerStep->pIdList = pColumn;
+     pTriggerStep->pUpsert = pUpsert;
+     pTriggerStep->orconf = orconf;
++    if( pUpsert ){
++      sqlite3HasExplicitNulls(pParse, pUpsert->pUpsertTarget);
++    }
+   }else{
+     testcase( pColumn );
+     sqlite3IdListDelete(db, pColumn);
+diff --git a/src/vdbe.c b/src/vdbe.c
+index 8c5c684af7..25b0cb3dd0 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -2227,9 +2227,14 @@ case OP_Compare: {
+     REGISTER_TRACE(p2+idx, &aMem[p2+idx]);
+     assert( i<pKeyInfo->nKeyField );
+     pColl = pKeyInfo->aColl[i];
+-    bRev = pKeyInfo->aSortOrder[i];
++    bRev = (pKeyInfo->aSortFlags[i] & KEYINFO_ORDER_DESC);
+     iCompare = sqlite3MemCompare(&aMem[p1+idx], &aMem[p2+idx], pColl);
+     if( iCompare ){
++      if( (pKeyInfo->aSortFlags[i] & KEYINFO_ORDER_BIGNULL) 
++       && ((aMem[p1+idx].flags & MEM_Null) || (aMem[p2+idx].flags & MEM_Null))
++      ){
++        iCompare = -iCompare;
++      }
+       if( bRev ) iCompare = -iCompare;
+       break;
+     }
+diff --git a/src/vdbeaux.c b/src/vdbeaux.c
+index 2e9fcc1250..fb2dd9039a 100644
+--- a/src/vdbeaux.c
++++ b/src/vdbeaux.c
+@@ -1493,14 +1493,16 @@ static char *displayP4(Op *pOp, char *zTemp, int nTemp){
+     case P4_KEYINFO: {
+       int j;
+       KeyInfo *pKeyInfo = pOp->p4.pKeyInfo;
+-      assert( pKeyInfo->aSortOrder!=0 );
++      assert( pKeyInfo->aSortFlags!=0 );
+       sqlite3_str_appendf(&x, "k(%d", pKeyInfo->nKeyField);
+       for(j=0; j<pKeyInfo->nKeyField; j++){
+         CollSeq *pColl = pKeyInfo->aColl[j];
+         const char *zColl = pColl ? pColl->zName : "";
+         if( strcmp(zColl, "BINARY")==0 ) zColl = "B";
+-        sqlite3_str_appendf(&x, ",%s%s", 
+-               pKeyInfo->aSortOrder[j] ? "-" : "", zColl);
++        sqlite3_str_appendf(&x, ",%s%s%s", 
++               (pKeyInfo->aSortFlags[j] & KEYINFO_ORDER_DESC) ? "-" : "", 
++               (pKeyInfo->aSortFlags[j] & KEYINFO_ORDER_BIGNULL)? "N." : "", 
++               zColl);
+       }
+       sqlite3_str_append(&x, ")", 1);
+       break;
+@@ -3813,7 +3815,7 @@ UnpackedRecord *sqlite3VdbeAllocUnpackedRecord(
+   p = (UnpackedRecord *)sqlite3DbMallocRaw(pKeyInfo->db, nByte);
+   if( !p ) return 0;
+   p->aMem = (Mem*)&((char*)p)[ROUND8(sizeof(UnpackedRecord))];
+-  assert( pKeyInfo->aSortOrder!=0 );
++  assert( pKeyInfo->aSortFlags!=0 );
+   p->pKeyInfo = pKeyInfo;
+   p->nField = pKeyInfo->nKeyField + 1;
+   return p;
+@@ -3912,7 +3914,7 @@ static int vdbeRecordCompareDebug(
+   if( szHdr1>98307 ) return SQLITE_CORRUPT;
+   d1 = szHdr1;
+   assert( pKeyInfo->nAllField>=pPKey2->nField || CORRUPT_DB );
+-  assert( pKeyInfo->aSortOrder!=0 );
++  assert( pKeyInfo->aSortFlags!=0 );
+   assert( pKeyInfo->nKeyField>0 );
+   assert( idx1<=szHdr1 || CORRUPT_DB );
+   do{
+@@ -3943,7 +3945,12 @@ static int vdbeRecordCompareDebug(
+                            pKeyInfo->nAllField>i ? pKeyInfo->aColl[i] : 0);
+     if( rc!=0 ){
+       assert( mem1.szMalloc==0 );  /* See comment below */
+-      if( pKeyInfo->aSortOrder[i] ){
++      if( (pKeyInfo->aSortFlags[i] & KEYINFO_ORDER_BIGNULL)
++       && ((mem1.flags & MEM_Null) || (pPKey2->aMem[i].flags & MEM_Null)) 
++      ){
++        rc = -rc;
++      }
++      if( pKeyInfo->aSortFlags[i] & KEYINFO_ORDER_DESC ){
+         rc = -rc;  /* Invert the result for DESC sort order. */
+       }
+       goto debugCompareEnd;
+@@ -4319,7 +4326,7 @@ int sqlite3VdbeRecordCompareWithSkip(
+   VVA_ONLY( mem1.szMalloc = 0; ) /* Only needed by assert() statements */
+   assert( pPKey2->pKeyInfo->nAllField>=pPKey2->nField 
+        || CORRUPT_DB );
+-  assert( pPKey2->pKeyInfo->aSortOrder!=0 );
++  assert( pPKey2->pKeyInfo->aSortFlags!=0 );
+   assert( pPKey2->pKeyInfo->nKeyField>0 );
+   assert( idx1<=szHdr1 || CORRUPT_DB );
+   do{
+@@ -4442,8 +4449,14 @@ int sqlite3VdbeRecordCompareWithSkip(
+     }
+ 
+     if( rc!=0 ){
+-      if( pPKey2->pKeyInfo->aSortOrder[i] ){
+-        rc = -rc;
++      int sortFlags = pPKey2->pKeyInfo->aSortFlags[i];
++      if( sortFlags ){
++        if( (sortFlags & KEYINFO_ORDER_BIGNULL)==0
++         || ((sortFlags & KEYINFO_ORDER_DESC)
++           !=(serial_type==0 || (pRhs->flags&MEM_Null)))
++        ){
++          rc = -rc;
++        }
+       }
+       assert( vdbeRecordCompareDebug(nKey1, pKey1, pPKey2, rc) );
+       assert( mem1.szMalloc==0 );  /* See comment below */
+@@ -4660,7 +4673,10 @@ RecordCompare sqlite3VdbeFindCompare(UnpackedRecord *p){
+   ** header size is (12*5 + 1 + 1) bytes.  */
+   if( p->pKeyInfo->nAllField<=13 ){
+     int flags = p->aMem[0].flags;
+-    if( p->pKeyInfo->aSortOrder[0] ){
++    if( p->pKeyInfo->aSortFlags[0] ){
++      if( p->pKeyInfo->aSortFlags[0] & KEYINFO_ORDER_BIGNULL ){
++        return sqlite3VdbeRecordCompare;
++      }
+       p->r1 = 1;
+       p->r2 = -1;
+     }else{
+@@ -5006,7 +5022,7 @@ void sqlite3VdbePreUpdateHook(
+   preupdate.keyinfo.db = db;
+   preupdate.keyinfo.enc = ENC(db);
+   preupdate.keyinfo.nKeyField = pTab->nCol;
+-  preupdate.keyinfo.aSortOrder = (u8*)&fakeSortOrder;
++  preupdate.keyinfo.aSortFlags = (u8*)&fakeSortOrder;
+   preupdate.iKey1 = iKey1;
+   preupdate.iKey2 = iKey2;
+   preupdate.pTab = pTab;
+diff --git a/src/vdbesort.c b/src/vdbesort.c
+index 05590da7ee..7d60ee5116 100644
+--- a/src/vdbesort.c
++++ b/src/vdbesort.c
+@@ -829,7 +829,8 @@ static int vdbeSorterCompareText(
+       );
+     }
+   }else{
+-    if( pTask->pSorter->pKeyInfo->aSortOrder[0] ){
++    assert( !(pTask->pSorter->pKeyInfo->aSortFlags[0]&KEYINFO_ORDER_BIGNULL) );
++    if( pTask->pSorter->pKeyInfo->aSortFlags[0] ){
+       res = res * -1;
+     }
+   }
+@@ -897,7 +898,8 @@ static int vdbeSorterCompareInt(
+           pTask, pbKey2Cached, pKey1, nKey1, pKey2, nKey2
+       );
+     }
+-  }else if( pTask->pSorter->pKeyInfo->aSortOrder[0] ){
++  }else if( pTask->pSorter->pKeyInfo->aSortFlags[0] ){
++    assert( !(pTask->pSorter->pKeyInfo->aSortFlags[0]&KEYINFO_ORDER_BIGNULL) );
+     res = res * -1;
+   }
+ 
+@@ -1012,6 +1014,7 @@ int sqlite3VdbeSorterInit(
+ 
+     if( pKeyInfo->nAllField<13 
+      && (pKeyInfo->aColl[0]==0 || pKeyInfo->aColl[0]==db->pDfltColl)
++     && (pKeyInfo->aSortFlags[0] & KEYINFO_ORDER_BIGNULL)==0
+     ){
+       pSorter->typeMask = SORTER_TYPE_INTEGER | SORTER_TYPE_TEXT;
+     }
+diff --git a/src/where.c b/src/where.c
+index e566e9e689..3d1d8418f1 100644
+--- a/src/where.c
++++ b/src/where.c
+@@ -934,6 +934,7 @@ static sqlite3_index_info *allocateIndexInfo(
+     for(i=0; i<n; i++){
+       Expr *pExpr = pOrderBy->a[i].pExpr;
+       if( pExpr->op!=TK_COLUMN || pExpr->iTable!=pSrc->iCursor ) break;
++      if( pOrderBy->a[i].sortFlags & KEYINFO_ORDER_BIGNULL ) break;
+     }
+     if( i==n){
+       nOrderBy = n;
+@@ -1032,7 +1033,7 @@ static sqlite3_index_info *allocateIndexInfo(
+   for(i=0; i<nOrderBy; i++){
+     Expr *pExpr = pOrderBy->a[i].pExpr;
+     pIdxOrderBy[i].iColumn = pExpr->iColumn;
+-    pIdxOrderBy[i].desc = pOrderBy->a[i].sortOrder;
++    pIdxOrderBy[i].desc = pOrderBy->a[i].sortFlags & KEYINFO_ORDER_DESC;
+   }
+ 
+   *pmNoOmit = mNoOmit;
+@@ -3804,7 +3805,7 @@ static i8 wherePathSatisfiesOrderBy(
+         */
+         if( pIndex ){
+           iColumn = pIndex->aiColumn[j];
+-          revIdx = pIndex->aSortOrder[j];
++          revIdx = pIndex->aSortOrder[j] & KEYINFO_ORDER_DESC;
+           if( iColumn==pIndex->pTable->iPKey ) iColumn = XN_ROWID;
+         }else{
+           iColumn = XN_ROWID;
+@@ -3856,22 +3857,28 @@ static i8 wherePathSatisfiesOrderBy(
+           /* Make sure the sort order is compatible in an ORDER BY clause.
+           ** Sort order is irrelevant for a GROUP BY clause. */
+           if( revSet ){
+-            if( (rev ^ revIdx)!=pOrderBy->a[i].sortOrder ) isMatch = 0;
++            if( (rev ^ revIdx)!=(pOrderBy->a[i].sortFlags&KEYINFO_ORDER_DESC) ){
++              isMatch = 0;
++            }
+           }else{
+-            rev = revIdx ^ pOrderBy->a[i].sortOrder;
++            rev = revIdx ^ (pOrderBy->a[i].sortFlags & KEYINFO_ORDER_DESC);
+             if( rev ) *pRevMask |= MASKBIT(iLoop);
+             revSet = 1;
+           }
+         }
++        if( isMatch && (pOrderBy->a[i].sortFlags & KEYINFO_ORDER_BIGNULL) ){
++          if( j==pLoop->u.btree.nEq ){
++            pLoop->wsFlags |= WHERE_BIGNULL_SORT;
++          }else{
++            isMatch = 0;
++          }
++        }
+         if( isMatch ){
+           if( iColumn==XN_ROWID ){
+             testcase( distinctColumns==0 );
+             distinctColumns = 1;
+           }
+           obSat |= MASKBIT(i);
+-          if( (wctrlFlags & WHERE_ORDERBY_MIN) && j==pLoop->u.btree.nEq ){
+-            pLoop->wsFlags |= WHERE_MIN_ORDERED;
+-          }
+         }else{
+           /* No match found */
+           if( j==0 || j<nKeyCol ){
+@@ -5065,6 +5072,7 @@ WhereInfo *sqlite3WhereBegin(
+         sqlite3VdbeSetP4KeyInfo(pParse, pIx);
+         if( (pLoop->wsFlags & WHERE_CONSTRAINT)!=0
+          && (pLoop->wsFlags & (WHERE_COLUMN_RANGE|WHERE_SKIPSCAN))==0
++         && (pLoop->wsFlags & WHERE_BIGNULL_SORT)==0
+          && (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN)==0
+          && pWInfo->eDistinct!=WHERE_DISTINCT_ORDERED
+         ){
+@@ -5206,6 +5214,10 @@ void sqlite3WhereEnd(WhereInfo *pWInfo){
+       VdbeCoverageIf(v, pLevel->op==OP_Next);
+       VdbeCoverageIf(v, pLevel->op==OP_Prev);
+       VdbeCoverageIf(v, pLevel->op==OP_VNext);
++      if( pLevel->regBignull ){
++        sqlite3VdbeResolveLabel(v, pLevel->addrBignull);
++        sqlite3VdbeAddOp2(v, OP_IfNotZero, pLevel->regBignull, pLevel->p2-1);
++      }
+ #ifndef SQLITE_DISABLE_SKIPAHEAD_DISTINCT
+       if( addrSeek ) sqlite3VdbeJumpHere(v, addrSeek);
+ #endif
+diff --git a/src/whereInt.h b/src/whereInt.h
+index 09e45024c1..e63ca46d53 100644
+--- a/src/whereInt.h
++++ b/src/whereInt.h
+@@ -71,13 +71,15 @@ struct WhereLevel {
+   int addrCont;         /* Jump here to continue with the next loop cycle */
+   int addrFirst;        /* First instruction of interior of the loop */
+   int addrBody;         /* Beginning of the body of this loop */
++  int regBignull;       /* big-null flag reg. True if a NULL-scan is needed */
++  int addrBignull;      /* Jump here for next part of big-null scan */
+ #ifndef SQLITE_LIKE_DOESNT_MATCH_BLOBS
+   u32 iLikeRepCntr;     /* LIKE range processing counter register (times 2) */
+   int addrLikeRep;      /* LIKE range processing address */
+ #endif
+   u8 iFrom;             /* Which entry in the FROM clause */
+   u8 op, p3, p5;        /* Opcode, P3 & P5 of the opcode that ends the loop */
+-  int p1, p2;           /* Operands of the opcode used to ends the loop */
++  int p1, p2;           /* Operands of the opcode used to end the loop */
+   union {               /* Information that depends on pWLoop->wsFlags */
+     struct {
+       int nIn;              /* Number of entries in aInLoop[] */
+@@ -586,6 +588,6 @@ void sqlite3WhereTabFuncArgs(Parse*, struct SrcList_item*, WhereClause*);
+ #define WHERE_UNQ_WANTED   0x00010000  /* WHERE_ONEROW would have been helpful*/
+ #define WHERE_PARTIALIDX   0x00020000  /* The automatic index is partial */
+ #define WHERE_IN_EARLYOUT  0x00040000  /* Perhaps quit IN loops early */
+-#define WHERE_MIN_ORDERED  0x00080000  /* Column nEq of index is min() expr */
++#define WHERE_BIGNULL_SORT 0x00080000  /* Column nEq of index is BIGNULL */
+ 
+ #endif /* !defined(SQLITE_WHEREINT_H) */
+diff --git a/src/wherecode.c b/src/wherecode.c
+index 934e3e2e8f..2fbcba17e9 100644
+--- a/src/wherecode.c
++++ b/src/wherecode.c
+@@ -1550,31 +1550,12 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+     u8 bSeekPastNull = 0;        /* True to seek past initial nulls */
+     u8 bStopAtNull = 0;          /* Add condition to terminate at NULLs */
+     int omitTable;               /* True if we use the index only */
+-
++    int regBignull = 0;          /* big-null flag register */
+ 
+     pIdx = pLoop->u.btree.pIndex;
+     iIdxCur = pLevel->iIdxCur;
+     assert( nEq>=pLoop->nSkip );
+ 
+-    /* If this loop satisfies a sort order (pOrderBy) request that 
+-    ** was passed to this function to implement a "SELECT min(x) ..." 
+-    ** query, then the caller will only allow the loop to run for
+-    ** a single iteration. This means that the first row returned
+-    ** should not have a NULL value stored in 'x'. If column 'x' is
+-    ** the first one after the nEq equality constraints in the index,
+-    ** this requires some special handling.
+-    */
+-    assert( (pWInfo->pOrderBy!=0 && pWInfo->pOrderBy->nExpr==1)
+-         || (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN)==0 );
+-    if( pLoop->wsFlags & WHERE_MIN_ORDERED ){
+-      assert( (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN) );
+-      assert( pWInfo->nOBSat );
+-      assert( pIdx->nColumn>nEq );
+-      assert( pLoop->nSkip==0 );
+-      bSeekPastNull = 1;
+-      nExtraReg = 1;
+-    }
+-
+     /* Find any inequality constraint terms for the start and end 
+     ** of the range. 
+     */
+@@ -1615,6 +1596,25 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+     }
+     assert( pRangeEnd==0 || (pRangeEnd->wtFlags & TERM_VNULL)==0 );
+ 
++    /* If the WHERE_BIGNULL_SORT flag is set, then index column nEq uses
++    ** a non-default "big-null" sort (either ASC NULLS LAST or DESC NULLS 
++    ** FIRST). In both cases separate ordered scans are made of those
++    ** index entries for which the column is null and for those for which
++    ** it is not. For an ASC sort, the non-NULL entries are scanned first.
++    ** For DESC, NULL entries are scanned first.
++    */
++    if( (pLoop->wsFlags & (WHERE_TOP_LIMIT|WHERE_BTM_LIMIT))==0
++     && (pLoop->wsFlags & WHERE_BIGNULL_SORT)!=0
++    ){
++      assert( bSeekPastNull==0 && nExtraReg==0 && nBtm==0 && nTop==0 );
++      assert( pRangeEnd==0 && pRangeStart==0 );
++      assert( pLoop->nSkip==0 );
++      nExtraReg = 1;
++      bSeekPastNull = 1;
++      pLevel->regBignull = regBignull = ++pParse->nMem;
++      pLevel->addrBignull = sqlite3VdbeMakeLabel(pParse);
++    }
++
+     /* If we are doing a reverse order scan on an ascending index, or
+     ** a forward order scan on a descending index, interchange the 
+     ** start and end terms (pRangeStart and pRangeEnd).
+@@ -1637,7 +1637,7 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+     if( zStartAff && nTop ){
+       zEndAff = sqlite3DbStrDup(db, &zStartAff[nEq]);
+     }
+-    addrNxt = pLevel->addrNxt;
++    addrNxt = (regBignull ? pLevel->addrBignull : pLevel->addrNxt);
+ 
+     testcase( pRangeStart && (pRangeStart->eOperator & WO_LE)!=0 );
+     testcase( pRangeStart && (pRangeStart->eOperator & WO_GE)!=0 );
+@@ -1671,10 +1671,14 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+       }
+       bSeekPastNull = 0;
+     }else if( bSeekPastNull ){
++      startEq = 0;
+       sqlite3VdbeAddOp2(v, OP_Null, 0, regBase+nEq);
++      start_constraints = 1;
+       nConstraint++;
+-      startEq = 0;
++    }else if( regBignull ){
++      sqlite3VdbeAddOp2(v, OP_Null, 0, regBase+nEq);
+       start_constraints = 1;
++      nConstraint++;
+     }
+     codeApplyAffinity(pParse, regBase, nConstraint - bSeekPastNull, zStartAff);
+     if( pLoop->nSkip>0 && nConstraint==pLoop->nSkip ){
+@@ -1685,6 +1689,11 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+       if( pLoop->wsFlags & WHERE_IN_EARLYOUT ){
+         sqlite3VdbeAddOp1(v, OP_SeekHit, iIdxCur);
+       }
++      if( regBignull ){
++        sqlite3VdbeAddOp2(v, OP_Integer, 1, regBignull);
++        VdbeComment((v, "NULL-scan pass ctr"));
++      }
++
+       op = aStartOp[(start_constraints<<2) + (startEq<<1) + bRev];
+       assert( op!=0 );
+       sqlite3VdbeAddOp4Int(v, op, iIdxCur, addrNxt, regBase, nConstraint);
+@@ -1696,23 +1705,21 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+       VdbeCoverageIf(v, op==OP_SeekLE);  testcase( op==OP_SeekLE );
+       VdbeCoverageIf(v, op==OP_SeekLT);  testcase( op==OP_SeekLT );
+ 
+-      if( bSeekPastNull && (pLoop->wsFlags & WHERE_TOP_LIMIT)==0 ){
+-        /* If bSeekPastNull is set only to skip past the NULL values for
+-        ** a query like "SELECT min(a), b FROM t1", then add code so that
+-        ** if there are no rows with (a IS NOT NULL), then do the seek 
+-        ** without jumping past NULLs instead. This allows the code in 
+-        ** select.c to pick a value for "b" in the above query.  */
+-        assert( startEq==0 && (op==OP_SeekGT || op==OP_SeekLT) );
+-        assert( (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN)!=0 && pWInfo->nOBSat>0 );
+-        sqlite3VdbeChangeP2(v, -1, sqlite3VdbeCurrentAddr(v)+1);
++      assert( bSeekPastNull==0 || bStopAtNull==0 );
++      if( regBignull ){
++        assert( bSeekPastNull==1 || bStopAtNull==1 );
++        assert( bSeekPastNull==!bStopAtNull );
++        assert( bStopAtNull==startEq );
+         sqlite3VdbeAddOp2(v, OP_Goto, 0, sqlite3VdbeCurrentAddr(v)+2);
+-
+-        op = aStartOp[(start_constraints<<2) + (1<<1) + bRev];
+-        assert( op==OP_SeekGE || op==OP_SeekLE );
+-        sqlite3VdbeAddOp4Int(v, op, iIdxCur, addrNxt, regBase, nConstraint);
++        op = aStartOp[(nConstraint>1)*4 + 2 + bRev];
++        sqlite3VdbeAddOp4Int(v, op, iIdxCur, addrNxt, regBase, 
++                             nConstraint-startEq);
+         VdbeCoverage(v);
++        VdbeCoverageIf(v, op==OP_Rewind);  testcase( op==OP_Rewind );
++        VdbeCoverageIf(v, op==OP_Last);    testcase( op==OP_Last );
+         VdbeCoverageIf(v, op==OP_SeekGE);  testcase( op==OP_SeekGE );
+         VdbeCoverageIf(v, op==OP_SeekLE);  testcase( op==OP_SeekLE );
++        assert( op==OP_Rewind || op==OP_Last || op==OP_SeekGE || op==OP_SeekLE);
+       }
+     }
+ 
+@@ -1745,8 +1752,10 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+         endEq = 1;
+       }
+     }else if( bStopAtNull ){
+-      sqlite3VdbeAddOp2(v, OP_Null, 0, regBase+nEq);
+-      endEq = 0;
++      if( regBignull==0 ){
++        sqlite3VdbeAddOp2(v, OP_Null, 0, regBase+nEq);
++        endEq = 0;
++      }
+       nConstraint++;
+     }
+     sqlite3DbFree(db, zStartAff);
+@@ -1757,6 +1766,12 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+ 
+     /* Check if the index cursor is past the end of the range. */
+     if( nConstraint ){
++      if( regBignull ){
++        /* Except, skip the end-of-range check while doing the NULL-scan */
++        sqlite3VdbeAddOp2(v, OP_IfNot, regBignull, sqlite3VdbeCurrentAddr(v)+3);
++        VdbeComment((v, "If NULL-scan 2nd pass"));
++        VdbeCoverage(v);
++      }
+       op = aEndOp[bRev*2 + endEq];
+       sqlite3VdbeAddOp4Int(v, op, iIdxCur, addrNxt, regBase, nConstraint);
+       testcase( op==OP_IdxGT );  VdbeCoverageIf(v, op==OP_IdxGT );
+@@ -1764,6 +1779,23 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+       testcase( op==OP_IdxLT );  VdbeCoverageIf(v, op==OP_IdxLT );
+       testcase( op==OP_IdxLE );  VdbeCoverageIf(v, op==OP_IdxLE );
+     }
++    if( regBignull ){
++      /* During a NULL-scan, check to see if we have reached the end of
++      ** the NULLs */
++      assert( bSeekPastNull==!bStopAtNull );
++      assert( bSeekPastNull+bStopAtNull==1 );
++      assert( nConstraint+bSeekPastNull>0 );
++      sqlite3VdbeAddOp2(v, OP_If, regBignull, sqlite3VdbeCurrentAddr(v)+2);
++      VdbeComment((v, "If NULL-scan 1st pass"));
++      VdbeCoverage(v);
++      op = aEndOp[bRev*2 + bSeekPastNull];
++      sqlite3VdbeAddOp4Int(v, op, iIdxCur, addrNxt, regBase,
++                           nConstraint+bSeekPastNull);
++      testcase( op==OP_IdxGT );  VdbeCoverageIf(v, op==OP_IdxGT );
++      testcase( op==OP_IdxGE );  VdbeCoverageIf(v, op==OP_IdxGE );
++      testcase( op==OP_IdxLT );  VdbeCoverageIf(v, op==OP_IdxLT );
++      testcase( op==OP_IdxLE );  VdbeCoverageIf(v, op==OP_IdxLE );
++    }
+ 
+     if( pLoop->wsFlags & WHERE_IN_EARLYOUT ){
+       sqlite3VdbeAddOp2(v, OP_SeekHit, iIdxCur, 1);
+diff --git a/src/window.c b/src/window.c
+index e2f0b62276..d3603e7a1e 100644
+--- a/src/window.c
++++ b/src/window.c
+@@ -888,7 +888,7 @@ static ExprList *exprListAppendList(
+         pDup->flags &= ~(EP_IntValue|EP_IsTrue|EP_IsFalse);
+       }
+       pList = sqlite3ExprListAppend(pParse, pList, pDup);
+-      if( pList ) pList->a[nInit+i].sortOrder = pAppend->a[i].sortOrder;
++      if( pList ) pList->a[nInit+i].sortFlags = pAppend->a[i].sortFlags;
+     }
+   }
+   return pList;
+@@ -1315,8 +1315,8 @@ void sqlite3WindowCodeInit(Parse *pParse, Window *pMWin){
+       pWin->regApp = pParse->nMem+1;
+       pParse->nMem += 3;
+       if( pKeyInfo && pWin->pFunc->zName[1]=='i' ){
+-        assert( pKeyInfo->aSortOrder[0]==0 );
+-        pKeyInfo->aSortOrder[0] = 1;
++        assert( pKeyInfo->aSortFlags[0]==0 );
++        pKeyInfo->aSortFlags[0] = KEYINFO_ORDER_DESC;
+       }
+       sqlite3VdbeAddOp2(v, OP_OpenEphemeral, pWin->csrApp, 2);
+       sqlite3VdbeAppendP4(v, pKeyInfo, P4_KEYINFO);
+@@ -1876,12 +1876,13 @@ static void windowCodeRangeTest(
+   int reg2 = sqlite3GetTempReg(pParse);
+   int arith = OP_Add;
+   int addrGe;
++  ExprList *pOrderBy = p->pMWin->pOrderBy;
+ 
+   int regString = ++pParse->nMem;
+ 
+   assert( op==OP_Ge || op==OP_Gt || op==OP_Le );
+-  assert( p->pMWin->pOrderBy && p->pMWin->pOrderBy->nExpr==1 );
+-  if( p->pMWin->pOrderBy->a[0].sortOrder ){
++  assert( pOrderBy && pOrderBy->nExpr==1 );
++  if( pOrderBy->a[0].sortFlags & KEYINFO_ORDER_DESC ){
+     switch( op ){
+       case OP_Ge: op = OP_Le; break;
+       case OP_Gt: op = OP_Lt; break;
+@@ -1901,6 +1902,28 @@ static void windowCodeRangeTest(
+   VdbeCoverage(v);
+   sqlite3VdbeAddOp3(v, arith, regVal, reg1, reg1);
+   sqlite3VdbeJumpHere(v, addrGe);
++  if( pOrderBy->a[0].sortFlags & KEYINFO_ORDER_BIGNULL ){
++    int addr;
++    addr = sqlite3VdbeAddOp1(v, OP_NotNull, reg1); VdbeCoverage(v);
++    switch( op ){
++      case OP_Ge: sqlite3VdbeAddOp2(v, OP_Goto, 0, lbl); break;
++      case OP_Gt: 
++        sqlite3VdbeAddOp2(v, OP_NotNull, reg2, lbl); 
++        VdbeCoverage(v); 
++        break;
++      case OP_Le: 
++        sqlite3VdbeAddOp2(v, OP_IsNull, reg2, lbl); 
++        VdbeCoverage(v); 
++        break;
++      default: assert( op==OP_Lt ); /* no-op */
++    }
++    sqlite3VdbeAddOp2(v, OP_Goto, 0, sqlite3VdbeCurrentAddr(v)+2);
++    sqlite3VdbeJumpHere(v, addr);
++    sqlite3VdbeAddOp2(v, OP_IsNull, reg2, lbl); VdbeCoverage(v);
++    if( op==OP_Gt || op==OP_Ge ){
++      sqlite3VdbeChangeP2(v, -1, sqlite3VdbeCurrentAddr(v)+1);
++    }
++  }
+   sqlite3VdbeAddOp3(v, op, reg2, lbl, reg1); VdbeCoverage(v);
+   sqlite3VdbeChangeP5(v, SQLITE_NULLEQ);
+   assert( op==OP_Ge || op==OP_Gt || op==OP_Lt || op==OP_Le );

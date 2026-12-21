@@ -1,0 +1,38 @@
+id: sqlite-0115
+candidate_id: cand-0179
+title: Fix the Bloom-filter optimization so that it does not use IS NULL or IS NOT NULL constraints from
+  the WHERE clause when operating on a LEFT JOIN. [forum:/forumpost/031e262a89b6a9d2|Forum thread 031e2…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/be341502dbb10ca5941f41ce65df11c2d52290e3
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/031e262a89b6a9d2
+fix:
+  fossil:
+  - 1a6328f2a5b4973094e5f85787145d652119822c86ec01a61f3f985c9d2903f2
+  git_fixed: be341502dbb10ca5941f41ce65df11c2d52290e3
+  git_buggy: 5705b41fb80137aa0e63cbfaddf6ce63e7ea6d4d
+  date: '2022-03-25T01:23:37+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopOutputAdjust
+features:
+- aggregate
+- analyze
+- compound
+- cte
+- dml_delete
+- fn:count
+- join
+- join_left
+split: dev
+notes: test case from regression-test (test/join5.test:11.2)

@@ -1,0 +1,5 @@
+CREATE VIRTUAL TABLE rt0 USING rtree(a,b,c);
+INSERT INTO rt0(a,b,c) VALUES(0,0.0,0.0);
+CREATE VIEW v0(x) AS SELECT DISTINCT rt0.b FROM rt0;
+SELECT v0.x FROM v0, rt0;
+SELECT v0.x FROM v0, rt0 WHERE v0.x = rt0.b;

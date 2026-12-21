@@ -1,0 +1,12 @@
+## statement 1
+'NULL'
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+'[[10.0,10.0],[11.0,10.0],[11.0,11.0],[10.0,11.0],[10.0,10.0]]'
+## statement 6
+## statement 7
+'[[10.0,10.0],[11.0,10.0],[11.0,11.0],[10.0,11.0],[10.0,10.0]]'
+## statement 8
+'NULL','NULL'

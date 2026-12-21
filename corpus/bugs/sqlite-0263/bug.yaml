@@ -1,0 +1,37 @@
+id: sqlite-0263
+candidate_id: cand-0437
+title: Check the datatype of the second (optional) argument to the log() SQL function and return NULL
+  if it is non-numeric as the documentation says it should. [bugs:/info/2026-10-18T05:05:18Z|Bug 2026-10-1…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/18347d8044a59d7839ebcaa9f9971dbf3ed17b41
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - a99e577b951fa38fcdff3693072c2f78e546be6a1c187b648f043b499a06768e
+  git_fixed: 18347d8044a59d7839ebcaa9f9971dbf3ed17b41
+  git_buggy: ea9d6e8419604047ff7b105421702f7654f88292
+  date: '2026-10-18T10:14:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:logFunc
+features:
+- fn:ceil
+- fn:ceiling
+- fn:floor
+- fn:ln
+- fn:log
+- fn:quote
+- fn:round
+split: heldout
+notes: test case from regression-test (test/func7.test:func7-220)

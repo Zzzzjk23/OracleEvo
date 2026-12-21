@@ -1,0 +1,26 @@
+{
+ "columns": [
+  "view",
+  "target_id",
+  "shared_keys",
+  "shared_triples",
+  "relations",
+  "triples_ref_unknown",
+  "triples_ref_alarm",
+  "triples_target_unknown",
+  "triples_F1",
+  "triples_F2",
+  "triples_Hit",
+  "raw_hit_keys",
+  "rescued_keys",
+  "side_not_fixed",
+  "fixed_side_keys",
+  "fixed_side_databases",
+  "cross_database_pairs"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 54,
+ "scope": "F",
+ "unit": "keys and triples with one common SQL text",
+ "weighting": "each key once"
+}

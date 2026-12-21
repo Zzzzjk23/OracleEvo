@@ -1,0 +1,17 @@
+{
+ "cells": 2514944,
+ "edge_ties": {
+  "L": 702,
+  "V": 753
+ },
+ "layers": 832,
+ "target_inputs": 25205,
+ "targets": 26,
+ "targets_never_reached": [
+  "mech2:sqlite3ExprCodeTarget#012",
+  "mech2:sqlite3ExprCodeTarget#027",
+  "mech2:sqlite3ExprCodeTarget#043",
+  "sqlite3ExprCodeTarget#012"
+ ],
+ "zero_layers": 310
+}

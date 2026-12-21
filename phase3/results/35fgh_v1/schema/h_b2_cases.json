@@ -1,0 +1,33 @@
+{
+ "columns": [
+  "view",
+  "comparisons",
+  "targets",
+  "binaries",
+  "functions",
+  "b2_O",
+  "c_O",
+  "b2_Y",
+  "c_Y",
+  "b2_S",
+  "c_S",
+  "b2_neutral_hit",
+  "c_neutral_hit",
+  "b2_union_O",
+  "c_union_O",
+  "b2_union_Y",
+  "c_union_Y",
+  "b2_union_S",
+  "c_union_S",
+  "extra_targets",
+  "extra_binaries",
+  "empty_b2",
+  "empty_c",
+  "note"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 6,
+ "scope": "H",
+ "unit": "comparisons of one batch, target and arm",
+ "weighting": "none"
+}

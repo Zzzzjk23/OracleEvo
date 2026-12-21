@@ -1,0 +1,36 @@
+id: sqlite-0056
+candidate_id: cand-0075
+title: Row is not fetched when using WHERE clause with INSTR()
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 135
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=587791f926
+fix:
+  fossil:
+  - 3fb40f518086c1e8d11eb1f4134e965450dbedfa4277bce39ef1e969fc747d38
+  git_fixed: 97b02505992903d03379b9f9f1462713760a5db0
+  git_buggy: 70738712deac70dbadd5692edd6135494eed6a12
+  date: '2019-09-17T03:16:29Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  - src/vdbemem.c
+  functions:
+  - src/func.c:instrFunc
+  - src/vdbemem.c:sqlite3VdbeMemGrow
+features:
+- aggregate
+- fn:count
+- fn:instr
+- order_by
+split: dev
+notes: test case from sqlancer-bugs (entry 135)

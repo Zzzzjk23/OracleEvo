@@ -1,0 +1,30 @@
+{
+ "alarm_classes": {
+  "relation_wrong_row_count": 36,
+  "relation_wrong_values": 292
+ },
+ "neutral_targets": 2,
+ "neutral_targets_still_covered": 2,
+ "pairs": {
+  "alarm_veto": 17,
+  "neutral_rule": 3,
+  "strict": 11
+ },
+ "raw_events_in_vetoed_pairs": 33,
+ "raw_events_total": 1287,
+ "raw_not_covered_exits": {
+  "alarm_veto": 17
+ },
+ "targets_if_neutral_rule_ignored": 7,
+ "targets_raw_not_covered": 9,
+ "targets_strict": 7,
+ "vetoed_candidates": 7,
+ "vetoed_functions": {
+  "computeNumericType": 4,
+  "sqlite3AtoF": 4,
+  "sqlite3ExprCollSeq": 1
+ },
+ "vetoed_structures": 7,
+ "vetoed_targets_confirm_never_started": 9,
+ "vetoed_targets_sharing_hit_and_alarm_db": 5
+}

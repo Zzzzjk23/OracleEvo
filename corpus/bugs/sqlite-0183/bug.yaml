@@ -1,0 +1,35 @@
+id: sqlite-0183
+candidate_id: cand-0286
+title: Ensure that detection of control characters by comparison against 0x1f uses unsigned characters.
+  [forum:/forumpost/4c344ca61f|Forum post 4c344ca61f].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c171cf1ef7b669078fbb163b9027fb2a62ea759b
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/4c344ca61f
+fix:
+  fossil:
+  - b7c5ce84216cc7f5a3ba07404572edb94fd628b3a7421111cd5f5333f3e56ea8
+  git_fixed: c171cf1ef7b669078fbb163b9027fb2a62ea759b
+  git_buggy: c9cc6a5474262666e95b63dd7d1ee63e52e25bf1
+  date: '2025-03-02T20:29:49+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/printf.c
+  functions:
+  - src/printf.c:sqlite3_str_vappendf
+features:
+- fn:concat
+- fn:concat_ws
+- fn:typeof
+- fn:unistr
+- fn:unistr_quote
+split: heldout
+notes: test case from regression-test (test/func9.test:func9-210)

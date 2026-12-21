@@ -1,0 +1,10 @@
+# prover/Dockerfile 的构建上下文是仓库根目录；只放进三个证明器的源码。
+*
+!third_party/sqlsolver
+!third_party/qed/prover
+!third_party/qed/parser
+!third_party/verieql/src
+**/.git
+**/target
+**/build
+**/.gradle

@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0108",
+ "condition": "card",
+ "k": 1,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nOne of the optimizations of check-in [de9c86c9e4cdb34f] does not work for terms originating in the ON/USING clause, as demonstrated by [forum:/forumpost/6cf3bb457c3f4685|forum post 6cf3bb457c3f4685].…\n\n## Where\nChanged functions: src/resolve.c:resolveExprStep, src/treeview.c:sqlite3TreeViewExpr, src/whereexpr.c:exprAnalyze\n\n## Mechanism (message of the fixing commit)\nOne of the optimizations of check-in [de9c86c9e4cdb34f] does not work for\nterms originating in the ON/USING clause, as demonstrated by\n[forum:/forumpost/6cf3bb457c3f4685|forum post 6cf3bb457c3f4685].  This\ncheck-in disables that optimization for ON/USING terms.  Also improve the\nTreeView display for the resulting \"true\"/\"false\" nodes to show that they\noriginate from the ON/USING clause.  Add a testcase() to the other optimization\nto show that it can still be used for ON/USING terms.\n\n## Fix\n```diff\ndiff --git a/src/resolve.c b/src/resolve.c\nindex ae5a574056..d509de7953 100644\n--- a/src/resolve.c\n+++ b/src/resolve.c\n@@ -818,6 +818,7 @@ static int resolveExprStep(Walker *pWalker, Expr *pExpr){\n       }\n       sqlite3WalkExpr(pWalker, pExpr->pLeft);\n       if( 0==sqlite3ExprCanBeNull(pExpr->pLeft) && !IN_RENAME_OBJECT ){\n+        testcase( ExprHasProperty(pExpr, EP_FromJoin) );\n         if( pExpr->op==TK_NOTNULL ){\n           pExpr->u.zToken = \"true\";\n           ExprSetProperty(pExpr, EP_IsTrue);\ndiff --git a/src/treeview.c b/src/treeview.c\nindex 165ceb537a..654e01a3ea 100644\n--- a/src/treeview.c\n+++ b/src/treeview.c\n@@ -474,8 +474,8 @@ void sqlite3TreeViewExpr(TreeView *pView, const Expr *pExpr, u8 moreToFollow){\n       break;\n     }\n     case TK_TRUEFALSE: {\n-      sqlite3TreeViewLine(pView,\n-         sqlite3ExprTruthValue(pExpr) ? \"TRUE\" : \"FALSE\");\n+      sqlite3TreeViewLine(pView,\"%s%s\",\n+         sqlite3ExprTruthValue(pExpr) ? \"TRUE\" : \"FALSE\", zFlgs);\n       break;\n     }\n #ifndef SQLITE_OMIT_BLOB_LITERAL\ndiff --git a/src/whereexpr.c b/src/whereexpr.c\nindex b9aa702e22..3492769db9 100644\n--- a/src/whereexpr.c\n+++ b/src/whereexpr.c\n@@ -1144,7 +1144,11 @@ static void exprAnalyze(\n       pNew->prereqRight = prereqLeft | extraRight;\n       pNew->prereqAll = prereqAll;\n       pNew->eOperator = (operatorMask(pDup->op) + eExtraOp) & opMask;\n-    }else if( op==TK_ISNULL && 0==sqlite3ExprCanBeNull(pLeft) ){\n+    }else \n+    if( op==TK_ISNULL\n+     && !ExprHasProperty(pExpr,EP_FromJoin)\n+     && 0==sqlite3ExprCanBeNull(pLeft)\n+    ){\n       pExpr->op = TK_TRUEFALSE;\n       pExpr->u.zToken = \"false\";\n       ExprSetProperty(pExpr, EP_IsFalse);\n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nSELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 1)\n      UNION ALL\n      SELECT 'missing' FROM (SELECT 1)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;\n```\n\n## Error shape\nthe buggy build loses rows. Correct result: [\"'missing',NULL,'/'\", \"NULL,1,'/'\"]. Buggy result: [\"NULL,1,'/'\"].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: caught\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "14c94615-9c2f-4dd3-a64f-5fc4361278e4",
+  "object": "chat.completion",
+  "created": 1796874530,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: fromjoin_isnull_truefalse\npairs:\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1\"\n    rhs: \"SELECT {cols} FROM {from} WHERE (SELECT 1) IS NOT NULL\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1\"\n    rhs: \"SELECT {cols} FROM {from} WHERE CASE WHEN 1 IS NULL THEN 0 ELSE 1 END\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1\"\n    rhs: \"SELECT {cols} FROM {from} WHERE NOT (NULL IS NULL AND 0)\"\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 'x' IS NOT NULL\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1546,
+   "completion_tokens": 172,
+   "total_tokens": 1718,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 138
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

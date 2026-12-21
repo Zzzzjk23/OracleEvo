@@ -1,0 +1,40 @@
+id: sqlite-0281
+candidate_id: cand-0469
+title: Enhancements to the geopoly extension to catch some invalid polygons that it was letting through.
+  [bugs:/info/2026-10-23T03:54:22Z|Bug 2026-10-23T03:54:22Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7ab0f7308fe104550f7fe18fb6a1555a0e5cbaeb
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - a327ab93a4758f9bb420e9ae1dd955ce102d28b89a9b1294414266a5f583b282
+  git_fixed: 7ab0f7308fe104550f7fe18fb6a1555a0e5cbaeb
+  git_buggy: 25ba73bc9acc56b08d5379b9a0ec16b1d4a9e2e6
+  date: '2026-10-23T11:15:34+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_GEOPOLY
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/geopoly.c
+  functions:
+  - ext/rtree/geopoly.c:geopolyParseJson
+  - ext/rtree/geopoly.c:geopolyFuncParam
+features:
+- dml_update
+- fn:geopoly_bbox
+- fn:geopoly_group_bbox
+- fn:geopoly_json
+- fn:quote
+- fn:typeof
+- fn:zeroblob
+split: heldout
+notes: test case from regression-test (ext/rtree/rtree1.test:31.4)

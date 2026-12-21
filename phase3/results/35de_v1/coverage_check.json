@@ -1,0 +1,46 @@
+{
+ "complete": true,
+ "stages": {
+  "A_cells": {
+   "expected": 2316,
+   "observed": 2316
+  },
+  "B_cells": {
+   "expected": 1868396,
+   "observed": 1868396
+  },
+  "card_labels": {
+   "expected": 240,
+   "observed": 240
+  },
+  "overlap_recheck": {
+   "expected": 1000,
+   "observed": 1000
+  },
+  "trace_texts": {
+   "expected": 319777,
+   "observed": 319777
+  },
+  "trace_units_with_record": {
+   "expected": 364204,
+   "observed": 364204
+  }
+ },
+ "weighted_totals_match_full_counts": {
+  "A|F1": 2056,
+  "A|F2": 80,
+  "A|Hit": 183,
+  "B1|F1": 207483,
+  "B1|F2": 2774,
+  "B1|Hit": 5792,
+  "B2|F1": 1163431,
+  "B2|F2": 4053,
+  "B2|Hit": 1782,
+  "Cclean|F1": 1668758,
+  "Cclean|F2": 3372,
+  "Cclean|Hit": 605,
+  "C|F1": 3266963,
+  "C|F2": 6021,
+  "C|Hit": 1287
+ }
+}

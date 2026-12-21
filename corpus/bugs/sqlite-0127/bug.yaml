@@ -1,0 +1,36 @@
+id: sqlite-0127
+candidate_id: cand-0194
+title: The fix at [cab9b4cccd13bf0a] was incomplete, as demonstrated by [forum:/forumpost/57bdf2217d|forum
+  post 57bdf2217d]. This check-in should complete the fix.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ae8776e09227d77655a83138861c8aab0430ee71
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/57bdf2217d
+fix:
+  fossil:
+  - fb0a23b6789da8e934562ce9ebd9d58ea13a10fd10dee5cbfc7ac8f394e1aeec
+  git_fixed: ae8776e09227d77655a83138861c8aab0430ee71
+  git_buggy: 1d49768151a2cdbbfebe78cc2da11b717b164be8
+  date: '2022-06-20T12:42:28+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:findConstInWhere
+  - src/select.c:propagateConstantExprRewriteOne
+  - src/select.c:propagateConstants
+features:
+- join
+- join_right
+- virtual_table
+split: dev
+notes: test case from regression-test (ext/rtree/rtree1.test:20.1)

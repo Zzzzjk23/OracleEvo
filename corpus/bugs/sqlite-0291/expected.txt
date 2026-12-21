@@ -1,0 +1,8 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+'CREATE TABLE t1(z INTEGER PRIMARY KEY, d, CHECK(rowid>0))'
+'CREATE VIEW v1 AS SELECT rowid, oid, z FROM t1'
+unistr('CREATE TRIGGER tr1 AFTER INSERT ON t1 BEGIN\u000a    SELECT new.rowid, new.z;\u000a    UPDATE t1 SET d=rowid WHERE _rowid_=new.z;\u000a  END')

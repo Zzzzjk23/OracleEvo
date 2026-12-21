@@ -1,0 +1,38 @@
+id: sqlite-0186
+candidate_id: cand-0289
+title: Change the generate_series() table-valued function so that its rowid is just an alias for its value.
+  This allows it to be used as the RHS operand of a RIGHT JOIN. This fixes the issue raised by [foru…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8db881d0550f664fb4f32a088818553d5fef27e8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/1e17219c88
+fix:
+  fossil:
+  - 77db4d85e70fbf358ae2321c2601966666bdb4d971d7c113ce30a3e541458ee8
+  git_fixed: 8db881d0550f664fb4f32a088818553d5fef27e8
+  git_buggy: 31fd886576455c071efd9d7b939fa7225ec9a6ec
+  date: '2025-03-18T20:15:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/series.c
+  functions:
+  - ext/misc/series.c:seriesConnect
+  - ext/misc/series.c:seriesColumn
+  - ext/misc/series.c:seriesRowid
+  - ext/misc/series.c:seriesBestIndex
+features:
+- fn:generate_series
+- limit
+- order_by
+- pragma
+- virtual_table
+split: heldout
+notes: test case from regression-test (test/tabfunc01.test:tabfunc01-1.9)

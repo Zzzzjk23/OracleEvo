@@ -1,0 +1,41 @@
+id: sqlite-0215
+candidate_id: cand-0333
+title: Fix upward propagation of expression properties into row-value expressions. [forum:/info/8387cc287240643e|Forum
+  post 8387cc287240643e].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2c8f97159cdedff4ff2ed59ba45f7791a54c3746
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/8387cc287240643e
+fix:
+  fossil:
+  - 0372dd717b852da8dc2c6b0ff2da02a2ac25bc0486a38e4c2a970694d897b6c9
+  git_fixed: 2c8f97159cdedff4ff2ed59ba45f7791a54c3746
+  git_buggy: 993bc6b171706b93fd787145c8c5e266a276f396
+  date: '2026-05-09T13:54:40+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 30
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/parse.y
+  functions:
+  - src/parse.y:expr
+features:
+- aggregate
+- compound
+- cte
+- dml_update
+- fn:max
+- in
+- index
+- join
+- order_by
+- row_value
+- subquery
+split: heldout
+notes: test case from regression-test (test/rowvalue.test:36.0)

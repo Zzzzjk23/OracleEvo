@@ -1,0 +1,34 @@
+id: sqlite-0272
+candidate_id: cand-0455
+title: Enhance the readfile() function in the fileio.c extension so that it is able to read from pipes.
+  [bugs:/info/2026-10-20T14:02:37Z|Enhancement request 2026-10-20T14:02:37Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d3d85df39e5ac1314974fb0b48389235b93e9e14
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 49d185f2ac2d01c6b1bd9c20d13628eff3803529faaf969bace3981f6acc7a28
+  git_fixed: d3d85df39e5ac1314974fb0b48389235b93e9e14
+  git_buggy: f95dc99bc686251f997eaa51962d10f327f48862
+  date: '2026-10-20T17:46:19+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 14
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/fileio.c
+  functions:
+  - ext/misc/fileio.c:readFileContents
+features:
+- cast
+- dml_delete
+- fn:length
+- fn:typeof
+split: heldout
+notes: test case from regression-test (test/extension01.test:2.4)

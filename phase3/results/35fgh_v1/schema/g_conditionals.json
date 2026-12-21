@@ -1,0 +1,31 @@
+{
+ "columns": [
+  "cohort",
+  "group",
+  "strategy",
+  "D_per_100",
+  "R_per_100",
+  "R_high_per_100",
+  "O_per_100",
+  "OR_per_100",
+  "Y_per_100",
+  "ever_D_pct",
+  "ever_R_pct",
+  "ever_O_pct",
+  "ever_Y_pct",
+  "strict_pct",
+  "R|D",
+  "R_high|D",
+  "O|R",
+  "Y|O",
+  "alarm_rate",
+  "sides",
+  "strict_low_pct",
+  "strict_high_pct"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 90,
+ "scope": "G",
+ "unit": "per 100 inputs and ratios of means",
+ "weighting": "numerator and denominator averaged first"
+}

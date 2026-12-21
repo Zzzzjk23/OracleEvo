@@ -1,0 +1,276 @@
+bug_id,evaluator,split,status,evaluator_output,fixed_output,diagnosis
+sqlite-0001,R2,dev,covered,"1,'X''0000000000000000''',8,3","1,'X''0000000000000000''',8,3",
+sqlite-0002,R2,dev,covered,"1,NULL","1,NULL",
+sqlite-0003,R2,dev,covered,"3,2,3","3,2,3",
+sqlite-0004,R2,dev,unsupported,statement 3: system table sqlite_master,"'User','CREATE TABLE ""User"" (id integer)'",
+sqlite-0005,R2,dev,covered,'+/','+/',
+sqlite-0006,R2,dev,covered,"1,1,1,1
+1,1,2,2
+1,1,3,3","1,1,1,1
+1,1,2,2
+1,1,3,3",
+sqlite-0007,R2,dev,covered,NULL,NULL,
+sqlite-0008,R2,dev,unsupported,statement 1: PRAGMA foreign_keys,,
+sqlite-0009,R2,dev,covered,"0,'a'","0,'a'",
+sqlite-0010,R2,dev,covered,'./','./',
+sqlite-0011,R2,dev,covered,1,1,
+sqlite-0012,R2,dev,covered,"inf,-inf","inf,-inf",
+sqlite-0013,R2,dev,covered,NULL,NULL,
+sqlite-0014,R2,dev,covered,"1,NULL
+2,NULL
+3,NULL
+4,NULL
+5,NULL","1,NULL
+2,NULL
+3,NULL
+4,NULL
+5,NULL",
+sqlite-0015,R2,dev,covered,"1,NULL","1,NULL",
+sqlite-0016,R2,dev,covered,"'a',8.36627109860825e+18","'a',8.36627109860825e+18",
+sqlite-0017,R2,dev,covered,'val','val',
+sqlite-0018,R2,dev,covered,"1,'A','C','D','E'
+1,'A','F','G','H'
+1,'B','C','D','E'
+1,'B','F','G','H'
+2,'A','C','D','E'
+2,'A','F','G','H'
+2,'B','C','D','E'
+2,'B','F','G','H'
+3,'A','C','D','E'
+3,'A','F','G','H'
+3,'B','C','D','E'
+3,'B','F','G','H'
+4,'A','C','D','E'
+4,'A','F','G','H'
+4,'B','C','D','E'
+4,'B','F','G','H'
+5,'A','C','D','E'
+5,'A','F','G','H'
+5,'B','C','D','E'
+5,'B','F','G','H'","1,'A','C','D','E'
+1,'A','F','G','H'
+1,'B','C','D','E'
+1,'B','F','G','H'
+2,'A','C','D','E'
+2,'A','F','G','H'
+2,'B','C','D','E'
+2,'B','F','G','H'
+3,'A','C','D','E'
+3,'A','F','G','H'
+3,'B','C','D','E'
+3,'B','F','G','H'
+4,'A','C','D','E'
+4,'A','F','G','H'
+4,'B','C','D','E'
+4,'B','F','G','H'
+5,'A','C','D','E'
+5,'A','F','G','H'
+5,'B','C','D','E'
+5,'B','F','G','H'",
+sqlite-0019,R2,dev,covered,"1
+3","1
+3",
+sqlite-0020,R2,dev,covered,-2851427734582196970,-2851427734582196970,
+sqlite-0021,R2,dev,covered,' 1-',' 1-',
+sqlite-0022,R2,dev,covered,1,1,
+sqlite-0023,R2,dev,covered,0,0,
+sqlite-0024,R2,dev,unsupported,statement 5: trigger,'CREATE VIEW v4 AS SELECT * FROM t4 WHERE (a=1 AND 0) OR b=2',
+sqlite-0025,R2,dev,covered,0,0,
+sqlite-0026,R2,dev,covered,0,0,
+sqlite-0027,R2,dev,covered,1,1,
+sqlite-0028,R2,dev,covered,0,0,
+sqlite-0029,R2,dev,covered,'.1%','.1%',
+sqlite-0030,R2,dev,covered,"' ',1","' ',1",
+sqlite-0031,R2,dev,covered,,,
+sqlite-0032,R2,dev,covered,"NULL,1,NULL
+NULL,1,'a'","NULL,1,NULL
+NULL,1,'a'",
+sqlite-0033,R2,dev,covered,"NULL,0,1,NULL
+0,NULL,1,NULL
+NULL,NULL,1,NULL","NULL,0,1,NULL
+0,NULL,1,NULL
+NULL,NULL,1,NULL",
+sqlite-0034,R2,dev,covered,"NULL,1","NULL,1",
+sqlite-0035,R2,dev,covered,"NULL,1","NULL,1",
+sqlite-0036,R2,dev,covered,"1,'a','1'","1,'a','1'",
+sqlite-0037,R2,dev,covered,0,0,
+sqlite-0038,R2,dev,covered,0,0,
+sqlite-0039,R2,dev,covered,"1,'integer'
+1,'integer'","1,'integer'
+1,'integer'",
+sqlite-0040,R2,dev,covered,"'a',-1","'a',-1",
+sqlite-0041,R2,dev,covered,"1,'a'","1,'a'",
+sqlite-0042,R2,dev,covered,"'-1',NULL","'-1',NULL",
+sqlite-0043,R2,dev,covered,'a','a',
+sqlite-0044,R2,dev,covered,,,
+sqlite-0045,R2,dev,covered,"0,NULL","0,NULL",
+sqlite-0046,R2,dev,covered,NULL,NULL,
+sqlite-0047,R2,dev,covered,NULL,NULL,
+sqlite-0048,R2,dev,covered,NULL,NULL,
+sqlite-0049,R2,dev,covered,1,1,
+sqlite-0050,R2,dev,covered,1,1,
+sqlite-0051,R2,dev,covered,0,0,
+sqlite-0052,R2,dev,covered,1,1,
+sqlite-0053,R2,dev,covered,,,
+sqlite-0054,R2,dev,covered,"'a','B'","'a','B'",
+sqlite-0055,R2,dev,covered,-1,-1,
+sqlite-0056,R2,dev,unsupported,statement 3: BLOB that is not valid UTF-8 used as text,"X'bb',NULL",
+sqlite-0057,R2,dev,covered,1,1,
+sqlite-0058,R2,dev,covered,NULL,NULL,
+sqlite-0059,R2,dev,covered,NULL,NULL,
+sqlite-0060,R2,dev,unsupported,statement 5: trigger,"123,1",
+sqlite-0061,R2,dev,covered,,,
+sqlite-0062,R2,dev,covered,'','',
+sqlite-0063,R2,dev,covered,'a','a',
+sqlite-0064,R2,dev,wrong,2,1,
+sqlite-0065,R2,dev,covered,0,0,
+sqlite-0066,R2,dev,covered,NULL,NULL,
+sqlite-0067,R2,dev,covered,,,
+sqlite-0068,R2,dev,covered,,,
+sqlite-0069,R2,dev,unsupported,statement 1: virtual table,,
+sqlite-0070,R2,dev,unsupported,statement 1: virtual table,,
+sqlite-0071,R2,dev,unsupported,statement 2: virtual table,,
+sqlite-0072,R2,dev,unsupported,statement 1: virtual table,"1,0.0,0.0",
+sqlite-0073,R2,dev,unsupported,statement 1: virtual table,1,
+sqlite-0074,R2,dev,covered,0,0,
+sqlite-0075,R2,dev,covered,,,
+sqlite-0076,R2,dev,covered,'DEF','DEF',
+sqlite-0077,R2,dev,unsupported,statement 3: trigger,"1,NULL
+0,NULL",
+sqlite-0078,R2,dev,unsupported,statement 1: virtual table,,
+sqlite-0079,R2,dev,unsupported,statement 1: virtual table,,
+sqlite-0080,R2,dev,covered,,,
+sqlite-0081,R2,dev,unsupported,statement 1: PRAGMA encoding,1,
+sqlite-0082,R2,dev,unsupported,statement 1: PRAGMA encoding,'this is a test',
+sqlite-0083,R2,dev,covered,"'good','good'","'good','good'",
+sqlite-0084,R2,dev,unsupported,statement 1: virtual table,0.0,
+sqlite-0085,R2,dev,covered,"1.0,1.0","1.0,1.0",
+sqlite-0086,R2,dev,covered,"0,0","0,0",
+sqlite-0087,R2,dev,covered,"123,123","123,123",
+sqlite-0088,R2,dev,unsupported,statement 1: table constraint ForeignKey,"'2001-01-01',0,0,5,NULL",
+sqlite-0089,R2,dev,covered,"NULL,1","NULL,1",
+sqlite-0090,R2,dev,covered,1,1,
+sqlite-0091,R2,dev,covered,"'a',1
+'a',2
+'a',3
+'b',1
+'b',2
+'b',3","'a',1
+'a',2
+'a',3
+'b',1
+'b',2
+'b',3",
+sqlite-0092,R2,dev,covered,1,1,
+sqlite-0093,R2,dev,covered,,,
+sqlite-0094,R2,dev,covered,1,1,
+sqlite-0095,R2,dev,covered,10,10,
+sqlite-0096,R2,dev,covered,,,
+sqlite-0097,R2,dev,wrong,"'NULL','NULL','|'
+'1','NULL','|'","'NULL','NULL','|'
+1,'NULL','|'",latest-sqlite-disagrees-with-fixed
+sqlite-0098,R2,dev,covered,"'''0''','''10''','|'","'''0''','''10''','|'",
+sqlite-0099,R2,dev,covered,,,
+sqlite-0100,R2,dev,covered,,,
+sqlite-0101,R2,dev,unsupported,statement 5: trigger,"1,'cte1','main1','|'
+2,'cte2','main2','|'",
+sqlite-0102,R2,dev,covered,"10,10","10,10",
+sqlite-0103,R2,dev,unsupported,statement 6: function printf(),'(101)',
+sqlite-0104,R2,dev,unsupported,statement 1: expression RegexpLike,0,
+sqlite-0105,R2,dev,covered,'real','real',
+sqlite-0106,R2,dev,covered,"56,1119,1115","56,1119,1115",
+sqlite-0107,R2,dev,covered,,,
+sqlite-0108,R2,dev,covered,"NULL,1,'/'
+'missing',NULL,'/'","NULL,1,'/'
+'missing',NULL,'/'",
+sqlite-0109,R2,dev,unsupported,"statement 1: cannot parse: Expecting ). Line 6, Col: 40.","'a','integer'
+'b','int'
+'c','text'
+'d',''
+'e','int'",
+sqlite-0110,R2,dev,covered,"111,222","111,222",
+sqlite-0111,R2,dev,covered,,,
+sqlite-0112,R2,dev,unsupported,statement 9: PRAGMA writable_schema,"10,1,2,5
+20,1,3,5
+30,1,2,4
+40,1,3,4",
+sqlite-0113,R2,dev,covered,"NULL
+NULL
+NULL","NULL
+NULL
+NULL",
+sqlite-0114,R2,dev,unsupported,statement 4: Insert with returning,"1,2,3
+'a','b','c'",
+sqlite-0115,R2,dev,covered,4,4,
+sqlite-0116,R2,dev,covered,"1,1,1,2,NULL,NULL","1,1,1,2,NULL,NULL",
+sqlite-0117,R2,dev,unsupported,statement 5: Delete with returning,"'alpha','ALPHA',1",
+sqlite-0118,R2,dev,covered,"NULL,3","NULL,3",
+sqlite-0119,R2,dev,unsupported,statement 7: error: no such column: t2.x,,
+sqlite-0120,R2,dev,covered,,,
+sqlite-0121,R2,dev,covered,,,
+sqlite-0122,R2,dev,covered,,,
+sqlite-0123,R2,dev,covered,,,
+sqlite-0124,R2,dev,unsupported,statement 5: function json(),"'1','x'",
+sqlite-0125,R2,dev,covered,,,
+sqlite-0126,R2,dev,covered,,,
+sqlite-0127,R2,dev,unsupported,statement 1: virtual table,,
+sqlite-0128,R2,dev,covered,1,1,
+sqlite-0129,R2,dev,unsupported,statement 6: expression RegexpLike,"1,'日本語'",
+sqlite-0130,R2,dev,covered,"99,NULL,NULL
+99,NULL,99","99,NULL,NULL
+99,NULL,99",
+sqlite-0131,R2,dev,unsupported,statement 6: expression RegexpLike,0,
+sqlite-0132,R2,dev,unsupported,statement 6: expression RegexpLike,1,
+sqlite-0133,R2,dev,covered,"22,'Grace','Berlin','it',90
+21,'Emma','London','it',84
+12,'Bob','London','hr',78
+11,'Diane','London','hr',70
+33,'Alice','Berlin','sales',100","22,'Grace','Berlin','it',90
+21,'Emma','London','it',84
+12,'Bob','London','hr',78
+11,'Diane','London','hr',70
+33,'Alice','Berlin','sales',100",
+sqlite-0134,R2,dev,unsupported,statement 3: function json(),,
+sqlite-0135,R2,dev,covered,'affinity!','affinity!',
+sqlite-0136,R2,dev,unsupported,statement 1: expression RegexpLike,1,
+sqlite-0137,R2,dev,unsupported,statement 4: window function,0.0,
+sqlite-0138,R2,dev,covered,"'1'
+'1'
+'1'","'1'
+'1'
+'1'",
+sqlite-0139,R2,dev,unsupported,statement 1: function printf(),'13.0',
+sqlite-0140,R2,dev,covered,3,3,
+sqlite-0141,R2,dev,unsupported,statement 5: function json(),'1',
+sqlite-0142,R2,dev,covered,NULL,NULL,
+sqlite-0143,R2,dev,covered,"NULL,-2,-2,3
+NULL,1,NULL,NULL
+'0',2,2,3","NULL,-2,-2,3
+NULL,1,NULL,NULL
+'0',2,2,3",
+sqlite-0144,R2,dev,unsupported,statement 4: expression JSONExtractScalar,0,
+sqlite-0145,R2,dev,covered,"'aa','bb','aa'","'aa','bb','aa'",
+sqlite-0146,R2,dev,covered,"8,4,95","8,4,95",
+sqlite-0147,R2,dev,covered,"6,-54
+100,NULL","6,-54
+100,NULL",
+sqlite-0148,R2,dev,covered,"5,-5,205
+5,20,220","5,-5,205
+5,20,220",
+sqlite-0149,R2,dev,covered,"8,101
+7,100","7,100
+8,101",
+sqlite-0150,R2,dev,covered,"NULL,NULL,1","NULL,NULL,1",
+sqlite-0151,R2,dev,covered,"NULL,NULL,3,NULL,5","NULL,NULL,3,NULL,5",
+sqlite-0152,R2,dev,covered,,,
+sqlite-0153,R2,dev,covered,"NULL,NULL,3,4,5","NULL,NULL,3,4,5",
+sqlite-0154,R2,dev,unsupported,statement 1: virtual table,0,
+sqlite-0155,R2,dev,unsupported,statement 1: virtual table,123,
+sqlite-0156,R2,dev,covered,inf,inf,
+sqlite-0157,R2,dev,covered,"inf,inf,inf","inf,inf,inf",
+sqlite-0158,R2,dev,unsupported,statement 1: expression JSONSet,"'[0,1]',0,1",
+sqlite-0159,R2,dev,unsupported,statement 1: virtual table,"'[abc] x [cde]'
+'[abc] [cde]'
+'[abcde]'",
+sqlite-0160,R2,dev,unsupported,statement 1: function json(),"'{""x"":""a \""b\"" c""}'",
+sqlite-0161,R2,dev,covered,0,0,

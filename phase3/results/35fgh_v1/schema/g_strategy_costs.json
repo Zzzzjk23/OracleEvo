@@ -1,0 +1,16 @@
+{
+ "columns": [
+  "cohort",
+  "strategy",
+  "scoring_sides_per_target",
+  "pool_texts_run_for_ranking_all_targets",
+  "count_runs_per_text",
+  "extra_strict_targets_over_R",
+  "ranking_runs_per_extra_target"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 9,
+ "scope": "G",
+ "unit": "query executions",
+ "weighting": "targets equal"
+}

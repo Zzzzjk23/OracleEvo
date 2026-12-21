@@ -1,0 +1,33 @@
+id: sqlite-0271
+candidate_id: cand-0453
+title: When a real value is specified as a default for a text column, avoid various inconsistencies by
+  ensuring that it is always converted to an IEEE double and then back to text before use, as is already
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/12b80e71b6d1d4a9b39bc8b402be52f8f818f676
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d140ada6488a27342c6baf0d8e44adf38f91b37a657c2bcc0efa9ecf437b414c
+  git_fixed: 12b80e71b6d1d4a9b39bc8b402be52f8f818f676
+  git_buggy: e3a9db8c15ed3f0119e3209d4f1af1132cb38bae
+  date: '2026-10-20T16:11:44+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbemem.c
+  functions:
+  - src/vdbemem.c:valueFromExpr
+features:
+- alter_table
+- distinct
+split: heldout
+notes: test case from regression-test (test/alter4.test:12.2)

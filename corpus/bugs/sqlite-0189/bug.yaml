@@ -1,0 +1,34 @@
+id: sqlite-0189
+candidate_id: cand-0293
+title: Change json_group_object() so that it ignores entries where the label is NULL. [forum:/forumpost/e5bd251fb5|Forum
+  post e5bd251fb5].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a01b7adb1345b57063c5937fb98ffe6fb89657d9
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/e5bd251fb5
+fix:
+  fossil:
+  - 28215d131cd970a2756338579fb6b6091ab155be8f419505cae8ac918956165c
+  git_fixed: a01b7adb1345b57063c5937fb98ffe6fb89657d9
+  git_buggy: c5031b578b027a680524496617f638d4f8a3f54e
+  date: '2025-05-24T20:20:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonObjectStep
+features:
+- aggregate
+- cte
+- fn:json_group_object
+- subquery
+split: heldout
+notes: test case from regression-test (test/json101.test:json101-21.27); reduced from 282 to 1 statements

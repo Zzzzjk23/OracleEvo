@@ -1,0 +1,36 @@
+id: sqlite-0297
+candidate_id: cand-0505
+title: Ensure that all automatic-indexes constructed on WITHOUT ROWID tables always include all PK columns,
+  sorted using either BINARY or the same collation sequence as used by the table's PRIMARY KEY index…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2a9537b719e4e5fc3d5b5ef1bcd6fff8a7387df2
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 6b81ddfd0690d5fdbbf8424fc3e1a6f36beb14b2080aec2e6e8cdcfbd8eb223c
+  git_fixed: 2a9537b719e4e5fc3d5b5ef1bcd6fff8a7387df2
+  git_buggy: 4eff7b6b51a97e51e9198fbfeaccea151ae4b0e3
+  date: '2026-11-03T15:24:44+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:constructAutomaticIndex
+features:
+- collate
+- collate_nocase
+- join
+- join_cross
+- order_by
+- without_rowid
+split: heldout
+notes: test case from regression-test (test/autoindex1.test:1310)

@@ -1,0 +1,176 @@
+{
+ "entries": [
+  {
+   "content": "{\"candidates\":[{\"name\":\"predicate_vs_projected_truth\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE {p}\",\"rhs\":\"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IS TRUE\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"row_projection\",\"no_collate\"],\"intent\":\"Filtering through the raw predicate is compared with a projected truth-value normalization so a NULL or numeric truth-handling bug appears on only one side.\"},{\"name\":\"wrapped_predicate_vs_count_sum\",\"pairs\":[{\"lhs\":\"SELECT COALESCE(SUM(CASE WHEN {p} THEN 1 ELSE 0 END), 0) FROM {from}\",\"rhs\":\"SELECT COALESCE(SUM(CASE WHEN ({p}) = 1 THEN 1 ELSE 0 END), 0) FROM {from}\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"no_collate\",\"predicate_present\"],\"intent\":\"Counting rows selected by the predicate directly is compared with counting an explicit numeric truth test, exposing differences in how the engine evaluates the predicate.\"},{\"name\":\"materialized_filter_vs_partition\",\"pairs\":[{\"lhs\":\"WITH __q AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM __q\",\"rhs\":\"SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT {cols} FROM {from} WHERE NOT ({p}) UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"row_projection\",\"no_collate\"],\"intent\":\"A materialized filtered source is compared with an explicit three-way truth partition of the predicate, so an outer-join or NULL-predicate error should be visible on only one structure.\"}]}",
+   "label": "v1_pilot/B5/rq_86fca92fbebdf176",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "5f5e4b9d737cb05968e5c4f9a09daca7ae9b0049eba981193b01c79bbd4bf4f9",
+     "53e020aa6fec50b832fd29fa62f0f81d093665095de4cba000c492f79494cd4b"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 1652,
+    "output_tokens": 420
+   }
+  },
+  {
+   "content": "{\"candidates\":[{\"name\":\"nested_and_one\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM {from} WHERE CASE WHEN 1 THEN (({p}) AND 1) END\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"row_projection\",\"predicate_present\"],\"intent\":\"Pushes the predicate through two different truth-testing wrappers so a collation-sensitive predicate evaluated incorrectly on only one side is exposed.\"},{\"name\":\"truth_roundtrip\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM {from} WHERE ((CASE WHEN ({p}) THEN 1 ELSE 0 END) IN (1)) OR (CASE WHEN ({p}) THEN 1 ELSE 0 END) IS TRUE ON CONFLICT DO NOTHING\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"row_projection\",\"predicate_present\"],\"intent\":\"Compares direct predicate evaluation against a CASE-to-integer-plus-membership truth conversion, exercising collation and NULL predicate handling.\"},{\"name\":\"projection_refilter\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM (SELECT {cols} FROM {from} WHERE ({p}) IS NOT NULL) WHERE ({p})\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"row_projection\",\"predicate_present\",\"single_source\"],\"intent\":\"Routes the rows through a derived table that re-applies the predicate, so a collation/star-projection bug affects the outer or inner evaluation asymmetrically.\"}]}",
+   "label": "v1_pilot/B5/rq_48c8d58c9f04dc11",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "0adaeb777920e66a074fdeeb332929975307f545c7f852bf7cd6aaac164f3a9e",
+     "fe90721e4bff83871d5d2bcc2c90ae0dc46882ce00570dea052ca7f8958089b3"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 1596,
+    "output_tokens": 381
+   }
+  },
+  {
+   "content": "{\"candidates\": [{\"name\": \"projected_truth_flag_vs_where\", \"pairs\": [{\"lhs\": \"SELECT {cols}, CASE WHEN ({p}) THEN 1 ELSE 0 END AS __f FROM {from}\", \"rhs\": \"SELECT {cols}, 1 AS __f FROM {from} WHERE ({p}) UNION ALL SELECT {cols}, 0 AS __f FROM {from} WHERE NOT (({p}) IS TRUE) AND (({p}) IS NULL OR ({p}) <> 1)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"order_free\", \"row_projection\", \"predicate_present\", \"no_collate\"], \"intent\": \"Compute the predicate's truth flag in the projection on one side and reconstruct the same tagged rows via WHERE partitioning on the other, so a mis-evaluated predicate diverges.\"}, {\"name\": \"derived_table_truth_filter\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE\", \"rhs\": \"SELECT {cols} FROM (SELECT {cols}, ({p}) AS __t FROM {from}) WHERE __t = 1\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"order_free\", \"row_projection\", \"predicate_present\", \"no_star\", \"no_outer_join\"], \"intent\": \"Apply the predicate in a WHERE clause on one side and evaluate it as a projected value in a derived table on the other, exposing predicate-vs-expression evaluation differences.\"}, {\"name\": \"materialized_cte_truth_union\", \"pairs\": [{\"lhs\": \"WITH __src AS MATERIALIZED (SELECT {cols}, ({p}) AS __t FROM {from}) SELECT {cols} FROM __src WHERE __t IS TRUE\", \"rhs\": \"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) = 1\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"order_free\", \"row_projection\", \"predicate_present\", \"no_limit\"], \"intent\": \"Force the predicate to be materialized as a column in a CTE and then filtered, versus a direct CASE-based WHERE on the other side, so only one side sees a predicate evaluation error.\"}]}",
+   "label": "v1_pilot/B5/rq_bbcec1c95af1c655",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "cc83d8d28e11116d5ee013e89038c9c483de4de3695a0dd0ed7584f7644e9814",
+     "96283ef38141131fdf9f85a1ce55819b982042b7026a0b469501ade28cfcd914"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2368,
+    "output_tokens": 513
+   }
+  },
+  {
+   "content": "{\"candidates\":[{\"name\":\"truth_partition\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 WHEN NOT ({p}) THEN 0 ELSE 0 END) = 1\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\"],\"intent\":\"Re-express the predicate through a CASE that distinguishes true from both false and NULL, so a shared predicate bug is used differently on the two sides.\"},{\"name\":\"derived_recheck\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM (SELECT {cols} FROM {from} WHERE ({p}) IS NOT NULL) WHERE (CASE WHEN ({p}) THEN 1 ELSE 0 END) = 1\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\"],\"intent\":\"Obtain matching rows via a derived table filtered on IS NOT NULL, then reapply the predicate through CASE, so predicate evaluation differs between sides.\"},{\"name\":\"iif_projection_filter\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p})\",\"rhs\":\"SELECT {cols} FROM {from} WHERE iif(({p}), 1, 0) = 1\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\"],\"intent\":\"Push the predicate through the iif() function rather than a plain WHERE condition, so a truth-testing bug appears on only one side.\"}],\"note\":\"All three use only the allowed slots and valid preconditions.\"}",
+   "label": "v1_pilot/B5/rq_41c2e5a664b19cc1",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "4cba184f53b7abd56ddee759da51eca1ee836ee830514ae5c05dd82daecb83e7",
+     "b0e0d0a7b6676426da6521a8cbaabb7b22013ef034e1d017c92d78fa6e1990d1"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2326,
+    "output_tokens": 391
+   }
+  },
+  {
+   "content": "{\"candidates\": [{\"name\": \"predicate_truth_partition\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE {p}\", \"rhs\": \"SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"order_free\", \"predicate_present\", \"row_projection\"], \"intent\": \"Splitting the predicate through coalesce exposes rows where the predicate is NULL versus false.\"}, {\"name\": \"projection_derived_table\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE {p}\", \"rhs\": \"SELECT * FROM (SELECT {cols} FROM {from} WHERE ({p}) IS TRUE)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"order_free\", \"predicate_present\", \"row_projection\", \"no_star\"], \"intent\": \"Forcing the predicate through IS TRUE inside a derived table may drop NULL-predicate rows on one side only.\"}, {\"name\": \"source_union_all_empty\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE {p}\", \"rhs\": \"SELECT * FROM (SELECT {cols} FROM {from} WHERE {p}) UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE {p}) WHERE 0\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"order_free\", \"predicate_present\", \"row_projection\", \"no_star\"], \"intent\": \"Duplicating the source through UNION ALL with an empty branch may cause the engine to flatten or materialize differently, making the error appear on one side.\"}]}",
+   "label": "v1_pilot/B5/rq_2b9ab6745e8b4750",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "10ea994d2a0f0e30850e18785a88b8fc15141b813659c8039c83b8477e1ce64a",
+     "7717df46208c929a60ad9c906ce11d758c3906764250afc9ec37483bd3aabb88"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2580,
+    "output_tokens": 411
+   }
+  },
+  {
+   "content": "",
+   "label": "v1_pilot/B5/rq_3944513bc0406d86",
+   "match": {
+    "failure_mode": "no_applicable",
+    "q_id": [
+     "5a6f3f2ab1fe45f299b6757869e8dec45620436e0d2acc222ddbb879ffc6bf43",
+     "a9a33e0eab87a01921a3db923427e53ab2e94684d22e0d2ca7f85d1905c74d71"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2047,
+    "output_tokens": 3072
+   }
+  },
+  {
+   "content": "{\"candidates\": [{\"name\": \"truth_partition_vs_coalesce_truth\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE {p}\", \"rhs\": \"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL AND 0 UNION ALL SELECT {cols} FROM {from} WHERE NOT (({p}) IS TRUE) AND (({p}) IS NULL OR ({p}) <> 1)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"no_limit\", \"order_free\", \"predicate_present\", \"row_projection\", \"single_source\"], \"intent\": \"Split the predicate's truth value into three separate scans so an engine that derives wrong truth/NULL results for {p} loses rows on one branch rather than on both sides identically.\"}, {\"name\": \"nested_case_truth_vs_or_zero\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) = 1\", \"rhs\": \"SELECT {cols} FROM {from} WHERE ({p}) OR 0\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"no_limit\", \"no_outer_join\", \"no_predicate_subquery\", \"no_source_subquery\", \"order_free\", \"predicate_present\", \"row_projection\", \"single_source\"], \"intent\": \"Force {p} through CASE truth conversion on one side and boolean OR on the other so a NULL/truth-value bug appears on only one branch.\"}, {\"name\": \"in_truth_vs_coalesce_nonzero\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IN (1)\", \"rhs\": \"SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"no_limit\", \"no_predicate_subquery\", \"no_source_subquery\", \"order_free\", \"predicate_present\", \"row_projection\", \"single_source\"], \"intent\": \"Evaluate {p} via an IN-list membership check on one side and a NULL-to-false coalesced comparison on the other so a predicate/truth-handling defect changes only one result set.\"}]}",
+   "label": "v1_pilot/B5/rq_5c35043adfd6657b",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "84777d76a2efedf26c92436fa4928c1cf84688e2d96300940604fe747732409c",
+     "06f4c6b85217e9fcbfd6d5a88eb82b189d4a7a8820cdef0dce4b2d4c3fad0383"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2593,
+    "output_tokens": 562
+   }
+  },
+  {
+   "content": "{\n  \"candidates\": [\n    {\n      \"name\": \"truth_partition_case_truth\",\n      \"pairs\": [\n        {\n          \"lhs\": \"SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)\",\n          \"rhs\": \"SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) = 1\"\n        }\n      ],\n      \"relation\": \"bag_equal\",\n      \"pre\": [\n        \"deterministic\",\n        \"order_free\",\n        \"predicate_present\",\n        \"row_projection\"\n      ],\n      \"intent\": \"Compare a direct NULL-coalescing boolean conversion with a CASE-based truth conversion over a potentially joined FROM, so an error in NULL or truth handling appears on only one side.\"\n    },\n    {\n      \"name\": \"truth_partition_union\",\n      \"pairs\": [\n        {\n          \"lhs\": \"SELECT {cols} FROM {from} WHERE {p}\",\n          \"rhs\": \"SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT {cols} FROM {from} WHERE NOT ({p}) UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL\"\n        }\n      ],\n      \"relation\": \"bag_equal\",\n      \"pre\": [\n        \"deterministic\",\n        \"order_free\",\n        \"predicate_present\",\n        \"row_projection\"\n      ],\n      \"intent\": \"Use a three-way truth partition so rows from a join are routed through different predicate evaluations on the two sides.\"\n    },\n    {\n      \"name\": \"truth_derived_table\",\n      \"pairs\": [\n        {\n          \"lhs\": \"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE\",\n          \"rhs\": \"SELECT * FROM (SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0))\"\n        }\n      ],\n      \"relation\": \"bag_equal\",\n      \"pre\": [\n        \"deterministic\",\n        \"no_collate\",\n        \"no_limit\",\n        \"no_predicate_subquery\",\n        \"order_free\",\n        \"predicate_present\",\n        \"row_projection\",\n        \"single_source\"\n      ],\n      \"intent\": \"Compare SQLite's IS TRUE predicate with a wrapped coalescing predicate through a derived table to expose join-sensitive truth evaluation differences.\"\n    }\n  ]\n}",
+   "label": "v1_pilot/B5/rq_43983ba6f089f4fe",
+   "match": {
+    "failure_mode": "no_applicable",
+    "q_id": [
+     "271a1f02130789d60cb43baa422796c4b145907f1ac7e5b3a34ae02ad412724c"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 1988,
+    "output_tokens": 519
+   }
+  },
+  {
+   "content": "{\"candidates\":[{\"name\":\"is_true_vs_double_negation\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE\",\"rhs\":\"SELECT {cols} FROM {from} WHERE NOT (NOT (({p}) IS TRUE))\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\",\"single_source\"],\"intent\":\"IS TRUE handling of NULL and truthy values differs from an equivalent NOT-NOT rewrite only if the truth test is mis-evaluated on one path.\"},{\"name\":\"is_true_vs_truth_partition\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE\",\"rhs\":\"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE AND 1 UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL AND 0\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\",\"single_source\"],\"intent\":\"The truth predicate is applied once directly and once under a constant conjunction, so a NULL/truthiness mis-evaluation can surface on only one branch.\"},{\"name\":\"is_true_vs_materialized_cte\",\"pairs\":[{\"lhs\":\"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE\",\"rhs\":\"WITH __q AS MATERIALIZED (SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)) SELECT * FROM __q\"}],\"relation\":\"bag_equal\",\"pre\":[\"deterministic\",\"order_free\",\"predicate_present\",\"row_projection\",\"single_source\"],\"intent\":\"Materializing the coalesce-based predicate evaluation forces a different execution path for truth testing, exposing asymmetry in NULL or collation-sensitive predicate results.\"}]}",
+   "label": "v1_pilot/B5/rq_0b02d6cb617b673e",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "3712275deec7aad3db64a41ab33518c1c365b61db4c9858d05707538ceb394d4"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2143,
+    "output_tokens": 396
+   }
+  },
+  {
+   "content": "{\"candidates\": [{\"name\": \"CASE_SCALAR_VS_IS_TRUE\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE CASE WHEN ({p}) THEN 1 ELSE 0 END = 1\", \"rhs\": \"SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_collate\", \"no_limit\", \"order_free\", \"predicate_present\", \"row_projection\"], \"intent\": \"Comparing CASE truth conversion against a coalesced numeric conversion should reveal whether predicate truth is mishandled in only one route.\"}, {\"name\": \"SPLIT_TRUE_NULL_VS_COALESCE\", \"pairs\": [{\"lhs\": \"SELECT {cols} FROM {from} WHERE ({p}) IS TRUE UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL\", \"rhs\": \"SELECT {cols} FROM {from} WHERE coalesce(({p}) <> 0, 0)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_limit\", \"order_free\", \"predicate_present\", \"row_projection\"], \"intent\": \"Splitting the true and NULL branches should expose a predicate-conversion error that a single coalesced filter may share with the original.\"}, {\"name\": \"CTE_MATERIALIZED_VS_DIRECT_OR_ZERO\", \"pairs\": [{\"lhs\": \"WITH __q AS MATERIALIZED (SELECT {cols} FROM {from} WHERE ({p}) OR 0) SELECT * FROM __q\", \"rhs\": \"SELECT {cols} FROM {from} WHERE (CASE WHEN ({p}) THEN 1 ELSE 0 END) IN (1)\"}], \"relation\": \"bag_equal\", \"pre\": [\"deterministic\", \"no_limit\", \"order_free\", \"predicate_present\", \"row_projection\", \"no_outer_join\"], \"intent\": \"Materializing an OR-0 predicate via CTE versus a CASE/IN truth test should make a shared predicate-evaluation error affect only one side.\"}]}",
+   "label": "v1_pilot/B5/rq_841c4794f2c348be",
+   "match": {
+    "failure_mode": "shared_error",
+    "q_id": [
+     "75c51cc5fe4fdbf1a0f2b18bd162b69f13071fef776c13eb8c880fee420fda04",
+     "4fc3b87caea5a5e8e7797b11857ff74873acc9d7febcfe19c859cd8953fc7798"
+    ],
+    "task": "gap"
+   },
+   "model": "recorded from deepseek-v4.1-flash",
+   "original_usage": {
+    "input_tokens": 2169,
+    "output_tokens": 478
+   }
+  }
+ ],
+ "source": {
+  "arm": "B5",
+  "run_id": "v1_pilot"
+ }
+}

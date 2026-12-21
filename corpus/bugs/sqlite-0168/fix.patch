@@ -1,0 +1,25 @@
+diff --git a/src/printf.c b/src/printf.c
+index c6b3803ca9..2e09431bf2 100644
+--- a/src/printf.c
++++ b/src/printf.c
+@@ -498,6 +498,7 @@ void sqlite3_str_vappendf(
+         if( xtype==etFLOAT ){
+           iRound = -precision;
+         }else if( xtype==etGENERIC ){
++          if( precision==0 ) precision = 1;
+           iRound = precision;
+         }else{
+           iRound = precision+1;
+diff --git a/src/util.c b/src/util.c
+index 207b901bad..4aa82d0636 100644
+--- a/src/util.c
++++ b/src/util.c
+@@ -1069,7 +1069,7 @@ void sqlite3FpDecode(FpDecode *p, double r, int iRound, int mxRound){
+   assert( p->n>0 );
+   assert( p->n<sizeof(p->zBuf) );
+   p->iDP = p->n + exp;
+-  if( iRound<0 ){
++  if( iRound<=0 ){
+     iRound = p->iDP - iRound;
+     if( iRound==0 && p->zBuf[i+1]>='5' ){
+       iRound = 1;

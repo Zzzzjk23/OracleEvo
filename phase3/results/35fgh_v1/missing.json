@@ -1,0 +1,32 @@
+{
+ "changed_but_not_reached": {
+  "g": 0,
+  "h": 0
+ },
+ "f_cells_not_measured": {
+  "F24": 0,
+  "F24_clean": 0,
+  "F24_expand": 0,
+  "F24_expand_clean": 0,
+  "F5B": 0
+ },
+ "g_target_databases_dropped": 39,
+ "groups_not_run": [],
+ "h_cells_not_measured": 0,
+ "h_count_shards": {
+  "expected": 2900706,
+  "observed": 2900706
+ },
+ "h_unknown_tier": {
+  "cells": 467217,
+  "definable": 3367923,
+  "meaning": "reach rates get an upper value that counts these as reached"
+ },
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "undecided_pairs": {
+  "f": 0,
+  "g": 0,
+  "h": 0
+ },
+ "unfinished_shards": []
+}

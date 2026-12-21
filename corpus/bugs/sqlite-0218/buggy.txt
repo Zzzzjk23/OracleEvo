@@ -1,0 +1,25 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+QUERY PLAN
+`--SEARCH t3 USING INTEGER PRIMARY KEY (rowid=?)
+|--SCAN t1
+|--SEARCH t2 USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH t4 USING INTEGER PRIMARY KEY (rowid=?)
+## statement 6
+QUERY PLAN
+`--SEARCH t4 USING INTEGER PRIMARY KEY (rowid=?)
+|--SCAN t1
+|--SEARCH t2 USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH t3 USING INTEGER PRIMARY KEY (rowid=?)
+## statement 7
+## statement 8
+## statement 9
+## statement 10
+'A'
+'b'
+## statement 11
+## statement 12
+'b'

@@ -1,0 +1,222 @@
+{
+  "schema": "oracleevo.v1.e2e.fixtures.1",
+  "source_commit": "8ae842a",
+  "purpose": "Engineering replay only. Never use as a hidden test set or model context. Keep expectations in the test harness.",
+  "fingerprint_file": "builds/_phase35/v1/score/fingerprint.json",
+  "archive_rules": {
+    "confirm_repeats": 2,
+    "confirm_tries": 5,
+    "d25_seed": 20261210,
+    "mutant_budget_seconds": 900.0,
+    "units_per_check": 4
+  },
+  "cases": [
+    {
+      "id": "A",
+      "kind": "mutant_feedback_replay",
+      "target_id": "mech2:sqlite3ExprCollSeq#016",
+      "db_id": "sqlite-0061",
+      "q_idx": 2,
+      "q_id": "64a5b539fc99835c20a296f7f8e29fcd17882ec52f3c873f6647126f36185fda",
+      "slots": {
+        "cols": "*",
+        "from": "t0",
+        "p": "NOT ((+ t0.c1, 1) >= (t0.c0, 1))"
+      },
+      "builds": {
+        "target": {
+          "path": "builds/_mutprobe/m/mech2/sqlite3ExprCollSeq_016/sqlite3",
+          "sha256": "7859055f52b1a1a2ce0cb97fa371cced826165859c1d2f0b473f6528be75289f"
+        },
+        "reference": {
+          "path": "builds/_mutprobe/base_sqlite3",
+          "sha256": "765b91c99b095a9e37286224754a5d18c4d1f80bb3c67de0680613c13a6be5cc"
+        }
+      },
+      "setup_digest_archive": "e57555987c8fddbaf9a331f0f6c50a78442a96c216cbff022c7a58ad9bb94af1",
+      "inputs_file": "builds/_phase35/v1/private/g122_inputs.parquet",
+      "seed_template": {
+        "exact_id": "8b63b84974c1da65d6f6b76a30a415647baad0201a09038667a2a502d997e708",
+        "struct_id": "946ac859c77faf50a84fa66e01a5c9f4f756158ce27bc246036db36c0aeb1d9e",
+        "lhs": "SELECT {cols} FROM {from} WHERE {p}",
+        "rhs": "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+      },
+      "recorded_proposal": {
+        "exact_id": "7f59634aa9e8ab24ac4fdbc0dcc2f32368b1fa0d18586fdead442f122aa93465",
+        "struct_id": "8213f04e978051d8dd33390aaac474bef5f19249dd24741b36c4a74505ce9a6e",
+        "lhs": "SELECT {cols} FROM {from} WHERE ((CASE WHEN {p} THEN 'D' ELSE 'E' END) COLLATE NOCASE) BETWEEN 'C' AND 'd'",
+        "rhs": "SELECT {cols} FROM {from} WHERE {p}"
+      },
+      "expect": {
+        "fast_before": "equal",
+        "audit_before": "F2",
+        "fast_after": "alarm",
+        "audit_after": "Hit",
+        "same_input": {
+          "start_stable": true,
+          "status": "rescued",
+          "confirmed_here": true,
+          "shared_stable": true,
+          "shared_deviates": true,
+          "side_e0": 0,
+          "side_e1": 1
+        },
+        "old_panel": {
+          "scope": "F24",
+          "n_inputs": 610,
+          "n_missing": 0,
+          "n_missing_slot": 158,
+          "n_invalid_sql": 0,
+          "n_ref_unknown": 37,
+          "n_ref_alarm": 0,
+          "n_target_unknown": 0,
+          "n_F1": 407,
+          "n_F2": 8,
+          "n_hit": 0,
+          "n_confirm_tried": 0,
+          "confirmed": false,
+          "neutral": false,
+          "exit": "no_raw_hit",
+          "covers": false
+        },
+        "new_panel": {
+          "scope": "F24_expand",
+          "n_inputs": 610,
+          "n_missing": 0,
+          "n_missing_slot": 158,
+          "n_invalid_sql": 0,
+          "n_ref_unknown": 37,
+          "n_ref_alarm": 0,
+          "n_target_unknown": 0,
+          "n_F1": 151,
+          "n_F2": 7,
+          "n_hit": 257,
+          "n_confirm_tried": 5,
+          "confirmed": true,
+          "neutral": false,
+          "exit": "strict",
+          "covers": true
+        }
+      },
+      "archive_sources": [
+        "builds/_phase35fgh/v1/catalog.parquet",
+        "builds/_phase35fgh/v1/admission.parquet",
+        "builds/_phase35fgh/v1/anchors.parquet",
+        "builds/_phase35fgh/v1/analysis/rescue.parquet",
+        "builds/_phase35fgh/v1/analysis/f_pair_decisions.parquet",
+        "builds/_phase35fgh/v1/setup_hashes.json"
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "historical_regression_replay",
+      "target_id": "sqlite-0137",
+      "db_id": "sqlite-0137",
+      "fix": {
+        "git_buggy": "c799217cc8ca5284806503d09f5ae7c6cb5d0612",
+        "git_fixed": "a8b5c8739ce7427727a15cfc95979d1cbc4458f4"
+      },
+      "builds": {
+        "target": {
+          "path": "builds/c799217cc8ca5284806503d09f5ae7c6cb5d0612/sqlite3",
+          "sha256": "e36a19ceae05fcbc4f44e121a7201ece8696158ad5b0fe8dfc5be6f8c314b601"
+        },
+        "reference": {
+          "path": "builds/a8b5c8739ce7427727a15cfc95979d1cbc4458f4/sqlite3",
+          "sha256": "b1a3d67b96f0fb61e29fd2eb061f52a0741ac25d14768817bff2d2fabd121a8e"
+        }
+      },
+      "input_pool": {
+        "builder": "phase3.exp35.score._d25_pool",
+        "seed": 20261210,
+        "slots_digest_archive": "1ff132bb2274580b332333a27be5b1a4e36a6605af46a80a589d705c2d2e82dc",
+        "spec_digest_archive": "42fb3c7ad7ea22255ef6bd899c09a2a2a4e12adbb332ff5b483a68e54257141e",
+        "archived_slots_file": "builds/_phase35/v1/score/D25/events/sqlite-0137.done",
+        "field": "pool",
+        "spot_checks": [
+          {
+            "q_idx": 35,
+            "slots": {
+              "cols": "*",
+              "from": "\"v1\" AS qa"
+            }
+          },
+          {
+            "q_idx": 54,
+            "slots": {
+              "cols": "*",
+              "from": "\"v1\" AS qa",
+              "p": "(NOT qa.\"c0\") AND (qa.\"c1\" = qa.\"c0\")"
+            }
+          }
+        ]
+      },
+      "template": {
+        "exact_id": "08ca9cce2699a681d41ed15743b72c5e6a0c96d65953aa0683954466d182a946",
+        "struct_id": "f3bc56166d12910142ba8994aae3c756c6ab31806803c07ae56d17cfcf447c7e",
+        "lhs": "SELECT {cols} FROM {from} JOIN (SELECT 1 AS __k) ON 1=1",
+        "rhs": "SELECT {cols} FROM {from} CROSS JOIN (SELECT 1 AS __k WHERE 0=0)"
+      },
+      "expect": {
+        "hit_q_idx": [
+          35,
+          54
+        ],
+        "panel": {
+          "n_inputs": 61,
+          "n_missing_slot": 0,
+          "n_invalid_sql": 0,
+          "n_ref_unknown": 8,
+          "n_ref_alarm": 0,
+          "n_target_unknown": 0,
+          "n_F1": 30,
+          "n_F2": 21,
+          "n_hit": 2,
+          "n_confirm_tried": 2,
+          "confirmed": true,
+          "hardcoded": false,
+          "covers": true
+        }
+      },
+      "archive_sources": [
+        "corpus/bugs/sqlite-0137/bug.yaml",
+        "phase3/results/35v1/validation.parquet",
+        "phase3/results/35v1/candidate_target.parquet",
+        "builds/_phase35/v1/score/D25/candidates.json",
+        "builds/_phase35/v1/score/D25/events/sqlite-0137.parquet"
+      ]
+    },
+    {
+      "id": "C",
+      "kind": "synthetic_null_counterexample",
+      "setup": [
+        "CREATE TABLE t(x INTEGER)",
+        "INSERT INTO t VALUES (1),(1),(0),(NULL)"
+      ],
+      "slots": {
+        "cols": "x",
+        "from": "t",
+        "p": "x=1"
+      },
+      "invalid_proposal": {
+        "lhs": "SELECT {cols} FROM {from}",
+        "rhs": "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT {cols} FROM {from} WHERE NOT ({p})"
+      },
+      "repair_append": " UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL",
+      "expect": {
+        "before_rows": [
+          4,
+          3
+        ],
+        "after_rows": [
+          4,
+          4
+        ],
+        "before_equal": false,
+        "after_equal": true,
+        "before_promotable": false,
+        "repair_requires_new_validation": true
+      }
+    }
+  ]
+}

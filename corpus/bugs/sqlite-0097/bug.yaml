@@ -1,0 +1,36 @@
+id: sqlite-0097
+candidate_id: cand-0148
+title: When doing the optimization that attempts to avoid sorting on a GROUP BY, do not assume that the
+  values in an index on an expression are non-NULL. Bug discovered by Wang Ke's fuzzer and reported at
+  […
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8ed8ddf759ea846e880880ba1c8089027af4bdc7
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/74330094d8
+fix:
+  fossil:
+  - 7178dc3a32c3a4a33e437fd5026f6f72e4809ceb7d2cd12a25a74b80d5c95d33
+  git_fixed: 8ed8ddf759ea846e880880ba1c8089027af4bdc7
+  git_buggy: bb0eec438dcffd532636c26876f7d660c40dec28
+  date: '2021-04-26T14:32:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:wherePathSatisfiesOrderBy
+features:
+- expression_index
+- fn:abs
+- fn:quote
+- group_by
+- index
+split: dev
+notes: test case from regression-test (test/select5.test:select5-9.1)

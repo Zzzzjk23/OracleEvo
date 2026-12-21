@@ -1,0 +1,31 @@
+id: sqlite-0169
+candidate_id: cand-0268
+title: The quote() SQL function should convert +Inf into 9.0e+999 and -Inf into -9.0e+999. See [forum:/forumpost/6675b25108|forum
+  post 6675b25108].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/f79b0bdcbfb46164cfd665d256f2862bf3f42a7c
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6675b25108
+fix:
+  fossil:
+  - 85dd79a6edecfc8c6307c6d215998f76dab086aa14528ddc64eb9955501becfd
+  git_fixed: f79b0bdcbfb46164cfd665d256f2862bf3f42a7c
+  git_buggy: 7c6433cfff58499a7ee2c9b103590359e0cf5226
+  date: '2024-02-26T22:28:21+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:sqlite3QuoteValue
+features:
+- fn:quote
+split: heldout
+notes: test case from regression-test (test/func.test:func-16.2); reduced from 173 to 1 statements

@@ -1,0 +1,8 @@
+## statement 1
+## statement 2
+## statement 3
+'a','INTEGER'
+'b','INT'
+'c','TEXT'
+'d',''
+'e','INT'

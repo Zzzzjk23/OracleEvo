@@ -1,0 +1,37 @@
+id: sqlite-0006
+candidate_id: cand-0011
+title: Fix a problem where self-joins on views that are aggregate queries may return the wrong result.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ac4085bc2c018c430c3f7d5bd21a5ad6bb64eabb
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 74ef97bf51dd531a277cf22fa4d42043d93799d5a5bd550812648834460fe0b7
+  git_fixed: ac4085bc2c018c430c3f7d5bd21a5ad6bb64eabb
+  git_buggy: 5bf4644f41336f85f066d009d9f67c446b439ed0
+  date: '2019-05-03T17:19:10+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 14
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:isSelfJoinView
+features:
+- aggregate
+- analyze
+- fn:max
+- fn:min
+- group_by
+- join
+- join_cross
+- view
+split: dev
+notes: test case from regression-test (test/view.test:view-26.0)

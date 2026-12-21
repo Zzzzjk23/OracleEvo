@@ -1,0 +1,76 @@
+diff --git a/src/expr.c b/src/expr.c
+index 362ddde519..3258196de0 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -2648,7 +2648,7 @@ static SQLITE_NOINLINE int exprNodeIsConstantFunction(
+ **     sqlite3ExprIsConstantNotJoin()           pWalker->eCode==2
+ **     sqlite3ExprIsTableConstant()             pWalker->eCode==3
+ **     sqlite3ExprIsConstantOrFunction()        pWalker->eCode==4 or 5
+-**     sqlite3ExprListIsConstant()              pWalker->eCode==1 or 6
++**     sqlite3ExprListIsConstant()              pWalker->eCode==6
+ **
+ ** In all cases, the callbacks set Walker.eCode=0 and abort if the expression
+ ** is found to not be a constant.
+@@ -2797,17 +2797,15 @@ int sqlite3ExprIsConstant(Parse *pParse, Expr *p){
+ }
+ 
+ /*
+-** Return true if all expressions in pList are constant. If parameter bNoIs
+-** is true, do not consider expressions that contain "IS" operators to be
+-** constant. IS operators are not always considered constant as expressions
++** Return true if all expressions in pList are constant.  Expressions
++** that contain "IS" operators are not considered constant, as expressions
+ ** like "x IS TRUE" need to be transformed to TK_TRUTH expression nodes,
+ ** which happens at the same time as column name resolution.
+ */
+-int sqlite3ExprListIsConstant(Parse *pParse, ExprList *pList, int bNoIs){
+-  const int iInit = bNoIs ? 6 : 1;
++int sqlite3ExprListIsConstant(Parse *pParse, ExprList *pList){
+   int ii;
+   for(ii=0; ii<pList->nExpr; ii++){
+-    if( 0==exprIsConst(pParse, pList->a[ii].pExpr, iInit) ) return 0;
++    if( 0==exprIsConst(pParse, pList->a[ii].pExpr, 6) ) return 0;
+   }
+   return 1;
+ }
+diff --git a/src/insert.c b/src/insert.c
+index ca6f71536e..0300d3f7f3 100644
+--- a/src/insert.c
++++ b/src/insert.c
+@@ -609,10 +609,13 @@ void sqlite3MultiValuesEnd(Parse *pParse, Select *pVal){
+ /*
+ ** Return true if all expressions in the expression-list passed as the
+ ** only argument are both constant and have no affinity.
++**
++** Names have not been resolved yet, so treat an IS or IS NOT operator
++** as not constant, in case "true" or "false" is really a column name.
+ */
+ static int exprListIsNoAffinity(Parse *pParse, ExprList *pRow){
+   int ii;
+-  if( sqlite3ExprListIsConstant(pParse, pRow, 0)==0 ) return 0;
++  if( sqlite3ExprListIsConstant(pParse, pRow)==0 ) return 0;
+   for(ii=0; ii<pRow->nExpr; ii++){
+     Expr *pExpr = pRow->a[ii].pExpr;
+     assert( pExpr->op!=TK_RAISE );
+@@ -698,7 +701,7 @@ Select *sqlite3MultiValues(Parse *pParse, Select *pLeft, ExprList *pRow){
+ 
+   if( pParse->bHasWith                   /* condition (a) above */
+    || pParse->db->init.busy              /* condition (b) above */
+-   || sqlite3ExprListIsConstant(pParse, pRow, 1)==0   /* condition (c) above */
++   || sqlite3ExprListIsConstant(pParse, pRow)==0      /* condition (c) above */
+    || (pLeft->pSrc->nSrc==0 &&
+        exprListIsNoAffinity(pParse,pLeft->pEList)==0) /* condition (d) above */
+    || exprListHasCollate(pRow)                        /* condition (e) above */
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index dd237621a9..04e0c2c4eb 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -5339,7 +5339,7 @@ int sqlite3ExprIsConstantOrFunction(Expr*, u8);
+ int sqlite3ExprIsConstantOrGroupBy(Parse*, Expr*, ExprList*);
+ int sqlite3ExprIsTableConstant(Expr*,int,int);
+ int sqlite3ExprIsSingleTableConstraint(Expr*,const SrcList*,int,int);
+-int sqlite3ExprListIsConstant(Parse *pParse, ExprList *pList, int bNoIs);
++int sqlite3ExprListIsConstant(Parse*, ExprList*);
+ int sqlite3ExprContainsSubquery(Expr*);
+ int sqlite3ExprIsInteger(const Expr*, int*, Parse*, int);
+ int sqlite3ExprCanBeNull(const Expr*);

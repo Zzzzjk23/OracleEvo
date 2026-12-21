@@ -1,0 +1,52 @@
+id: sqlite-0138
+title: Do not perform the omit-unused-subquery-columns optimizations on a subquery that is DISTINCT, as
+  that can lead to incorrect results.
+location:
+  functions:
+  - src/select.c:disableUnusedSubqueryResultColumns
+  hottest_function: src/select.c:disableUnusedSubqueryResultColumns
+  patch: corpus/bugs/sqlite-0138/fix.patch
+mechanism:
+  from: 修复提交信息原文，90b7af77152f2b39ee3de40777487862a83597f3
+  text: 'Do not perform the omit-unused-subquery-columns optimizations on a
+
+    subquery that is DISTINCT, as that can lead to incorrect results.'
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - '''1'''
+  - '''1'''
+  - '''1'''
+  buggy:
+  - '''1'''
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: no_divergence
+build:
+  git_buggy: 6945ba787f11eb165ec9f25c359b4c91993643a5
+  git_fixed: 90b7af77152f2b39ee3de40777487862a83597f3
+  flags: []
+visible:
+- setup: &id001
+  - create table t_distinct_bug (a, b, c);
+  - insert into t_distinct_bug values ('1', '1', 'a');
+  - insert into t_distinct_bug values ('1', '2', 'e');
+  - insert into t_distinct_bug values ('1', '3', 'f');
+  - CREATE VIEW v42b AS SELECT DISTINCT a, b FROM t_distinct_bug;
+  query: SELECT a FROM v42b;
+heldout:
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM v42b;
+- mutation: data-default-row
+  setup:
+  - create table t_distinct_bug (a, b, c);
+  - INSERT INTO t_distinct_bug DEFAULT VALUES;
+  - insert into t_distinct_bug values ('1', '1', 'a');
+  - insert into t_distinct_bug values ('1', '2', 'e');
+  - insert into t_distinct_bug values ('1', '3', 'f');
+  - CREATE VIEW v42b AS SELECT DISTINCT a, b FROM t_distinct_bug;
+  query: SELECT a FROM v42b;

@@ -1,0 +1,6 @@
+cohort,outcome,reason,events
+D25,ref_unknown,ref:sql_error,72963
+D25,target_unknown,target:sql_error,4981
+G122,ref_unknown,ref:sql_error,374446
+G122,target_unknown,target:crash,36615
+G122,target_unknown,target:sql_error,115328

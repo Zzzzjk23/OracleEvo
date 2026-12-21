@@ -1,0 +1,38 @@
+id: sqlite-0108
+candidate_id: cand-0165
+title: One of the optimizations of check-in [de9c86c9e4cdb34f] does not work for terms originating in
+  the ON/USING clause, as demonstrated by [forum:/forumpost/6cf3bb457c3f4685|forum post 6cf3bb457c3f4685].…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/348e002ec90494809e8151e3738157edf5483ff6
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6cf3bb457c3f4685
+fix:
+  fossil:
+  - 1f6796044008e6f3a61bcf390c0c7eb31947e971f0edada74e7a3a211f8ae76a
+  git_fixed: 348e002ec90494809e8151e3738157edf5483ff6
+  git_buggy: c8d214711f39045a079c7ee9aa33b933e3a037a7
+  date: '2021-07-22T16:07:01+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/resolve.c
+  - src/treeview.c
+  - src/whereexpr.c
+  functions:
+  - src/resolve.c:resolveExprStep
+  - src/treeview.c:sqlite3TreeViewExpr
+  - src/whereexpr.c:exprAnalyze
+features:
+- compound
+- join
+- join_left
+- subquery
+split: dev
+notes: test case from regression-test (test/notnull2.test:4.0)

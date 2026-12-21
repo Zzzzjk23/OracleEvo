@@ -1,0 +1,14 @@
+{
+ "columns": [
+  "target_id",
+  "strategy",
+  "old_any",
+  "old_relations",
+  "old_preselected"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 78,
+ "scope": "G",
+ "unit": "fraction of draws",
+ "weighting": "draws equal"
+}

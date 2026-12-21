@@ -1,0 +1,18 @@
+## statement 1
+'abc123xyz'
+## statement 2
+'text'
+## statement 3
+error: wrong number of arguments to function concat()
+## statement 4
+'1,2,3,4,5,6,7,8,9,10,11,12'
+## statement 5
+NULL
+## statement 6
+error: wrong number of arguments to function concat_ws()
+## statement 7
+error: wrong number of arguments to function concat_ws()
+## statement 8
+'Gäste'
+## statement 9
+'''Gäste'''

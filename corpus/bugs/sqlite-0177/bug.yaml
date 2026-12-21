@@ -1,0 +1,33 @@
+id: sqlite-0177
+candidate_id: cand-0279
+title: Ensure that the WhereInfo.revMask bitmap is adjusted when tables are removed from the FROM clause
+  by the Omit-Noop-Join optimization of [0cd82ee9a8413cf1]. Fix for the issue described by [forum:/foru…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/934e796e439495ab0f2655e5711c5fe6d39285b9
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 22ca5a2ffb89ccb5f337993b5a95e27c449c39014284156eabc33da012a8759c
+  git_fixed: 934e796e439495ab0f2655e5711c5fe6d39285b9
+  git_buggy: 6ffcdb1856fea916f9c98379e9cb57afc6db9104
+  date: '2024-09-05T23:22:55+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereOmitNoopJoin
+features:
+- join
+- join_left
+- order_by
+split: heldout
+notes: test case from regression-test (test/join2.test:13.1)

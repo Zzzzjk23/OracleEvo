@@ -1,0 +1,1026 @@
+[
+ {
+  "id": "free__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "free__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "free__disableUnusedSubqueryResultColumns__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__disableUnusedSubqueryResultColumns__2/sqlite3"
+ },
+ {
+  "id": "free__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "free__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "free__generateSortTail__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__generateSortTail__2/sqlite3"
+ },
+ {
+  "id": "free__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "free__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "free__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "free__whereLoopAddAll__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/free__whereLoopAddAll__3/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0022__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0022__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0031__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0031__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0036__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0036__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0036__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0036__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0036__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0036__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0105__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0105__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0108__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0108__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0108__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0108__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0108__sqlite3ExprCodeTarget__1",
+  "build": "compile_error",
+  "error": "    |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/work/builds/_mutprobe/m/patch__sqlite_0108__sqlite3ExprCodeTarget__1/sqlite3.c:118223:20: note: declared here\n118223 | SQLITE_PRIVATE int sqlite3ExprIsConstantOrFunction(Expr *p, u8 isInit){\n       |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+ },
+ {
+  "id": "patch__sqlite-0108__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0108__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0113__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0113__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0113__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0113__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0113__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0113__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0113__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0113__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0113__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0113__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0128__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0128__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0128__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0128__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0138__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0138__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0138__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0138__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0138__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0138__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0138__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0138__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0138__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0138__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0150__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0150__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0150__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0150__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0150__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0150__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0150__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0150__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0151__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0151__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0151__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0151__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0151__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0151__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0151__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0151__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "patch__sqlite-0151__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/patch__sqlite_0151__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__free__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__free__disableUnusedSubqueryResultColumns__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__disableUnusedSubqueryResultColumns__1/sqlite3"
+ },
+ {
+  "id": "r2__free__disableUnusedSubqueryResultColumns__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__disableUnusedSubqueryResultColumns__2/sqlite3"
+ },
+ {
+  "id": "r2__free__disableUnusedSubqueryResultColumns__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__disableUnusedSubqueryResultColumns__3/sqlite3"
+ },
+ {
+  "id": "r2__free__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__free__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "r2__free__generateSortTail__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__generateSortTail__2/sqlite3"
+ },
+ {
+  "id": "r2__free__generateSortTail__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__generateSortTail__3/sqlite3"
+ },
+ {
+  "id": "r2__free__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__free__resolveExprStep__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__resolveExprStep__2/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprAnd__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprAnd__1/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprAnd__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprAnd__2/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprAnd__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprAnd__3/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCodeTarget__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCodeTarget__2/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCodeTarget__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCodeTarget__3/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCompare__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCompare__2/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3ExprCompare__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3ExprCompare__3/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3GenerateIndexKey__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3GenerateIndexKey__1/sqlite3"
+ },
+ {
+  "id": "r2__free__sqlite3GenerateIndexKey__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__sqlite3GenerateIndexKey__2/sqlite3"
+ },
+ {
+  "id": "r2__free__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__free__whereLoopAddAll__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__whereLoopAddAll__1/sqlite3"
+ },
+ {
+  "id": "r2__free__whereLoopAddAll__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__whereLoopAddAll__2/sqlite3"
+ },
+ {
+  "id": "r2__free__whereLoopAddAll__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__free__whereLoopAddAll__3/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0022__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0022__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0031__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0031__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0036__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0036__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0105__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0105__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0105__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0105__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0105__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0105__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0105__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0105__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0105__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0105__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0108__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0108__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0113__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0113__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0113__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0113__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0113__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0113__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0113__whereLoopAddAll__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0113__whereLoopAddAll__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0128__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0128__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0128__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0128__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0128__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0128__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0128__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0128__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0128__sqlite3ExprCompare__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0128__sqlite3ExprCompare__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0138__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0138__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0138__resolveExprStep__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0138__resolveExprStep__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0138__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0138__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0138__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0138__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0150__generateSortTail__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0150__generateSortTail__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0150__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0150__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0151__disableUnusedSubqueryResultColumns__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0151__disableUnusedSubqueryResultColumns__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0151__sqlite3ExprAnd__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0151__sqlite3ExprAnd__0/sqlite3"
+ },
+ {
+  "id": "r2__patch__sqlite-0151__sqlite3GenerateIndexKey__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r2__patch__sqlite_0151__sqlite3GenerateIndexKey__0/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__0/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__1/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__2/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__3/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__4/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__5/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__6/sqlite3"
+ },
+ {
+  "id": "r3__free__exprImpliesNotNull__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__exprImpliesNotNull__7/sqlite3"
+ },
+ {
+  "id": "r3__free__generateSortTail__0",
+  "build": "same_object"
+ },
+ {
+  "id": "r3__free__generateSortTail__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__generateSortTail__1/sqlite3"
+ },
+ {
+  "id": "r3__free__generateSortTail__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__generateSortTail__3/sqlite3"
+ },
+ {
+  "id": "r3__free__generateSortTail__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__generateSortTail__4/sqlite3"
+ },
+ {
+  "id": "r3__free__generateSortTail__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__generateSortTail__5/sqlite3"
+ },
+ {
+  "id": "r3__free__generateSortTail__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__generateSortTail__6/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__0/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__1/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__2/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__3/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__5/sqlite3"
+ },
+ {
+  "id": "r3__free__roundFunc__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__roundFunc__7/sqlite3"
+ },
+ {
+  "id": "r3__free__selectInnerLoop__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__selectInnerLoop__2/sqlite3"
+ },
+ {
+  "id": "r3__free__selectInnerLoop__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__selectInnerLoop__3/sqlite3"
+ },
+ {
+  "id": "r3__free__selectInnerLoop__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__selectInnerLoop__5/sqlite3"
+ },
+ {
+  "id": "r3__free__selectInnerLoop__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__selectInnerLoop__6/sqlite3"
+ },
+ {
+  "id": "r3__free__selectInnerLoop__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__selectInnerLoop__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__1/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__3/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__4/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__5/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__6/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3AtoF__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3AtoF__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__1/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__3/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__5/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3CodeSubselect__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3CodeSubselect__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprAffinity__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprAffinity__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprAffinity__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprAffinity__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprAffinity__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprAffinity__3/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprAffinity__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprAffinity__5/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprAffinity__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprAffinity__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__1/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__4/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__6/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeIN__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeIN__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__1/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__3/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__4/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__5/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__6/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCodeTarget__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCodeTarget__7/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__0/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__1/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__2/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__3/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__4/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__5/sqlite3"
+ },
+ {
+  "id": "r3__free__sqlite3ExprCollSeq__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__sqlite3ExprCollSeq__7/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__0",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__0/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__1",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__1/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__2",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__2/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__3",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__3/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__4",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__4/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__5",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__5/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__6",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__6/sqlite3"
+ },
+ {
+  "id": "r3__free__substExpr__7",
+  "build": "ok",
+  "binary": "/work/builds/_mutprobe/m/r3__free__substExpr__7/sqlite3"
+ }
+]

@@ -1,0 +1,32 @@
+id: sqlite-0276
+candidate_id: cand-0461
+title: Avoid returning extra rows when the RHS of a "rowid = " constraint on an fts5 table is not an integer
+  value. Report [bugs:/info/2026-10-20T20:31:49Z | 2026-10-20T20:31:49Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0269dadc3d653052b9801987dc4698feac45ec39
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 5a09fc807377b4cfa37b06d69101530611df143bd64f3384db480797d8795fea
+  git_fixed: 0269dadc3d653052b9801987dc4698feac45ec39
+  git_buggy: 5a1da0ae1bac995707f1a4dee41c7935f538a51c
+  date: '2026-10-21T15:25:33+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_main.c
+  functions:
+  - ext/fts5/fts5_main.c:fts5BestIndexMethod
+features:
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5simple.test:24.1)

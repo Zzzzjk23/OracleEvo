@@ -1,0 +1,17 @@
+# 重新打分时加的基线：不需要 WHERE 的简单手写 oracle。
+# 在看重新打分结果之前写定，不照着模型的候选挑。格式同 oracles.yaml。
+oracles:
+  - name: SubqueryBarrier        # 包一层带 LIMIT -1 的子查询，阻止子查询展平
+    pairs:
+      - lhs: "SELECT {cols} FROM {from}"
+        rhs: "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+      - lhs: "SELECT {cols} FROM {from} WHERE {p}"
+        rhs: "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+  - name: DistinctUnion          # DISTINCT 与同一查询自身 UNION 去重
+    pairs:
+      - lhs: "SELECT DISTINCT {cols} FROM {from}"
+        rhs: "SELECT {cols} FROM {from} UNION SELECT {cols} FROM {from}"
+  - name: CountWrap              # 直接计数与对子查询计数
+    pairs:
+      - lhs: "SELECT count(*) FROM {from}"
+        rhs: "SELECT count(*) FROM (SELECT {cols} FROM {from})"

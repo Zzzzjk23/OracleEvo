@@ -1,0 +1,35 @@
+id: sqlite-0277
+candidate_id: cand-0463
+title: Avoid orphaning an fts5 %_content table when dropping or renaming an fts5 table that uses contentless_unindexed=1.
+  Report [bugs:/info/2026-10-21T02:51:01Z | 2026-10-21T02:51:01Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4259cf526426208b1e5514e5f04c056e68958ebc
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - fa0247a431bd99a9442c61028dc85ad1ffd2c5ea5b76ab68c394eaeda9af9409
+  git_fixed: 4259cf526426208b1e5514e5f04c056e68958ebc
+  git_buggy: 0b732147252bf4fb23db563ee92a6f2b796430e7
+  date: '2026-10-21T16:56:58+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_storage.c
+  functions:
+  - ext/fts5/fts5_storage.c:sqlite3Fts5DropAll
+  - ext/fts5/fts5_storage.c:sqlite3Fts5StorageRename
+features:
+- alter_table
+- order_by
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5alter.test:4.3)

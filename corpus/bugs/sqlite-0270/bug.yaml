@@ -1,0 +1,37 @@
+id: sqlite-0270
+candidate_id: cand-0451
+title: Fix handling of GROUP BY and HAVING clauses attached to the rightmost SELECT of a compound SELECT
+  with one or more COLLATE clauses attached to ORDER BY expressions. Report [bugs:/info/2026-10-16T22:0…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/34a05a3723b92f74901d2da6c920e86726a6ee1f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - bd873f7ca9fc0d36a884d3929517d9a19c181c811dae65d64815a2006005b788
+  git_fixed: 34a05a3723b92f74901d2da6c920e86726a6ee1f
+  git_buggy: 7697c7d2b92c17a1cd7b1d50feaddfbd837bee17
+  date: '2026-10-20T15:19:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:convertCompoundSelectToSubquery
+features:
+- aggregate
+- collate
+- collate_nocase
+- compound
+- fn:count
+- group_by
+- order_by
+split: heldout
+notes: test case from regression-test (test/selectE.test:5.1.2)

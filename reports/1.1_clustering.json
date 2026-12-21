@@ -1,0 +1,294 @@
+{
+ "bugs_total": 321,
+ "bugs_mapped": 306,
+ "main": {
+  "bugs": 260,
+  "units": 3420,
+  "k": 20,
+  "observed_share": 0.35736607142857135,
+  "null_mean_share": 0.2006814642857143,
+  "null_pct_share": 0.2384216346153846,
+  "ratio": 1.7807627261468553,
+  "observed_hit": 242,
+  "null_mean_hit": 339.0859,
+  "p_value": 9.999000099990002e-05
+ },
+ "variants": {
+  "只看开发集": {
+   "bugs": 142,
+   "units": 3420,
+   "k": 20,
+   "observed_share": 0.4780558350100603,
+   "null_mean_share": 0.23904356870389,
+   "null_pct_share": 0.29466444500335354,
+   "ratio": 1.9998690514959703,
+   "observed_hit": 162,
+   "null_mean_hit": 225.9591,
+   "p_value": 9.999000099990002e-05
+  },
+  "只看留出集": {
+   "bugs": 118,
+   "units": 3420,
+   "k": 20,
+   "observed_share": 0.40960451977401124,
+   "null_mean_share": 0.2557015254237288,
+   "null_pct_share": 0.31596327683615827,
+   "ratio": 1.601885319593797,
+   "observed_hit": 117,
+   "null_mean_hit": 146.7011,
+   "p_value": 9.999000099990002e-05
+  },
+  "含扩展模块 ext/": {
+   "bugs": 306,
+   "units": 6986,
+   "k": 20,
+   "observed_share": 0.30636768596327413,
+   "null_mean_share": 0.14808439260426393,
+   "null_pct_share": 0.17824660558667924,
+   "ratio": 2.0688722192486653,
+   "observed_hit": 293,
+   "null_mean_hit": 434.896,
+   "p_value": 9.999000099990002e-05
+  },
+  "零假设改为每个函数等概率": {
+   "bugs": 260,
+   "units": 3420,
+   "k": 20,
+   "observed_share": 0.35736607142857135,
+   "null_mean_share": 0.1109480428113553,
+   "null_pct_share": 0.13281290064102566,
+   "ratio": 3.221021861883585,
+   "observed_hit": 242,
+   "null_mean_hit": 408.68,
+   "p_value": 9.999000099990002e-05
+  },
+  "按文件（前 10 个文件）": {
+   "bugs": 260,
+   "units": 80,
+   "k": 10,
+   "observed_share": 0.8257600732600733,
+   "null_mean_share": 0.4944722161172161,
+   "null_pct_share": 0.5565205128205127,
+   "ratio": 1.669982754024595,
+   "observed_hit": 30,
+   "null_mean_hit": 58.5258,
+   "p_value": 9.999000099990002e-05
+  }
+ },
+ "forecast": [
+  {
+   "k": 20,
+   "hot_code_share": 0.052742717667084174,
+   "later_bugs": 118,
+   "hits": 22,
+   "hit_share": 0.1864406779661017,
+   "expected_share": 0.07260385585870256,
+   "lift": 2.5679170308659884
+  },
+  {
+   "k": 50,
+   "hot_code_share": 0.11701512669814047,
+   "later_bugs": 118,
+   "hits": 37,
+   "hit_share": 0.3135593220338983,
+   "expected_share": 0.156963522418148,
+   "lift": 1.997657272232856
+  },
+  {
+   "k": 100,
+   "hot_code_share": 0.16683527635931528,
+   "later_bugs": 118,
+   "hits": 49,
+   "hit_share": 0.4152542372881356,
+   "expected_share": 0.21944233142572547,
+   "lift": 1.8923160111825847
+  }
+ ],
+ "pass": true,
+ "top_functions": [
+  {
+   "function": "src/wherecode.c:sqlite3WhereCodeOneLoopStart",
+   "bugs": 16,
+   "weight": 13.53,
+   "code_share": 0.011112181648842213
+  },
+  {
+   "function": "src/expr.c:sqlite3ExprCodeTarget",
+   "bugs": 8,
+   "weight": 7.07,
+   "code_share": 0.006688184475061824
+  },
+  {
+   "function": "src/whereexpr.c:isLikeOrGlob",
+   "bugs": 6,
+   "weight": 6.0,
+   "code_share": 0.001557632398753894
+  },
+  {
+   "function": "src/select.c:sqlite3Select",
+   "bugs": 8,
+   "weight": 5.42,
+   "code_share": 0.011320936506407168
+  },
+  {
+   "function": "src/expr.c:sqlite3ExprCodeIN",
+   "bugs": 6,
+   "weight": 5.33,
+   "code_share": 0.002368564730063911
+  },
+  {
+   "function": "src/select.c:flattenSubquery",
+   "bugs": 6,
+   "weight": 5.33,
+   "code_share": 0.003468542248771558
+  },
+  {
+   "function": "src/expr.c:exprImpliesNotNull",
+   "bugs": 5,
+   "weight": 5.0,
+   "code_share": 0.0005700613418119922
+  },
+  {
+   "function": "src/where.c:sqlite3WhereEnd",
+   "bugs": 7,
+   "weight": 4.53,
+   "code_share": 0.003195555127340463
+  },
+  {
+   "function": "src/where.c:whereLoopAddBtreeIndex",
+   "bugs": 7,
+   "weight": 4.25,
+   "code_share": 0.003500658380704628
+  },
+  {
+   "function": "src/whereexpr.c:exprAnalyze",
+   "bugs": 6,
+   "weight": 4.17,
+   "code_share": 0.003725471304236118
+  },
+  {
+   "function": "src/select.c:substExpr",
+   "bugs": 6,
+   "weight": 3.75,
+   "code_share": 0.0009474258920255644
+  },
+  {
+   "function": "src/where.c:wherePathSatisfiesOrderBy",
+   "bugs": 7,
+   "weight": 3.59,
+   "code_share": 0.002802132511160356
+  },
+  {
+   "function": "src/expr.c:analyzeAggregate",
+   "bugs": 4,
+   "weight": 3.5,
+   "code_share": 0.001413109805055079
+  },
+  {
+   "function": "src/expr.c:impliesNotNullRow",
+   "bugs": 4,
+   "weight": 3.5,
+   "code_share": 0.0008671355621928895
+  },
+  {
+   "function": "src/expr.c:sqlite3ExprAffinity",
+   "bugs": 7,
+   "weight": 3.42,
+   "code_share": 0.00044962584706297976
+  },
+  {
+   "function": "src/util.c:sqlite3AtoF",
+   "bugs": 4,
+   "weight": 3.12,
+   "code_share": 0.0009795420239586345
+  },
+  {
+   "function": "src/resolve.c:resolveExprStep",
+   "bugs": 7,
+   "weight": 3.06,
+   "code_share": 0.004159039085332563
+  },
+  {
+   "function": "src/expr.c:sqlite3ExprAnd",
+   "bugs": 3,
+   "weight": 3.0,
+   "code_share": 0.00017663872563188489
+  },
+  {
+   "function": "src/where.c:whereUsablePartialIndex",
+   "bugs": 4,
+   "weight": 2.83,
+   "code_share": 0.00024087098949802485
+  },
+  {
+   "function": "src/expr.c:sqlite3IndexedExprLookup",
+   "bugs": 3,
+   "weight": 2.5,
+   "code_share": 0.0004737129460127822
+  }
+ ],
+ "top_files": [
+  {
+   "file": "src/expr.c",
+   "bugs": 62,
+   "weight": 52.94,
+   "code_share": 0.05043035616790314
+  },
+  {
+   "file": "src/select.c",
+   "bugs": 50,
+   "weight": 41.11,
+   "code_share": 0.06235347014805537
+  },
+  {
+   "file": "src/where.c",
+   "bugs": 41,
+   "weight": 33.11,
+   "code_share": 0.053039791887465076
+  },
+  {
+   "file": "src/wherecode.c",
+   "bugs": 29,
+   "weight": 25.24,
+   "code_share": 0.021951376176253333
+  },
+  {
+   "file": "src/whereexpr.c",
+   "bugs": 18,
+   "weight": 16.03,
+   "code_share": 0.013055207630792947
+  },
+  {
+   "file": "src/func.c",
+   "bugs": 15,
+   "weight": 13.7,
+   "code_share": 0.02185502778045412
+  },
+  {
+   "file": "src/json.c",
+   "bugs": 12,
+   "weight": 12.0,
+   "code_share": 0.03751967113080901
+  },
+  {
+   "file": "src/insert.c",
+   "bugs": 13,
+   "weight": 7.49,
+   "code_share": 0.023179818222693258
+  },
+  {
+   "file": "src/vdbemem.c",
+   "bugs": 9,
+   "weight": 6.7,
+   "code_share": 0.013103381828692553
+  },
+  {
+   "file": "src/resolve.c",
+   "bugs": 10,
+   "weight": 6.37,
+   "code_share": 0.016652214407296785
+  }
+ ],
+ "hunks_mapped": 921,
+ "hunks_total": 1043
+}

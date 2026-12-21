@@ -1,0 +1,13 @@
+diff --git a/ext/misc/regexp.c b/ext/misc/regexp.c
+index b626ca424a..52973cc73f 100644
+--- a/ext/misc/regexp.c
++++ b/ext/misc/regexp.c
+@@ -685,7 +685,7 @@ static const char *re_compile(ReCompiled **ppRe, const char *zIn, int noCase){
+         pRe->zInit[j++] = (unsigned char)(0xc0 | (x>>6));
+         pRe->zInit[j++] = 0x80 | (x&0x3f);
+       }else if( x<=0xffff ){
+-        pRe->zInit[j++] = (unsigned char)(0xd0 | (x>>12));
++        pRe->zInit[j++] = (unsigned char)(0xe0 | (x>>12));
+         pRe->zInit[j++] = 0x80 | ((x>>6)&0x3f);
+         pRe->zInit[j++] = 0x80 | (x&0x3f);
+       }else{

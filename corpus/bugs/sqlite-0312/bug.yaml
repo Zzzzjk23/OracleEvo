@@ -1,0 +1,31 @@
+id: sqlite-0312
+candidate_id: cand-0537
+title: Fix the dbstat virtual table so that it shows the correct number of unused bytes on a 65536-page-size
+  database with one table that has no content. [bugs:/info/2026-11-04T00:51:37Z|Bug 2026-11-04T00:5…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9b0f74e9615f1c79e43fa876b84f8a5952030e8a
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 20a518c18758715da23a4117fb336f63b7992afceffabbed75cb2e4a09af8d39
+  git_fixed: 9b0f74e9615f1c79e43fa876b84f8a5952030e8a
+  git_buggy: 33fd659df2a4d2f07071ec61b329b4aa6a7377d5
+  date: '2026-11-14T02:31:55+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/dbstat.c
+  functions:
+  - src/dbstat.c:statDecodePage
+features:
+- pragma
+split: heldout
+notes: test case from regression-test (test/stat.test:11.1)

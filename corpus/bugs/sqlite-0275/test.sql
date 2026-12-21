@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE parent(id INTEGER PRIMARY KEY, code TEXT UNIQUE);
+CREATE TABLE child(
+      id INTEGER PRIMARY KEY, 
+      k REFERENCES parent(code) ON DELETE CASCADE
+  );
+INSERT INTO parent VALUES(1, '1001'), (2, '1002');
+INSERT INTO child VALUES(10, 1001), (11, 1002);
+INSERT INTO child VALUES(12, 1003);
+DELETE FROM parent WHERE code = '1001';
+SELECT id, quote(k) FROM child;

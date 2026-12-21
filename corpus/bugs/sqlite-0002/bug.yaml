@@ -1,0 +1,36 @@
+id: sqlite-0002
+candidate_id: cand-0003
+title: The IS NOT NULL operator does not imply that the operand is never NULL. Fix for ticket [5948e09b8c415bc45da5cf]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d57936721b6598d62baaa359c8d179b74ab3bfcb
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=5948e09b8c415bc45da5cf
+fix:
+  fossil:
+  - d840e9bb023a1e84a7739d764a0f6cf608fc3183ff8c366fcdb486ebd932f0c1
+  git_fixed: d57936721b6598d62baaa359c8d179b74ab3bfcb
+  git_buggy: 24545d23009160f184ce9c144025e9440ee4da08
+  date: '2019-02-05T14:36:33+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 21
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:impliesNotNullRow
+features:
+- case
+- in
+- index
+- join
+- join_left
+- order_by
+- subquery
+split: dev
+notes: test case from regression-test (test/join.test:join-16.100)

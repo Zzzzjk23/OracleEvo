@@ -1,0 +1,41 @@
+id: sqlite-0245
+candidate_id: cand-0402
+title: Change the behavior of rtree_i32 such that coordinate inputs that are outside the range of signed
+  32-bit integers are converted into the nearest representable signed 32-bit integer rather than just
+  b…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2923911f539af8e0c4cd63a3e2485b95b0affd4c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d046d5f4c6855227f14349d60709a9dcbe27a909ebbb364b7c0ef55db0dbacdf
+  git_fixed: 2923911f539af8e0c4cd63a3e2485b95b0affd4c
+  git_buggy: b943fa12887b5565b21be3f0bbae052d71fa9933
+  date: '2026-09-23T09:34:08+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 27
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:writeInt64
+  - ext/rtree/rtree.c:rtreeUpdate
+  - ext/rtree/rtree.c:rtreenode
+features:
+- aggregate
+- dml_delete
+- fn:count
+- fn:typeof
+- in
+- order_by
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/rtree/rtreedoc.test:7.1)

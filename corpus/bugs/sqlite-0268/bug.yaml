@@ -1,0 +1,36 @@
+id: sqlite-0268
+candidate_id: cand-0447
+title: Fix ALTER TABLE RENAME so that it works on triggers that contain UPSERT. [bugs:/info/2026-10-20T03:23:05Z|Bug
+  2026-10-20T03:23:05Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bf1c107e3a90aeb210cf8cf663f8c6d2344e0ada
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - be17b0b030c06169c92e49cbe56ed9228696fce741d4ecb0683b27e2113f0ce1
+  git_fixed: bf1c107e3a90aeb210cf8cf663f8c6d2344e0ada
+  git_buggy: 5484850c7a2cd90f2a06b8d4f3453b259aefc1e1
+  date: '2026-10-20T09:49:36+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/resolve.c
+  functions:
+  - src/resolve.c:lookupName
+features:
+- alter_table
+- dml_update
+- glob
+- trigger
+- upsert
+split: heldout
+notes: test case from regression-test (test/alter4.test:12.1)

@@ -1,0 +1,34 @@
+id: sqlite-0126
+candidate_id: cand-0192
+title: The same restrictions on the use of WHERE clause terms to drive indexes in the presence of RIGHT
+  JOINs also apply to the use of WHERE clause terms to manufacture automatic indexes. This fixes a probl…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1cc5c4ac8484ac6dd02510751c26bee81909d2e9
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/51e6959f61
+fix:
+  fossil:
+  - 342c501f532523347e6c339351e02043dd6ee9e11a291224b65ea72bd6c2ba40
+  git_fixed: 1cc5c4ac8484ac6dd02510751c26bee81909d2e9
+  git_buggy: e45b87a9b75b1bfdc0f6d6a72dd2f123c37e80ed
+  date: '2022-06-10T16:41:54+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:termCanDriveIndex
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- join
+- join_left
+- join_right
+split: dev
+notes: test case from regression-test (test/join8.test:join8-22000)

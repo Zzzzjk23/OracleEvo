@@ -1,0 +1,29 @@
+{
+ "columns": [
+  "cohort",
+  "group",
+  "block",
+  "targets",
+  "L_R",
+  "L_O",
+  "L_Y",
+  "L_S",
+  "V_R",
+  "V_O",
+  "V_Y",
+  "V_S",
+  "R_R",
+  "R_O",
+  "R_Y",
+  "R_S",
+  "L_minus_R_pp",
+  "L_minus_V_pp",
+  "strict_targets_L",
+  "strict_targets_R_any_draw"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 27,
+ "scope": "G",
+ "unit": "per 100 and pp",
+ "weighting": "targets equal"
+}

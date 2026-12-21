@@ -1,0 +1,13 @@
+{
+ "columns": [
+  "scope",
+  "exit",
+  "pairs",
+  "targets"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 12,
+ "scope": "F",
+ "unit": "(relation, target) pairs",
+ "weighting": "none"
+}

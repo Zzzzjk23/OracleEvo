@@ -1,0 +1,48 @@
+{
+ "cells": {
+  "expected": 104406,
+  "mut_status": {
+   "crash": 4816,
+   "ok": 192138,
+   "sql_error": 7820
+  },
+  "mut_texts": 118773,
+  "observed": 104406,
+  "outcomes": {
+   "F1": 93451,
+   "F2": 119,
+   "Hit": 82,
+   "missing_slot": 2019,
+   "ref_unknown": 1584,
+   "target_unknown": 7151
+  },
+  "peak_rss_kib": 211732,
+  "python_cpu_seconds": 119.1,
+  "ran_now": 85,
+  "ref_texts": 30323,
+  "retried": 0,
+  "shards": 85,
+  "wall_seconds": 15.7,
+  "worker_seconds": 193.4,
+  "workers": 14
+ },
+ "confirm": {
+  "asked": 1369,
+  "by_source": {
+   "35de": 48,
+   "35v1": 103,
+   "new": 1218
+  },
+  "ran": 1218,
+  "yes": 1368
+ },
+ "neutral": {
+  "asked": 32,
+  "by_source": {
+   "35v1": 31,
+   "new": 1
+  },
+  "ran": 1,
+  "yes": 3
+ }
+}

@@ -1,0 +1,14 @@
+diff --git a/src/resolve.c b/src/resolve.c
+index c949d3a9ba..e0880f7d36 100644
+--- a/src/resolve.c
++++ b/src/resolve.c
+@@ -549,6 +549,9 @@ static int lookupName(
+         if( pUpsert && sqlite3StrICmp("excluded",zTab)==0 ){
+           pTab = pUpsert->pUpsertSrc->a[0].pSTab;
+           pExpr->iTable = EXCLUDED_TABLE_NUMBER;
++          if( IN_RENAME_OBJECT ){
++            sqlite3RenameTokenRemap(pParse, 0, (void*)&pExpr->y.pTab);
++          }
+         }
+       }
+ #endif /* SQLITE_OMIT_UPSERT */

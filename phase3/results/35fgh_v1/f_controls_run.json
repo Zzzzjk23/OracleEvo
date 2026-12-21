@@ -1,0 +1,70 @@
+{
+ "cells": {
+  "expected": 19278,
+  "mut_status": {
+   "crash": 67,
+   "ok": 25659,
+   "sql_error": 7216
+  },
+  "mut_texts": 26887,
+  "observed": 19278,
+  "outcomes": {
+   "F1": 8452,
+   "F2": 135,
+   "Hit": 1285,
+   "missing_slot": 2807,
+   "ref_alarm": 328,
+   "ref_unknown": 6186,
+   "target_unknown": 85
+  },
+  "peak_rss_kib": 222112,
+  "python_cpu_seconds": 78.2,
+  "ran_now": 0,
+  "ref_texts": 23516,
+  "retried": 0,
+  "shards": 73,
+  "wall_seconds": 0.1,
+  "worker_seconds": 93.2,
+  "workers": 14
+ },
+ "confirm": {
+  "asked": 69,
+  "by_source": {
+   "new": 69
+  },
+  "ran": 0,
+  "yes": 69
+ },
+ "neutral": {
+  "asked": 31,
+  "by_source": {
+   "new": 31
+  },
+  "ran": 0,
+  "yes": 3
+ },
+ "summary": {
+  "cells": 19278,
+  "cells_different": 31,
+  "exits": {
+   "neutral": 3,
+   "ref_veto": 17,
+   "strict": 11
+  },
+  "neutral_second": 5,
+  "pairs": 31,
+  "strict_targets": [
+   "mech2:impliesNotNullRow#000",
+   "mech2:impliesNotNullRow#001",
+   "mech2:sqlite3ExprImpliesNonNullRow#012",
+   "mech2:sqlite3Select#036",
+   "mech2:sqlite3Select#039",
+   "r3__free__sqlite3CodeSubselect__2",
+   "r3__free__sqlite3ExprCodeTarget__3"
+  ],
+  "unstable_targets": {
+   "mech2:sqlite3Select#036": 8
+  },
+  "verdict_equal": 31
+ }
+}

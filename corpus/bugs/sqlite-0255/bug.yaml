@@ -1,0 +1,35 @@
+id: sqlite-0255
+candidate_id: cand-0422
+title: Fix a problem causing "aggregate( t1.col1 ORDER BY t2.col2 )" where col1 and col2 are in the same
+  positions in their tables to be treated as "aggregate( t2.col2 ORDER BY t2.col2 )". Report [bugs:info…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5bf1891464856db7967567b1e6e38394109a8b26
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - ffe3f056f1789f188a0afece0363dc2ea74912510bbbd4edcb656ad8a1acc704
+  git_fixed: 5bf1891464856db7967567b1e6e38394109a8b26
+  git_buggy: 3922c4242324469d951eb4d7c0d71371914a8836
+  date: '2026-10-12T16:29:30+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:analyzeAggregate
+features:
+- aggregate
+- fn:sum
+- join
+- join_cross
+- order_by
+split: heldout
+notes: test case from regression-test (test/aggorderby.test:11.1)

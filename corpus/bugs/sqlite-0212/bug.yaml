@@ -1,0 +1,35 @@
+id: sqlite-0212
+candidate_id: cand-0328
+title: Disable optimization of nested EXIST loops. Possible fix for [forum:/forumpost/077c02e8ed | forum
+  post 77c02e8ed].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/30af54043e5ee9815ab22cbbb9593b22d5033da3
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/077c02e8ed
+fix:
+  fossil:
+  - 64f0d9eb63a351de12bb9643f1f6390a89f6d95dc81c07f1dc409ee31bae6f83
+  git_fixed: 30af54043e5ee9815ab22cbbb9593b22d5033da3
+  git_buggy: 4ebed2a4e59b403ab78b3fbf11bbbe9e12c7ca66
+  date: '2026-04-21T16:40:08+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  - src/where.c
+  functions:
+  - src/select.c:existsToJoin
+  - src/where.c:sqlite3WhereEnd
+features:
+- exists
+- pragma
+- subquery
+split: heldout
+notes: test case from regression-test (test/existsexpr.test:13.1)

@@ -1,0 +1,16 @@
+{
+ "columns": [
+  "cohort",
+  "target_id",
+  "tier",
+  "F1",
+  "F2",
+  "Hit",
+  "target_unknown"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 82,
+ "scope": "G",
+ "unit": "template x input cells where the reference relation holds",
+ "weighting": "none"
+}

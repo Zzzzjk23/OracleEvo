@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0138",
+ "condition": "trigger",
+ "k": 2,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle.\n\nThe last query of this script returns a wrong result on a buggy build of SQLite:\n\n```sql\ncreate table t_distinct_bug (a, b, c);\ninsert into t_distinct_bug values ('1', '1', 'a');\ninsert into t_distinct_bug values ('1', '2', 'e');\ninsert into t_distinct_bug values ('1', '3', 'f');\nCREATE VIEW v42b AS SELECT DISTINCT a, b FROM t_distinct_bug;\nSELECT a FROM v42b;\n```\n\nAim for an oracle that would expose this kind of bug."
+  }
+ ],
+ "response": {
+  "id": "da288c10-4ba2-482e-a5c9-151e9e84a952",
+  "object": "chat.completion",
+  "created": 1796874537,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: distinct_view_projection_guard\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM ({from})) AS dv_sub\"\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM ({from})) AS dv_sub2\"\n  - lhs: \"SELECT {cols} FROM (SELECT DISTINCT * FROM ({from})) AS dv3\"\n    rhs: \"SELECT DISTINCT {cols} FROM {from}\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 561,
+   "completion_tokens": 123,
+   "total_tokens": 684,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 177
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

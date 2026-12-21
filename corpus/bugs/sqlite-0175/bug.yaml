@@ -1,0 +1,39 @@
+id: sqlite-0175
+candidate_id: cand-0277
+title: Fix the -> and ->> operators so that when the RHS is a string that looks like a number, it is still
+  treated as a string, because that is what PG does. [forum:/forumpost/9e52cdfe15c3926e|Forum post 9e…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b8337932b36e85b85f9fc8efc4b141371078c119
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/9e52cdfe15c3926e
+fix:
+  fossil:
+  - de8182cf1773ac0d04268d896a613841cf6bf61f9f030342170657d5e06f2acb
+  git_fixed: b8337932b36e85b85f9fc8efc4b141371078c119
+  git_buggy: 00208479fd4c371eec868cadb6b9968fd9045fb8
+  date: '2024-05-21T11:11:29+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonArrayLengthFunc
+  - src/json.c:jsonExtractFunc
+features:
+- dml_update
+- expression_index
+- fn:json_remove
+- fn:json_set
+- fn:json_type
+- in
+- index
+- pragma
+split: heldout
+notes: test case from regression-test (test/json102.test:json102-1800)

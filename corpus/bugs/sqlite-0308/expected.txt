@@ -1,0 +1,33 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+NULL
+## statement 5
+NULL
+## statement 6
+''
+## statement 7
+error: unrecognized token: "x'$hex'"
+## statement 8
+'nil'
+## statement 9
+'nil'
+## statement 10
+'nil'
+## statement 11
+'nil'
+## statement 12
+'nil'
+## statement 13
+## statement 14
+## statement 15
+NULL
+## statement 16
+NULL
+## statement 17
+'abcdefghijklmnop'
+## statement 18
+'abcdefghijk'
+## statement 19
+'X''''','blob'

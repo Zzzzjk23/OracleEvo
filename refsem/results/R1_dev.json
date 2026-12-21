@@ -1,0 +1,139 @@
+{
+  "evaluator": "R1",
+  "split": "dev",
+  "bugs": 161,
+  "covered": 31,
+  "unsupported": 124,
+  "wrong": 6,
+  "coverage": 0.1925,
+  "unsupported_reasons": [
+    [
+      "column constraint",
+      41
+    ],
+    [
+      "ExecuteError: Step … failed: name … is not defined",
+      19
+    ],
+    [
+      "CREATE TABLE",
+      10
+    ],
+    [
+      "statement type Pragma",
+      6
+    ],
+    [
+      "table constraint PrimaryKey",
+      4
+    ],
+    [
+      "ExecuteError: Step … failed: … not supported between instances of … an",
+      4
+    ],
+    [
+      "non-literal value in INSERT: Anonymous",
+      3
+    ],
+    [
+      "statement type Analyze",
+      3
+    ],
+    [
+      "ExecuteError: Step … failed: …",
+      3
+    ],
+    [
+      "OptimizeError: Unknown column: rowid",
+      3
+    ],
+    [
+      "ExecuteError: Step … failed: … object has no attribute …",
+      3
+    ],
+    [
+      "ExecuteError: Step … failed: invalid literal for int() with base 10: …",
+      2
+    ],
+    [
+      "statement type Block",
+      2
+    ],
+    [
+      "statement type Command",
+      2
+    ],
+    [
+      "statement type Transaction",
+      2
+    ],
+    [
+      "statement type Alter",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: cannot convert float infinity to integer",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: unsupported operand type(s) for -: … and ",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: bad operand type for unary -: …",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: Casting 0 to … not implemented.",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: bad operand type for unary +: …",
+      1
+    ],
+    [
+      "ValueError: invalid literal for int() with base 16: …",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 1, Col: 36.",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 1, Col: 51.",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: Unsupported expression type Intersect",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 6, Col: 12.",
+      1
+    ],
+    [
+      "INSERT without VALUES",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: invalid syntax (COUNT(scope[None][…]) OVE",
+      1
+    ],
+    [
+      "statement type Delete",
+      1
+    ],
+    [
+      "ExecuteError: Step … failed: Step … failed: …",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0016",
+    "sqlite-0036",
+    "sqlite-0090",
+    "sqlite-0110",
+    "sqlite-0130",
+    "sqlite-0140"
+  ]
+}

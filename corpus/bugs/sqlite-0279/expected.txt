@@ -1,0 +1,27 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+7
+## statement 9
+## statement 10
+7
+## statement 11
+## statement 12
+## statement 13
+'1e1',10
+'7abc',NULL
+6,6
+6.5,NULL
+## statement 14
+## statement 15
+## statement 16
+0
+1
+10
+6
+7

@@ -1,0 +1,28 @@
+## statement 1
+'ok'
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+error: table sqlite_master may not be modified
+## statement 7
+error: table sqlite_master may not be modified
+## statement 8
+## statement 9
+## statement 10
+'ok'
+## statement 11
+'ok'
+## statement 12
+'ok'
+## statement 13
+'ok'
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+1,0.25
+## statement 19
+'ok'

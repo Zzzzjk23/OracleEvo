@@ -1,0 +1,141 @@
+{
+ "code": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "__main__.py": "6c10f997546b4ae4df036bfd6a9bba3fe78bfb00a232287fe372abb82ab55f79",
+  "analyze.py": "bd2a3f993cc6b734ba98c1f1fc70fcf86bdfaa37ba3522ac83b9ab33ff67c45b",
+  "common.py": "bfd80e47ae3efc6350b93c66ed5e65cddcbfaa710956abf9e1b8cdeca48ed3ef",
+  "d1.py": "a73a2f54657caa9e00a01f6ddc5c37aa7920d8ff30a8600fad47a99270359ba4",
+  "d2.py": "7e7d46fec253699b91434de12d7d1e25a019411bb17d0ac2ddaa415ace0fca15",
+  "data.py": "ac3e33077ce38bac6f7a4ed33df7d9f0e03bf15e1813413a9f7bb4b9a3bbef6e",
+  "outcomes.py": "ac1c447bfb48ee55e42c2ace6bebe298c63a7bacae0cc2f4fc320634321ac993",
+  "phase35_d1d2e_preflight.py": "dd02d0b6d3a90c6bf597977d042ac16ee4f069788c42ddd529062aa47c8aabb6",
+  "plan.py": "5209062cd2f60af52ce75ad364150a3e9b1426e05d0b1d1a968736f5722c4759",
+  "replay.py": "bb13156a204a6ef83d9b8886745ec23876f0a86e4ed26fbba1dcd2e0898b2f58",
+  "stats.py": "705dcc5bd628d50752db92bd1d185824951da5d694f0aec6a2f373b94be05d9b",
+  "trace.py": "d9814d32bb6316100489c83a9205955cdbb2c37bd6b50ec8e469a43a313d6f61"
+ },
+ "config": {
+  "bootstrap": 10000,
+  "confirm_tries": 5,
+  "d2_permutations": 500,
+  "d2_rectangle_draws": 20000,
+  "d2_rectangles": 2000,
+  "d2_sub_row_min": 0.5,
+  "history_arms": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5"
+  ],
+  "hr_resamples": 200,
+  "min_functions": 5,
+  "overlap_units": 1000,
+  "protocol": "OracleEvo-3.5D1D2E-v1",
+  "seed": 20261217,
+  "trace_cluster_inputs": 20,
+  "trace_control_units": 2000,
+  "trace_f1_cap": 12
+ },
+ "d2": {
+  "candidates_by_fold": {
+   "0": 57,
+   "1": 46,
+   "2": 55,
+   "3": 71,
+   "4": 67
+  },
+  "cells": 4403573,
+  "targets": 122
+ },
+ "denominators": {
+  "A_missing": 2316,
+  "A_unique": 2655,
+  "B_missing": 1868396,
+  "B_unique": 2061033,
+  "Gclean_inputs": 38707,
+  "Gclean_targets": 122,
+  "bands": {
+   "B1": 74,
+   "B2": 331,
+   "alias": 3
+  }
+ },
+ "design_sha256": "29bca050b0c085a1c2220a2eaf6ffe0a39af0633bac82463f25f454627695336",
+ "matrices": {
+  "g122.npz": "6d950e78cbb16a191397565c325c6e84988e4f6161339518f8c98af0281b9891",
+  "old32.npz": "34e30ffaef02a45b78cdc5e2f3b487a4046148fd3a1a2e93785d43326f31e8e6"
+ },
+ "overlap_by_fold": {
+  "0": 250,
+  "2": 250,
+  "3": 250,
+  "4": 250
+ },
+ "private": {
+  "bands.parquet": "41a05bf5121130de83f5c540623550152564caf780be9b2c9ea795c461763a84",
+  "cards.parquet": "eade7c4c61eaba26e77458f09c8de97d1f5b9d9a7a1414f124b896986d2da94c",
+  "membership.parquet": "7a3c09851506f94e4d32b2d851da40ac50c09ec28514b89298a3142cc78d6c43",
+  "overlap_sample.parquet": "f754e10e3d4b81c273fc0126067a43c73cfe345df20ab53af6dd1bbb51bdbff3",
+  "scope_inputs.parquet": "f445a99c773b63579dbad9708d9e4c632a8eaa04c74a35915c80e8061c18473b",
+  "slots.parquet": "c1dc66a82742edf6ec1e9770d546166f7f65189fb1f9d2a8c75d0cc36b24e99b",
+  "units_a.parquet": "b31e9eab16f09d59c69329783b2ebe314b1be1cefa3ad4ae668d3868997e4196",
+  "units_b.parquet": "ac6ea439cab086e0f5688b1266f6fadf0adf6164a58614b865602084e4aae63d"
+ },
+ "protocol": "OracleEvo-3.5D1D2E-v1",
+ "roles": {
+  "failure_only": 368,
+  "new": 1808,
+  "other_old": 248,
+  "success_and_failure": 144,
+  "success_only": 1088
+ },
+ "support": {
+  "B1": {
+   "batch_targets": 74,
+   "binaries": 10,
+   "functions": 6,
+   "targets": 11,
+   "targets_by_function": {
+    "impliesNotNullRow": 2,
+    "selectInnerLoop": 1,
+    "sqlite3CodeSubselect": 1,
+    "sqlite3ExprCollSeq": 5,
+    "sqlite3ExprImpliesNonNullRow": 1,
+    "whereUsablePartialIndex": 1
+   }
+  },
+  "B2": {
+   "batch_targets": 331,
+   "binaries": 27,
+   "functions": 3,
+   "targets": 30,
+   "targets_by_function": {
+    "impliesNotNullRow": 2,
+    "sqlite3ExprCodeTarget": 22,
+    "sqlite3ExprCollSeq": 6
+   }
+  },
+  "B2_never_card_binary": {
+   "batch_targets": 276,
+   "binaries": 21,
+   "functions": 2,
+   "targets": 23,
+   "targets_by_function": {
+    "sqlite3ExprCodeTarget": 22,
+    "sqlite3ExprCollSeq": 1
+   }
+  }
+ },
+ "trace": {
+  "domains": [
+   "C",
+   "Cclean",
+   "A",
+   "B1",
+   "B2"
+  ],
+  "order": "ascending SHA256 of [seed,'trace',exact_id,target,db_id,q_idx]",
+  "rule": "F2 and Hit all; F1 min(N,12) in hash order per (target, exact_id)"
+ }
+}

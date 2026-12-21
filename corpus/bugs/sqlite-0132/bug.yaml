@@ -1,0 +1,34 @@
+id: sqlite-0132
+candidate_id: cand-0203
+title: Enhance the REGEXP extension so that it will accept the start-of-input mark ("^") in the middle
+  of parentheses. [forum:/forumpost/0d6a9160f81ef1a8|Forum post 0d6a9160f81ef1a8].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/449b473ee6dacd93d31672396bdd4742dd916d35
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0d6a9160f81ef1a8
+fix:
+  fossil:
+  - ed8a8ebd62a319b5dabbdf67ee27141153b9899d7c8f08eeb4bdf35271015c71
+  git_fixed: 449b473ee6dacd93d31672396bdd4742dd916d35
+  git_buggy: 18934137ddfd765025e73b2eb1a1bb83ee5fc03b
+  date: '2022-07-18T13:55:21+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 28
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_match
+  - ext/misc/regexp.c:re_subcompile_string
+features:
+- fn:hex
+- fn:length
+- like
+split: dev
+notes: test case from regression-test (test/regexp1.test:regexp1-6.4)

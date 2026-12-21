@@ -1,0 +1,101 @@
+check,left,right,estimate,n_targets,n_functions,n_nonzero_targets,n_nonzero_functions,ci_low,ci_high,loo_min,loo_max,loo_min_drops,loo_max_drops,function_equal,note
+all_targets,Hist,Copy5,-1.716107208,122,21,6,5,-5.251965755,-0.146092446,-2.16031746,-0.9880952381,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,
+function_equal,Hist,Copy5,-7.260702261,122,21,6,5,NA,NA,NA,NA,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,
+binary_equal,Hist,Copy5,-1.869331066,122,21,6,5,NA,NA,NA,NA,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,
+applicable_104_targets,Hist,Copy5,-2.013125763,104,18,6,5,-6.676179374,-0.1823016574,-2.634533488,-1.162464986,sqlite3ExprCodeTarget,impliesNotNullRow,-8.470819304,
+gclean,Hist,Copy5,-1.716107208,122,21,6,5,-5.201898232,-0.1546031189,-2.16031746,-0.9880952381,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,
+matched_slots_S,Hist,Copy5,-1.37782982,122,21,6,5,-4.191838772,-0.1245421245,-1.747619048,-0.7817460317,sqlite3ExprCodeTarget,impliesNotNullRow,-5.722531437,"mean k 4.338, comparable share 1.000"
+matched_slots_O,Hist,Copy5,-3.877199118,122,21,35,9,-10.92229114,-0.0816441602,-4.806565958,-2.505516017,sqlite3ExprCodeTarget,sqlite3ExprCollSeq,-10.82010781,"mean k 4.338, comparable share 1.000"
+matched_slots_Y,Hist,Copy5,-2.221782744,122,21,16,8,-7.619160746,0.1344780527,-2.78707768,-0.9553674604,sqlite3ExprCodeTarget,sqlite3ExprImpliesNonNullRow,-10.16592562,"mean k 4.338, comparable share 1.000"
+same_budget,Hist,Copy5,-1.716107208,122,21,6,5,-5.113871636,-0.1558305058,-2.16031746,-0.9880952381,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,"zero budget share 0.000, mean cap 9017.6 sides, common inputs 500.7"
+same_budget_full_veto,Hist,Copy5,-1.716107208,122,21,6,5,-5.159728597,-0.1545993689,-2.16031746,-0.9880952381,sqlite3ExprCodeTarget,impliesNotNullRow,-7.260702261,
+all_targets,Hist,M0,0.1639344262,122,21,7,5,-1.534772182,2.349807136,-0.3333333333,0.7344632768,impliesNotNullRow,sqlite3Select,3.116883117,
+function_equal,Hist,M0,3.116883117,122,21,7,5,NA,NA,NA,NA,impliesNotNullRow,sqlite3Select,3.116883117,
+binary_equal,Hist,M0,0.1785714286,122,21,7,5,NA,NA,NA,NA,impliesNotNullRow,sqlite3Select,3.116883117,
+applicable_104_targets,Hist,M0,0.1923076923,104,18,7,5,-1.858070392,2.988505747,-0.3921568627,0.8666666667,impliesNotNullRow,sqlite3Select,3.636363636,
+gclean,Hist,M0,0.1639344262,122,21,7,5,-1.527777778,2.424242424,-0.3333333333,0.7344632768,impliesNotNullRow,sqlite3Select,3.116883117,
+matched_slots_S,Hist,M0,-0.6229508197,122,21,7,5,-2.602802812,1.142857143,-0.826446281,0.1186440678,sqlite3CodeSubselect,sqlite3Select,1.487012987,"mean k 1.963, comparable share 0.566"
+matched_slots_O,Hist,M0,-2.118898773,122,21,26,9,-8.441796196,2.517320976,-2.789485502,0.2685972665,sqlite3ExprImpliesNonNullRow,sqlite3Select,2.895930959,"mean k 1.963, comparable share 0.566"
+matched_slots_Y,Hist,M0,-1.770333177,122,21,12,7,-7.465661926,2.288915325,-2.39583919,0.3887062758,sqlite3ExprImpliesNonNullRow,sqlite3Select,2.073838741,"mean k 1.963, comparable share 0.566"
+same_budget,Hist,M0,-0.4371584699,122,21,7,5,-1.923109966,0.7813265931,-0.6060606061,0.1129943503,sqlite3CodeSubselect,sqlite3Select,1.038961039,"zero budget share 0.434, mean cap 2383.9 sides, common inputs 158.5"
+same_budget_full_veto,Hist,M0,-0.4371584699,122,21,7,5,-1.916695205,0.8581390397,-0.6060606061,0.1129943503,sqlite3CodeSubselect,sqlite3Select,1.038961039,
+all_targets,M1,Copy5,-1.880041634,122,21,5,4,-5.722921536,-0.2348558471,-2.340459994,-0.9325396825,sqlite3AtoF,impliesNotNullRow,-7.275132275,
+function_equal,M1,Copy5,-7.275132275,122,21,5,4,NA,NA,NA,NA,sqlite3AtoF,impliesNotNullRow,-7.275132275,
+binary_equal,M1,Copy5,-2.047902494,122,21,5,4,NA,NA,NA,NA,sqlite3AtoF,impliesNotNullRow,-7.275132275,
+applicable_104_targets,M1,Copy5,-2.205433455,104,18,5,4,-7.159121585,-0.2785638674,-2.867063492,-1.097105509,sqlite3AtoF,impliesNotNullRow,-8.487654321,
+gclean,M1,Copy5,-1.880041634,122,21,5,4,-5.760437591,-0.2202184161,-2.340459994,-0.9325396825,sqlite3AtoF,impliesNotNullRow,-7.275132275,
+matched_slots_S,M1,Copy5,-1.170960187,122,21,5,4,-3.439153439,-0.1664904863,-1.457725947,-0.6349206349,sqlite3AtoF,impliesNotNullRow,-4.365079365,"mean k 4.077, comparable share 1.000"
+matched_slots_O,M1,Copy5,-0.987799802,122,21,30,8,-6.203175022,3.322094522,-2.287148056,0.3426170674,sqlite3ExprCollSeq,impliesNotNullRow,-5.821123176,"mean k 4.077, comparable share 1.000"
+matched_slots_Y,M1,Copy5,-1.868999047,122,21,5,4,-6.532242279,0.6726469395,-2.3267131,-0.7265275708,sqlite3AtoF,impliesNotNullRow,-6.465626489,"mean k 4.077, comparable share 1.000"
+same_budget,M1,Copy5,-1.880041634,122,21,5,4,-5.752369474,-0.2278305305,-2.340459994,-0.9325396825,sqlite3AtoF,impliesNotNullRow,-7.275132275,"zero budget share 0.000, mean cap 8461.5 sides, common inputs 474.8"
+same_budget_full_veto,M1,Copy5,-1.880041634,122,21,5,4,-5.630630631,-0.200080032,-2.340459994,-0.9325396825,sqlite3AtoF,impliesNotNullRow,-7.275132275,
+all_targets,Copy5,M0,1.880041634,122,21,8,5,-0.6852315936,7.268344472,0.6547619048,2.626984127,impliesNotNullRow,sqlite3ExprCodeTarget,10.37758538,
+function_equal,Copy5,M0,10.37758538,122,21,8,5,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprCodeTarget,10.37758538,
+binary_equal,Copy5,M0,2.047902494,122,21,8,5,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprCodeTarget,10.37758538,
+applicable_104_targets,Copy5,M0,2.205433455,104,18,8,5,-0.7143497184,8.850931677,0.7703081232,3.203639179,impliesNotNullRow,sqlite3ExprCodeTarget,12.10718294,
+gclean,Copy5,M0,1.880041634,122,21,8,5,-0.6638272122,7.094656134,0.6547619048,2.626984127,impliesNotNullRow,sqlite3ExprCodeTarget,10.37758538,
+matched_slots_S,Copy5,M0,-0.0585480094,122,21,8,5,-2.332361516,2.651269314,-0.5357142857,0.7263922518,impliesNotNullRow,sqlite3Select,3.888373531,"mean k 2.001, comparable share 0.566"
+matched_slots_O,Copy5,M0,-1.134885784,122,21,30,9,-8.270791281,5.399559256,-2.504838275,1.373587167,sqlite3ExprImpliesNonNullRow,sqlite3Select,6.800384739,"mean k 2.001, comparable share 0.566"
+matched_slots_Y,Copy5,M0,-0.8097250774,122,21,9,6,-7.053090057,5.391303435,-2.089073606,1.475878942,sqlite3ExprImpliesNonNullRow,sqlite3Select,6.862789825,"mean k 2.001, comparable share 0.566"
+same_budget,Copy5,M0,0.1886546969,122,21,8,5,-1.035231898,2.063603845,-0.205026455,0.5634920635,impliesNotNullRow,sqlite3ExprCodeTarget,3.007970865,"zero budget share 0.434, mean cap 2493.8 sides, common inputs 142.7"
+same_budget_full_veto,Copy5,M0,0.1886546969,122,21,8,5,-1.079026528,2.021663918,-0.205026455,0.5634920635,impliesNotNullRow,sqlite3ExprCodeTarget,3.007970865,
+all_targets,M2,M1,0.2732240437,122,21,3,3,-0.8032128514,1.25,0,0.5509641873,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,
+function_equal,M2,M1,0.0721500722,122,21,3,3,NA,NA,NA,NA,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,
+binary_equal,M2,M1,0.2976190476,122,21,3,3,NA,NA,NA,NA,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,
+applicable_104_targets,M2,M1,0.3205128205,104,18,3,3,-1.01010101,1.481481481,0,0.6472491909,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0841750842,
+gclean,M2,M1,0.2732240437,122,21,3,3,-0.7575757576,1.199040767,0,0.5509641873,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,
+matched_slots_S,M2,M1,0.1092896175,122,21,3,3,-0.9090909091,0.789499688,-0.2,0.3856749311,sqlite3ExprCodeTarget,sqlite3ExprImpliesNonNullRow,-0.8802308802,"mean k 3.902, comparable share 1.000"
+matched_slots_O,M2,M1,-2.700850861,122,21,31,9,-13.59540729,2.729895148,-3.720510804,0.8272281726,sqlite3AtoF,sqlite3ExprCollSeq,-7.066008039,"mean k 3.902, comparable share 1.000"
+matched_slots_Y,M2,M1,0.0219528163,122,21,8,5,-3.4092493,2.78516034,-0.8992762958,0.8705719685,sqlite3Select,sqlite3ExprImpliesNonNullRow,-5.613041994,"mean k 3.902, comparable share 1.000"
+same_budget,M2,M1,0.2732240437,122,21,3,3,-0.8230452675,1.234567901,0,0.5509641873,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,"zero budget share 0.000, mean cap 8067.9 sides, common inputs 494.9"
+same_budget_full_veto,M2,M1,0.2732240437,122,21,3,3,-0.7843137255,1.246105919,0,0.5509641873,sqlite3CodeSubselect,sqlite3ExprImpliesNonNullRow,0.0721500722,
+all_targets,M3,M2,-0.5464480874,122,21,4,2,-1.433769003,0,-0.6802721088,-0.2754820937,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,
+function_equal,M3,M2,-1.659451659,122,21,4,2,NA,NA,NA,NA,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,
+binary_equal,M3,M2,-0.5952380952,122,21,4,2,NA,NA,NA,NA,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,
+applicable_104_targets,M3,M2,-0.641025641,104,18,4,2,-1.754385965,0,-0.8333333333,-0.3236245955,sqlite3AtoF,sqlite3CodeSubselect,-1.936026936,
+gclean,M3,M2,-0.5464480874,122,21,4,2,-1.461988304,0,-0.6802721088,-0.2754820937,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,
+matched_slots_S,M3,M2,-0.5464480874,122,21,4,3,-1.290322581,0,-0.6802721088,-0.3305785124,sqlite3AtoF,sqlite3CodeSubselect,-1.500721501,"mean k 3.877, comparable share 1.000"
+matched_slots_O,M3,M2,-2.117410409,122,21,28,9,-5.253201682,0.0314786979,-2.553337185,-1.272265666,impliesNotNullRow,sqlite3Select,-5.287950775,"mean k 3.877, comparable share 1.000"
+matched_slots_Y,M3,M2,-1.03735909,122,21,9,5,-3.511704917,0.6886402017,-1.387484971,-0.1505505299,impliesNotNullRow,sqlite3Select,-1.236946538,"mean k 3.877, comparable share 1.000"
+same_budget,M3,M2,-0.5464480874,122,21,4,2,-1.403508772,0,-0.6802721088,-0.2754820937,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,"zero budget share 0.000, mean cap 8208.0 sides, common inputs 458.9"
+same_budget_full_veto,M3,M2,-0.5464480874,122,21,4,2,-1.433691756,0,-0.6802721088,-0.2754820937,sqlite3AtoF,sqlite3CodeSubselect,-1.659451659,
+all_targets,M3,M3S,0,122,21,2,2,-0.9389671362,0.9090909091,-0.2777777778,0.2754820937,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,
+function_equal,M3,M3S,-0.7936507937,122,21,2,2,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,
+binary_equal,M3,M3S,0,122,21,2,2,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,
+applicable_104_targets,M3,M3S,0,104,18,2,2,-1.176470588,1.092896175,-0.3267973856,0.3236245955,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.9259259259,
+gclean,M3,M3S,0,122,21,2,2,-0.9091946866,0.9009009009,-0.2777777778,0.2754820937,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,
+matched_slots_S,M3,M3S,-0.0546448087,122,21,2,2,-0.7565280464,0.5,-0.2222222222,0.1652892562,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,"mean k 3.844, comparable share 1.000"
+matched_slots_O,M3,M3S,-0.2732307318,122,21,24,8,-2.600512399,1.545015324,-0.7796152705,0.4501502402,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-2.774853717,"mean k 3.844, comparable share 1.000"
+matched_slots_Y,M3,M3S,-0.2617987437,122,21,4,3,-2.301561589,1.310003496,-0.708288236,0.4147878094,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-2.653362377,"mean k 3.844, comparable share 1.000"
+same_budget,M3,M3S,0,122,21,2,2,-0.9132420091,0.9174311927,-0.2777777778,0.2754820937,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,"zero budget share 0.000, mean cap 7909.0 sides, common inputs 438.5"
+same_budget_full_veto,M3,M3S,0,122,21,2,2,-0.9090909091,0.8849557522,-0.2777777778,0.2754820937,impliesNotNullRow,sqlite3ExprImpliesNonNullRow,-0.7936507937,
+all_targets,M4,M3,1.366120219,122,21,3,2,0,4.878319783,0.2777777778,1.700680272,impliesNotNullRow,sqlite3AtoF,4.761904762,
+function_equal,M4,M3,4.761904762,122,21,3,2,NA,NA,NA,NA,impliesNotNullRow,sqlite3AtoF,4.761904762,
+binary_equal,M4,M3,1.488095238,122,21,3,2,NA,NA,NA,NA,impliesNotNullRow,sqlite3AtoF,4.761904762,
+applicable_104_targets,M4,M3,1.602564103,104,18,3,2,0,6.280193237,0.3267973856,2.083333333,impliesNotNullRow,sqlite3AtoF,5.555555556,
+gclean,M4,M3,1.366120219,122,21,3,2,0,4.984813084,0.2777777778,1.700680272,impliesNotNullRow,sqlite3AtoF,4.761904762,
+matched_slots_S,M4,M3,1.202185792,122,21,3,2,0,4.486150616,0.2222222222,1.496598639,impliesNotNullRow,sqlite3AtoF,4.126984127,"mean k 4.158, comparable share 1.000"
+matched_slots_O,M4,M3,1.280937193,122,21,13,5,0.0018628912,4.312435452,0.492089462,1.594636098,impliesNotNullRow,sqlite3AtoF,5.080630557,"mean k 4.158, comparable share 1.000"
+matched_slots_Y,M4,M3,0.8957634251,122,21,3,2,-0.1839672563,3.943783956,-0.0613224188,1.11513406,impliesNotNullRow,sqlite3AtoF,2.426772562,"mean k 4.158, comparable share 1.000"
+same_budget,M4,M3,1.366120219,122,21,3,2,0,5,0.2777777778,1.700680272,impliesNotNullRow,sqlite3AtoF,4.761904762,"zero budget share 0.000, mean cap 8666.6 sides, common inputs 503.4"
+same_budget_full_veto,M4,M3,1.366120219,122,21,3,2,0,4.980842912,0.2777777778,1.700680272,impliesNotNullRow,sqlite3AtoF,4.761904762,
+all_targets,M5,M4,-1.366120219,122,21,4,3,-5.185185185,0.5510022373,-1.700680272,-0.2777777778,sqlite3AtoF,impliesNotNullRow,-4.761904762,
+function_equal,M5,M4,-4.761904762,122,21,4,3,NA,NA,NA,NA,sqlite3AtoF,impliesNotNullRow,-4.761904762,
+binary_equal,M5,M4,-1.488095238,122,21,4,3,NA,NA,NA,NA,sqlite3AtoF,impliesNotNullRow,-4.761904762,
+applicable_104_targets,M5,M4,-1.602564103,104,18,4,3,-6.666666667,0.6600660066,-2.083333333,-0.3267973856,sqlite3AtoF,impliesNotNullRow,-5.555555556,
+gclean,M5,M4,-1.366120219,122,21,4,3,-5.19134554,0.5649717514,-1.700680272,-0.2777777778,sqlite3AtoF,impliesNotNullRow,-4.761904762,
+matched_slots_S,M5,M4,-1.420765027,122,21,4,3,-5.194878568,0.4233367106,-1.768707483,-0.3333333333,sqlite3AtoF,impliesNotNullRow,-5.079365079,"mean k 3.951, comparable share 1.000"
+matched_slots_O,M5,M4,-1.312206925,122,21,19,9,-6.05316891,1.731583145,-2.048690687,-0.1114684402,sqlite3ExprImpliesNonNullRow,impliesNotNullRow,-4.263444083,"mean k 3.951, comparable share 1.000"
+matched_slots_Y,M5,M4,-0.7435017598,122,21,9,5,-4.524310412,1.885499795,-1.428396582,0.3908195761,sqlite3ExprImpliesNonNullRow,impliesNotNullRow,-1.34464633,"mean k 3.951, comparable share 1.000"
+same_budget,M5,M4,-1.366120219,122,21,4,3,-5.220883534,0.5698005698,-1.700680272,-0.2777777778,sqlite3AtoF,impliesNotNullRow,-4.761904762,"zero budget share 0.000, mean cap 8040.6 sides, common inputs 451.6"
+same_budget_full_veto,M5,M4,-1.366120219,122,21,4,3,-5.303030303,0.5421164867,-1.700680272,-0.2777777778,sqlite3AtoF,impliesNotNullRow,-4.761904762,
+all_targets,M5,M5S,0.2732240437,122,21,3,3,-0.5050505051,1.731601732,0,0.6666666667,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,
+function_equal,M5,M5S,2.308802309,122,21,3,3,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,
+binary_equal,M5,M5S,0.2976190476,122,21,3,3,NA,NA,NA,NA,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,
+applicable_104_targets,M5,M5S,0.3205128205,104,18,3,3,-0.6116207951,2.222222222,0,0.8130081301,impliesNotNullRow,sqlite3ExprCodeTarget,2.693602694,
+gclean,M5,M5S,0.2732240437,122,21,3,3,-0.5102694924,1.687942502,0,0.6666666667,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,
+matched_slots_S,M5,M5S,0.2732240437,122,21,3,3,-0.5089058524,1.731601732,0,0.6666666667,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,"mean k 2.989, comparable share 1.000"
+matched_slots_O,M5,M5S,0.4425483683,122,21,26,8,-2.452692618,4.557055704,-0.4109155525,1.35931565,impliesNotNullRow,sqlite3Select,5.807909328,"mean k 2.989, comparable share 1.000"
+matched_slots_Y,M5,M5S,0.3899646359,122,21,13,7,-2.490626843,4.375520561,-0.4552502398,1.325157051,sqlite3ExprImpliesNonNullRow,sqlite3Select,5.630562481,"mean k 2.989, comparable share 1.000"
+same_budget,M5,M5S,0.2732240437,122,21,3,3,-0.5089058524,1.736111111,0,0.6666666667,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,"zero budget share 0.000, mean cap 6198.7 sides, common inputs 347.5"
+same_budget_full_veto,M5,M5S,0.2732240437,122,21,3,3,-0.5050505051,1.731601732,0,0.6666666667,impliesNotNullRow,sqlite3ExprCodeTarget,2.308802309,

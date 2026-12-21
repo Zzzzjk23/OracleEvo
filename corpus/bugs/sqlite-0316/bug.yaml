@@ -1,0 +1,33 @@
+id: sqlite-0316
+candidate_id: cand-0558
+title: Improve rounding accuracy of ieee754(Y,E). [bugs:/info/2026-12-01T18:22:34Z|Bug 2026-12-01T18:22:34Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0835c54a963ac437ae0a93a109d78f038eb9ee45
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 0c5b085578861c6f3b74bbcc8d55add343c11454cb1dab91cf858f3719567629
+  git_fixed: 0835c54a963ac437ae0a93a109d78f038eb9ee45
+  git_buggy: 694d9046b945a1f687d800fde76d151f32ef750f
+  date: '2026-12-02T14:26:01+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/ieee754.c
+  functions:
+  - ext/misc/ieee754.c:ieee754func
+features:
+- cast
+- compound
+- cte
+- fn:hex
+split: heldout
+notes: test case from regression-test (test/ieee754.test:ieee754-300)

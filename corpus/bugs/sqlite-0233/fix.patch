@@ -1,0 +1,56 @@
+diff --git a/ext/fts3/fts3_aux.c b/ext/fts3/fts3_aux.c
+index a00354112b..0d4cf7f182 100644
+--- a/ext/fts3/fts3_aux.c
++++ b/ext/fts3/fts3_aux.c
+@@ -143,6 +143,14 @@ static int fts3auxDisconnectMethod(sqlite3_vtab *pVtab){
+ #define FTS4AUX_GE_CONSTRAINT 2
+ #define FTS4AUX_LE_CONSTRAINT 4
+ 
++/*
++** Return true if constraint iCons of pInfo uses the "binary" collation
++** sequence. Or false it it uses anything else.
++*/
++static int fts3auxIsBinary(sqlite3_index_info *pInfo, int iCons){
++  return 0==sqlite3_stricmp("binary", sqlite3_vtab_collation(pInfo, iCons));
++}
++
+ /*
+ ** xBestIndex - Analyze a WHERE and ORDER BY clause.
+ */
+@@ -170,7 +178,7 @@ static int fts3auxBestIndexMethod(
+   /* Search for equality and range constraints on the "term" column. 
+   ** And equality constraints on the hidden "languageid" column. */
+   for(i=0; i<pInfo->nConstraint; i++){
+-    if( pInfo->aConstraint[i].usable ){
++    if( pInfo->aConstraint[i].usable && fts3auxIsBinary(pInfo, i) ){
+       int op = pInfo->aConstraint[i].op;
+       int iCol = pInfo->aConstraint[i].iColumn;
+ 
+diff --git a/ext/fts5/fts5_vocab.c b/ext/fts5/fts5_vocab.c
+index ed49e8a223..800fcca51e 100644
+--- a/ext/fts5/fts5_vocab.c
++++ b/ext/fts5/fts5_vocab.c
+@@ -252,6 +252,14 @@ static int fts5VocabCreateMethod(
+   return fts5VocabInitVtab(db, pAux, argc, argv, ppVtab, pzErr);
+ }
+ 
++/*
++** Return true if constraint iCons of pInfo uses the "binary" collation
++** sequence. Or false it it uses anything else.
++*/
++static int fts5VocabIsBinary(sqlite3_index_info *pInfo, int iCons){
++  return 0==sqlite3_stricmp("binary", sqlite3_vtab_collation(pInfo, iCons));
++}
++
+ /* 
+ ** Implementation of the xBestIndex method.
+ **
+@@ -282,7 +290,7 @@ static int fts5VocabBestIndexMethod(
+   for(i=0; i<pInfo->nConstraint; i++){
+     struct sqlite3_index_constraint *p = &pInfo->aConstraint[i];
+     if( p->usable==0 ) continue;
+-    if( p->iColumn==0 ){          /* term column */
++    if( p->iColumn==0 && fts5VocabIsBinary(pInfo, i) ){    /* term column */
+       if( p->op==SQLITE_INDEX_CONSTRAINT_EQ ) iTermEq = i;
+       if( p->op==SQLITE_INDEX_CONSTRAINT_LE ) iTermLe = i;
+       if( p->op==SQLITE_INDEX_CONSTRAINT_LT ) iTermLe = i;

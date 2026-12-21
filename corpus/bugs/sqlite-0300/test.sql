@@ -1,0 +1,6 @@
+CREATE VIRTUAL TABLE f4 USING fts4(c0);
+INSERT INTO f4 VALUES('a ab abc b x');
+CREATE VIRTUAL TABLE aux USING fts4aux(f4);
+CREATE TABLE t(k);
+INSERT INTO t VALUES('a');
+SELECT term, col FROM aux WHERE term IN ('a') OR term > 'w' ORDER BY 1, 2;

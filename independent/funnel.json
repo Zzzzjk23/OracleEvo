@@ -1,0 +1,47 @@
+{
+ "by_signal": {
+  "explicit": 3,
+  "report-link": 320
+ },
+ "by_year": {
+  "2004": 6,
+  "2005": 28,
+  "2006": 22,
+  "2007": 37,
+  "2008": 36,
+  "2009": 39,
+  "2010": 18,
+  "2011": 12,
+  "2012": 6,
+  "2013": 16,
+  "2014": 25,
+  "2015": 12,
+  "2016": 15,
+  "2017": 28,
+  "2018": 23
+ },
+ "dropped": 0,
+ "excluded": {
+  "corrupt-database": 3,
+  "crash/memory": 103,
+  "hang/performance": 9
+ },
+ "query_cases_by_form": {
+  "do_execsql_test": 374,
+  "do_test db eval": 1631,
+  "do_test execsql": 735,
+  "do_test multiple": 10
+ },
+ "since": "2004-09-01",
+ "steps": {
+  "after_exclusions": 1054,
+  "candidates": 323,
+  "commits": 16716,
+  "deduplicated": 323,
+  "touches_engine": 1169,
+  "with_fossil": 323,
+  "with_query": 323,
+  "with_signal": 1457
+ },
+ "until_exclusive": "2019-01-01"
+}

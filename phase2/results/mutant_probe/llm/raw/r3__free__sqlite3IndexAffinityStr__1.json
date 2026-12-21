@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__sqlite3IndexAffinityStr__1",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3IndexAffinityStr",
+ "k": 1,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3IndexAffinityStr` (current SQLite)\n```c\n/*\n** Return a pointer to the column affinity string associated with index\n** pIdx. A column affinity string has one character for each column in\n** the table, according to the affinity of the column:\n**\n**  Character      Column affinity\n**  ------------------------------\n**  'A'            BLOB\n**  'B'            TEXT\n**  'C'            NUMERIC\n**  'D'            INTEGER\n**  'F'            REAL\n**\n** An extra 'D' is appended to the end of the string to cover the\n** rowid that appears as the last column in every index.\n**\n** Memory for the buffer containing the column index affinity string\n** is managed along with the rest of the Index structure. It will be\n** released when sqlite3DeleteIndex() is called.\n*/\nstatic SQLITE_NOINLINE const char *computeIndexAffStr(sqlite3 *db, Index *pIdx){\n  /* The first time a column affinity string for a particular index is\n  ** required, it is allocated and populated here. It is then stored as\n  ** a member of the Index structure for subsequent use.\n  **\n  ** The column affinity string will eventually be deleted by\n  ** sqliteDeleteIndex() when the Index structure itself is cleaned\n  ** up.\n  */\n  int n;\n  Table *pTab = pIdx->pTable;\n  pIdx->zColAff = (char *)sqlite3DbMallocRaw(0, pIdx->nColumn+1);\n  if( !pIdx->zColAff ){\n    sqlite3OomFault(db);\n    return 0;\n  }\n  for(n=0; n<pIdx->nColumn; n++){\n    i16 x = pIdx->aiColumn[n];\n    char aff;\n    if( x>=0 ){\n      aff = pTab->aCol[x].affinity;\n    }else if( x==XN_ROWID ){\n      aff = SQLITE_AFF_INTEGER;\n    }else{\n      assert( x==XN_EXPR );\n      assert( pIdx->bHasExpr );\n      assert( pIdx->aColExpr!=0 );\n      aff = sqlite3ExprAffinity(pIdx->aColExpr->a[n].pExpr);\n    }\n    if( aff<SQLITE_AFF_BLOB ) aff = SQLITE_AFF_BLOB;\n    if( aff>SQLITE_AFF_NUMERIC) aff = SQLITE_AFF_NUMERIC;\n    pIdx->zColAff[n] = aff;\n  }\n  pIdx->zColAff[n] = 0;\n  return pIdx->zColAff;\n}\nSQLITE_PRIVATE const char *sqlite3IndexAffinityStr(sqlite3 *db, Index *pIdx){\n  if( !pIdx->zColAff ) return computeIndexAffStr(db, pIdx);\n  return pIdx->zColAff;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030756489685dd688fda9066453388d2a04a134ef929adc",
+  "object": "chat.completion",
+  "created": 1797030757,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"if( aff<SQLITE_AFF_BLOB ) aff = SQLITE_AFF_BLOB;\\n    if( aff>SQLITE_AFF_NUMERIC) aff = SQLITE_AFF_NUMERIC;\",\n  \"new\": \"if( aff<SQLITE_AFF_BLOB ) aff = SQLITE_AFF_NUMERIC;\\n    if( aff>SQLITE_AFF_NUMERIC) aff = SQLITE_AFF_BLOB;\",\n  \"explanation\": \"The clamp bounds for the column affinity are swapped: affinities below BLOB (e.g. TEXT/BLOB) get mapped to NUMERIC and affinities above NUMERIC get mapped to BLOB, so index comparisons apply the wrong affinity and can return incorrect rows/values.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 879,
+   "completion_tokens": 167,
+   "total_tokens": 1046,
+   "prompt_tokens_details": {
+    "cached_tokens": 768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

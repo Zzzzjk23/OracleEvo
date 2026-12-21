@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1644">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#18354a">
+<text x="18" y="24">Paired OOF log loss reduction (nats) · 95% cluster intervals</text>
+<path stroke="#a6b2b9" d="M490 43 V1634"/>
+<text x="486" y="42">0</text>
+<text x="18" y="67">H   function   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.8084229077883 63 H491.3441770677684"/>
+<circle cx="491.22776483009176" cy="63" r="4" fill="#305bbc"/>
+<text x="706" y="67">+0.031979</text>
+<text x="18" y="93">H   function   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.4275217360414 89 H496.6766194556325"/>
+<circle cx="494.5853971666632" cy="89" r="4" fill="#305bbc"/>
+<text x="706" y="93">+0.119432</text>
+<text x="18" y="119">H   function   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.65614911045986 115 H491.33923922876215"/>
+<circle cx="490.8480372079049" cy="115" r="4" fill="#305bbc"/>
+<text x="706" y="119">+0.022088</text>
+<text x="18" y="145">H   function   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.982160652023 141 H493.73949398012553"/>
+<circle cx="492.12351536041155" cy="141" r="4" fill="#305bbc"/>
+<text x="706" y="145">+0.055309</text>
+<text x="18" y="171">H   function   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.05527004086554 167 H491.4557293097483"/>
+<circle cx="490.64710854856753" cy="167" r="4" fill="#305bbc"/>
+<text x="706" y="171">+0.016855</text>
+<text x="18" y="197">H   function   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M490.05806445235567 193 H490.3448298192047"/>
+<circle cx="490.2409724736765" cy="193" r="4" fill="#00756c"/>
+<text x="706" y="197">+0.006276</text>
+<text x="18" y="223">H   function   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M489.9984268465981 219 H490.87083848894173"/>
+<circle cx="490.60719864022195" cy="219" r="4" fill="#00756c"/>
+<text x="706" y="223">+0.015815</text>
+<text x="18" y="249">H   function   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M489.9931891232249 245 H490.2585807866526"/>
+<circle cx="490.0727305232257" cy="245" r="4" fill="#00756c"/>
+<text x="706" y="249">+0.001894</text>
+<text x="18" y="275">H   function   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M489.93194541057653 271 H491.54586070914786"/>
+<circle cx="490.59549724778964" cy="271" r="4" fill="#00756c"/>
+<text x="706" y="275">+0.015510</text>
+<text x="18" y="301">H   function   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M490.1043512263822 297 H490.7537970374598"/>
+<circle cx="490.3876232035695" cy="297" r="4" fill="#00756c"/>
+<text x="706" y="301">+0.010096</text>
+<text x="18" y="327">H   db   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M489.5188879590129 323 H491.687471793031"/>
+<circle cx="490.75941369899647" cy="323" r="4" fill="#305bbc"/>
+<text x="706" y="327">+0.019780</text>
+<text x="18" y="353">H   db   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.2125633833878 349 H493.3249531702874"/>
+<circle cx="491.7720855037188" cy="349" r="4" fill="#305bbc"/>
+<text x="706" y="353">+0.046156</text>
+<text x="18" y="379">H   db   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M491.3437941574814 375 H494.07533164674675"/>
+<circle cx="492.5732825392371" cy="375" r="4" fill="#305bbc"/>
+<text x="706" y="379">+0.067024</text>
+<text x="18" y="405">H   db   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M491.1416022850938 401 H494.02023634547373"/>
+<circle cx="492.4320431761546" cy="401" r="4" fill="#305bbc"/>
+<text x="706" y="405">+0.063345</text>
+<text x="18" y="431">H   db   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M491.2084700515942 427 H494.25938716892165"/>
+<circle cx="492.61599756527113" cy="427" r="4" fill="#305bbc"/>
+<text x="706" y="431">+0.068137</text>
+<text x="18" y="457">H   db   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M489.61097699153527 453 H490.1962722019092"/>
+<circle cx="489.902739571128" cy="453" r="4" fill="#00756c"/>
+<text x="706" y="457">-0.002533</text>
+<text x="18" y="483">H   db   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M489.81768269436606 479 H490.2637270703685"/>
+<circle cx="490.0793052242746" cy="479" r="4" fill="#00756c"/>
+<text x="706" y="483">+0.002066</text>
+<text x="18" y="509">H   db   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M490.0898223000202 505 H490.3720331229342"/>
+<circle cx="490.2213686800587" cy="505" r="4" fill="#00756c"/>
+<text x="706" y="509">+0.005766</text>
+<text x="18" y="535">H   db   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M490.0346881735891 531 H490.4070088691747"/>
+<circle cx="490.2304577382293" cy="531" r="4" fill="#00756c"/>
+<text x="706" y="535">+0.006003</text>
+<text x="18" y="561">H   db   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M490.11652962098947 557 H490.7196304649215"/>
+<circle cx="490.3936651235972" cy="557" r="4" fill="#00756c"/>
+<text x="706" y="561">+0.010253</text>
+<text x="18" y="587">R   function   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.2981402744921 583 H490.4548728271341"/>
+<circle cx="490.4152151188489" cy="583" r="4" fill="#305bbc"/>
+<text x="706" y="587">+0.010815</text>
+<text x="18" y="613">R   function   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.12224715813386 609 H495.3158090551057"/>
+<circle cx="493.41165966069804" cy="609" r="4" fill="#305bbc"/>
+<text x="706" y="613">+0.088861</text>
+<text x="18" y="639">R   function   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.18285551637825 635 H490.2336448731534"/>
+<circle cx="490.1986544235181" cy="635" r="4" fill="#305bbc"/>
+<text x="706" y="639">+0.005174</text>
+<text x="18" y="665">R   function   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.14739377602245 661 H493.1247692193787"/>
+<circle cx="491.2605926010837" cy="661" r="4" fill="#305bbc"/>
+<text x="706" y="665">+0.032834</text>
+<text x="18" y="691">R   function   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M642.715994095946 687 H690.0"/>
+<circle cx="671.6021972010228" cy="687" r="4" fill="#305bbc"/>
+<text x="706" y="691">+4.730038</text>
+<text x="18" y="717">R   function   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M489.91004005098245 713 H490.03782766984847"/>
+<circle cx="489.96148421475044" cy="713" r="4" fill="#00756c"/>
+<text x="706" y="717">-0.001003</text>
+<text x="18" y="743">R   function   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M490.00913613211617 739 H490.0356649276055"/>
+<circle cx="490.025923489687" cy="739" r="4" fill="#00756c"/>
+<text x="706" y="743">+0.000675</text>
+<text x="18" y="769">R   function   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M489.9575712395581 765 H489.99548290016276"/>
+<circle cx="489.97459859215894" cy="765" r="4" fill="#00756c"/>
+<text x="706" y="769">-0.000662</text>
+<text x="18" y="795">R   function   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M489.97307611210425 791 H490.61579924405305"/>
+<circle cx="490.2179189315919" cy="791" r="4" fill="#00756c"/>
+<text x="706" y="795">+0.005676</text>
+<text x="18" y="821">R   function   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M560.0437003859917 817 H583.9837898727249"/>
+<circle cx="570.6296257620763" cy="817" r="4" fill="#00756c"/>
+<text x="706" y="821">+2.100091</text>
+<text x="18" y="847">R   db   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.77413589979443 843 H491.35983908819554"/>
+<circle cx="491.0650093495878" cy="843" r="4" fill="#305bbc"/>
+<text x="706" y="847">+0.027739</text>
+<text x="18" y="873">R   db   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.78480544434234 869 H491.2281551792343"/>
+<circle cx="491.0062184713541" cy="869" r="4" fill="#305bbc"/>
+<text x="706" y="873">+0.026208</text>
+<text x="18" y="899">R   db   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.7011318638755 895 H491.32435485850556"/>
+<circle cx="491.03154194425974" cy="895" r="4" fill="#305bbc"/>
+<text x="706" y="899">+0.026868</text>
+<text x="18" y="925">R   db   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.7676748870774 921 H491.4612284976437"/>
+<circle cx="491.09519439315494" cy="921" r="4" fill="#305bbc"/>
+<text x="706" y="925">+0.028526</text>
+<text x="18" y="951">R   db   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.7105560947478 947 H491.32816814374684"/>
+<circle cx="491.0080230950807" cy="947" r="4" fill="#305bbc"/>
+<text x="706" y="951">+0.026255</text>
+<text x="18" y="977">R   db   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M490.03096594917497 973 H490.0996071749562"/>
+<circle cx="490.0632130364592" cy="973" r="4" fill="#00756c"/>
+<text x="706" y="977">+0.001646</text>
+<text x="18" y="1003">R   db   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M490.02866211508336 999 H490.0748635147661"/>
+<circle cx="490.0501978732549" cy="999" r="4" fill="#00756c"/>
+<text x="706" y="1003">+0.001307</text>
+<text x="18" y="1029">R   db   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M490.00235310475654 1025 H490.07486745476785"/>
+<circle cx="490.03906553104633" cy="1025" r="4" fill="#00756c"/>
+<text x="706" y="1029">+0.001018</text>
+<text x="18" y="1055">R   db   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M490.00732615162013 1051 H490.0857535411306"/>
+<circle cx="490.0458091190638" cy="1051" r="4" fill="#00756c"/>
+<text x="706" y="1055">+0.001193</text>
+<text x="18" y="1081">R   db   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M490.02340538088407 1077 H490.11956748240215"/>
+<circle cx="490.0655374950205" cy="1077" r="4" fill="#00756c"/>
+<text x="706" y="1081">+0.001707</text>
+<text x="18" y="1107">P   function   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.3005873260469 1103 H490.5064495748395"/>
+<circle cx="490.4513970668144" cy="1103" r="4" fill="#305bbc"/>
+<text x="706" y="1107">+0.011757</text>
+<text x="18" y="1133">P   function   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.2529580878019 1129 H492.964226173274"/>
+<circle cx="492.3946024495551" cy="1129" r="4" fill="#305bbc"/>
+<text x="706" y="1133">+0.062370</text>
+<text x="18" y="1159">P   function   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.2937653403887 1155 H490.6249894074653"/>
+<circle cx="490.40583317317595" cy="1155" r="4" fill="#305bbc"/>
+<text x="706" y="1159">+0.010570</text>
+<text x="18" y="1185">P   function   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.42342897008825 1181 H492.60528229917384"/>
+<circle cx="491.3250022311352" cy="1181" r="4" fill="#305bbc"/>
+<text x="706" y="1185">+0.034511</text>
+<text x="18" y="1211">P   function   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.8305874100817 1207 H491.5546226394943"/>
+<circle cx="491.19499098919067" cy="1207" r="4" fill="#305bbc"/>
+<text x="706" y="1211">+0.031125</text>
+<text x="18" y="1237">P   function   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M490.02421046989036 1233 H490.16860872048454"/>
+<circle cx="490.1136019928268" cy="1233" r="4" fill="#00756c"/>
+<text x="706" y="1237">+0.002959</text>
+<text x="18" y="1263">P   function   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M490.070833516176 1259 H491.20372818502716"/>
+<circle cx="490.903127755167" cy="1259" r="4" fill="#00756c"/>
+<text x="706" y="1263">+0.023523</text>
+<text x="18" y="1289">P   function   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M490.0048267311123 1285 H490.1922246868593"/>
+<circle cx="490.0645400634114" cy="1285" r="4" fill="#00756c"/>
+<text x="706" y="1289">+0.001681</text>
+<text x="18" y="1315">P   function   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M489.93139690902143 1311 H490.9318708159794"/>
+<circle cx="490.3616198122833" cy="1311" r="4" fill="#00756c"/>
+<text x="706" y="1315">+0.009419</text>
+<text x="18" y="1341">P   function   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M490.2672044065841 1337 H490.5271222776148"/>
+<circle cx="490.38910889637424" cy="1337" r="4" fill="#00756c"/>
+<text x="706" y="1341">+0.010135</text>
+<text x="18" y="1367">P   db   C→D   fold 0</text>
+<path stroke="#305bbc" stroke-width="2" d="M489.471646614517 1363 H491.22711465353103"/>
+<circle cx="490.50351174799204" cy="1363" r="4" fill="#305bbc"/>
+<text x="706" y="1367">+0.013115</text>
+<text x="18" y="1393">P   db   C→D   fold 1</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.42884876083076 1389 H491.6935025775811"/>
+<circle cx="491.09106006376106" cy="1389" r="4" fill="#305bbc"/>
+<text x="706" y="1393">+0.028418</text>
+<text x="18" y="1419">P   db   C→D   fold 2</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.86044952910913 1415 H492.0492895907092"/>
+<circle cx="491.4077615625342" cy="1415" r="4" fill="#305bbc"/>
+<text x="706" y="1419">+0.036667</text>
+<text x="18" y="1445">P   db   C→D   fold 3</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.7298549534278 1441 H492.0642468337859"/>
+<circle cx="491.25801884129186" cy="1441" r="4" fill="#305bbc"/>
+<text x="706" y="1445">+0.032767</text>
+<text x="18" y="1471">P   db   C→D   fold 4</text>
+<path stroke="#305bbc" stroke-width="2" d="M490.81097936227144 1467 H492.0236623404914"/>
+<circle cx="491.398621432256" cy="1467" r="4" fill="#305bbc"/>
+<text x="706" y="1471">+0.036429</text>
+<text x="18" y="1497">P   db   Reach→Asym   fold 0</text>
+<path stroke="#00756c" stroke-width="2" d="M489.5605734227624 1493 H490.30141376991486"/>
+<circle cx="489.9615289940228" cy="1493" r="4" fill="#00756c"/>
+<text x="706" y="1497">-0.001002</text>
+<text x="18" y="1523">P   db   Reach→Asym   fold 1</text>
+<path stroke="#00756c" stroke-width="2" d="M489.9166583770942 1519 H490.2410712603619"/>
+<circle cx="490.10442886653124" cy="1519" r="4" fill="#00756c"/>
+<text x="706" y="1523">+0.002720</text>
+<text x="18" y="1549">P   db   Reach→Asym   fold 2</text>
+<path stroke="#00756c" stroke-width="2" d="M490.13625302631607 1545 H490.328558189187"/>
+<circle cx="490.226098895564" cy="1545" r="4" fill="#00756c"/>
+<text x="706" y="1549">+0.005889</text>
+<text x="18" y="1575">P   db   Reach→Asym   fold 3</text>
+<path stroke="#00756c" stroke-width="2" d="M490.05136649765757 1571 H490.2914169520144"/>
+<circle cx="490.16794571403676" cy="1571" r="4" fill="#00756c"/>
+<text x="706" y="1575">+0.004374</text>
+<text x="18" y="1601">P   db   Reach→Asym   fold 4</text>
+<path stroke="#00756c" stroke-width="2" d="M490.1540879030733 1597 H490.45079695768624"/>
+<circle cx="490.30389524632756" cy="1597" r="4" fill="#00756c"/>
+<text x="706" y="1601">+0.007915</text>
+</g></svg>

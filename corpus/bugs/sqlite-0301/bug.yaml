@@ -1,0 +1,36 @@
+id: sqlite-0301
+candidate_id: cand-0521
+title: Candidate fix for missing rows from a join against an ordered UNION ALL subquery. Avoid flattening
+  if another FROM term contains a parser-generated coroutine. Add regression coverage for reversed FRO…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/935f63ebc7c0632f51a50f3acb59369437c0f94e
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - f393be41ca9b3bfe4c6f91bf59205253d9392a7e30937bb0ad6839eb56fde0f3
+  git_fixed: 935f63ebc7c0632f51a50f3acb59369437c0f94e
+  git_buggy: fd5e84647a3350cfc0e25acb8fe1af68d75c5da2
+  date: '2026-11-06T18:46:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:compoundHasDifferentAffinities
+  - src/select.c:flattenSubquery
+features:
+- compound
+- join
+- join_cross
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/unionall3.test:1.1)

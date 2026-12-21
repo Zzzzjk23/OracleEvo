@@ -1,0 +1,42 @@
+id: sqlite-0089
+candidate_id: cand-0137
+title: Do not skip over TK_IF_NULL_ROW operators when bypassing TK_COLLATE operators. Fix to check-in
+  [ac31edd3eeafcef4] which was itself a fix for ticket [45f4bf4eb4ffd788].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/46fe138d98664b30ada114b1f76b52e95d00575c
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=45f4bf4eb4ffd788
+fix:
+  fossil:
+  - 871f2ddcfbb9196dbd851a350e3471ee6d242d86bbd755201f7e2406fce3ac55
+  git_fixed: 46fe138d98664b30ada114b1f76b52e95d00575c
+  git_buggy: 1d42e619acb77717cbf318e6fb473b6a756e9160
+  date: '2020-08-19T23:32:06+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 13
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/select.c
+  - src/sqliteInt.h
+  functions:
+  - src/expr.c:sqlite3ExprAffinity
+  - src/expr.c:sqlite3ExprSkipCollate
+  - src/expr.c:sqlite3ExprSkipCollateAndLikely
+  - src/select.c:substExpr
+features:
+- cast
+- compound
+- fn:typeof
+- join
+- join_cross
+- join_left
+- view
+split: dev
+notes: test case from regression-test (test/join2.test:9.10)

@@ -1,0 +1,32 @@
+id: sqlite-0138
+candidate_id: cand-0213
+title: Do not perform the omit-unused-subquery-columns optimizations on a subquery that is DISTINCT, as
+  that can lead to incorrect results.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/90b7af77152f2b39ee3de40777487862a83597f3
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - cc148503db8ef180bce984328da7e84959afadd6a9613c2d03bc1eafeb95dfad
+  git_fixed: 90b7af77152f2b39ee3de40777487862a83597f3
+  git_buggy: 6945ba787f11eb165ec9f25c359b4c91993643a5
+  date: '2023-02-16T15:54:55+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:disableUnusedSubqueryResultColumns
+features:
+- distinct
+- view
+split: dev
+notes: test case from regression-test (test/selectC.test:selectC-4.2b); reduced from 53 to 6 statements

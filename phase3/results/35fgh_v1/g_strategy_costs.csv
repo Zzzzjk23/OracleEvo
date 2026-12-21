@@ -1,0 +1,10 @@
+cohort,strategy,scoring_sides_per_target,pool_texts_run_for_ranking_all_targets,count_runs_per_text,extra_strict_targets_over_R,ranking_runs_per_extra_target
+G14,L,1456.628571,484224,2,0,NA
+G14,V,1610.057143,484224,0,0,NA
+G14,R,1437.65619,0,0,0,NA
+G5V,L,2150.4,484224,2,0,NA
+G5V,V,2150.4,484224,0,0,NA
+G5V,R,1855.386667,0,0,0,NA
+G7T,L,1918.628571,484224,2,0,NA
+G7T,V,1932.190476,484224,0,0,NA
+G7T,R,1747.969524,0,0,0,NA

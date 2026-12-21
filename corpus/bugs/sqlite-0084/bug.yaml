@@ -1,0 +1,36 @@
+id: sqlite-0084
+candidate_id: cand-0125
+title: The RTREE extension behaves has if data columns have type REAL, so we should actually declare them
+  as REAL so that automatic indexes handle them correctly. Ticket [e63b4d1a65546532]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2826918d10e7c391a2ddf28bdec057e524731cb4
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=e63b4d1a65546532
+fix:
+  fossil:
+  - 85a9b6a92fd5805d5936f02d555af395441607b9eb5f4dae63560b5e65663b00
+  git_fixed: 2826918d10e7c391a2ddf28bdec057e524731cb4
+  git_buggy: 9e5ecdc1727bbf5a38a4fcdcd482813ddce7334d
+  date: '2020-02-28T16:04:28+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:rtreeInit
+features:
+- distinct
+- join
+- join_cross
+- view
+- virtual_table
+split: dev
+notes: test case from regression-test (ext/rtree/rtree1.test:19.1)

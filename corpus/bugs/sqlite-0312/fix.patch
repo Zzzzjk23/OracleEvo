@@ -1,0 +1,15 @@
+diff --git a/src/dbstat.c b/src/dbstat.c
+index 33ed9c8194..caab29fbc2 100644
+--- a/src/dbstat.c
++++ b/src/dbstat.c
+@@ -418,7 +418,9 @@ static int statDecodePage(Btree *pBt, StatPage *p){
+   p->nMxPayload = 0;
+   szPage = sqlite3BtreeGetPageSize(pBt);
+ 
+-  nUnused = get2byte(&aHdr[5]) - nHdr - 2*p->nCell;
++  nUnused = get2byte(&aHdr[5]);
++  if( nUnused==0 ) nUnused = 65536;
++  nUnused -= nHdr + 2*p->nCell;
+   nUnused += (int)aHdr[7];
+   iOff = get2byte(&aHdr[1]);
+   while( iOff ){

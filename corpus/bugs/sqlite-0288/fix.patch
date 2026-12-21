@@ -1,0 +1,13 @@
+diff --git a/src/func.c b/src/func.c
+index 7c35383591..bb73732d8e 100644
+--- a/src/func.c
++++ b/src/func.c
+@@ -2581,7 +2581,7 @@ static void logFunc(
+       case SQLITE_INTEGER:
+       case SQLITE_FLOAT:
+         b = log(x);
+-        if( b<=0.0 ) return;
++        if( b==0.0 ) return;
+         x = sqlite3_value_double(argv[1]);
+         if( x<=0.0 ) return;
+         break;

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+<rect width="100%" height="100%" fill="white"/>
+<text x="16" y="22" font-family="sans-serif" font-size="14" fill="#18354a">3.4 有定义配对的三类比例（{'F1': 1879212, 'F1_mutants': 377, 'F1_over_defined': 0.9279358152198871, 'F2': 110404, 'F2_given_miss': 0.055490104623203675, 'F2_mutants': 376, 'F2_over_defined': 0.05451637481217469, 'Hit': 35537, 'Hit_mutants': 226, 'Hit_over_defined': 0.017547809967938224, 'both_differ': 2537, 'defined': 2025153, 'macro_F1_over_defined': 0.8386600754858003, 'macro_F2_given_miss': 0.1376082954389773, 'macro_F2_over_defined': 0.13528661304515047, 'macro_Hit_over_defined': 0.026053311469049222, 'macro_joint_F2_given_miss': 0.1389055629412423, 'misses': 1989616, 'mutants': 377, 'one_side': 33000}）与漏检内 F2</text>
+<text x="16" y="52" font-family="sans-serif" font-size="14">缺失：counts.total</text></svg>

@@ -1,0 +1,34 @@
+id: sqlite-0178
+candidate_id: cand-0281
+title: Fix a problem with window functions min() and max() when used with a FILTER clause. Forum post
+  [forum:/forumpost/e9126d554a | e9126d554a].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c87d7bede0f0e350fc27c0817ab67788252597e8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/e9126d554a
+fix:
+  fossil:
+  - d15fb0f75e64bbfdb8df0c0d0358aafbbd7d5e2048df676dafe1abd5e9917f2a
+  git_fixed: c87d7bede0f0e350fc27c0817ab67788252597e8
+  git_buggy: f154cef8f204139ae22a0b9f9da0506d0d4178ed
+  date: '2024-11-14T14:38:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/window.c
+  functions:
+  - src/window.c:windowAggStep
+features:
+- aggregate
+- fn:min
+- order_by
+- window
+split: heldout
+notes: test case from regression-test (test/window8.test:10.1); reduced from 383 to 3 statements

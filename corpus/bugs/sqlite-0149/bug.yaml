@@ -1,0 +1,38 @@
+id: sqlite-0149
+candidate_id: cand-0238
+title: Another fix to the indexed expressions in aggregate queries with GROUP BY enhancement of ticket
+  [99378177930f87bd] and implemented by check-in [b9190d3da70c4171] to address a problem described by
+  [fo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/f84aeac274a5494322475254ef5fbab0a0969616
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/f34e32d120
+fix:
+  fossil:
+  - 5acc3ef83e16a9f2803981a6e61eca62fe177cac4eed1befe2ade3a5977a1eab
+  git_fixed: f84aeac274a5494322475254ef5fbab0a0969616
+  git_buggy: 053a29c29124334f8664d77efef3b1b27c854dab
+  date: '2023-04-18T14:13:54+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:optimizeAggregateUseOfIndexedExpr
+features:
+- aggregate
+- expression_index
+- fn:max
+- group_by
+- index
+- join
+- subquery
+split: dev
+notes: test case from regression-test (test/indexexpr1.test:indexexpr1-2200)

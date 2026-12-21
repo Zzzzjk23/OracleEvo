@@ -1,0 +1,64 @@
+id: sqlite-0036
+candidate_id: cand-0047
+title: Unexpected affinity conversion in view
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 107
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 38
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=d52a29a9e6
+fix:
+  fossil:
+  - 9c8c1092a8ce80e114fcfe8ce780332a6f269b8c87df226242b582d2d825c393
+  git_fixed: 9ce3c8ac26ce34b4c55c593f18908a19aa17f91b
+  git_buggy: 1194904b814d6da63930dee75bc468094706226a
+  date: '2019-08-06T15:32:42Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  - src/expr.c
+  - src/insert.c
+  - src/select.c
+  - src/sqliteInt.h
+  - src/vdbe.c
+  - src/where.c
+  - src/wherecode.c
+  - src/window.c
+  functions:
+  - src/build.c:sqlite3EndTable
+  - src/build.c:sqlite3ViewGetColumnNames
+  - src/expr.c:sqlite3CompareAffinity
+  - src/expr.c:sqlite3IndexAffinityOk
+  - src/expr.c:sqlite3CodeRhsOfIN
+  - src/expr.c:sqlite3ExprCodeTarget
+  - src/insert.c:sqlite3IndexAffinityStr
+  - src/insert.c:sqlite3TableAffinity
+  - src/select.c:sqlite3SelectAddColumnTypeAndCollation
+  - src/select.c:sqlite3ResultSetOfSelect
+  - src/select.c:selectAddSubqueryTypeInfo
+  - src/sqliteInt.h:sqlite3ColumnsFromExprList
+  - src/vdbe.c:applyNumericAffinity
+  - src/where.c:sqlite3IndexColumnAffinity
+  - src/wherecode.c:disableTerm
+  - src/wherecode.c:codeApplyAffinity
+  - src/window.c:sqlite3WindowRewrite
+features:
+- aggregate
+- fn:sum
+- join
+- join_cross
+- view
+split: dev
+notes: first fix 9ce3c8ac26 is a merge commit; buggy = its first parent; test case from sqlancer-bugs
+  (entry 107)

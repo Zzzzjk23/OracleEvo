@@ -1,0 +1,33 @@
+id: sqlite-0299
+candidate_id: cand-0517
+title: Fix a problem in fts4aux where a BLOB upper bound on the term column was being treated as TEXT.
+  Report [bugs:/info/2026-10-26T16:29:13Z | 2026-10-26T16:29:13Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a84bb727e764a5538451e2b562e054e6917e0709
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - cc625b9c6a2e014e1deb22eea483d773a3db08eeec1bd4c271e3f38440aa28c5
+  git_fixed: a84bb727e764a5538451e2b562e054e6917e0709
+  git_buggy: 482fb15ce84fbb1e9cd39130510100880af3680a
+  date: '2026-11-05T20:20:20+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS4
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts3/fts3_aux.c
+  functions:
+  - ext/fts3/fts3_aux.c:fts3auxFilterMethod
+features:
+- distinct
+- virtual_table
+split: heldout
+notes: test case from regression-test (test/fts3aux1.test:10.1)

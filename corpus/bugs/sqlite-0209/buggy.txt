@@ -1,0 +1,34 @@
+## statement 1
+0
+## statement 2
+1
+## statement 3
+0
+## statement 4
+1
+## statement 5
+0
+## statement 6
+1
+## statement 7
+error: IN(...) element has 1 term - expected 2
+## statement 8
+error: IN(...) element has 1 term - expected 2
+## statement 9
+error: IN(...) element has 1 term - expected 2
+## statement 10
+error: IN(...) element has 3 terms - expected 2
+## statement 11
+error: IN(...) element has 1 term - expected 2
+## statement 12
+error: IN(...) element has 2 terms - expected 3
+## statement 13
+error: row value misused
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+1234,'abc',1234,'ABCD'
+## statement 19
+## statement 20

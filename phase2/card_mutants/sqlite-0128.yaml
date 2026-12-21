@@ -1,0 +1,93 @@
+card: sqlite-0128
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: r2__patch__sqlite-0128__resolveExprStep__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0128
+  function: resolveExprStep
+  line_in_amalgamation: 113718
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '      if( sqlite3ExprCanBeNull(pExpr->pLeft) ){'
+    new: '      if( sqlite3ExprCanBeNull(pExpr->pLeft) && pExpr->op==TK_ISNULL ){'
+  explanation: The nullability guard now only stops the strength reduction for IS NULL, so IS NOT NULL
+    on a nullable expression is incorrectly folded to TRUE in a WHERE clause. Queries such as WHERE a
+    IS NOT NULL ca
+  observable_in:
+    databases: 31
+    queries: 85
+  caught_by_existing_oracles:
+  - NoREC
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0051
+    setup: &id001
+    - CREATE TABLE t0(c0 REAL, c1 TEXT);
+    - CREATE INDEX i0 ON t0(+c0, c0);
+    - INSERT INTO t0(c0) VALUES(0);
+    query: SELECT * FROM t0 WHERE "c1" IS NOT NULL
+    baseline: []
+    mutant:
+    - 0.0,NULL
+  - database_of: sqlite-0046
+    setup:
+    - CREATE TABLE t0(c0);
+    - CREATE INDEX i0 ON t0(c0) WHERE c0 NOT NULL;
+    - INSERT INTO t0(c0) VALUES (NULL);
+    query: SELECT * FROM t0 WHERE "c0" IS NOT NULL
+    baseline: []
+    mutant:
+    - 'NULL'
+  - database_of: sqlite-0051
+    setup: *id001
+    query: SELECT coalesce("c0", "c0") FROM t0 WHERE "c1" IS NOT NULL
+    baseline: []
+    mutant:
+    - '0.0'
+- id: r2__patch__sqlite-0128__sqlite3ExprAnd__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0128
+  function: sqlite3ExprAnd
+  line_in_amalgamation: 116271
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n\
+      \    ){"
+    new: "    if( (f&(EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n    ){"
+  explanation: The EP_OuterON guard was dropped, so sqlite3ExprAnd can collapse a false term inside an
+    outer-join ON clause to a plain false constant while losing the ON-clause metadata. That can make
+    a LEFT/RIGHT/F
+  observable_in:
+    databases: 34
+    queries: 53
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0044
+    setup:
+    - CREATE TABLE t0(c0 INT UNIQUE);
+    - INSERT INTO t0(c0) VALUES (1);
+    query: SELECT qb."c0" + 0 FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0 WHERE qa."c0" IS NULL
+    baseline:
+    - '1'
+    mutant: []
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" IS NULL FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0 WHERE qb."c0" >= 'a'
+    baseline:
+    - '1'
+    mutant: []
+  - database_of: sqlite-0017
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT coalesce(qa."c0", qb."c0") FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0 WHERE NOT qb."c0"
+    baseline:
+    - '''val'''
+    mutant: []

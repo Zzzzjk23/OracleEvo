@@ -1,0 +1,33 @@
+id: sqlite-0193
+candidate_id: cand-0298
+title: Fix the concat_ws() SQL function so that it includes empty strings in the concatenation. [forum:/forumpost/52503ac21d|Forum
+  post 52503ac21d].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/23e59b34e9d6c574280b7a1e29499c7d0805b01a
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/52503ac21d
+fix:
+  fossil:
+  - 80a78987da484d435a8242c05c48d546d430920df713b24a9d9d9fff7ba1113d
+  git_fixed: 23e59b34e9d6c574280b7a1e29499c7d0805b01a
+  git_buggy: a09a4fbac958ab3c130c73500cc3cf68f9151d50
+  date: '2025-06-11T00:01:42+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:concatFuncCore
+features:
+- fn:concat
+- fn:concat_ws
+- fn:typeof
+split: heldout
+notes: test case from regression-test (test/func9.test:func9-131)

@@ -1,0 +1,39 @@
+id: sqlite-0234
+candidate_id: cand-0383
+title: Correctly process an "x IS TRUE" expression that appears in the second or later rows of a VALUES()
+  clause. Possible fix for report [bugs:/info/2026-08-18T05:06:40Z 2026-08-18T05:06:40Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/6227f9abd72e287d354266038c1bbea06069f4b1
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 1be96edbd5f695e8a12620e4d74d2b7bc7fb277a956c4b5e5ee8274121920c7b
+  git_fixed: 6227f9abd72e287d354266038c1bbea06069f4b1
+  git_buggy: 048112def64ee49e28f0e81607323d63fdea7e5c
+  date: '2026-08-18T14:21:27+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/insert.c
+  - src/sqliteInt.h
+  functions:
+  - src/expr.c:exprNodeIsConstantFunction
+  - src/expr.c:exprNodeIsConstant
+  - src/expr.c:sqlite3ExprIsConstant
+  - src/insert.c:sqlite3MultiValuesEnd
+  - src/insert.c:exprListIsNoAffinity
+  - src/insert.c:sqlite3MultiValues
+  - src/sqliteInt.h:sqlite3ExprIsSingleTableConstraint
+features:
+- in
+split: heldout
+notes: test case from regression-test (test/values.test:20.1)

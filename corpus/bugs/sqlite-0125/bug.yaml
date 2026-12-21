@@ -1,0 +1,32 @@
+id: sqlite-0125
+candidate_id: cand-0191
+title: Do not allow constant propagation between WHERE-clause terms and ON-clause terms as this can confuse
+  RIGHT JOIN. Fix for the problem reported by [forum:/forumpost/8e4c352937e82929|forum post 8e4c3529…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/958fcd417c5903219ba93ec7540e7ef3ef46cb1d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/8e4c352937e82929
+fix:
+  fossil:
+  - cab9b4cccd13bf0ab2bc38dc9a9c04ddd34e29c65ab6aef07b6bb3c31a43bece
+  git_fixed: 958fcd417c5903219ba93ec7540e7ef3ef46cb1d
+  git_buggy: a27e350b6fe33fe9c96373edb5257129d82d2d08
+  date: '2022-06-10T11:28:52+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:findConstInWhere
+features:
+- join
+- join_right
+split: dev
+notes: test case from regression-test (test/join8.test:join8-22020)

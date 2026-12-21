@@ -1,0 +1,29 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+## statement 9
+1,'A','A',NULL,NULL
+1,'A','B',NULL,NULL
+1,'B','A',NULL,NULL
+1,'B','B',NULL,NULL
+2,'A','A',NULL,NULL
+2,'A','B',NULL,NULL
+2,'B','A',NULL,NULL
+2,'B','B',NULL,NULL
+3,'A','A',NULL,NULL
+3,'A','B',NULL,NULL
+3,'B','A',NULL,NULL
+3,'B','B',NULL,NULL
+4,'A','A',NULL,NULL
+4,'A','B',NULL,NULL
+4,'B','A',NULL,NULL
+4,'B','B',NULL,NULL
+5,'A','A',NULL,NULL
+5,'A','B',NULL,NULL
+5,'B','A',NULL,NULL
+5,'B','B',NULL,NULL

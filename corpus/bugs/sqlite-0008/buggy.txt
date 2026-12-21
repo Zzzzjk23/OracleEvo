@@ -1,0 +1,24 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+## statement 9
+error: FOREIGN KEY constraint failed
+## statement 10
+## statement 11
+## statement 12
+## statement 13
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+## statement 19
+## statement 20
+error: UNIQUE constraint failed: child.c
+## statement 21
+123

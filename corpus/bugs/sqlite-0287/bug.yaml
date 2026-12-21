@@ -1,0 +1,36 @@
+id: sqlite-0287
+candidate_id: cand-0486
+title: Improve generate_series so that it handles constraints that compare the "value" output against
+  a string or blob. [bugs:/info/2026-10-26T12:55:22Z|Bug 2026-10-26T12:55:22Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e5796f671ab939a8fcd0b3667931665ca40b030c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 6b66b52ab29511e0e9d775892bad4eb0b29a5d25289feeaed2eafe004e1e920a
+  git_fixed: e5796f671ab939a8fcd0b3667931665ca40b030c
+  git_buggy: 7721051f694f039ed364cd04af71024fcbf113f8
+  date: '2026-10-27T18:46:26+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 23
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/series.c
+  functions:
+  - ext/misc/series.c:seriesRealToI64
+  - ext/misc/series.c:seriesFilter
+features:
+- fn:generate_series
+- join
+- join_right
+- limit
+- order_by
+split: heldout
+notes: test case from regression-test (test/tabfunc01.test:1540)

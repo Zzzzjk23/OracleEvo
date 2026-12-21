@@ -1,0 +1,4 @@
+CREATE VIRTUAL TABLE rt0 USING rtree(c0, c1, c2);
+INSERT INTO rt0(c0,c1,c2) VALUES(9,2,3);
+SELECT c0 FROM rt0 WHERE rt0.c1 > '-1';
+SELECT rt0.c1 > '-1' FROM rt0;

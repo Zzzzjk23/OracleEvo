@@ -1,0 +1,5 @@
+step,change,covered,unsupported,wrong,total
+1,初版引擎：表达式、连接、聚合、子查询、复合查询、DDL/DML,47,113,1,161
+2,修复 * 展开出的列无法求值,102,55,4,161
+3,行值比较、IS TRUE COLLATE、sum 对文本、IN 的 REAL 亲和、生成列 COLLATE、ON CONFLICT DO NOTHING、忽略统计表写入和表达式唯一索引,118,41,2,161
+4,min(DISTINCT) 修复、复合去重保留后出现的值、评测脚本兜底（差分自检发现）,118,41,2,161

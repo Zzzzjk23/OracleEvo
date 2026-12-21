@@ -1,0 +1,40 @@
+## statement 1
+## statement 2
+## statement 3
+-9223372036854775808,'integer'
+## statement 4
+error: table t1 already exists
+## statement 5
+## statement 6
+-1,'integer'
+-9223372036854775808,'integer'
+## statement 7
+## statement 8
+## statement 9
+-9.2233720368547758e+18,'real'
+## statement 10
+## statement 11
+## statement 12
+-9.2233720368547758e+18,'real'
+## statement 13
+## statement 14
+## statement 15
+-9.2233720368547779e+18,'real'
+## statement 16
+## statement 17
+## statement 18
+9223372036854775807,'integer'
+## statement 19
+## statement 20
+## statement 21
+1,'integer'
+## statement 22
+## statement 23
+## statement 24
+9.2233720368547758e+18,'real'
+## statement 25
+## statement 26
+## statement 27
+'integer',1
+## statement 28
+1

@@ -1,0 +1,32 @@
+id: sqlite-0050
+candidate_id: cand-0067
+title: When the affinity of a table column is INT or REAL, make the affinity of corresponding index columns
+  NUMERIC. This increases the precision of index lookups for large numbers so that it matches the pr…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7314495ff82c0ed4ac6f2776121282e3a8fe566a
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=40812aea1fde9594
+fix:
+  fossil:
+  - e0d909c740b774d8a46731696e33342be83206cc4a95d07f42fdb3d8cc2d7a8e
+  git_fixed: 7314495ff82c0ed4ac6f2776121282e3a8fe566a
+  git_buggy: a7ce167e5b89e45d203014fc6ad0dbbfa3d44346
+  date: '2019-08-30T23:56:34+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  - src/wherecode.c
+  functions:
+  - src/insert.c:sqlite3IndexAffinityStr
+  - src/wherecode.c:codeAllEqualityTerms
+features: []
+split: dev
+notes: test case from regression-test (test/affinity2.test:601); reduced from 42 to 3 statements

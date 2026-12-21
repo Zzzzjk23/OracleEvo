@@ -1,0 +1,36 @@
+id: sqlite-0018
+candidate_id: cand-0025
+title: Renumber the Select.selId values in the copies of SELECT statements that implement VIEWs when the
+  VIEW is expanded, so that when the same VIEW is used twice in the same join, each expansion as a dist…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/59145813d20c9bf91775928d4899eab20fb93f0d
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=ce823231949d3abf42453c8
+fix:
+  fossil:
+  - 3cacc4b940fd69776d930deec9512df47a2f22cb04fb955e354a0b25bdec287c
+  git_fixed: 59145813d20c9bf91775928d4899eab20fb93f0d
+  git_buggy: 90c21df2338651335ad7a922dd573f50c5f161ab
+  date: '2019-05-22T22:49:23+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:selectExpander
+  - src/select.c:sqlite3SelectExpand
+features:
+- cte
+- join
+- join_cross
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/with1.test:23.1)

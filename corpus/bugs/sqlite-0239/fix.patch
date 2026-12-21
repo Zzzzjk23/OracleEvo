@@ -1,0 +1,12 @@
+diff --git a/ext/fts5/fts5_index.c b/ext/fts5/fts5_index.c
+index c97d6a3940..0ce7a7aa4c 100644
+--- a/ext/fts5/fts5_index.c
++++ b/ext/fts5/fts5_index.c
+@@ -5702,7 +5702,6 @@ static void fts5FlushOneHash(Fts5Index *p){
+                   iOff++;
+                   if( iOff<nDoclist && pDoclist[iOff]==0x00 ){
+                     iOff++;
+-                    nDoclist = 0;
+                   }else{
+                     continue;
+                   }

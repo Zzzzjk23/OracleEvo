@@ -1,0 +1,7 @@
+CREATE TABLE t1(a INTEGER NOT NULL, b TEXT, c TEXT,
+                  PRIMARY KEY(c, b), UNIQUE(a)) WITHOUT ROWID;
+INSERT INTO t1 VALUES(1,'ann','red'), (2,'bob','red'), (3,'cy','blue');
+CREATE TABLE t2(d INTEGER, e TEXT, f TEXT, PRIMARY KEY(d)) WITHOUT ROWID;
+INSERT INTO t2 SELECT * FROM t1;
+SELECT * FROM t2 ORDER BY d;
+PRAGMA integrity_check;

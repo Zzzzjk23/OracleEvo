@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__roundFunc__1",
+ "condition": "free",
+ "card": null,
+ "fn": "roundFunc",
+ "k": 1,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `roundFunc` (current SQLite)\n```c\n/*\n** Implementation of the round() function\n*/\n#ifndef SQLITE_OMIT_FLOATING_POINT\nstatic void roundFunc(sqlite3_context *context, int argc, sqlite3_value **argv){\n  i64 n = 0;\n  double r;\n  char *zBuf;\n  assert( argc==1 || argc==2 );\n  if( argc==2 ){\n    if( SQLITE_NULL==sqlite3_value_type(argv[1]) ) return;\n    n = sqlite3_value_int64(argv[1]);\n    if( n>30 ) n = 30;\n    if( n<0 ) n = 0;\n  }\n  if( sqlite3_value_type(argv[0])==SQLITE_NULL ) return;\n  r = sqlite3_value_double(argv[0]);\n  /* If Y==0 and X will fit in a 64-bit int,\n  ** handle the rounding directly,\n  ** otherwise use printf.\n  */\n  if( r<-4503599627370496.0 || r>+4503599627370496.0 ){\n    /* The value has no fractional part so there is nothing to round */\n  }else if( n==0 ){\n    i64 i = (i64)r;\n    double f = r - (double)i;\n    if( f>=0.5 ){\n      i++;\n    }else if( f<=-0.5 ){\n      i--;\n    }\n    r = (double)i;\n  }else{\n    zBuf = sqlite3_mprintf(\"%#!.*f\",(int)n,r);\n    if( zBuf==0 ){\n      sqlite3_result_error_nomem(context);\n      return;\n    }\n    sqlite3AtoF(zBuf, &r);\n    sqlite3_free(zBuf);\n  }\n  sqlite3_result_double(context, r);\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030750968685dd688fda9066453388d2a04a134ef282370",
+  "object": "chat.completion",
+  "created": 1797030752,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"    if( n>30 ) n = 30;\\n    if( n<0 ) n = 0;\",\n  \"new\": \"    if( n>30 ) n = 30;\\n    if( n<1 ) n = 1;\",\n  \"explanation\": \"Changing the lower clamp from 0 to 1 makes round(X,0) take the printf-based branch instead of the direct-integer branch, which for many values produces a different (incorrectly rounded) result.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 651,
+   "completion_tokens": 118,
+   "total_tokens": 769,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

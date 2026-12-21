@@ -1,0 +1,34 @@
+id: sqlite-0105
+candidate_id: cand-0160
+title: An index on the expression "likely(X)" should store the true value of X, even if X is a real number
+  with no fractional part. The optimization of storing some REAL indexed values as INT (see [10d85135…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/21571a94c1d0f2d177dd871832ab6202ce9067f1
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/3b940c437a
+fix:
+  fossil:
+  - 791473bc6677c2ae76f558082a4b43ca1eaf9895b76624d5b55d58f2af898ff3
+  git_fixed: 21571a94c1d0f2d177dd871832ab6202ce9067f1
+  git_buggy: de5f21d0a8b41f442468fccfd5c693a99419346b
+  date: '2021-06-14T14:00:09+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/delete.c
+  functions:
+  - src/delete.c:sqlite3GenerateIndexKey
+features:
+- expression_index
+- fn:likely
+- fn:typeof
+- index
+split: dev
+notes: test case from regression-test (test/whereG.test:12.0)

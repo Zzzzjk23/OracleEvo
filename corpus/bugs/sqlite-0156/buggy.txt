@@ -1,0 +1,10 @@
+## statement 1
+error: integer overflow
+## statement 2
+error: integer overflow
+## statement 3
+error: integer overflow
+## statement 4
+NULL
+## statement 5
+NULL

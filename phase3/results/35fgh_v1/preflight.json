@@ -1,0 +1,142 @@
+{
+ "files": {
+  "design": "ef1cedc94ea7e2a49d8f7d8e34f253e56b47b9942e24af9346eb79c5e2f4e897",
+  "preflight": "c5159676cd92587d2e6c05e89d08556627df9c0f114196d602debc64d2ec3263"
+ },
+ "host_packages": {
+  "numpy": "2.3.5",
+  "pandas": "2.3.3"
+ },
+ "host_python": "3.13.9",
+ "old_files": 3181,
+ "old_files_digest": "bd5a53b7c44ad77ef8b782ae1fc9412a41ca6fdc1901c7d0cb187fe2529fea46",
+ "preflight": {
+  "F": {
+   "F59_full_ceiling": 903349,
+   "F59_outside_C_ceiling": 649223,
+   "anchor_events": 4038,
+   "binaries": 23,
+   "candidates": 108,
+   "clean_keys": 429,
+   "clean_targets": 18,
+   "dbs": 55,
+   "extra_catalog": 223,
+   "facets": {
+    "C": 1075,
+    "S": 2963
+   },
+   "full_inputs": 15311,
+   "keys_digest": "45985f05495c94586f90f70e5846482f57ad8b7c98676b1096278bade804c72e",
+   "old_five_keys": 714,
+   "old_five_neutral_on_B": 5,
+   "old_four_binaries": 3,
+   "old_four_keys": 558,
+   "old_unique_exact": 1,
+   "pairs": 666,
+   "panel_slots": 67,
+   "panel_unique": 59,
+   "targets": 24,
+   "unique_keys": 932
+  },
+  "G": {
+   "stages": {
+    "F2": 19,
+    "old_reached": 7,
+    "ordinary": 14,
+    "outside": 18,
+    "reached_F1": 29,
+    "rejected": 9,
+    "strict": 7,
+    "unknown": 14,
+    "virtual": 5
+   },
+   "strata": {
+    "old_reached": {
+     "binaries": 7,
+     "functions": {
+      "resolveExprStep": 4,
+      "sqlite3ExprCodeTarget": 2,
+      "substExpr": 1
+     },
+     "targets": 7,
+     "targets_digest": "dc8b69bf0a1818ba6d50faa0cf763587f7943bea8dca5e6796a2500ad36db394"
+    },
+    "ordinary": {
+     "binaries": 13,
+     "functions": {
+      "computeNumericType": 3,
+      "optimizeAggregateUseOfIndexedExpr": 1,
+      "sqlite3AtoF": 6,
+      "sqlite3ExprCodeTarget": 4
+     },
+     "targets": 14,
+     "targets_digest": "70bbfa78274b5b6c5158c35d6421e73dacf19a45142f462134161f016fcb5671"
+    },
+    "virtual": {
+     "binaries": 4,
+     "functions": {
+      "allocateIndexInfo": 5
+     },
+     "targets": 5,
+     "targets_digest": "1c5018c6e62f439e9e44f9a68a73c19f2ed816e677d1cbb5f90db2395bf18bb1"
+    }
+   }
+  },
+  "H": {
+   "affected_portfolio_rows": 63,
+   "direct_additional_cell_ceiling": 104406,
+   "direct_batch_sizes": {
+    "6": 8,
+    "7": 7
+   },
+   "direct_not_in_eligible": 1,
+   "direct_templates": 15,
+   "eligible_by_arm": {
+    "M0": 18,
+    "M1": 62,
+    "M2": 65,
+    "M3": 63,
+    "M3S": 64,
+    "M4": 67,
+    "M5": 62,
+    "M5S": 56
+   },
+   "empty_M0": 6,
+   "extra_dominant_template": 587,
+   "extra_f2": 917,
+   "extra_keys": 752,
+   "extra_targets": 5,
+   "never_card_comparisons": 1380,
+   "never_card_targets": 23,
+   "original_strict": {
+    "M0": 3,
+    "M1": 3,
+    "M2": 4,
+    "M3": 2,
+    "M3S": 2,
+    "M4": 7,
+    "M5": 2,
+    "M5S": 1
+   },
+   "portfolios": 120
+  },
+  "audit_digest": "f45ff0542ab768990294c2aff35d34b19d8a9a96bcdcabf6cf6aa39e6f8a1d0c",
+  "binaries": 112,
+  "clean_inputs": 38707,
+  "inputs": 74209,
+  "matrices": {
+   "bridge_gclean": 2061033,
+   "g122": 4403573,
+   "old32": 2374688
+  },
+  "pinned_files": 36,
+  "protocol": "OracleEvo-3.5FGH-v1",
+  "status": "OK",
+  "targets": 122
+ },
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "upstream": {
+  "audit_digest": "7e732d43ae2e1f6b3bc447eb21fc99d63ec712d3d7cd4e0573c4149563e1d15d",
+  "status": "OK"
+ }
+}

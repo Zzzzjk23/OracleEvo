@@ -1,0 +1,35 @@
+id: sqlite-0170
+candidate_id: cand-0270
+title: Do not allow the query planner to be tricked into thinking that an index on a constant expression
+  might be useful for something. Problem reported on [forum:/forumpost/ecdfc02339|forum post ecdfc02339…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5fb718aaab631e6a7f750e5049aa6f1eb33fb4a8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/ecdfc02339
+fix:
+  fossil:
+  - 720ce06d93a9e4cc25c34c873c82165d8801f208c22701e51538f3210de84f65
+  git_fixed: 5fb718aaab631e6a7f750e5049aa6f1eb33fb4a8
+  git_buggy: 2b6cce16ff27e8cd0f50c8a66059d51fe6b41350
+  date: '2024-03-07T12:34:26+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprMightBeIndexed2
+features:
+- distinct
+- index
+- join
+- join_left
+- view
+split: heldout
+notes: test case from regression-test (test/whereL.test:810)

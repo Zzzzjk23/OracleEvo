@@ -1,0 +1,34 @@
+id: sqlite-0227
+candidate_id: cand-0373
+title: When processing a vector IN(...) term in a WHERE clause, do not add individual terms for each column
+  if the RHS of the IN(...) is a query that is expected to do the special min-max aggregate behaviou…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0fae7568b2acfdcc77f874cd2e40726005b593c8
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - b5cee626e149c2cd977ad682ca34ccafe847a468f9e01b365a1fd901a08176e4
+  git_fixed: 0fae7568b2acfdcc77f874cd2e40726005b593c8
+  git_buggy: c2f474e1dcebfce35552d3144c9a930737b99a6c
+  date: '2026-08-03T14:10:21+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprAnalyze
+features:
+- aggregate
+- fn:min
+- in
+- subquery
+split: heldout
+notes: test case from regression-test (test/in7.test:6.1)

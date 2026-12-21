@@ -1,0 +1,24 @@
+{
+ "columns": [
+  "env",
+  "db_id",
+  "scene",
+  "block",
+  "family",
+  "attempts",
+  "chosen",
+  "empty_base",
+  "drop_repeat_in_family",
+  "drop_repeat_of_earlier_family",
+  "drop_slot_form",
+  "drop_base_undefined",
+  "drop_not_deterministic",
+  "drop_too_many_rows",
+  "drop_beyond_quota"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 96,
+ "scope": "G",
+ "unit": "generated inputs",
+ "weighting": "none"
+}

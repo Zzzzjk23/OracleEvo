@@ -1,0 +1,40 @@
+id: sqlite-0252
+candidate_id: cand-0418
+title: Do not allow the json_valid() routine to use a cached (and possibly edited) copy of the JSON. It
+  needs to parse the JSON for itself. [bugs:/info/2026-10-11T18:32:23Z|Bug 2026-10-11T18:32:23Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/03e00d6b84ab636c25093daddb2fb255998882cd
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - ba74c33b6a69f8eeca3f8c497f9f74dd6dc92bfe8f4b0dcf0325595a5664c9d9
+  git_fixed: 03e00d6b84ab636c25093daddb2fb255998882cd
+  git_buggy: 50575da52ca09eba39e84b370e7913edc80894d2
+  date: '2026-10-11T23:06:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 18
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonParseFuncArg
+  - src/json.c:jsonValidFunc
+features:
+- dml_update
+- expression_index
+- fn:json_remove
+- fn:json_set
+- fn:json_type
+- fn:json_valid
+- in
+- index
+- pragma
+split: heldout
+notes: test case from regression-test (test/json102.test:json102-1900)

@@ -1,0 +1,16 @@
+diff --git a/src/where.c b/src/where.c
+index ce32f8bfcb..a89cb36ac4 100644
+--- a/src/where.c
++++ b/src/where.c
+@@ -3216,7 +3216,10 @@ static int whereUsablePartialIndex(
+ ){
+   int i;
+   WhereTerm *pTerm;
+-  Parse *pParse = pWC->pWInfo->pParse;
++  Parse *pParse;
++
++  if( jointype & JT_LTORJ ) return 0;
++  pParse = pWC->pWInfo->pParse;
+   while( pWhere->op==TK_AND ){
+     if( !whereUsablePartialIndex(iTab,jointype,pWC,pWhere->pLeft) ) return 0;
+     pWhere = pWhere->pRight;

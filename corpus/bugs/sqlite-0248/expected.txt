@@ -1,0 +1,10 @@
+## statement 1
+## statement 2
+## statement 3
+error: too many RIGHT JOINs
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+40,50,NULL,90,NULL,NULL,NULL,40,50,90,40,50,NULL,90

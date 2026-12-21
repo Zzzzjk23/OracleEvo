@@ -1,0 +1,31 @@
+{
+ "build_ok": 290,
+ "by_shell": {
+  "oldshell": 60,
+  "own": 16
+ },
+ "by_year": {
+  "2005": 9,
+  "2006": 5,
+  "2007": 6,
+  "2008": 8,
+  "2009": 6,
+  "2010": 1,
+  "2011": 2,
+  "2012": 2,
+  "2013": 5,
+  "2014": 8,
+  "2015": 2,
+  "2016": 7,
+  "2017": 7,
+  "2018": 8
+ },
+ "candidates": 323,
+ "duplicate_fix": 0,
+ "families": 75,
+ "reproduced": 124,
+ "splittable": 77,
+ "targets": 76,
+ "unsplittable": 47,
+ "used_before": 1
+}

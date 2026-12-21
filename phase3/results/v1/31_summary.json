@@ -1,0 +1,2276 @@
+{
+ "bootstrap_seed": "rng('31','H','function','bootstrap')",
+ "command": "python phase3/exp31.py run",
+ "contrasts": {
+  "clean": {
+   "all": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.164021164021164,
+     "denominator": 378,
+     "numerator_greedy": 290,
+     "numerator_top": 228
+    },
+    "B": {
+     "ci_high": 0.22270754406193374,
+     "ci_low": 0.04999633431085038,
+     "delta": 0.12698412698412698,
+     "denominator": 378,
+     "numerator_greedy": 277,
+     "numerator_top": 229
+    }
+   },
+   "gap": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.039473684210526314,
+     "denominator": 152,
+     "numerator_greedy": 74,
+     "numerator_top": 68
+    },
+    "B": {
+     "ci_high": 0.05715106732348106,
+     "ci_low": -0.07558139534883718,
+     "delta": -0.013157894736842105,
+     "denominator": 152,
+     "numerator_greedy": 58,
+     "numerator_top": 60
+    }
+   }
+  },
+  "raw": {
+   "all": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.164021164021164,
+     "denominator": 378,
+     "numerator_greedy": 290,
+     "numerator_top": 228
+    },
+    "B": {
+     "ci_high": 0.22270754406193374,
+     "ci_low": 0.04999633431085038,
+     "delta": 0.12698412698412698,
+     "denominator": 378,
+     "numerator_greedy": 277,
+     "numerator_top": 229
+    }
+   },
+   "gap": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.06578947368421052,
+     "denominator": 152,
+     "numerator_greedy": 74,
+     "numerator_top": 64
+    },
+    "B": {
+     "ci_high": 0.05155083540703871,
+     "ci_low": -0.0778494231050095,
+     "delta": -0.019736842105263157,
+     "denominator": 152,
+     "numerator_greedy": 58,
+     "numerator_top": 61
+    }
+   }
+  },
+  "unflagged": {
+   "all": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.164021164021164,
+     "denominator": 378,
+     "numerator_greedy": 290,
+     "numerator_top": 228
+    },
+    "B": {
+     "ci_high": 0.22270754406193374,
+     "ci_low": 0.04999633431085038,
+     "delta": 0.12698412698412698,
+     "denominator": 378,
+     "numerator_greedy": 277,
+     "numerator_top": 229
+    }
+   },
+   "gap": {
+    "A": {
+     "ci_high": null,
+     "ci_low": null,
+     "delta": 0.06578947368421052,
+     "denominator": 152,
+     "numerator_greedy": 74,
+     "numerator_top": 64
+    },
+    "B": {
+     "ci_high": 0.05155083540703871,
+     "ci_low": -0.0778494231050095,
+     "delta": -0.019736842105263157,
+     "denominator": 152,
+     "numerator_greedy": 58,
+     "numerator_top": 61
+    }
+   }
+  }
+ },
+ "counts": {
+  "candidates": 187,
+  "caught_records": 14904,
+  "fold_gaps": {
+   "0": 37,
+   "1": 8,
+   "2": 52,
+   "3": 26,
+   "4": 29
+  },
+  "gap_functions": 27,
+  "gaps": 152,
+  "hardcoded_own": 22,
+  "mutants": 378,
+  "pool_stats": {
+   "clean": {
+    "different_hit_groups": 0,
+    "multi_key_groups": 10,
+    "templates": 144
+   },
+   "raw": {
+    "different_hit_groups": 0,
+    "keys": 187,
+    "multi_key_groups": 0,
+    "templates": 187
+   },
+   "unflagged": {
+    "different_hit_groups": 0,
+    "multi_key_groups": 10,
+    "templates": 166
+   }
+  }
+ },
+ "issues": [],
+ "lofo_refit": true,
+ "pools_scored": [
+  "clean",
+  "unflagged",
+  "raw"
+ ],
+ "primary": {
+  "bootstrap_replicates": 2000,
+  "bootstrap_valid_fraction": 1.0,
+  "by_k": {
+   "1": {
+    "ci_high": 0.0,
+    "ci_low": 0.0,
+    "delta": 0.0,
+    "four_cell": {
+     "both": 21,
+     "greedy_only": 0,
+     "neither": 131,
+     "top_only": 0
+    },
+    "numerator_greedy": 21,
+    "numerator_top": 21
+   },
+   "10": {
+    "ci_high": 0.027777777777777735,
+    "ci_low": 0.0,
+    "delta": 0.006578947368421052,
+    "four_cell": {
+     "both": 63,
+     "greedy_only": 1,
+     "neither": 88,
+     "top_only": 0
+    },
+    "numerator_greedy": 64,
+    "numerator_top": 63
+   },
+   "2": {
+    "ci_high": 0.10592124453087,
+    "ci_low": -0.07145445134575569,
+    "delta": 0.006578947368421052,
+    "four_cell": {
+     "both": 34,
+     "greedy_only": 7,
+     "neither": 105,
+     "top_only": 6
+    },
+    "numerator_greedy": 41,
+    "numerator_top": 40
+   },
+   "20": {
+    "ci_high": 0.09615963855421683,
+    "ci_low": -0.009050802139037403,
+    "delta": 0.02631578947368421,
+    "four_cell": {
+     "both": 68,
+     "greedy_only": 5,
+     "neither": 78,
+     "top_only": 1
+    },
+    "numerator_greedy": 73,
+    "numerator_top": 69
+   },
+   "3": {
+    "ci_high": 0.1933387096774193,
+    "ci_low": -0.05044171514759754,
+    "delta": 0.06578947368421052,
+    "four_cell": {
+     "both": 34,
+     "greedy_only": 18,
+     "neither": 92,
+     "top_only": 8
+    },
+    "numerator_greedy": 52,
+    "numerator_top": 42
+   },
+   "5": {
+    "ci_high": 0.05715106732348106,
+    "ci_low": -0.07558139534883718,
+    "delta": -0.013157894736842105,
+    "four_cell": {
+     "both": 55,
+     "greedy_only": 3,
+     "neither": 89,
+     "top_only": 5
+    },
+    "numerator_greedy": 58,
+    "numerator_top": 60
+   }
+  },
+  "ci_high": 0.05715106732348106,
+  "ci_low": -0.07558139534883718,
+  "computable_folds": 5,
+  "cost_budget": 10,
+  "cost_individual": {
+   "coverage": 0.3092105263157895,
+   "denominator": 152,
+   "numerator": 47
+  },
+  "cost_marginal": {
+   "coverage": 0.3157894736842105,
+   "denominator": 152,
+   "numerator": 48
+  },
+  "coverage_greedy": 0.3815789473684211,
+  "coverage_top": 0.39473684210526316,
+  "delta": -0.013157894736842105,
+  "denominator": 152,
+  "diff_clusters": 4,
+  "drop1": {
+   "delta": 0.013157894736842105,
+   "denominator": 152,
+   "numerator_greedy": 55,
+   "numerator_top": 53
+  },
+  "drop3": {
+   "delta": 0.013157894736842105,
+   "denominator": 152,
+   "numerator_greedy": 40,
+   "numerator_top": 38
+  },
+  "effective_clusters": 27,
+  "empty_set_count": 0,
+  "exclusive_greedy": {
+   "card-general/sqlite-0128/card_general/2": 17,
+   "full-think/sqlite-0022/card/2": 16,
+   "full-think/sqlite-0022/none/2": 0,
+   "full-think/sqlite-0022/trigger/0": 3,
+   "full-think/sqlite-0031/card/0": 1,
+   "full-think/sqlite-0113/trigger/4": 1,
+   "full-think/sqlite-0128/card/0": 2
+  },
+  "exclusive_top": {
+   "card-general/sqlite-0022/card_general/2": 0,
+   "card-general/sqlite-0128/card_general/2": 18,
+   "full-think/sqlite-0022/card/0": 0,
+   "full-think/sqlite-0022/card/2": 8,
+   "full-think/sqlite-0022/trigger/0": 2,
+   "full-think/sqlite-0031/card/0": 1
+  },
+  "fold_diffs": [
+   {
+    "diff": 1,
+    "fold": 0,
+    "greedy": 16,
+    "n": 37,
+    "top": 15
+   },
+   {
+    "diff": 0,
+    "fold": 1,
+    "greedy": 1,
+    "n": 8,
+    "top": 1
+   },
+   {
+    "diff": -4,
+    "fold": 2,
+    "greedy": 21,
+    "n": 52,
+    "top": 25
+   },
+   {
+    "diff": 0,
+    "fold": 3,
+    "greedy": 16,
+    "n": 26,
+    "top": 16
+   },
+   {
+    "diff": 1,
+    "fold": 4,
+    "greedy": 4,
+    "n": 29,
+    "top": 3
+   }
+  ],
+  "four_cell": {
+   "both": 55,
+   "greedy_only": 3,
+   "neither": 89,
+   "top_only": 5
+  },
+  "greedy_advantage": false,
+  "jaccard": 0.873015873015873,
+  "k": 5,
+  "layer": "B",
+  "lofo": [
+   {
+    "abs_change": 0.00044754744002864326,
+    "delta": -0.013605442176870748,
+    "function": "allocateIndexInfo",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 0.02040427154843631,
+    "delta": 0.007246376811594203,
+    "function": "computeNumericType",
+    "n_removed": 14
+   },
+   {
+    "abs_change": 0.013687742847050512,
+    "delta": -0.026845637583892617,
+    "function": "constructAutomaticIndex",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 0.02062588904694168,
+    "delta": -0.033783783783783786,
+    "function": "convertToWithoutRowidTable",
+    "n_removed": 4
+   },
+   {
+    "abs_change": 0.0002649240551042039,
+    "delta": -0.013422818791946308,
+    "function": "exprAnalyze",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "flattenSubquery",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "generateSortTail",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.00017543859649122966,
+    "delta": -0.013333333333333334,
+    "function": "impliesNotNullRow",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "optimizeAggregateUseOfIndexedExpr",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.013332171488323458,
+    "delta": -0.026490066225165563,
+    "function": "pushDownWhereTerms",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.0011278195488721807,
+    "delta": -0.014285714285714285,
+    "function": "resolveExprStep",
+    "n_removed": 12
+   },
+   {
+    "abs_change": 0.013332171488323458,
+    "delta": -0.026490066225165563,
+    "function": "selectInnerLoop",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.021157894736842105,
+    "delta": 0.008,
+    "function": "sqlite3AtoF",
+    "n_removed": 27
+   },
+   {
+    "abs_change": 0.0067096549320320685,
+    "delta": -0.019867549668874173,
+    "function": "sqlite3CodeSubselect",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.0220533728687917,
+    "delta": -0.035211267605633804,
+    "function": "sqlite3DeleteFrom",
+    "n_removed": 10
+   },
+   {
+    "abs_change": 0.00017543859649122966,
+    "delta": -0.013333333333333334,
+    "function": "sqlite3ExprAffinity",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 0.0002649240551042039,
+    "delta": -0.013422818791946308,
+    "function": "sqlite3ExprAnd",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "sqlite3ExprCodeIN",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.010279605263157895,
+    "delta": -0.0234375,
+    "function": "sqlite3ExprCodeTarget",
+    "n_removed": 24
+   },
+   {
+    "abs_change": 0.0016569200779727108,
+    "delta": -0.014814814814814815,
+    "function": "sqlite3ExprCollSeq",
+    "n_removed": 17
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "sqlite3ExprImpliesNonNullRow",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.00044754744002864326,
+    "delta": -0.013605442176870748,
+    "function": "sqlite3GenerateConstraintChecks",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 0.00017543859649122966,
+    "delta": -0.013333333333333334,
+    "function": "sqlite3GenerateIndexKey",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 0.013869132290184924,
+    "delta": -0.02702702702702703,
+    "function": "sqlite3Select",
+    "n_removed": 4
+   },
+   {
+    "abs_change": 0.00044754744002864326,
+    "delta": -0.013605442176870748,
+    "function": "substExpr",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 8.713837574067691e-05,
+    "delta": -0.013245033112582781,
+    "function": "whereLoopAddBtreeIndex",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.013332171488323458,
+    "delta": -0.026490066225165563,
+    "function": "whereUsablePartialIndex",
+    "n_removed": 1
+   }
+  ],
+  "lofo_drop_only": [
+   {
+    "abs_change": 0.00044754744002867275,
+    "delta": -0.013605442176870763,
+    "function": "allocateIndexInfo",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 0.001334858886346324,
+    "delta": -0.014492753623188415,
+    "function": "computeNumericType",
+    "n_removed": 14
+   },
+   {
+    "abs_change": 0.0002649240551041987,
+    "delta": -0.01342281879194629,
+    "function": "constructAutomaticIndex",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 0.00035561877667145136,
+    "delta": -0.013513513513513542,
+    "function": "convertToWithoutRowidTable",
+    "n_removed": 4
+   },
+   {
+    "abs_change": 0.0002649240551041987,
+    "delta": -0.01342281879194629,
+    "function": "exprAnalyze",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 8.713837574070293e-05,
+    "delta": -0.013245033112582794,
+    "function": "flattenSubquery",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "generateSortTail",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.00017543859649127302,
+    "delta": -0.013333333333333364,
+    "function": "impliesNotNullRow",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "optimizeAggregateUseOfIndexedExpr",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 8.713837574070293e-05,
+    "delta": -0.013245033112582794,
+    "function": "pushDownWhereTerms",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.0011278195488721998,
+    "delta": -0.01428571428571429,
+    "function": "resolveExprStep",
+    "n_removed": 12
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "selectInnerLoop",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.03715789473684211,
+    "delta": 0.02400000000000002,
+    "function": "sqlite3AtoF",
+    "n_removed": 27
+   },
+   {
+    "abs_change": 0.006709654932032072,
+    "delta": -0.019867549668874163,
+    "function": "sqlite3CodeSubselect",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.0009266123054114672,
+    "delta": -0.014084507042253558,
+    "function": "sqlite3DeleteFrom",
+    "n_removed": 10
+   },
+   {
+    "abs_change": 0.00017543859649127302,
+    "delta": -0.013333333333333364,
+    "function": "sqlite3ExprAffinity",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 0.0002649240551041987,
+    "delta": -0.01342281879194629,
+    "function": "sqlite3ExprAnd",
+    "n_removed": 3
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "sqlite3ExprCodeIN",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.0024671052631579093,
+    "delta": -0.015625,
+    "function": "sqlite3ExprCodeTarget",
+    "n_removed": 24
+   },
+   {
+    "abs_change": 0.00165692007797269,
+    "delta": -0.01481481481481478,
+    "function": "sqlite3ExprCollSeq",
+    "n_removed": 17
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "sqlite3ExprImpliesNonNullRow",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.00044754744002867275,
+    "delta": -0.013605442176870763,
+    "function": "sqlite3GenerateConstraintChecks",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 0.0001754385964912175,
+    "delta": -0.013333333333333308,
+    "function": "sqlite3GenerateIndexKey",
+    "n_removed": 2
+   },
+   {
+    "abs_change": 0.007112375533428195,
+    "delta": -0.020270270270270285,
+    "function": "sqlite3Select",
+    "n_removed": 4
+   },
+   {
+    "abs_change": 0.00044754744002867275,
+    "delta": -0.013605442176870763,
+    "function": "substExpr",
+    "n_removed": 5
+   },
+   {
+    "abs_change": 8.713837574064742e-05,
+    "delta": -0.013245033112582738,
+    "function": "whereLoopAddBtreeIndex",
+    "n_removed": 1
+   },
+   {
+    "abs_change": 0.006709654932032072,
+    "delta": -0.019867549668874163,
+    "function": "whereUsablePartialIndex",
+    "n_removed": 1
+   }
+  ],
+  "lofo_most_influential": {
+   "abs_change": 0.0220533728687917,
+   "delta": -0.035211267605633804,
+   "function": "sqlite3DeleteFrom",
+   "n_removed": 10
+  },
+  "lofo_refit": true,
+  "lofo_sign_flip": false,
+  "lofo_zero": false,
+  "marginal_greedy": [
+   21,
+   20,
+   11,
+   3,
+   3,
+   0,
+   1,
+   5,
+   0,
+   0,
+   4,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   4
+  ],
+  "marginal_top": [
+   21,
+   19,
+   2,
+   17,
+   1,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   0,
+   1,
+   1,
+   0
+  ],
+  "negative_clusters": 1,
+  "numerator_greedy": 58,
+  "numerator_top": 60,
+  "pool": "clean",
+  "positive_clusters": 3,
+  "positive_folds": 2,
+  "union_ceiling_numerator": 96,
+  "universe": "gap",
+  "verdict": "证据不足",
+  "verdict_base": "证据不足",
+  "verdict_reasons": []
+ },
+ "protocol": "OracleEvo-3-v1",
+ "random_closed_form_max_abs_diff": 1.944500000000005,
+ "random_orders": 2000,
+ "random_seed": "rng('31','H','function','random_orders')",
+ "real": {
+  "clean": {
+   "greedy": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 3,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 14
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 3,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 14
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0134",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   },
+   "top": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0039",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 3,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 14
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 3,
+      "n_fix_commits": 6,
+      "n_hit": 6,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 14
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0039",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 3,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 14
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0039",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   }
+  },
+  "raw": {
+   "greedy": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 10,
+      "n_hit": 10,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 6,
+      "n_hit": 6,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 10,
+      "n_hit": 10,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0134",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 6,
+      "n_hit": 6,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   },
+   "top": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   }
+  },
+  "unflagged": {
+   "greedy": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 10,
+      "n_hit": 10,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 6,
+      "n_hit": 6,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0134",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 10,
+      "n_hit": 10,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 4,
+      "n_hit": 4,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 4,
+      "n_fix_commits": 5,
+      "n_hit": 5,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 54
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0060",
+       "sqlite-0073",
+       "sqlite-0134",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 6,
+      "n_hit": 6,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   },
+   "top": {
+    "apply": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 7,
+      "n_hit": 7,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "sensitivity": {
+     "1": {
+      "hit_ids": [
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 84
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0008",
+       "sqlite-0017",
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0096",
+       "sqlite-0137",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 5,
+      "n_fix_commits": 8,
+      "n_hit": 8,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 85
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0088",
+       "sqlite-0146"
+      ],
+      "n_false_alarm_targets": 2,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 13
+     }
+    },
+    "strict": {
+     "1": {
+      "hit_ids": [],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 0,
+      "n_hit": 0,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "10": {
+      "hit_ids": [
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 2,
+      "n_hit": 2,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "2": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "20": {
+      "hit_ids": [
+       "sqlite-0056",
+       "sqlite-0073",
+       "sqlite-0137"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 3,
+      "n_hit": 3,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "3": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     },
+     "5": {
+      "hit_ids": [
+       "sqlite-0073"
+      ],
+      "n_false_alarm_targets": 0,
+      "n_fix_commits": 1,
+      "n_hit": 1,
+      "n_missing_fix": 0,
+      "n_targets": 25,
+      "sum_false_alarms": 0
+     }
+    }
+   }
+  }
+ },
+ "real_baseline": {
+  "covered": 79,
+  "fix_field": "corpus/bugs/<id>/bug.yaml fix.git_fixed",
+  "missed": 25,
+  "missed_ids": [
+   "sqlite-0004",
+   "sqlite-0008",
+   "sqlite-0017",
+   "sqlite-0024",
+   "sqlite-0037",
+   "sqlite-0039",
+   "sqlite-0056",
+   "sqlite-0060",
+   "sqlite-0073",
+   "sqlite-0074",
+   "sqlite-0077",
+   "sqlite-0082",
+   "sqlite-0088",
+   "sqlite-0096",
+   "sqlite-0101",
+   "sqlite-0109",
+   "sqlite-0129",
+   "sqlite-0134",
+   "sqlite-0137",
+   "sqlite-0142",
+   "sqlite-0146",
+   "sqlite-0147",
+   "sqlite-0149",
+   "sqlite-0158",
+   "sqlite-0159"
+  ],
+  "targets": 104
+ },
+ "template_hit_differences": {
+  "clean": [],
+  "raw": [],
+  "unflagged": []
+ }
+}

@@ -1,0 +1,14 @@
+diff --git a/src/select.c b/src/select.c
+index f59b50e93d..1c9ac79ab0 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -3476,6 +3476,9 @@ static Expr *substExpr(
+           pNew->iRightJoinTable = pExpr->iRightJoinTable;
+           ExprSetProperty(pNew, EP_FromJoin);
+         }
++        if( pNew && ExprHasProperty(pExpr,EP_Generic) ){
++          ExprSetProperty(pNew, EP_Generic);
++        }
+         sqlite3ExprDelete(db, pExpr);
+         pExpr = pNew;
+       }

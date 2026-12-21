@@ -1,0 +1,15 @@
+# 写不成「对所有数据库都成立的等价」的 oracle，记为「不可表达」，不进分母，在报告里单独列出。
+inexpressible:
+  - oracle: CODDTest 常量折叠
+    source: Zhang & Rigger, "Constant Optimization Driven Database System Testing", SIGMOD 2025
+    reason: >-
+      把表达式（或子查询）在当前数据库上先算出一个值，再把这个值作为常量代回原查询比较。
+      代回的常量取决于某个具体的数据库状态，换一个数据库就不再成立，因此不是全称等价，
+      无法写成证明器能处理的模板对。可表达的部分（列在等值条件下被常量替换）已作为
+      CONSTPROP 家族纳入。
+  - oracle: PQS（Pivoted Query Synthesis）
+    source: Rigger & Su, "Testing Database Engines via Pivoted Query Synthesis", OSDI 2020
+    reason: >-
+      随机选一行作为枢轴行，合成一个对该行求值为真的谓词，检查查询结果包含该行。
+      判定的是「某一具体行属于结果」，依赖具体数据库中的枢轴行和对其求值得到的谓词，
+      不是两条查询的等价关系。

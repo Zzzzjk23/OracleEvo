@@ -1,0 +1,39 @@
+id: sqlite-0140
+candidate_id: cand-0215
+title: In the Bloom filter optimization, hash all strings and blobs into the same value, because we do
+  not know if two different strings might compare equal even if they have different byte sequences, due
+  t…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a353369f570a991b6b19aa15b3eb0e0017543102
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0846211821
+fix:
+  fossil:
+  - 090304b870419acb5b05205a07fc75830b556928149f76a843cda526f77a6fc0
+  git_fixed: a353369f570a991b6b19aa15b3eb0e0017543102
+  git_buggy: f43ffb30b019d279887a2353958c3ec065d556e1
+  date: '2023-02-28T14:28:54+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions:
+  - src/vdbe.c:filterHash
+features:
+- aggregate
+- collate
+- collate_rtrim
+- distinct
+- fn:count
+- join
+- join_cross
+- view
+split: dev
+notes: test case from regression-test (test/bloom1.test:3.1)

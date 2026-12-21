@@ -1,0 +1,39 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+error: Too many columns for an rtree table
+## statement 7
+error: Too many columns for an rtree table
+## statement 8
+error: Too few columns for an rtree table
+## statement 9
+## statement 10
+## statement 11
+## statement 12
+'integer',1
+## statement 13
+## statement 14
+## statement 15
+## statement 16
+100
+101
+## statement 17
+## statement 18
+## statement 19
+4
+## statement 20
+0
+1
+1
+1
+## statement 21
+## statement 22
+## statement 23
+## statement 24
+## statement 25
+## statement 26
+## statement 27
+0,-2000000000,2000000000,-2147483648,2147483647,2147483647,2147483647

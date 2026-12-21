@@ -1,0 +1,40 @@
+id: sqlite-0289
+candidate_id: cand-0489
+title: Fixes to the LIKE optimization to catch new corner cases where it cannot be applied if the LHS
+  operand does not have TEXT affinity. [bugs:/info/2026-10-28T05:04:51Z|Bug 2026-10-28T05:04:51Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1e4e45df2465b56feeccc75f413be502768f95a9
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d62cdafdcb356c29c3b1ca4d40c3b73d41f79c856c6b2ee9662a5b6496845be6
+  git_fixed: 1e4e45df2465b56feeccc75f413be502768f95a9
+  git_buggy: 1a434126ab2bd95fab2c65c0d6d458d2674b5540
+  date: '2026-10-29T01:36:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 19
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:operatorMask
+  - src/whereexpr.c:isLikeOrGlob
+features:
+- aggregate
+- fn:count
+- fn:quote
+- glob
+- index
+- join
+- join_left
+- join_right
+- order_by
+split: heldout
+notes: test case from regression-test (test/like4.test:7.0)

@@ -1,0 +1,47 @@
+id: sqlite-0144
+candidate_id: cand-0219
+title: 'Listing 1: subquery-related bug in SQLite (aggregate subquery with indexed expression)'
+source:
+- kind: paper
+  paper: CODDTest
+  url: https://arxiv.org/pdf/2501.11252
+  entry: 9
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/89b3cbed6788f899d02b27d27f5199d777d53db3
+found_by: CODDTest
+report_url: https://sqlite.org/forum/info/a68313d0545273c8
+fix:
+  fossil:
+  - e06973876993926fd56181281d04b8dd504c689abf883fa21a5721cc1d478ea8
+  git_fixed: 89b3cbed6788f899d02b27d27f5199d777d53db3
+  git_buggy: c8c7243d6ee9c6231beadc73b572f10c6b4043e9
+  date: '2023-03-04T15:36:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 30
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:optimizeAggregateUseOfIndexedExpr
+features:
+- aggregate
+- between
+- case
+- expression_index
+- fn:avg
+- fn:count
+- fn:sum
+- group_by
+- index
+- join
+- join_natural
+- join_right
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/tkt-99378177930f87bd.test:tkt-99378-400)

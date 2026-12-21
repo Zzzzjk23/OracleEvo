@@ -1,0 +1,50 @@
+[
+ {
+  "affects": "只改 f --stage controls 的放行条件。已测的格、判定规则、名单不变，没有分片需要重跑",
+  "file": "f.py",
+  "reason": "评分正对照 31 对的判定全部复现，但 mech2:sqlite3Select#036 有 31 格状态与旧档不同。该变异程序读未初始化内存，结果随同批的前一条查询变化。原闸门遇到任何差异就停，分不清管线错误和程序自身不稳定。改为：有差异的目标把同一批原样再跑两遍，两遍互相不一致才放行，否则仍停",
+  "sha256": "3a7b0ebcc78579bba8d7c8cae43f5ffb21cb1782f67f8d6f2d6e9616b7adf4b3"
+ },
+ {
+  "affects": "只影响 F 的描述表。主读数 F、判定规则和评分不变，没有分片需要重跑",
+  "file": "analyze.py",
+  "reason": "看到 F 结果后增加的描述：f_relations 列出每个关系的来源 bug、模板文本和在参考版上的误报；f_support 增加 F_expand_never_misfires（在任何已测库上误报过的关系整体剔除）和 F_expand_Gclean 两行。起因是救回 7 个目标的关系 865facdaf534 在 sqlite-0051 上有 8 处参考误报，而这 7 个目标的范围不含该库",
+  "sha256": "653d04e0f879ee8ffdff7c43dcfeb84a4a2e7006a69c83a2a9ca6c0341866ec1"
+ },
+ {
+  "affects": "只影响 F 的描述表。主读数 F、判定规则和评分不变，没有分片需要重跑",
+  "file": "f_eval.py",
+  "reason": "看到 F 结果后增加的描述：f_relations 列出每个关系的来源 bug、模板文本和在参考版上的误报；f_support 增加 F_expand_never_misfires（在任何已测库上误报过的关系整体剔除）和 F_expand_Gclean 两行。起因是救回 7 个目标的关系 865facdaf534 在 sqlite-0051 上有 8 处参考误报，而这 7 个目标的范围不含该库",
+  "sha256": "1b16e02fcec87b937e7674ca08881ab1adab1e2742f91309227b75f3eb9cad88"
+ },
+ {
+  "affects": "只新增 h_unstable.csv 和 h_unstable.json，不改任何评分、分组或主读数",
+  "file": "pilot.py",
+  "reason": "增加诊断 replay --stage unstable：试运行里发现 mech2:sqlite3Select#036 读未初始化内存，同一条查询放在别的查询后面时常报错。把它在 H 里所有 target_unknown 格逐格单独复跑 3 次，给出对严格覆盖的可能影响",
+  "sha256": "90a364e835dbb70a03423b302619a3a29f01138f1f58a814af2a8b67c2ef8d9e"
+ },
+ {
+  "affects": "只新增描述表和一列，读已完成的分片，不改主读数、判定规则和评分",
+  "file": "analyze.py",
+  "reason": "看到 G 结果后增加的描述表：g_reached_outcomes（经过之后变异程序给出什么）、g_followup_f2（方案 4.5 要求把新输入上的 F2 另列为后续案例）、g_hits（有原始 Hit 的关系及其来源），f_relations 增加该关系在 3.5 历史卡上出现的次数",
+  "sha256": "dadf814dd5c1148c375999e7d0410ad40c12f7704016084752f6741162f21118"
+ },
+ {
+  "affects": "只新增描述表和一列，读已完成的分片，不改主读数、判定规则和评分",
+  "file": "f_eval.py",
+  "reason": "看到 G 结果后增加的描述表：g_reached_outcomes（经过之后变异程序给出什么）、g_followup_f2（方案 4.5 要求把新输入上的 F2 另列为后续案例）、g_hits（有原始 Hit 的关系及其来源），f_relations 增加该关系在 3.5 历史卡上出现的次数",
+  "sha256": "ec2724618c4bd5f084d8ef5a3b6dbb49e19d9617d4612247b67036960657611c"
+ },
+ {
+  "affects": "只新增描述表和一列，读已完成的分片，不改主读数、判定规则和评分",
+  "file": "g_eval.py",
+  "reason": "看到 G 结果后增加的描述表：g_reached_outcomes（经过之后变异程序给出什么）、g_followup_f2（方案 4.5 要求把新输入上的 F2 另列为后续案例）、g_hits（有原始 Hit 的关系及其来源），f_relations 增加该关系在 3.5 历史卡上出现的次数",
+  "sha256": "8aa6a977d9e242bffd26ad79aa5585f6640b1e740f2b384909faed49efa406cc"
+ },
+ {
+  "affects": "只影响新增的三张描述表",
+  "file": "g_eval.py",
+  "reason": "上一条登记的 judged() 漏了一个导入",
+  "sha256": "2579ce3f6dee28964a908eb08f6857875474b02810a81ec93df77ac19be0241e"
+ }
+]

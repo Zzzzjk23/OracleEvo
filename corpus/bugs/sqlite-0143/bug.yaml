@@ -1,0 +1,39 @@
+id: sqlite-0143
+candidate_id: cand-0218
+title: Incorrect results caused by join
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 1
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/3f23ce664e84366c3e7c7fcf675c480e2d3988af
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/402f05296d
+fix:
+  fossil:
+  - 8fe13f7a5e5eb798189acb25a608df7a94c2f5cc83463331a048b779c7890c82
+  git_fixed: 3f23ce664e84366c3e7c7fcf675c480e2d3988af
+  git_buggy: c355f6c839f3df778eae3892a6bdd1b099566930
+  date: '2023-03-02T13:49:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 18
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeTarget
+features:
+- aggregate
+- fn:count
+- join
+- join_left
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/join2.test:11.1)

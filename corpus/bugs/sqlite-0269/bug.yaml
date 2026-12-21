@@ -1,0 +1,39 @@
+id: sqlite-0269
+candidate_id: cand-0448
+title: Fix a problem causing queries on secure-delete fts5 databases to occasionally return extra, non-matching,
+  rows. Report [bugs:/info/2026-10-18T20:40:47Z | 2026-10-18T20:40:47Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d89373dc1023334d009dd56412e6ee5d1776c8b9
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 10b8f4166da26908aef9182824b0c967af7d861ff6c83daed7cd50321ee563b3
+  git_fixed: d89373dc1023334d009dd56412e6ee5d1776c8b9
+  git_buggy: f6ba5a5abf13d8e2e1159ad74b7a7744a48f91d4
+  date: '2026-10-20T11:13:15+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_index.c
+  functions:
+  - ext/fts5/fts5_index.c:fts5SegIterGotoPage
+features:
+- compound
+- cte
+- dml_delete
+- fn:iif
+- fn:printf
+- fn:replace
+- fn:trim
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5secure8.test:4.$tn.5)

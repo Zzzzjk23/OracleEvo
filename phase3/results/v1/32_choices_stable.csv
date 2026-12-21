@@ -1,0 +1,246 @@
+cohort,split,comparison,setup,fold,global_oracle,n_cond_oracles,global_per_1000,conditional_per_1000,uniform_per_1000,upper_per_1000
+H,db,availability,all,0,baseline/DistinctUnion | baseline/TLP,2,39.92300937,39.92300937,16.39444566,64.86117306
+H,db,availability,all,1,baseline/DistinctUnion | baseline/TLP,2,46.07408398,45.95903412,17.052929,60.48089461
+H,db,availability,all,2,baseline/DistinctUnion | baseline/TLP,2,49.17378734,49.47750308,21.62086081,73.83277715
+H,db,availability,all,3,baseline/DistinctUnion | baseline/TLP,2,53.42436289,53.48957818,20.47398946,78.75056956
+H,db,availability,all,4,baseline/DistinctUnion | baseline/TLP,2,35.25103985,34.8876373,18.21855806,65.33294268
+H,db,availability,false,0,baseline/DistinctUnion | baseline/TLP,2,52.80889701,52.36694448,20.29259789,80.67149301
+H,db,availability,false,1,baseline/DistinctUnion | baseline/TLP,2,61.20166797,58.64909834,24.2106944,84.10335342
+H,db,availability,false,2,baseline/DistinctUnion | baseline/TLP,2,49.52958511,55.40127563,24.27267363,96.07822673
+H,db,availability,false,3,baseline/DistinctUnion | baseline/TLP,2,49.66117369,51.16733755,24.44131489,91.61657856
+H,db,availability,false,4,baseline/DistinctUnion | baseline/TLP,2,44.9900264,50.79000452,24.58887425,88.9533307
+H,db,availability,true,0,baseline/SubqueryBarrier | baseline/TLP,3,29.22298278,42.42962007,23.54990942,92.36161726
+H,db,availability,true,1,baseline/DistinctUnion | baseline/TLP,2,25.2695317,23.25125448,7.705633202,35.69090507
+H,db,availability,true,2,baseline/DistinctUnion | baseline/TLP,2,84.70000269,49.83890296,25.48621831,88.3312468
+H,db,availability,true,3,baseline/DistinctUnion | baseline/TLP,2,44.86566492,43.69534188,13.24308547,51.30342682
+H,db,availability,true,4,baseline/DistinctUnion | baseline/TLP,2,16.36928995,15.12693002,5.337584655,20.88261742
+H,db,availability_both_defined,all,0,baseline/DistinctUnion | baseline/TLP,2,40.33204723,40.33204723,16.54851595,65.29929375
+H,db,availability_both_defined,all,1,baseline/DistinctUnion | baseline/TLP,2,46.18825738,46.07320752,17.06500234,60.51859681
+H,db,availability_both_defined,all,2,baseline/DistinctUnion | baseline/TLP,2,50.03993888,50.34365461,21.87219155,74.55362705
+H,db,availability_both_defined,all,3,baseline/DistinctUnion | baseline/TLP,2,54.51892649,54.34681709,20.56000555,78.88387635
+H,db,availability_both_defined,all,4,baseline/DistinctUnion | baseline/TLP,2,38.03312032,38.19065768,19.32246927,67.85579282
+H,db,availability_both_defined,false,0,baseline/DistinctUnion | baseline/TLP,2,53.39536394,52.97667083,20.53834821,81.32423244
+H,db,availability_both_defined,false,1,baseline/DistinctUnion | baseline/TLP,2,61.20754804,58.65315015,24.18030995,83.9343139
+H,db,availability_both_defined,false,2,baseline/DistinctUnion | baseline/TLP,2,50.32258518,55.88565469,24.47129671,96.2241762
+H,db,availability_both_defined,false,3,baseline/DistinctUnion | baseline/TLP,2,49.78643308,50.94411858,24.43064551,91.66776589
+H,db,availability_both_defined,false,4,baseline/DistinctUnion | baseline/TLP,2,48.47286016,49.87051948,25.67517317,89.75566672
+H,db,availability_both_defined,true,0,baseline/SubqueryBarrier | baseline/TLP,3,29.42635906,42.63573707,23.58221349,92.47964329
+H,db,availability_both_defined,true,1,baseline/DistinctUnion | baseline/TLP,2,25.52363286,23.40520492,7.779203262,36.02617667
+H,db,availability_both_defined,true,2,baseline/DistinctUnion | baseline/TLP,2,85.6061235,50.70854658,25.79557219,89.76041204
+H,db,availability_both_defined,true,3,baseline/DistinctUnion | baseline/TLP,2,46.08541162,44.88969599,13.31010847,51.12190226
+H,db,availability_both_defined,true,4,baseline/DistinctUnion | baseline/TLP,2,17.72520047,16.18317692,5.704697228,22.23513749
+H,db,availability_no_original,false,0,baseline/DistinctUnion | baseline/TLP,2,48.76384291,42.87259607,18.96163512,76.84875114
+H,db,availability_no_original,false,1,baseline/DistinctUnion | baseline/TLP,2,57.1628161,54.56770364,22.55998623,80.31245698
+H,db,availability_no_original,false,2,baseline/DistinctUnion | baseline/TLP,2,47.03381666,52.61715019,23.32307007,93.57683496
+H,db,availability_no_original,false,3,baseline/DistinctUnion | baseline/TLP,2,45.88747712,47.4187437,22.77843239,88.28727602
+H,db,availability_no_original,false,4,baseline/DistinctUnion | baseline/TLP,2,41.37597646,47.27154203,23.12873951,85.56329674
+H,db,intersection,all,0,baseline/TLP,2,47.30864865,46.54131746,19.75872944,85.36495168
+H,db,intersection,all,1,baseline/TLP,2,59.1676769,59.07353178,20.9966349,79.87709769
+H,db,intersection,all,2,baseline/TLP,2,59.09875207,59.48269154,25.67228554,90.80888107
+H,db,intersection,all,3,baseline/TLP,2,73.89163636,73.42204794,26.95995357,106.92385
+H,db,intersection,all,4,baseline/TLP,2,45.2189299,46.49031542,25.49165104,104.7202574
+H,db,intersection,false,0,baseline/TLP,3,63.54715224,61.71446689,24.11595233,103.3647005
+H,db,intersection,false,1,baseline/TLP,2,71.07460379,67.90443894,27.26574095,103.1048638
+H,db,intersection,false,2,baseline/TLP,2,54.35294229,61.24310896,27.17689943,114.4513978
+H,db,intersection,false,3,baseline/TLP,2,54.77116333,55.88811129,27.32207347,108.0341186
+H,db,intersection,false,4,baseline/TLP,2,55.51735305,59.092857,33.43876381,137.781858
+H,db,intersection,true,0,baseline/TLP,1,42.14858629,42.14858629,24.40435306,112.4772178
+H,db,intersection,true,1,baseline/TLP,2,38.93869381,35.63616598,11.34564305,53.38966408
+H,db,intersection,true,2,baseline/TLP,2,112.8249274,64.99956341,33.34001537,118.1459585
+H,db,intersection,true,3,baseline/TLP,2,69.72322591,67.92890814,19.20281482,74.61671571
+H,db,intersection,true,4,baseline/TLP,2,25.22201955,23.00387517,8.046733278,31.35569477
+H,function,availability,all,0,baseline/DistinctUnion | baseline/TLP,2,30.31277781,25.3271176,9.108050519,38.64998294
+H,function,availability,all,1,baseline/CountWrap | baseline/TLP,3,31.61969756,38.13345942,32.30730953,134.5989189
+H,function,availability,all,2,baseline/DistinctUnion | baseline/TLP,2,12.66121175,12.52374507,4.376940821,15.59806383
+H,function,availability,all,3,baseline/DistinctUnion | baseline/TLP,2,33.03647613,39.19645264,22.98217834,70.06987096
+H,function,availability,all,4,baseline/DistinctUnion | baseline/TLP,2,81.5159426,55.85501263,24.12280626,85.97954605
+H,function,availability,false,0,baseline/DistinctUnion | baseline/TLP,2,42.84566257,27.88900568,11.56138514,50.30067226
+H,function,availability,false,1,baseline/CountWrap | baseline/TLP,3,13.92640701,22.08618101,35.13299864,146.4159386
+H,function,availability,false,2,baseline/DistinctUnion | baseline/TLP,2,22.5583538,20.40364032,7.190895628,25.28545845
+H,function,availability,false,3,baseline/DistinctUnion | baseline/TLP,2,33.62675605,41.82889971,24.21472403,73.84273309
+H,function,availability,false,4,baseline/DistinctUnion,2,2.312554602,36.14202448,36.22922503,139.4145547
+H,function,availability,true,0,baseline/DistinctUnion | baseline/TLP,2,20.38671711,20.6669469,8.055146887,32.82191397
+H,function,availability,true,1,baseline/DistinctUnion | baseline/TLP,2,80.3968457,80.3968457,38.81876088,159.1664486
+H,function,availability,true,2,baseline/DistinctUnion | baseline/TLP,2,13.89331415,12.1840847,4.227897617,17.20235495
+H,function,availability,true,3,baseline/DistinctUnion | baseline/TLP,2,43.56779456,28.14342243,18.80490278,56.04457724
+H,function,availability,true,4,baseline/DistinctUnion | baseline/TLP,3,81.33245674,34.06936164,23.03157259,86.85612862
+H,function,availability_both_defined,all,0,baseline/DistinctUnion | baseline/TLP,2,31.10671276,26.03755465,9.190792896,38.76616648
+H,function,availability_both_defined,all,1,baseline/CountWrap | baseline/TLP,3,32.77375434,39.45565558,32.7787623,135.7970299
+H,function,availability_both_defined,all,2,baseline/DistinctUnion | baseline/TLP,2,12.88776958,12.75030291,4.430915892,15.70553436
+H,function,availability_both_defined,all,3,baseline/DistinctUnion | baseline/TLP,2,33.11316331,39.51855447,23.40942897,70.59426395
+H,function,availability_both_defined,all,4,baseline/DistinctUnion | baseline/TLP,2,83.35683867,56.27571624,24.60480393,87.65910138
+H,function,availability_both_defined,false,0,baseline/DistinctUnion | baseline/TLP,2,44.29754414,26.44499077,11.48621359,48.95253546
+H,function,availability_both_defined,false,1,baseline/CountWrap | baseline/TLP,3,14.16324145,22.62442275,35.7759525,148.3005715
+H,function,availability_both_defined,false,2,baseline/DistinctUnion | baseline/TLP,2,22.88820406,20.71841003,7.249508762,25.4009595
+H,function,availability_both_defined,false,3,baseline/DistinctUnion | baseline/TLP,2,33.85066053,40.83089938,24.61104896,73.69981987
+H,function,availability_both_defined,false,4,baseline/DistinctUnion,2,2.312554602,36.18433867,36.1930341,138.9026832
+H,function,availability_both_defined,true,0,baseline/DistinctUnion | baseline/TLP,2,20.71105236,21.04953529,8.177920875,33.42441849
+H,function,availability_both_defined,true,1,baseline/DistinctUnion | baseline/TLP,2,82.02740323,82.02740323,38.96108947,159.2962928
+H,function,availability_both_defined,true,2,baseline/DistinctUnion | baseline/TLP,2,13.97776089,12.24585371,4.259861119,17.27306944
+H,function,availability_both_defined,true,3,baseline/DistinctUnion | baseline/TLP,2,43.56779456,28.14342243,18.55366228,54.91399499
+H,function,availability_both_defined,true,4,baseline/DistinctUnion | baseline/TLP,3,82.70388717,35.14394866,23.44937087,88.47487476
+H,function,availability_no_original,false,0,baseline/DistinctUnion | baseline/TLP,2,39.90581171,22.57650876,10.65554493,47.38972193
+H,function,availability_no_original,false,1,baseline/CountWrap | baseline/TLP,2,12.36824029,12.36824029,34.43116261,144.832294
+H,function,availability_no_original,false,2,baseline/DistinctUnion | baseline/TLP,2,18.66297396,12.81764636,5.644783644,21.38665817
+H,function,availability_no_original,false,3,baseline/DistinctUnion | baseline/TLP,2,28.90287009,34.33230228,22.34453451,69.58594682
+H,function,availability_no_original,false,4,baseline/DistinctUnion,1,2.246603971,2.246603971,33.95273894,134.381106
+H,function,intersection,all,0,baseline/TLP,2,46.11643859,37.46590184,13.37721822,57.65804238
+H,function,intersection,all,1,baseline/TLP,1,46.24909138,46.24909138,30.45092597,149.0296599
+H,function,intersection,all,2,baseline/TLP,2,20.45998117,20.24538694,6.863010943,24.32022327
+H,function,intersection,all,3,baseline/TLP,2,41.95670933,51.3641192,30.20634586,105.6425923
+H,function,intersection,all,4,baseline/TLP,2,114.5929094,75.82749101,33.34941437,120.2409836
+H,function,intersection,false,0,baseline/TLP,2,63.78264686,36.5388979,16.32828447,70.49619688
+H,function,intersection,false,1,baseline/TLP,1,20.1147087,20.1147087,30.4897206,154.8265233
+H,function,intersection,false,2,baseline/TLP,2,32.93586479,29.8505884,10.46386478,36.37761586
+H,function,intersection,false,3,baseline/TLP,2,42.08045835,52.21108156,31.13193255,109.3095939
+H,function,intersection,false,4,baseline/DistinctUnion,2,2.360551326,50.90019455,51.8639533,199.1667338
+H,function,intersection,true,0,baseline/TLP,2,27.93490443,28.42552492,11.40494302,47.92494525
+H,function,intersection,true,1,baseline/TLP,1,57.32628702,57.32628702,33.51788078,170.1141347
+H,function,intersection,true,2,baseline/TLP,2,22.45568722,19.64219985,6.60075705,27.10678427
+H,function,intersection,true,3,baseline/TLP,2,61.4909458,36.5362809,25.48224578,78.68704551
+H,function,intersection,true,4,baseline/TLP,3,110.6124703,47.23245436,30.7481615,117.9425586
+H,strict,intersection,all,0,baseline/TLP,3,52.04925519,51.3841106,13.98629335,68.31611692
+H,strict,intersection,all,1,baseline/TLP,1,18.50502879,18.50502879,21.08265005,115.3523807
+H,strict,intersection,all,2,baseline/TLP,2,23.12147458,22.66369136,7.292203866,29.0410568
+H,strict,intersection,all,3,baseline/TLP,2,49.12574475,48.6316736,26.19386828,77.39496817
+H,strict,intersection,all,4,baseline/TLP,2,226.3695093,119.1401866,57.56723328,232.144095
+H,strict,intersection,false,0,baseline/TLP,3,78.96606725,28.20966814,16.95702628,85.57624009
+H,strict,intersection,false,1,baseline/TLP,1,13.88951344,13.88951344,25.59142348,143.4898889
+H,strict,intersection,false,2,baseline/TLP,2,22.64698962,9.558881664,5.553933881,26.85226991
+H,strict,intersection,false,3,baseline/TLP,2,40.88732582,34.07482596,25.36087859,73.57584438
+H,strict,intersection,false,4,baseline/DistinctUnion,1,0,0,81.35528827,323.1437775
+H,strict,intersection,true,0,baseline/TLP,1,21.12585681,21.12585681,10.62567699,43.6135543
+H,strict,intersection,true,1,baseline/TLP,1,31.13644396,31.13644396,7.666605221,32.59332042
+H,strict,intersection,true,2,baseline/TLP,2,40.38487992,8.632000786,11.35254661,49.60673314
+H,strict,intersection,true,3,baseline/TLP,2,45.33829342,44.69890723,16.53685189,50.685887
+H,strict,intersection,true,4,baseline/TLP,3,120.7830051,103.2378084,29.97918497,127.8204395
+P,db,availability,false,0,full-think/sqlite-0150/none/1,1,48.16269166,48.16269166,10.84423797,134.8088547
+P,db,availability,false,1,full-think/sqlite-0150/none/1,1,86.03404954,86.03404954,12.96119041,172.6236804
+P,db,availability,false,2,full-think/sqlite-0150/none/1,1,59.36603807,59.36603807,10.59001557,137.6833483
+P,db,availability,false,3,full-think/sqlite-0150/none/1,2,63.28704583,61.13275788,11.12679764,147.9579209
+P,db,availability,false,4,full-think/sqlite-0150/none/1,1,36.85591061,36.85591061,11.12642924,134.3754415
+P,db,availability_both_defined,false,0,full-think/sqlite-0150/none/1,1,49.47641969,49.47641969,11.30239983,145.1076051
+P,db,availability_both_defined,false,1,full-think/sqlite-0150/none/1,1,86.03404954,86.03404954,12.96204741,172.6300793
+P,db,availability_both_defined,false,2,full-think/sqlite-0150/none/1,1,59.37497426,59.37497426,10.64793414,138.3235173
+P,db,availability_both_defined,false,3,full-think/sqlite-0150/none/1,2,62.81281465,62.14433284,11.24143427,156.0546498
+P,db,availability_both_defined,false,4,full-think/sqlite-0150/none/1,1,38.97953618,38.97953618,11.61601431,140.6052647
+P,db,availability_exclude_overlap,false,0,full-think/sqlite-0150/none/1,1,48.16269166,48.16269166,10.99968949,134.8088547
+P,db,availability_exclude_overlap,false,1,full-think/sqlite-0150/none/1,1,86.03404954,86.03404954,13.17786119,172.6236804
+P,db,availability_exclude_overlap,false,2,full-think/sqlite-0150/none/1,1,59.36603807,59.36603807,10.82235014,137.6833483
+P,db,availability_exclude_overlap,false,3,full-think/sqlite-0150/none/1,2,63.28704583,61.13275788,11.31980037,147.9579209
+P,db,availability_exclude_overlap,false,4,full-think/sqlite-0150/none/1,1,36.85591061,36.85591061,11.17822295,134.3208675
+P,db,availability_no_original,false,0,full-think/sqlite-0150/none/1,1,47.69026958,47.69026958,10.31435474,130.4038433
+P,db,availability_no_original,false,1,full-think/sqlite-0150/none/1,1,85.15625741,85.15625741,12.49568568,168.666101
+P,db,availability_no_original,false,2,full-think/sqlite-0150/none/1,1,59.48827777,59.48827777,10.27537709,135.420362
+P,db,availability_no_original,false,3,full-think/sqlite-0150/none/1,2,63.02438645,60.8341937,10.69790244,144.3991239
+P,db,availability_no_original,false,4,full-think/sqlite-0150/none/1,1,36.44006205,36.44006205,10.6986737,131.4248218
+P,db,availability_y_any,false,0,full-think/sqlite-0138/trigger/1,1,63.69427376,63.69427376,18.36402957,161.6085457
+P,db,availability_y_any,false,1,full-think/sqlite-0138/trigger/1,1,83.04149163,83.04149163,20.65836161,188.0412489
+P,db,availability_y_any,false,2,full-think/sqlite-0138/trigger/1,2,69.04939294,68.88056685,17.04474533,156.5436112
+P,db,availability_y_any,false,3,full-think/sqlite-0138/trigger/1,2,86.67247492,85.79244636,18.08236146,163.617117
+P,db,availability_y_any,false,4,full-think/sqlite-0138/trigger/1,1,58.00626041,58.00626041,17.45342459,154.6726274
+P,db,intersection,false,0,full-think/sqlite-0031/trigger/4,5,40.79468507,44.92400582,23.16979905,244.1125082
+P,db,intersection,false,1,full-think/sqlite-0031/trigger/4,3,144.7525316,130.1686234,28.98566489,297.7937557
+P,db,intersection,false,2,full-think/sqlite-0031/trigger/4,4,25.98991402,24.28983248,11.68561622,152.3458117
+P,db,intersection,false,3,full-think/sqlite-0031/trigger/4,4,55.01744909,53.6498126,15.88927975,188.2447886
+P,db,intersection,false,4,full-think/sqlite-0031/trigger/4,4,127.0641651,120.4709168,23.20891169,209.2162011
+P,function,availability,false,0,full-think/sqlite-0150/none/1,1,5.363018365,5.363018365,3.389874367,44.47338704
+P,function,availability,false,1,card-general/sqlite-0138/card_general/4,4,0.227841067,7.511923793,21.7227906,317.0937287
+P,function,availability,false,2,full-think/sqlite-0150/none/1,1,0.06691201071,0.06691201071,3.178923029,35.70775542
+P,function,availability,false,3,full-think/sqlite-0150/none/1,1,8.026676137,8.026676137,10.1415269,84.89008115
+P,function,availability,false,4,full-think/sqlite-0150/none/1,1,7.862685647,7.862685647,16.19170001,237.3306283
+P,function,availability_both_defined,false,0,full-think/sqlite-0150/none/1,1,5.388318107,5.388318107,3.44348182,45.54144372
+P,function,availability_both_defined,false,1,card-general/sqlite-0138/card_general/4,4,0.5164471727,15.34861073,29.3022537,432.7366492
+P,function,availability_both_defined,false,2,full-think/sqlite-0150/none/1,1,0.06691201071,0.06691201071,3.194807654,35.8818442
+P,function,availability_both_defined,false,3,full-think/sqlite-0150/none/1,1,8.05355939,8.05355939,10.35552227,86.98994232
+P,function,availability_both_defined,false,4,full-think/sqlite-0150/none/1,1,7.86829184,7.86829184,17.18052492,264.784238
+P,function,availability_exclude_overlap,false,0,full-think/sqlite-0150/none/1,1,5.363018365,5.363018365,3.501585264,44.47338704
+P,function,availability_exclude_overlap,false,1,card-general/sqlite-0138/card_general/4,4,0.227841067,7.511923793,22.18053231,317.0937287
+P,function,availability_exclude_overlap,false,2,full-think/sqlite-0150/none/1,1,0.06691201071,0.06691201071,3.282939047,35.70775542
+P,function,availability_exclude_overlap,false,3,full-think/sqlite-0150/none/1,1,8.026676137,8.026676137,9.947116681,84.84873578
+P,function,availability_exclude_overlap,false,4,full-think/sqlite-0150/none/1,1,7.862685647,7.862685647,16.73490835,237.3306283
+P,function,availability_no_original,false,0,full-think/sqlite-0150/none/1,1,5.422929561,5.422929561,3.170567943,42.41675616
+P,function,availability_no_original,false,1,card-general/sqlite-0138/card_general/4,4,0.2259887006,3.499943036,21.40126606,314.4913984
+P,function,availability_no_original,false,2,full-think/sqlite-0150/none/1,1,0.06802721088,0.06802721088,2.616722674,31.8538284
+P,function,availability_no_original,false,3,full-think/sqlite-0150/none/1,1,7.887230029,7.887230029,9.590477434,80.67117243
+P,function,availability_no_original,false,4,full-think/sqlite-0150/none/1,1,7.732497388,7.732497388,15.59348102,232.0417343
+P,function,availability_y_any,false,0,full-think/sqlite-0138/trigger/1,2,5.435491586,4.870200461,5.335695807,50.69068336
+P,function,availability_y_any,false,1,card-general/sqlite-0138/card_general/4,5,0.3056404557,44.1667146,35.44551544,370.6296138
+P,function,availability_y_any,false,2,full-think/sqlite-0138/trigger/1,1,0.7109401138,0.7109401138,4.180695139,44.00123502
+P,function,availability_y_any,false,3,full-think/sqlite-0138/trigger/1,1,9.997472518,9.997472518,13.62964889,89.49980375
+P,function,availability_y_any,false,4,full-think/sqlite-0150/none/1,3,7.862685647,33.00929019,33.22925618,264.9419502
+P,function,intersection,false,0,full-think/sqlite-0031/card/0,4,30.09501934,30.09501934,6.50656783,71.50104988
+P,function,intersection,false,1,full-think/sqlite-0031/trigger/4,3,51.25140202,51.25140202,22.33305421,316.967942
+P,function,intersection,false,2,full-think/sqlite-0031/card/0,3,41.20448179,39.52380952,8.459227822,84.46013329
+P,function,intersection,false,3,full-think/sqlite-0031/trigger/4,5,131.5412762,59.62380322,30.263433,193.603993
+P,function,intersection,false,4,full-think/sqlite-0031/trigger/4,3,71.16041829,64.49375162,36.32130446,506.0661734
+P,strict,availability,false,0,full-think/sqlite-0150/none/1,1,0,0,2.855856362,42.2319825
+P,strict,availability,false,1,card-general/sqlite-0138/card_general/4,5,0.709331652,0.039407314,29.99299811,441.1066449
+P,strict,availability,false,2,full-think/sqlite-0150/none/1,1,0,0,1.28968562,23.13676381
+P,strict,availability,false,3,full-think/sqlite-0150/none/1,2,3.175306454,2.953773446,8.904882202,64.81317383
+P,strict,availability,false,4,full-think/sqlite-0150/none/1,1,16.78376269,16.78376269,21.92359702,333.318321
+P,strict,availability_both_defined,false,0,full-think/sqlite-0150/none/1,1,0,0,2.945568944,43.93583301
+P,strict,availability_both_defined,false,1,card-general/sqlite-0138/card_general/4,5,1.603994963,0.08585164835,37.87649114,614.8360313
+P,strict,availability_both_defined,false,2,full-think/sqlite-0150/none/1,1,0,0,1.321386524,23.62111553
+P,strict,availability_both_defined,false,3,full-think/sqlite-0150/none/1,2,3.02806682,3.02806682,9.042220575,65.94196764
+P,strict,availability_both_defined,false,4,full-think/sqlite-0150/none/1,1,16.78376269,16.78376269,22.33899104,340.1106084
+P,strict,availability_exclude_overlap,false,0,full-think/sqlite-0150/none/1,1,0,0,2.948421004,42.2319825
+P,strict,availability_exclude_overlap,false,1,card-general/sqlite-0138/card_general/4,5,0.709331652,0.039407314,30.45098224,441.1066449
+P,strict,availability_exclude_overlap,false,2,full-think/sqlite-0150/none/1,1,0,0,1.332719174,23.13676381
+P,strict,availability_exclude_overlap,false,3,full-think/sqlite-0150/none/1,2,3.175306454,2.953773446,8.762968982,64.81317383
+P,strict,availability_exclude_overlap,false,4,full-think/sqlite-0150/none/1,1,16.78376269,16.78376269,22.70156171,333.318321
+P,strict,availability_no_original,false,0,full-think/sqlite-0150/none/1,1,0,0,2.790773679,41.7205711
+P,strict,availability_no_original,false,1,card-general/sqlite-0138/card_general/4,5,0.6810897436,0.04006410256,29.69278813,437.440349
+P,strict,availability_no_original,false,2,full-think/sqlite-0150/none/1,1,0,0,1.242459315,22.88580247
+P,strict,availability_no_original,false,3,full-think/sqlite-0150/none/1,2,3.228228228,3.003003003,8.492921188,61.28753754
+P,strict,availability_no_original,false,4,full-think/sqlite-0150/none/1,1,16.26984127,16.26984127,21.42137377,329.8706502
+P,strict,availability_y_any,false,0,full-think/sqlite-0138/trigger/1,2,0,0,5.048145161,49.3778421
+P,strict,availability_y_any,false,1,card-general/sqlite-0138/card_general/4,5,0.9457755359,69.67410151,48.92426305,495.2207685
+P,strict,availability_y_any,false,2,full-think/sqlite-0138/trigger/1,2,0,0,2.203116807,34.46417729
+P,strict,availability_y_any,false,3,full-think/sqlite-0138/trigger/1,2,4.061438488,3.396839462,11.05821032,65.47777285
+P,strict,availability_y_any,false,4,full-think/sqlite-0150/none/1,2,16.78376269,16.78376269,53.13356064,392.4762055
+R,db,availability,false,0,baseline/DistinctUnion,1,14.58758414,14.58758414,6.892643239,30.28705167
+R,db,availability,false,1,baseline/DistinctUnion,1,13.41643855,13.41643855,6.320343865,26.95336587
+R,db,availability,false,2,baseline/DistinctUnion,1,17.37928561,17.37928561,7.745174622,32.80263098
+R,db,availability,false,3,baseline/DistinctUnion,1,20.77785978,20.77785978,7.971616068,33.13827117
+R,db,availability,false,4,baseline/DistinctUnion,1,17.4384522,17.4384522,6.594797835,28.67186537
+R,db,availability_both_defined,false,0,baseline/DistinctUnion,1,14.86814332,14.86814332,7.192781476,31.52122868
+R,db,availability_both_defined,false,1,baseline/DistinctUnion,1,13.5421584,13.5421584,6.386863937,27.23354022
+R,db,availability_both_defined,false,2,baseline/DistinctUnion,1,17.92379491,17.92379491,7.964119204,33.75681504
+R,db,availability_both_defined,false,3,baseline/DistinctUnion,1,20.59342693,20.59342693,7.915146594,32.89064161
+R,db,availability_both_defined,false,4,baseline/DistinctUnion,1,18.20370371,18.20370371,7.035998602,30.21537361
+R,db,availability_no_original,false,0,baseline/DistinctUnion,1,14.57949315,14.57949315,6.884250946,30.27329996
+R,db,availability_no_original,false,1,baseline/DistinctUnion,1,13.45115896,13.45115896,6.272273233,26.85435939
+R,db,availability_no_original,false,2,baseline/DistinctUnion,1,17.33466825,17.33466825,7.725357832,32.72410069
+R,db,availability_no_original,false,3,baseline/DistinctUnion,1,20.7725842,20.7725842,7.880790185,32.98928937
+R,db,availability_no_original,false,4,baseline/DistinctUnion,1,17.38098406,17.38098406,6.558843013,28.51703846
+R,db,intersection,false,0,baseline/DistinctUnion,1,15.24258937,15.24258937,7.088086198,35.84724365
+R,db,intersection,false,1,baseline/DistinctUnion,1,14.41529636,14.41529636,6.157582701,31.32951488
+R,db,intersection,false,2,baseline/DistinctUnion,1,18.06169377,18.06169377,7.749603131,37.60895406
+R,db,intersection,false,3,baseline/DistinctUnion,1,21.363499,21.363499,7.353864029,36.36087818
+R,db,intersection,false,4,baseline/DistinctUnion,1,18.96032865,18.96032865,7.213010381,35.68895252
+R,function,availability,false,0,baseline/DistinctUnion,1,0,0,1.849552421,9.088318807
+R,function,availability,false,1,baseline/CountWrap,2,0,0.1517911354,20.83927632,95.54809999
+R,function,availability,false,2,baseline/DistinctUnion,1,0,0,0.7880987512,3.8369998
+R,function,availability,false,3,baseline/DistinctUnion,1,1.822428409,1.822428409,12.19025261,44.86763457
+R,function,availability,false,4,baseline/DistinctUnion,1,0.02922182286,0.02922182286,1.739510177,7.234836309
+R,function,availability_both_defined,false,0,baseline/DistinctUnion,1,0,0,1.875073093,9.203638513
+R,function,availability_both_defined,false,1,baseline/CountWrap,2,0,0.1517911354,21.10872238,96.83169596
+R,function,availability_both_defined,false,2,baseline/DistinctUnion,1,0,0,0.7887013762,3.839184683
+R,function,availability_both_defined,false,3,baseline/DistinctUnion,1,2.060010822,2.060010822,12.76870107,46.855547
+R,function,availability_both_defined,false,4,baseline/DistinctUnion,1,0.03305785124,0.03305785124,1.789035983,7.421390679
+R,function,availability_no_original,false,0,baseline/DistinctUnion,1,0,0,1.838208982,9.006612014
+R,function,availability_no_original,false,1,baseline/CountWrap,2,0,0.1543209877,20.77963275,95.36148522
+R,function,availability_no_original,false,2,baseline/DistinctUnion,1,0,0,0.765427911,3.814262023
+R,function,availability_no_original,false,3,baseline/DistinctUnion,1,1.825920495,1.825920495,12.13560335,44.79920169
+R,function,availability_no_original,false,4,baseline/DistinctUnion,1,0.02970885324,0.02970885324,1.681025946,7.078134284
+R,function,intersection,false,0,baseline/DistinctUnion,1,0,0,3.033102855,14.89077604
+R,function,intersection,false,1,baseline/CountWrap,2,0,0.2113647032,16.75272517,96.92448193
+R,function,intersection,false,2,baseline/DistinctUnion,1,0,0,1.198073424,5.799356597
+R,function,intersection,false,3,baseline/DistinctUnion,1,1.023446706,1.023446706,12.23785913,50.92205223
+R,function,intersection,false,4,baseline/DistinctUnion,1,0.05681818182,0.05681818182,2.621745117,10.82516817
+R,strict,intersection,false,0,baseline/DistinctUnion,1,0,0,2.944299456,14.91817328
+R,strict,intersection,false,1,baseline/CountWrap,2,0,0.6099472617,12.04563005,70.35593607
+R,strict,intersection,false,2,baseline/DistinctUnion,1,0,0,0.91218654,5.339572232
+R,strict,intersection,false,3,baseline/DistinctUnion,1,0.6870618999,0.6870618999,14.4579237,60.62793314
+R,strict,intersection,false,4,baseline/DistinctUnion,1,0.3324468085,0.3324468085,1.120194366,4.367557925

@@ -1,0 +1,6 @@
+# 录制验收：样例 A、B、C、关反馈对照和三次故障注入。不发任何模型请求。
+# 运行：python -m oracleevo run --config configs/oracleevo/replay.yaml --run-id v1_replay
+mode: replay
+schedule: barrier
+rounds: 2
+slow: {jobs: 1}

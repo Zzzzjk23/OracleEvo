@@ -1,0 +1,13 @@
+diff --git a/src/select.c b/src/select.c
+index c2685b370e..2b28d9ca5e 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -7416,7 +7416,7 @@ int sqlite3Select(
+             }
+           }
+         }
+-        for(j=pTabList->nSrc-1; j>=i; j--){
++        for(j=pTabList->nSrc-1; j>=0; j--){
+           pTabList->a[j].fg.jointype &= ~JT_LTORJ;
+           if( pTabList->a[j].fg.jointype & JT_RIGHT ) break;
+         }

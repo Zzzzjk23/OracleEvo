@@ -1,0 +1,15 @@
+diff --git a/src/wherecode.c b/src/wherecode.c
+index cf9b62e629..f9a6ddb01c 100644
+--- a/src/wherecode.c
++++ b/src/wherecode.c
+@@ -2146,7 +2146,9 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+       SWAP(u8, nBtm, nTop);
+     }
+ 
+-    if( iLevel>0 && (pLoop->wsFlags & WHERE_IN_SEEKSCAN)!=0 ){
++    if( (iLevel>0 || (pWInfo->wctrlFlags & WHERE_OR_SUBCLAUSE)!=0)
++     && (pLoop->wsFlags & WHERE_IN_SEEKSCAN)!=0
++    ){
+       /* In case OP_SeekScan is used, ensure that the index cursor does not
+       ** point to a valid row for the first iteration of this loop. */
+       sqlite3VdbeAddOp1(v, OP_NullRow, iIdxCur);

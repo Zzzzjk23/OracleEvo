@@ -1,0 +1,42 @@
+{
+ "stem": "L5_r1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "You are improving a test oracle. Below is your current oracle and the result of running it in a test environment. Revise it so that it catches more of the seeded bugs while staying correct.\n\n## Current oracle\n```yaml\nname: exists_predicate_subquery\npairs:\n- lhs: SELECT {cols} FROM {from} WHERE {p}\n  rhs: SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})\n```\n\n## Result on the CORRECT build\nNo false alarms on 3946 instantiated query pairs.\n\n## Seeded bugs (mutants of SQLite's source code; the oracle is run against each)\nYour oracle catches 30 of 53 training mutants. Some that it does NOT catch (6 of 23 shown):\n- function `disableUnusedSubqueryResultColumns`: `        colUsed |= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);` -> `        colUsed &= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);`. When the subquery has an ORDER BY, this clears the bits for columns used elsewhere in the outer query instead of adding the ORDER BY column to colUsed. Those used result columns are then treated as un\n  example: setup `CREATE TABLE t0(c0); INSERT INTO t0(c0) VALUES (0); CREATE VIEW v1(c0, c1) AS \n    SELECT CAST(0.0 AS NUMERIC), COUNT(*) OVER () FROM t0;` query `SELECT typeof(qa.\"c1\"), qa.\"c1\" FROM (SELECT * FROM \"v1\" ORDER BY 1) AS qa WHERE (qa.\"c1\" <> -1) OR (qa.\"c0\" IS NOT NULL)` -> correct: 'integer',1; mutant: 'null',NULL\n- function `generateSortTail`: `        iRead = iCol--;` -> `        iRead = iCol;`. The code no longer decrements iCol after reading a non-ORDER-BY sorter column, so SELECTs with multiple result columns not supplied by ORDER BY keys reuse the same sorter column and return wrong value\n  example: setup `DROP TABLE IF EXISTS t1; CREATE TABLE t1(a,b,c); CREATE INDEX t1bbc ON t1(b, b+c); INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);` query `SELECT * FROM (SELECT * FROM \"t1\" ORDER BY 1) AS qa` -> correct: 1,x'0000000000000000',3; mutant: 3,3,3\n- function `whereLoopAddAll`: `!=` -> `==`\n  example: setup `CREATE TABLE t0(a TEXT, b TEXT, c TEXT); CREATE TABLE t1(a TEXT); INSERT INTO t1 VALUES('1'); CREATE VIEW v0 AS SELECT 'xyz' AS d; SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';` query `SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL` -> correct: ; mutant: NULL,'1',NULL,NULL,NULL\n- function `generateSortTail`: `  for(i=0, iCol=nKey+bSeq-1; i<nColumn; i++){` -> `  for(i=0, iCol=nKey+bSeq-2; i<nColumn; i++){`. The starting sorter column index is one too low, so output columns that are not part of the ORDER BY key are read from the preceding key or sequence slot instead of their actual sorter data slot, retu\n  example: setup `DROP TABLE IF EXISTS t1; CREATE TABLE t1(a,b,c); CREATE INDEX t1bbc ON t1(b, b+c); INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);` query `SELECT * FROM (SELECT * FROM \"t1\" ORDER BY 1) AS qa` -> correct: 1,x'0000000000000000',3; mutant: 1,1,x'0000000000000000'\n- function `generateSortTail`: `==` -> `!=`\n  example: setup `CREATE TABLE t0(c0 TEXT); CREATE VIEW v0(c0) AS SELECT t0.c0 FROM t0; INSERT INTO t0(c0) VALUES ('0');` query `SELECT qa.\"c0\" FROM (SELECT * FROM \"t0\" ORDER BY 1) AS qa WHERE qa.\"c0\" IS qa.\"c0\"` -> correct: '0'; mutant: \n- function `generateSortTail`: `  nKey = pOrderBy->nExpr - pSort->nOBSat;` -> `  nKey = pOrderBy->nExpr - (pSort->nOBSat ? pSort->nOBSat : 1);`. When no ORDER BY terms are already satisfied by the index (nOBSat==0), this subtracts one sorter key column as though the partial-sort optimization applied. The sorter key/data layout is then misalign\n  example: setup `DROP TABLE IF EXISTS t1; CREATE TABLE t1(a,b,c); CREATE INDEX t1bbc ON t1(b, b+c); INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);` query `SELECT * FROM (SELECT * FROM \"t1\" ORDER BY 1) AS qa` -> correct: 1,x'0000000000000000',3; mutant: 1,1,x'0000000000000000'\n\n\nYour oracle will finally be judged on OTHER seeded bugs that you cannot see, so write a general rewrite rule that works for any table and predicate. Do not hard-code these examples.\nAnswer with exactly one YAML code block."
+  }
+ ],
+ "response": {
+  "id": "021797029332115685dd688fda9066453388d2a04a134efe3437f",
+  "object": "chat.completion",
+  "created": 1797029333,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: order_by_subquery_column_isolation\npairs:\n- lhs: \"SELECT {cols} FROM {from}\"\n  rhs: \"SELECT {cols} FROM (SELECT * FROM ({cols} FROM {from}) ORDER BY 1)\"\n- lhs: \"SELECT {cols} FROM {from} WHERE {p}\"\n  rhs: \"SELECT {cols} FROM (SELECT * FROM ({cols} FROM {from} WHERE {p}) ORDER BY 1)\"\n- lhs: \"SELECT {cols} FROM {from}\"\n  rhs: \"SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1) AS _w\"\n- lhs: \"SELECT {cols} FROM {from} WHERE {p}\"\n  rhs: \"SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1) AS _w\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1703,
+   "completion_tokens": 182,
+   "total_tokens": 1885,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

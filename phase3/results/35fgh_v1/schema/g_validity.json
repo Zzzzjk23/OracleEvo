@@ -1,0 +1,15 @@
+{
+ "columns": [
+  "check",
+  "cohort",
+  "item",
+  "n",
+  "note",
+  "value"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 50,
+ "scope": "G",
+ "unit": "see the item column",
+ "weighting": "none"
+}

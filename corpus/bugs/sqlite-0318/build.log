@@ -1,0 +1,17 @@
+[buggy]
+sha: c767eec58097e7c2f92065f2b3ac50401ba57c3b
+flags: SQLITE_ENABLE_SORTER_REFERENCES
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_SORTER_REFERENCES
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.55.0 2026-12-04 13:44:32 ba4eb9da4131e4d03c6188bab08abe6a60bf565ea870aeb82ae152134bc5e2b6 (64-bit)
+status: ok
+
+[fixed]
+sha: 07c55dd5c2cbd0bb2179369914299a0b0e4853c6
+flags: SQLITE_ENABLE_SORTER_REFERENCES
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_SORTER_REFERENCES
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.55.0 2026-12-04 13:58:21 1a4ce7f874be4adf5dd9d862dd2246b95891d397ff2cbf412dad0c41529e3e28 (64-bit)
+status: ok

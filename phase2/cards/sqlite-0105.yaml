@@ -1,0 +1,56 @@
+id: sqlite-0105
+title: An index on the expression "likely(X)" should store the true value of X, even if X is a real number
+  with no fractional part. The optimization of storing some REAL indexed values as INT (see [10d85135…
+location:
+  functions:
+  - src/delete.c:sqlite3GenerateIndexKey
+  hottest_function: src/delete.c:sqlite3GenerateIndexKey
+  patch: corpus/bugs/sqlite-0105/fix.patch
+mechanism:
+  from: 修复提交信息原文，21571a94c1d0f2d177dd871832ab6202ce9067f1
+  text: 'An index on the expression "likely(X)" should store the true value of X,
+
+    even if X is a real number with no fractional part.  The optimization of
+
+    storing some REAL indexed values as INT (see [10d851353c2abead]) should
+
+    be omitted for index columns that are expressions.
+
+    [forum:/forumpost/3b940c437a|Forum post 3b940c437a].'
+error_shape:
+  kind: values
+  meaning: 行数对但值错
+  correct:
+  - '''real'''
+  buggy:
+  - '''integer'''
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: not_applicable
+build:
+  git_buggy: de5f21d0a8b41f442468fccfd5c693a99419346b
+  git_fixed: 21571a94c1d0f2d177dd871832ab6202ce9067f1
+  flags: []
+visible:
+- setup:
+  - CREATE TABLE t1(a REAL);
+  - INSERT INTO t1(a) VALUES(123);
+  - CREATE INDEX t1x1 ON t1(likely(a));
+  query: SELECT typeof(likely(a)) FROM t1 INDEXED BY t1x1;
+heldout:
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t1(a REAL);
+  - INSERT INTO t1 DEFAULT VALUES;
+  - INSERT INTO t1(a) VALUES(123);
+  - CREATE INDEX t1x1 ON t1(likely(a));
+  query: SELECT typeof(likely(a)) FROM t1 INDEXED BY t1x1;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t1(a REAL);
+  - INSERT INTO t1(a) VALUES(123);
+  - INSERT INTO t1(a) VALUES(123);
+  - CREATE INDEX t1x1 ON t1(likely(a));
+  query: SELECT typeof(likely(a)) FROM t1 INDEXED BY t1x1;

@@ -1,0 +1,21 @@
+CREATE TABLE t1(a, b);
+CREATE TABLE t2(x, y);
+CREATE INDEX t2xy ON t2(x, y);
+INSERT INTO t1 VALUES(1, 'one'), (3, 'three');
+INSERT INTO t2 VALUES(1, 'Ax'), (1, x'4179'), (1, 'Bz');
+INSERT INTO t2 VALUES(3, x'417a'), (3, 'Az');
+INSERT INTO t2 VALUES(4, 'Aq'), (4, x'4171');
+SELECT b, x, quote(y) FROM t1 RIGHT JOIN t2 ON a=x AND y GLOB 'A*'
+  ORDER BY x, y
+;
+DROP TABLE t1;
+DROP TABLE t2;
+CREATE TABLE t1(a, b);
+CREATE INDEX t1ab ON t1(a, b);
+CREATE TABLE t2(x);
+INSERT INTO t2 VALUES(1);
+SELECT 1 FROM t2 LEFT JOIN t1 ON t1.b GLOB 'a*' AND t1.a = NULL;
+CREATE TABLE t7(x REAL);
+CREATE INDEX t7x ON t7(x);
+INSERT INTO t7 VALUES(1e20),(1.5e-7),(9e999),(-9e999),('text');
+SELECT count(x) FROM t7 WHERE x GLOB '1.0e*';

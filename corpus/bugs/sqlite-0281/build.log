@@ -1,0 +1,17 @@
+[buggy]
+sha: 25ba73bc9acc56b08d5379b9a0ec16b1d4a9e2e6
+flags: SQLITE_ENABLE_GEOPOLY SQLITE_ENABLE_RTREE
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.55.0 2026-10-23 11:09:58 7d8cc4d253a4d015a60f89c2b87851dccc53f551272f7f373bd1c65bc55d770d (64-bit)
+status: ok
+
+[fixed]
+sha: 7ab0f7308fe104550f7fe18fb6a1555a0e5cbaeb
+flags: SQLITE_ENABLE_GEOPOLY SQLITE_ENABLE_RTREE
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_RTREE
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.55.0 2026-10-23 11:15:34 a327ab93a4758f9bb420e9ae1dd955ce102d28b89a9b1294414266a5f583b282 (64-bit)
+status: ok

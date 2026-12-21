@@ -1,0 +1,85 @@
+# TLP（Ternary Logic Partitioning，Rigger & Su, OOPSLA 2020，SQLancer）三个家族。
+# 模板与计划「0.3 / 模板目录」的表逐行对应。{P} 是谓词位。
+families:
+  - family: TLP-WHERE
+    dialect_sensitive: false
+    templates:
+      - id: tlp_where
+        polarity: positive
+        q1: "SELECT * FROM t0"
+        q2: >-
+          SELECT * FROM t0 WHERE {P}
+          UNION ALL SELECT * FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT * FROM t0 WHERE ({P}) IS NULL
+      - id: tlp_where_neg
+        polarity: negative
+        note: 去掉 IS NULL 分区
+        q1: "SELECT * FROM t0"
+        q2: >-
+          SELECT * FROM t0 WHERE {P}
+          UNION ALL SELECT * FROM t0 WHERE NOT ({P})
+
+  - family: TLP-DISTINCT
+    dialect_sensitive: false
+    templates:
+      - id: tlp_distinct
+        polarity: positive
+        q1: "SELECT DISTINCT c0 FROM t0"
+        q2: >-
+          SELECT DISTINCT u.c0 FROM (
+          SELECT c0 FROM t0 WHERE {P}
+          UNION ALL SELECT c0 FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT c0 FROM t0 WHERE ({P}) IS NULL) AS u
+      - id: tlp_distinct_neg
+        polarity: negative
+        note: 三分区 UNION ALL，外层不去重
+        q1: "SELECT DISTINCT c0 FROM t0"
+        q2: >-
+          SELECT c0 FROM t0 WHERE {P}
+          UNION ALL SELECT c0 FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT c0 FROM t0 WHERE ({P}) IS NULL
+
+  - family: TLP-AGG
+    dialect_sensitive: false
+    templates:
+      - id: tlp_agg_max
+        polarity: positive
+        q1: "SELECT MAX(c0) FROM t0"
+        q2: >-
+          SELECT MAX(u.m) FROM (
+          SELECT MAX(c0) AS m FROM t0 WHERE {P}
+          UNION ALL SELECT MAX(c0) AS m FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT MAX(c0) AS m FROM t0 WHERE ({P}) IS NULL) AS u
+      - id: tlp_agg_min
+        polarity: positive
+        q1: "SELECT MIN(c0) FROM t0"
+        q2: >-
+          SELECT MIN(u.m) FROM (
+          SELECT MIN(c0) AS m FROM t0 WHERE {P}
+          UNION ALL SELECT MIN(c0) AS m FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT MIN(c0) AS m FROM t0 WHERE ({P}) IS NULL) AS u
+      - id: tlp_agg_sum
+        polarity: positive
+        q1: "SELECT SUM(c0) FROM t0"
+        q2: >-
+          SELECT SUM(u.m) FROM (
+          SELECT SUM(c0) AS m FROM t0 WHERE {P}
+          UNION ALL SELECT SUM(c0) AS m FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT SUM(c0) AS m FROM t0 WHERE ({P}) IS NULL) AS u
+      - id: tlp_agg_count
+        polarity: positive
+        q1: "SELECT COUNT(*) FROM t0"
+        q2: >-
+          SELECT SUM(u.m) FROM (
+          SELECT COUNT(*) AS m FROM t0 WHERE {P}
+          UNION ALL SELECT COUNT(*) AS m FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT COUNT(*) AS m FROM t0 WHERE ({P}) IS NULL) AS u
+      - id: tlp_agg_avg_neg
+        polarity: negative
+        note: 对三分区的 AVG 再取 AVG
+        q1: "SELECT AVG(c0) FROM t0"
+        q2: >-
+          SELECT AVG(u.m) FROM (
+          SELECT AVG(c0) AS m FROM t0 WHERE {P}
+          UNION ALL SELECT AVG(c0) AS m FROM t0 WHERE NOT ({P})
+          UNION ALL SELECT AVG(c0) AS m FROM t0 WHERE ({P}) IS NULL) AS u

@@ -1,0 +1,12 @@
+CREATE TABLE t1(a);
+INSERT INTO t1 VALUES(2), (3), (4), (5);
+SELECT a FROM t1 
+    EXCEPT
+  SELECT count(*) FROM t1 GROUP BY (a%2)
+  ORDER BY 1
+;
+SELECT a FROM t1 
+    EXCEPT
+  SELECT count(*) FROM t1 GROUP BY (a%2)
+  ORDER BY 1 COLLATE nocase
+;

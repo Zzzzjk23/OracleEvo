@@ -1,0 +1,16 @@
+diff --git a/src/func.c b/src/func.c
+index ca0075edc3..70fda85927 100644
+--- a/src/func.c
++++ b/src/func.c
+@@ -1816,8 +1816,10 @@ static void sumFinalize(sqlite3_context *context){
+     if( p->approx ){
+       if( p->ovrfl ){
+         sqlite3_result_error(context,"integer overflow",-1);
+-      }else{
++      }else if( !sqlite3IsNaN(p->rErr) ){
+         sqlite3_result_double(context, p->rSum+p->rErr);
++      }else{
++        sqlite3_result_double(context, p->rSum);
+       }
+     }else{
+       sqlite3_result_int64(context, p->iSum);

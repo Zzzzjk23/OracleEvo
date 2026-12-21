@@ -1,0 +1,89 @@
+id: sqlite-0045
+candidate_id: cand-0061
+title: Incorrect result for query that uses MIN() and a CAST on rowid
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 110
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=f8a7060ece
+fix:
+  fossil:
+  - 94085fb3e756bc984237b74b6e29c68462ad860870c64dcb5124feaeec387660
+  git_fixed: 8085d53d3c5f853c592cb2ffdb7e49a219c962be
+  git_buggy: e893759cac17443c63fd0bc0bfce198985da7aa5
+  date: '2019-08-27T19:59:21Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  - src/expr.c
+  - src/insert.c
+  - src/parse.y
+  - src/select.c
+  - src/sqliteInt.h
+  - src/trigger.c
+  - src/vdbe.c
+  - src/vdbeaux.c
+  - src/vdbesort.c
+  - src/where.c
+  - src/whereInt.h
+  - src/wherecode.c
+  - src/window.c
+  functions:
+  - src/build.c:sqlite3AddPrimaryKey
+  - src/build.c:convertToWithoutRowidTable
+  - src/build.c:sqlite3AllocateIndexObject
+  - src/build.c:sqlite3CreateIndex
+  - src/build.c:sqlite3KeyInfoOfIndex
+  - src/expr.c:sqlite3ExprListDup
+  - src/expr.c:sqlite3ExprListAppendVector
+  - src/expr.c:sqlite3ExprListSetSortOrder
+  - src/expr.c:sqlite3ExprListCompare
+  - src/insert.c:sqlite3Insert
+  - src/parse.y:columnname
+  - src/parse.y:orderby_opt
+  - src/parse.y:sortlist
+  - src/parse.y:sortorder
+  - src/parse.y:filter_clause
+  - src/select.c:pushOntoSorter
+  - src/select.c:sqlite3KeyInfoAlloc
+  - src/select.c:sqlite3KeyInfoFromExprList
+  - src/select.c:multiSelectOrderByKeyInfo
+  - src/select.c:multiSelectOrderBy
+  - src/select.c:minMaxQuery
+  - src/sqliteInt.h:sqlite3ExprListAppendVector
+  - src/sqliteInt.h:sqlite3KeyInfoFromExprList
+  - src/trigger.c:sqlite3TriggerInsertStep
+  - src/vdbeaux.c:displayP4
+  - src/vdbeaux.c:sqlite3VdbeAllocUnpackedRecord
+  - src/vdbeaux.c:vdbeRecordCompareDebug
+  - src/vdbeaux.c:sqlite3VdbeRecordCompareWithSkip
+  - src/vdbeaux.c:sqlite3VdbeFindCompare
+  - src/vdbeaux.c:sqlite3VdbePreUpdateHook
+  - src/vdbesort.c:vdbeSorterCompareText
+  - src/vdbesort.c:vdbeSorterCompareInt
+  - src/vdbesort.c:sqlite3VdbeSorterInit
+  - src/where.c:allocateIndexInfo
+  - src/where.c:wherePathSatisfiesOrderBy
+  - src/where.c:sqlite3WhereBegin
+  - src/where.c:sqlite3WhereEnd
+  - src/whereInt.h:sqlite3WhereTabFuncArgs
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+  - src/window.c:exprListAppendList
+  - src/window.c:sqlite3WindowCodeInit
+  - src/window.c:windowCodeRangeTest
+features:
+- aggregate
+- cast
+- fn:min
+- view
+split: dev
+notes: first fix 8085d53d3c is a merge commit; buggy = its first parent; test case from sqlancer-bugs
+  (entry 110)

@@ -1,0 +1,16 @@
+{
+ "columns": [
+  "group",
+  "pairs",
+  "neutral",
+  "no_raw_hit",
+  "ref_veto",
+  "strict",
+  "pairs_with_alarm"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 10,
+ "scope": "H",
+ "unit": "(template, target) pairs",
+ "weighting": "each pair once"
+}

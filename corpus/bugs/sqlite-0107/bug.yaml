@@ -1,0 +1,40 @@
+id: sqlite-0107
+candidate_id: cand-0163
+title: column value, CAST, LIKELY, UNLIKELY, GLOB
+source:
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 27
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 21
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/de3246176bcce89de803ae298afd455648a6a57f
+found_by: NoREC
+report_url: https://sqlite.org/forum/forumpost/2bdb86a068
+fix:
+  fossil:
+  - f9c6426de3b413ff8fcf04a00931ca5f123f996c572b35181af114afa8d811d7
+  git_fixed: de3246176bcce89de803ae298afd455648a6a57f
+  git_buggy: bb2d2a50f9bbeacb83ca7d8d1e2fe08d4f5e9580
+  date: '2021-07-19T20:52:31+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  - src/vdbeInt.h
+  - src/vdbeaux.c
+  functions:
+  - src/vdbeInt.h:sqlite3VdbeMemStringify
+  - src/vdbeaux.c:sqlite3BlobCompare
+features: []
+split: dev
+notes: test case from regression-test (test/where.test:where-27.1)

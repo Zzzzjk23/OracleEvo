@@ -1,0 +1,36 @@
+id: sqlite-0080
+candidate_id: cand-0118
+title: Incorrect result for query with 0 >= t0.c0 AND t0.c0 = v0.c0 condition
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 257
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c9301e6e7c03d876be80b415783f99cf50f83ec8
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=82ac75ba00
+fix:
+  fossil:
+  - 6db1c3498f6bfa01bb460e62b802b63ec4bf43577a17a94e1e2fa0ecc1e64960
+  git_fixed: c9301e6e7c03d876be80b415783f99cf50f83ec8
+  git_buggy: 97bffe674f4d40e03a7bd72c07dc5f1a39858bfd
+  date: '2020-01-08T01:43:47+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:findConstInWhere
+features:
+- cast
+- join
+- join_cross
+- view
+split: dev
+notes: test case from sqlancer-bugs (entry 257)

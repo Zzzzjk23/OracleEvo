@@ -1,0 +1,25 @@
+diff --git a/src/expr.c b/src/expr.c
+index 4b37e5525e..2d41fc447f 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -4862,6 +4862,7 @@ int sqlite3ExprCompare(Parse *pParse, Expr *pA, Expr *pB, int iTab){
+      && (combinedFlags & EP_Reduced)==0
+     ){
+       if( pA->iColumn!=pB->iColumn ) return 2;
++      if( pA->op2!=pB->op2 ) return 2;
+       if( pA->iTable!=pB->iTable 
+        && (pA->iTable!=iTab || NEVER(pB->iTable>=0)) ) return 2;
+     }
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index 2056d5a5a5..6f7b181090 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -2481,7 +2481,7 @@ struct Expr {
+                          ** TK_SELECT_COLUMN: column of the result vector */
+   i16 iAgg;              /* Which entry in pAggInfo->aCol[] or ->aFunc[] */
+   i16 iRightJoinTable;   /* If EP_FromJoin, the right table of the join */
+-  u8 op2;                /* TK_REGISTER: original value of Expr.op
++  u8 op2;                /* TK_REGISTER/TK_TRUTH: original value of Expr.op
+                          ** TK_COLUMN: the value of p5 for OP_Column
+                          ** TK_AGG_FUNCTION: nesting depth */
+   AggInfo *pAggInfo;     /* Used by TK_AGG_COLUMN and TK_AGG_FUNCTION */

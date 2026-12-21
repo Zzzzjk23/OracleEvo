@@ -1,0 +1,4 @@
+## statement 1
+## statement 2
+## statement 3
+'User','CREATE TABLE sqlite1234 (id integer)'

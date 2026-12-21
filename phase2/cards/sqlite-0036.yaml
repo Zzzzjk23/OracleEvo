@@ -1,0 +1,66 @@
+id: sqlite-0036
+title: Unexpected affinity conversion in view
+location:
+  functions:
+  - src/build.c:sqlite3EndTable
+  - src/build.c:sqlite3ViewGetColumnNames
+  - src/expr.c:sqlite3CodeRhsOfIN
+  - src/expr.c:sqlite3CompareAffinity
+  - src/expr.c:sqlite3ExprCodeTarget
+  - src/expr.c:sqlite3IndexAffinityOk
+  - src/insert.c:sqlite3IndexAffinityStr
+  - src/insert.c:sqlite3TableAffinity
+  - src/select.c:selectAddSubqueryTypeInfo
+  - src/select.c:sqlite3ResultSetOfSelect
+  - src/select.c:sqlite3SelectAddColumnTypeAndCollation
+  - src/where.c:sqlite3IndexColumnAffinity
+  - src/wherecode.c:codeApplyAffinity
+  - src/window.c:sqlite3WindowRewrite
+  hottest_function: src/expr.c:sqlite3ExprCodeTarget
+  patch: corpus/bugs/sqlite-0036/fix.patch
+mechanism:
+  from: 修复提交信息原文，9ce3c8ac26ce34b4c55c593f18908a19aa17f91b
+  text: "Ensure that columns of views and sub-queries that are expressions with \nno affinity are comparied\
+    \ without any type conversions, as required in the\ndocumentation.  Tickets [61c853857f40da49] and\
+    \ [d52a29a9e6bc55c5]."
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - 1,'a','1'
+  buggy: []
+missed_by:
+  TLP: no_divergence
+  NoREC: no_divergence
+  EET: no_divergence
+  OptOff: no_divergence
+build:
+  git_buggy: 1194904b814d6da63930dee75bc468094706226a
+  git_fixed: 9ce3c8ac26ce34b4c55c593f18908a19aa17f91b
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t0(c0, c1 TEXT);
+  - CREATE VIEW v0(c0) AS SELECT SUM(t0.c1) FROM t0;
+  - INSERT INTO t0(c0, c1) VALUES ('a', 1);
+  query: SELECT * FROM v0, t0 WHERE t0.c1 <= v0.c0;
+heldout:
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM v0, t0 WHERE t0.c1 <= v0.c0;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t0(c0, c1 TEXT);
+  - CREATE VIEW v0(c0) AS SELECT SUM(t0.c1) FROM t0;
+  - INSERT INTO t0(c0, c1) VALUES ('a', 1);
+  - INSERT INTO t0(c0, c1) VALUES ('a', 1);
+  query: SELECT * FROM v0, t0 WHERE t0.c1 <= v0.c0;
+- mutation: project
+  setup: *id001
+  query: SELECT (t0.c1 <= v0.c0) FROM v0, t0;
+- mutation: where
+  setup: *id001
+  query: SELECT * FROM v0, t0 WHERE (t0.c1 <= v0.c0) AND 1;
+- mutation: where
+  setup: *id001
+  query: SELECT * FROM v0, t0 WHERE NOT (t0.c1 <= v0.c0);

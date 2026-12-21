@@ -1,0 +1,36 @@
+id: sqlite-0250
+candidate_id: cand-0414
+title: Avoid clearing unrelated join related expression flags when processing window function queries.
+  Report [bugs:/info/2026-10-08T15:38:26Z | 2026-10-08T15:38:26Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/28e05e55f68d84c08e023aca71a5ecbad274be55
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - c50d7f682cc95715e4577413196dbdb2845d7c845b0e760c7060b7cdcda87770
+  git_fixed: 28e05e55f68d84c08e023aca71a5ecbad274be55
+  git_buggy: ab1268f758d9fb5351efbff1e4713c8049b7198a
+  date: '2026-10-08T17:57:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/window.c
+  functions:
+  - src/window.c:selectWindowRewriteExprCb
+features:
+- aggregate
+- fn:count
+- join
+- join_left
+- subquery
+- window
+split: heldout
+notes: test case from regression-test (test/windowD.test:3.2)

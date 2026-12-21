@@ -1,0 +1,9 @@
+target_id,function,hist_sets,hist_sets_total,hist_sets_new_only,copy_subsets,copy_subsets_total,m0_sets,templates_copied_exact,templates_copied_structure,templates_other_old,templates_new,source,no_copy_subset,new_and_no_copy_subset
+mech2:impliesNotNullRow#000,impliesNotNullRow,5,15,1,35,48,0,1,0,0,1,both,False,False
+mech2:impliesNotNullRow#001,impliesNotNullRow,4,15,0,35,48,0,1,0,0,0,both,False,False
+mech2:sqlite3ExprImpliesNonNullRow#012,sqlite3ExprImpliesNonNullRow,2,15,0,25,33,0,1,0,0,0,both,False,False
+mech2:sqlite3Select#015,sqlite3Select,0,15,0,15,48,0,0,0,0,0,both,False,False
+mech2:sqlite3Select#036,sqlite3Select,0,15,0,0,48,1,0,0,0,0,both,True,False
+mech2:sqlite3Select#039,sqlite3Select,0,15,0,0,48,1,0,0,0,0,both,True,False
+r3__free__sqlite3CodeSubselect__2,sqlite3CodeSubselect,6,15,1,35,48,0,1,0,1,1,both,False,False
+r3__free__sqlite3ExprCodeTarget__3,sqlite3ExprCodeTarget,1,15,0,0,48,1,0,0,1,0,both,True,False

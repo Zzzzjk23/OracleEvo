@@ -1,0 +1,12 @@
+view,targets,start_cells,keys,comparable_keys,comparable_targets,decided_keys,shared_keys,shared_targets,raw_hit_keys,raw_hit_targets,rescued_targets,rescued_targets_high,rescued_binaries,rescued_functions,rescued_keys,rescued_relations,rescued_keys_backward_same,fixed_side_targets,fixed_side_functions,fixed_side_keys,both_sides_changed_keys,cross_database_targets,cross_database_pairs,triples,triples_not_admitted,triples_missing_slot,triples_invalid_sql,triples_same_expanded_pair
+F24,24,4038,932,932,24,932,832,21,714,5,0,0,0,0,0,0,0,0,0,0,0,0,0,236653,4038,14674,0,0
+F4,4,558,558,558,4,558,558,4,558,4,0,0,0,0,0,0,0,0,0,0,0,0,0,32364,558,0,0,0
+other_20,20,3480,374,374,20,374,274,17,156,1,0,0,0,0,0,0,0,0,0,0,0,0,0,204289,3480,14674,0,0
+without_old_witness,24,4038,932,932,24,932,832,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,232666,4038,14036,0,0
+Gclean,18,2185,429,429,18,429,381,16,317,5,0,0,0,0,0,0,0,0,0,0,0,0,0,128131,2185,8602,0,0
+other_structure,24,4038,932,932,24,932,832,21,714,5,0,0,0,0,0,0,0,0,0,0,0,0,0,236589,4038,14674,0,0
+F_expand,24,3403,297,297,17,297,125,17,236,12,8,8,8,3,58,3,58,8,3,44,58,3,12,305101,0,23474,0,0
+F_expand_never_misfires,24,3403,297,297,17,297,125,17,172,6,4,4,4,2,24,2,24,4,2,10,24,0,0,302265,0,23474,0,0
+F_expand_Gclean,24,1962,206,206,12,206,71,12,187,8,6,6,6,2,59,2,59,6,2,45,59,4,16,170371,0,14264,0,0
+F5B,5,917,752,752,5,752,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,53516,917,6946,0,0
+F5B_without_c93ada_starts,5,330,165,165,4,165,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19470,330,2484,0,0

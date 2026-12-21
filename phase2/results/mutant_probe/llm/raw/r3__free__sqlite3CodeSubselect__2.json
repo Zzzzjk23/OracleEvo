@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__sqlite3CodeSubselect__2",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3CodeSubselect",
+ "k": 2,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3CodeSubselect` (current SQLite)\n```c\n/*\n** Generate code for scalar subqueries used as a subquery expression\n** or EXISTS operator:\n**\n**     (SELECT a FROM b)          -- subquery\n**     EXISTS (SELECT a FROM b)   -- EXISTS subquery\n**\n** The pExpr parameter is the SELECT or EXISTS operator to be coded.\n**\n** Return the register that holds the result.  For a multi-column SELECT,\n** the result is stored in a contiguous array of registers and the\n** return value is the register of the left-most result column.\n** Return 0 if an error occurs.\n*/\n#ifndef SQLITE_OMIT_SUBQUERY\nSQLITE_PRIVATE int sqlite3CodeSubselect(Parse *pParse, Expr *pExpr){\n  int addrOnce = 0;           /* Address of OP_Once at top of subroutine */\n  int rReg = 0;               /* Register storing resulting */\n  Select *pSel;               /* SELECT statement to encode */\n  SelectDest dest;            /* How to deal with SELECT result */\n  int nReg;                   /* Registers to allocate */\n  Expr *pLimit;               /* New limit expression */\n#ifdef SQLITE_ENABLE_STMT_SCANSTATUS\n  int addrExplain;            /* Address of OP_Explain instruction */\n#endif\n\n  Vdbe *v = pParse->pVdbe;\n  assert( v!=0 );\n  if( pParse->nErr ) return 0;\n  testcase( pExpr->op==TK_EXISTS );\n  testcase( pExpr->op==TK_SELECT );\n  assert( pExpr->op==TK_EXISTS || pExpr->op==TK_SELECT );\n  assert( ExprUseXSelect(pExpr) );\n  pSel = pExpr->x.pSelect;\n\n  /* If this routine has already been coded, then invoke it as a\n  ** subroutine. */\n  if( ExprHasProperty(pExpr, EP_Subrtn) ){\n    ExplainQueryPlan((pParse, 0, \"REUSE SUBQUERY %d\", pSel->selId));\n    assert( ExprUseYSub(pExpr) );\n    sqlite3VdbeAddOp2(v, OP_Gosub, pExpr->y.sub.regReturn,\n                      pExpr->y.sub.iAddr);\n    return pExpr->iTable;\n  }\n\n  /* Begin coding the subroutine */\n  assert( !ExprUseYWin(pExpr) );\n  assert( !ExprHasProperty(pExpr, EP_Reduced|EP_TokenOnly) );\n  ExprSetProperty(pExpr, EP_Subrtn);\n  pExpr->y.sub.regReturn = ++pParse->nMem;\n  pExpr->y.sub.iAddr =\n    sqlite3VdbeAddOp2(v, OP_BeginSubrtn, 0, pExpr->y.sub.regReturn) + 1;\n\n  /* The evaluation of the EXISTS/SELECT must be repeated every time it\n  ** is encountered if any of the following is true:\n  **\n  **    *  The right-hand side is a correlated subquery\n  **    *  The right-hand side is an expression list containing variables\n  **    *  We are inside a trigger\n  **\n  ** If all of the above are false, then we can run this code just once\n  ** save the results, and reuse the same result on subsequent invocations.\n  */\n  if( !ExprHasProperty(pExpr, EP_VarSelect) ){\n    addrOnce = sqlite3VdbeAddOp0(v, OP_Once); VdbeCoverage(v);\n  }\n\n  /* For a SELECT, generate code to put the values for all columns of\n  ** the first row into an array of registers and return the index of\n  ** the first register.\n  **\n  ** If this is an EXISTS, write an integer 0 (not exists) or 1 (exists)\n  ** into a register and return that register number.\n  **\n  ** In both cases, the query is augmented with \"LIMIT 1\".  Any\n  ** preexisting limit is discarded in place of the new LIMIT 1.\n  */\n  ExplainQueryPlan2(addrExplain, (pParse, 1, \"%sSCALAR SUBQUERY %d\",\n        addrOnce?\"\":\"CORRELATED \", pSel->selId));\n  sqlite3VdbeScanStatusCounters(v, addrExplain, addrExplain, -1);\n  nReg = pExpr->op==TK_SELECT ? pSel->pEList->nExpr : 1;\n  sqlite3SelectDestInit(&dest, 0, pParse->nMem+1);\n  pParse->nMem += nReg;\n  if( pExpr->op==TK_SELECT ){\n    dest.eDest = SRT_Mem;\n    if( (pSel->selFlags&SF_Distinct) && pSel->pLimit && pSel->pLimit->pRight ){\n      /* If there is both a DISTINCT and an OFFSET clause, then allocate\n      ** a separate dest.iSdst array for sqlite3Select() and other\n      ** routines to populate. In this case results will be copied over\n      ** into the dest.iSDParm array only after OFFSET processing. This\n      ** ensures that in the case where OFFSET excludes all rows, the\n      ** dest.iSDParm array is not left populated with the contents of the\n      ** last row visited - it should be all NULLs if all rows were\n      ** excluded by OFFSET.  */\n      dest.iSdst = pParse->nMem+1;\n      pParse->nMem += nReg;\n    }else{\n      dest.iSdst = dest.iSDParm;\n    }\n    dest.nSdst = nReg;\n    sqlite3VdbeAddOp3(v, OP_Null, 0, dest.iSDParm, pParse->nMem);\n    VdbeComment((v, \"Init subquery result\"));\n  }else{\n    dest.eDest = SRT_Exists;\n    sqlite3VdbeAddOp2(v, OP_Integer, 0, dest.iSDParm);\n    VdbeComment((v, \"Init EXISTS result\"));\n  }\n  if( pSel->pLimit ){\n    /* The subquery already has a limit.  If the pre-existing limit X is\n    ** not already integer value 1 or 0, then make the new limit X<>0 so that\n    ** the new limit is either 1 or 0 */\n    Expr *pLeft = pSel->pLimit->pLeft;\n    if( ExprHasProperty(pLeft, EP_IntValue)==0\n     || (pLeft->u.iValue!=1 && pLeft->u.iValue!=0)\n    ){\n      sqlite3 *db = pParse->db;\n      pLimit = sqlite3ExprInt32(db, 0);\n      if( pLimit ){\n        pLimit->affExpr = SQLITE_AFF_NUMERIC;\n        pLimit = sqlite3PExpr(pParse, TK_NE,\n            sqlite3ExprDup(db, pLeft, 0), pLimit);\n      }\n      sqlite3ExprDeferredDelete(pParse, pLeft);\n      pSel->pLimit->pLeft = pLimit;\n    }\n  }else{\n    /* If there is no limit add a limit of 1. (tag-202611101908) */\n    pLimit = sqlite3ExprInt32(pParse->db, 1);\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);\n  }\n  pSel->iLimit = 0;\n  if( sqlite3Select(pParse, pSel, &dest) ){\n    pExpr->op2 = pExpr->op;\n    pExpr->op = TK_ERROR;\n    return 0;\n  }\n  pExpr->iTable = rReg = dest.iSDParm;\n  ExprSetVVAProperty(pExpr, EP_NoReduce);\n  if( addrOnce ){\n    sqlite3VdbeJumpHere(v, addrOnce);\n  }\n  sqlite3VdbeScanStatusRange(v, addrExplain, addrExplain, -1);\n\n  if( dest.eDest==SRT_Mem ){\n    if( pSel->pPrior!=0 /* <-- see note 1      see note 2 --v          */\n     || sqlite3ExprCanReturnSubtype(pParse, pSel->pEList->a[0].pExpr)\n    ){\n      /*  1.  Always run OP_ClrSubtype on a compound.  The cost is minimal,\n      **      it doesn't happen that often, and it is easier than checking\n      **      sqlite3ExprCanReturnSubtype() for every arm of the compound.\n      **  2.  We only check the first column, because functions cannot take\n      **      row-values as an argument and hence other subtypes don't matter\n      */\n      sqlite3VdbeAddOp1(v, OP_ClrSubtype, rReg);\n    }\n  }\n\n  /* Subroutine return */\n  assert( ExprUseYSub(pExpr) );\n  assert( sqlite3VdbeGetOp(v,pExpr->y.sub.iAddr-1)->opcode==OP_BeginSubrtn\n          || pParse->nErr );\n  sqlite3VdbeAddOp3(v, OP_Return, pExpr->y.sub.regReturn,\n                    pExpr->y.sub.iAddr, 1);\n  VdbeCoverage(v);\n  sqlite3ClearTempRegCache(pParse);\n  return rReg;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030762091685dd688fda9066453388d2a04a134efe1c070",
+  "object": "chat.completion",
+  "created": 1797030763,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"    pLimit = sqlite3ExprInt32(pParse->db, 1);\\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);\",\n  \"new\": \"    pLimit = sqlite3ExprInt32(pParse->db, 0);\\n    pSel->pLimit = sqlite3PExpr(pParse, TK_LIMIT, pLimit, 0);\",\n  \"explanation\": \"The synthetic LIMIT added to a scalar subquery/EXISTS is set to 0 instead of 1, so the subquery never produces a row even when one exists. Scalar subqueries then return NULL and EXISTS evaluates to 0 for non-empty result sets.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2346,
+   "completion_tokens": 172,
+   "total_tokens": 2518,
+   "prompt_tokens_details": {
+    "cached_tokens": 2304
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

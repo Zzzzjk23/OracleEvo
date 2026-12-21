@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__sqlite3ExprAffinity__6",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3ExprAffinity",
+ "k": 6,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3ExprAffinity` (current SQLite)\n```c\n/*\n** Return the 'affinity' of the expression pExpr if any.\n**\n** If pExpr is a column, a reference to a column via an 'AS' alias,\n** or a sub-select with a column as the return value, then the\n** affinity of that column is returned. Otherwise, 0x00 is returned,\n** indicating no affinity for the expression.\n**\n** i.e. the WHERE clause expressions in the following statements all\n** have an affinity:\n**\n** CREATE TABLE t1(a);\n** SELECT * FROM t1 WHERE a;\n** SELECT a AS b FROM t1 WHERE b;\n** SELECT * FROM t1 WHERE (select a from t1);\n*/\nSQLITE_PRIVATE char sqlite3ExprAffinity(const Expr *pExpr){\n  int op;\n  op = pExpr->op;\n  while( 1 /* exit-by-break */ ){\n    if( op==TK_COLUMN || (op==TK_AGG_COLUMN && pExpr->y.pTab!=0) ){\n      assert( ExprUseYTab(pExpr) );\n      assert( pExpr->y.pTab!=0 );\n      return sqlite3TableColumnAffinity(pExpr->y.pTab, pExpr->iColumn);\n    }\n    if( op==TK_SELECT ){\n      assert( ExprUseXSelect(pExpr) );\n      assert( pExpr->x.pSelect!=0 );\n      assert( pExpr->x.pSelect->pEList!=0 );\n      assert( pExpr->x.pSelect->pEList->a[0].pExpr!=0 );\n      return sqlite3ExprAffinity(pExpr->x.pSelect->pEList->a[0].pExpr);\n    }\n#ifndef SQLITE_OMIT_CAST\n    if( op==TK_CAST ){\n      assert( !ExprHasProperty(pExpr, EP_IntValue) );\n      return sqlite3AffinityType(pExpr->u.zToken, 0);\n    }\n#endif\n    if( op==TK_SELECT_COLUMN ){\n      assert( pExpr->pLeft!=0 && ExprUseXSelect(pExpr->pLeft) );\n      assert( pExpr->iColumn < pExpr->iTable );\n      assert( pExpr->iColumn >= 0 );\n      assert( pExpr->iTable==pExpr->pLeft->x.pSelect->pEList->nExpr );\n      return sqlite3ExprAffinity(\n          pExpr->pLeft->x.pSelect->pEList->a[pExpr->iColumn].pExpr\n      );\n    }\n    if( op==TK_VECTOR ){\n      assert( ExprUseXList(pExpr) );\n      return sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\n    }\n    if( op==TK_FUNCTION && pExpr->affExpr==SQLITE_AFF_DEFER ){\n      /* The USING column of a FULL JOIN: coalesce(L.x, R.x). Use the\n      ** affinity of L.x, except that REAL becomes NUMERIC, since the\n      ** value may come from R.x and so need not be REAL.  */\n      char aff = sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\n      return aff==SQLITE_AFF_REAL ? SQLITE_AFF_NUMERIC : aff;\n    }\n    if( ExprHasProperty(pExpr, EP_Skip|EP_IfNullRow) ){\n      assert( pExpr->op==TK_COLLATE\n           || pExpr->op==TK_IF_NULL_ROW\n           || (pExpr->op==TK_REGISTER && pExpr->op2==TK_IF_NULL_ROW) );\n      pExpr = pExpr->pLeft;\n      op = pExpr->op;\n      continue;\n    }\n    if( op!=TK_REGISTER ) break;\n    op = pExpr->op2;\n    if( NEVER( op==TK_REGISTER ) ) break;\n  }\n  return pExpr->affExpr;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030805270685dd688fda9066453388d2a04a134ef2eed26",
+  "object": "chat.completion",
+  "created": 1797030806,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"      char aff = sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\\n      return aff==SQLITE_AFF_REAL ? SQLITE_AFF_NUMERIC : aff;\",\n  \"new\": \"      char aff = sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);\\n      return aff==SQLITE_AFF_NUMERIC ? SQLITE_AFF_REAL : aff;\",\n  \"explanation\": \"The conversion for the USING column of a FULL JOIN is inverted: a NUMERIC affinity is incorrectly turned into REAL, and a REAL affinity is left unchanged instead of being demoted to NUMERIC. This yields the wrong affinity for coalesce(L.x,R.x), so comparisons and values of that column in resulting queries can be wrong.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1118,
+   "completion_tokens": 184,
+   "total_tokens": 1302,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

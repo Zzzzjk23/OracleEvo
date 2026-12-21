@@ -1,0 +1,35 @@
+id: sqlite-0033
+candidate_id: cand-0041
+title: Query with DISTINCT does not fetch all distinct rows
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 104
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/822bc969f65f9d4dfb77df8c9221c058d16c9580
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=ced41c7c7d
+fix:
+  fossil:
+  - a871d69c6de65038360aa6142fbad22689fb347e526cca56bb83e695c1441fbe
+  git_fixed: 822bc969f65f9d4dfb77df8c9221c058d16c9580
+  git_buggy: 8fbcb04811d1a71d2aaf2b34ff77bd160a77713b
+  date: '2019-07-30T01:17:03+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- analyze
+- distinct
+- dml_update
+split: dev
+notes: test case from sqlancer-bugs (entry 104)

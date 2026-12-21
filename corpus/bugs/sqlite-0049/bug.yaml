@@ -1,0 +1,34 @@
+id: sqlite-0049
+candidate_id: cand-0066
+title: The expression "(X IS FALSE) IN (FALSE)" does not imply that X is NOT NULL. Ticket [f8f472cbc77ba9c9]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ae144a1c9fc092e8756f66cd8d60b80dbbd1e010
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=f8f472cbc77ba9c9
+fix:
+  fossil:
+  - dd66134817ecbda01c59a05ad0d6ac44bee700ab10cd2119c869dd69af293fe2
+  git_fixed: ae144a1c9fc092e8756f66cd8d60b80dbbd1e010
+  git_buggy: 7a231b49738d82582d9f4c31da18da90928d6f10
+  date: '2019-08-30T16:00:58+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 14
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:exprImpliesNotNull
+features:
+- between
+- case
+- in
+- index
+- partial_index
+split: dev
+notes: test case from regression-test (test/index6.test:index6-15.5)

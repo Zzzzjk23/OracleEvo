@@ -1,0 +1,25 @@
+## statement 1
+## statement 2
+## statement 3
+1,NULL
+## statement 4
+## statement 5
+## statement 6
+2,NULL,'null'
+3,NULL,'null'
+## statement 7
+18
+## statement 8
+0
+## statement 9
+12
+## statement 10
+NULL
+## statement 11
+NULL
+## statement 12
+NULL
+## statement 13
+NULL
+## statement 14
+0

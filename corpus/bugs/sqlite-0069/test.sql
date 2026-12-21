@@ -1,0 +1,3 @@
+CREATE VIRTUAL TABLE rt0 USING rtree(c0, c1, c2);
+INSERT INTO rt0(c2) VALUES(NULL);
+SELECT * FROM rt0 WHERE rt0.c2 >= 'a';

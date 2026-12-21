@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0128",
+ "condition": "card",
+ "k": 5,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nDo not allow FROM-clause terms on the left side of a RIGHT or FULL JOIN to be reordered. [forum:/forumpost/6650cd40b5634f35|forum post 6650cd40b5634f35]. This is probably more strict that necessary t…\n\n## Where\nChanged functions: src/where.c:whereLoopAddAll\n\n## Mechanism (message of the fixing commit)\nDo not allow FROM-clause terms on the left side of a RIGHT or FULL JOIN to\nbe reordered. [forum:/forumpost/6650cd40b5634f35|forum post 6650cd40b5634f35].\nThis is probably more strict that necessary to get correct behavior,\nbut for the first release that supports RIGHT/FULL JOIN it is perhaps better\nto be correct than fast.  A less strict constraint might be to prohibit\nFROM-clause terms that originate on the left side of a RIGHT JOIN from\ncrossing from the right side to the left side of a LEFT JOIN.  Revisit this\nlater.\n\n## Fix\n```diff\ndiff --git a/src/where.c b/src/where.c\nindex ed2a2d2218..196c508b0d 100644\n--- a/src/where.c\n+++ b/src/where.c\n@@ -4180,11 +4180,21 @@ static int whereLoopAddAll(WhereLoopBuilder *pBuilder){\n     pNew->iTab = iTab;\n     pBuilder->iPlanLimit += SQLITE_QUERY_PLANNER_LIMIT_INCR;\n     pNew->maskSelf = sqlite3WhereGetMask(&pWInfo->sMaskSet, pItem->iCursor);\n-    if( bFirstPastRJ || (pItem->fg.jointype & (JT_OUTER|JT_CROSS))!=0 ){\n+    if( bFirstPastRJ \n+     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n+    ){\n       /* Add prerequisites to prevent reordering of FROM clause terms\n       ** across CROSS joins and outer joins.  The bFirstPastRJ boolean\n       ** prevents the right operand of a RIGHT JOIN from being swapped with\n-      ** other elements even further to the right. */\n+      ** other elements even further to the right.\n+      **\n+      ** The JT_LTORJ term prevents any FROM-clause term reordering for terms\n+      ** to the left of a RIGHT JOIN.  This is conservative.  Relaxing this\n+      ** constraint somewhat to prevent terms from crossing from the right\n+      ** side of a LEFT JOIN over to the left side when they are on the\n+      ** left side of a RIGHT JOIN would be sufficient for all known failure\n+      ** cases.  FIX ME: Implement this optimization.\n+      */\n       mPrereq |= mPrior;\n       bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;\n     }\n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nCREATE TABLE t1(a1 INT);\nCREATE TABLE t2(b2 INT);\nCREATE TABLE t3(c3 INT, d3 INT UNIQUE);\nCREATE TABLE t4(e4 INT, f4 TEXT);\nINSERT INTO t3(c3, d3) VALUES (2, 1);\nINSERT INTO t4(f4) VALUES ('x');\nANALYZE main;\nSELECT 1 FROM t1 LEFT JOIN t2 ON true JOIN t3 ON (b2 IN (a1)) FULL JOIN t4 ON true;\n```\n\n## Error shape\nthe buggy build loses rows. Correct result: ['1']. Buggy result: [].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: no_divergence\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "d8a41033-dd20-4d07-8a6b-3ee5e246532b",
+  "object": "chat.completion",
+  "created": 1796874554,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: full_join_shifted_wrapper\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM {from}) AS _w\"\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT * FROM (SELECT {cols} FROM {from}) AS _w\"\n  - lhs: \"SELECT COUNT(*) FROM {from}\"\n    rhs: \"SELECT COUNT(*) FROM (SELECT * FROM {from} WHERE 1) AS _w\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1358,
+   "completion_tokens": 120,
+   "total_tokens": 1478,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "prompt_cache_hit_tokens": 1152,
+   "prompt_cache_miss_tokens": 206
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

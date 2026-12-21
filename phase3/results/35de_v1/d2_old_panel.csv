@@ -1,0 +1,5 @@
+group,rule,targets,targets_comparable,functions_comparable,comparable_inputs,inputs_with_difference,targets_with_difference,functions_with_difference,targets_only_on_other_inputs,mean_share_per_1000,upper_share_per_1000,unresolved_templates
+F1_only,exact,87,87,17,50880,1115,6,2,0,0.5611749182,12.24113473,0
+F1_only,struct,87,87,17,50880,1115,6,2,0,0.5663712847,12.24113473,0
+F2_no_hit,exact,19,19,5,730,558,4,1,1,9.473756016,200,0
+F2_no_hit,struct,19,19,5,730,558,4,1,1,9.473756016,200,0

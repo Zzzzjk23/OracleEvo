@@ -1,0 +1,14 @@
+diff --git a/src/expr.c b/src/expr.c
+index 7e80796f4b..4a5c2d0ff2 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -70,6 +70,9 @@ char sqlite3ExprAffinity(Expr *pExpr){
+         pExpr->pLeft->x.pSelect->pEList->a[pExpr->iColumn].pExpr
+     );
+   }
++  if( op==TK_VECTOR ){
++    return sqlite3ExprAffinity(pExpr->x.pList->a[0].pExpr);
++  }
+   return pExpr->affExpr;
+ }
+ 

@@ -1,0 +1,24 @@
+diff --git a/src/func.c b/src/func.c
+index 3332523486..8739035b5b 100644
+--- a/src/func.c
++++ b/src/func.c
+@@ -1907,7 +1907,8 @@ static void avgFinalize(sqlite3_context *context){
+   if( p && p->cnt>0 ){
+     double r;
+     if( p->approx ){
+-      r = p->rSum+p->rErr;
++      r = p->rSum;
++      if( !sqlite3IsNaN(p->rErr) ) r += p->rErr;
+     }else{
+       r = (double)(p->iSum);
+     }
+@@ -1920,7 +1921,8 @@ static void totalFinalize(sqlite3_context *context){
+   p = sqlite3_aggregate_context(context, 0);
+   if( p ){
+     if( p->approx ){
+-      r = p->rSum+p->rErr;
++      r = p->rSum;
++      if( !sqlite3IsNaN(p->rErr) ) r += p->rErr;
+     }else{
+       r = (double)(p->iSum);
+     }

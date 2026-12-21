@@ -1,0 +1,31 @@
+id: sqlite-0083
+candidate_id: cand-0122
+title: Fix problems in the constant propagation optimization that were introduced by check-in [1c3e5c20a9e6f501].
+  Fix for ticket [1dcb4d44964846ad]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/fdfd45aef3c8ed91278f4bddff6b421472e49f10
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=1dcb4d44964846ad
+fix:
+  fossil:
+  - c9a8defcef35a1fee6bcbb88252a2d0076dabe8381b0128b2257b5b5cc494e0f
+  git_fixed: fdfd45aef3c8ed91278f4bddff6b421472e49f10
+  git_buggy: ab7fdca2eec1b6d5143214155aa9dfda40de1b83
+  date: '2020-02-13T22:12:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:constInsert
+features:
+- join
+split: dev
+notes: test case from regression-test (test/whereL.test:600)

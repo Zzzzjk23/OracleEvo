@@ -1,0 +1,37 @@
+id: sqlite-0117
+candidate_id: cand-0182
+title: Preserve the COLLATE operator on an index on an expression when resolving the use of that expression
+  into a reference to the index. See [forum:/info/7efabf4b03328e57|forum thread 7efabf4b03328e57] fo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2aa1086cab4e8a9cb239882ba1ba042dafdd7e7a
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/7efabf4b03328e57
+fix:
+  fossil:
+  - a8da85c57e07721dc1c918d67433d6c99ce48421e369123cc3194d855e55f7e8
+  git_fixed: 2aa1086cab4e8a9cb239882ba1ba042dafdd7e7a
+  git_buggy: a25bbaf74a697b0ba59d11a75fd78a349f3e581d
+  date: '2022-04-30T12:35:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:whereIndexExprTransNode
+features:
+- collate
+- collate_nocase
+- dml_delete
+- expression_index
+- in
+- index
+- returning
+split: dev
+notes: test case from regression-test (test/indexexpr1.test:indexexpr-1910)

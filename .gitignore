@@ -1,0 +1,35 @@
+# 第三方仓库与构建产物（不进 Git）
+third_party/
+builds/
+.ccache/
+corpus/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.log
+!corpus/bugs/**/build.log
+
+# 派生数据：由 tools/fossil_index.py 从 third_party/sqlite 重新生成
+data/fossil_index.tsv
+data/fossil_index.meta.json
+
+# 0.3 证明器：临时文件与构建日志
+prover/work/
+
+# 子 agent 派发记录（tools/delegate.py 生成）
+logs/agent_runs/
+
+# 阶段 3 的大折外明细（650–700 MB / 150 MB），由 make phase3-33 / phase3-34 重新生成
+phase3/results/v1/33_oof*.parquet
+phase3/results/v1/34_f2_oof*.parquet
+
+# 本机配置、密钥和要另外转交的归档包
+.env
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+coevodb-archive*.tgz
+
+# OracleEvo 各次运行的报告随数据包转交，不进 Git（2026-12-21 用户决定）
+reports/oracleevo/*/

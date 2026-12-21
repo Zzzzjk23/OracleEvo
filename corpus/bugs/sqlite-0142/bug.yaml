@@ -1,0 +1,36 @@
+id: sqlite-0142
+candidate_id: cand-0217
+title: Incorrect results caused by view and join
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 0
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bf901148678bef77f5910c7046053021b611b40b
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/26387ea7ef
+fix:
+  fossil:
+  - 198b3e33dcfd74c7ba6abcf789ee81dfed464a50ebf15c8edeff349d36789fca
+  git_fixed: bf901148678bef77f5910c7046053021b611b40b
+  git_buggy: fe373482552e7b254cf6d3f94ca734014a58250b
+  date: '2023-03-01T20:23:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:substExpr
+features:
+- join
+- join_left
+- subquery
+split: dev
+notes: test case from regression-test (test/join2.test:10.2)

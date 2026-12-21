@@ -1,0 +1,27 @@
+## statement 1
+## statement 2
+error: no such function: addone
+## statement 3
+error: no such function: addone
+## statement 4
+error: no such function: addone
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+'[[1,2]]'
+## statement 9
+'[[1,2]]'
+## statement 10
+'[[1,2]]'
+## statement 11
+## statement 12
+'[[1,2]]'
+## statement 13
+'[[1,2]]'
+## statement 14
+'[[1,2]]'
+## statement 15
+## statement 16
+## statement 17
+## statement 18

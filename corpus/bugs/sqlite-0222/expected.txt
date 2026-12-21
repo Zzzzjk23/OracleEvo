@@ -1,0 +1,17 @@
+## statement 1
+error: near "$WO": syntax error
+## statement 2
+error: no such table: t1
+## statement 3
+error: no such table: t1
+## statement 4
+error: no such table: t1
+## statement 5
+error: no such table: t1
+## statement 6
+## statement 7
+## statement 8
+555,556,555.0,555
+## statement 9
+## statement 10
+22.0,23.0,555.0,555

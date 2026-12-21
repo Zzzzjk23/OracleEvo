@@ -1,0 +1,37 @@
+id: sqlite-0003
+candidate_id: cand-0006
+title: Check-in [fa792714ae62fa980] is not a valid fix for ticket [df46dfb631f75694], as the new test
+  case in this check-in demonstrates. The fix here causes test cases for the [df46dfb631f75694] bug to
+  fai…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bc0a55cf0b4c47fbb551583bfda3ed5a1d57d453
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=df46dfb631f75694
+fix:
+  fossil:
+  - 0d456456da6e25b20d9d27ca95f1013082bca52ee74ee9bf91732a9fa843ea45
+  git_fixed: bc0a55cf0b4c47fbb551583bfda3ed5a1d57d453
+  git_buggy: f030b376820102ff6cda49565c8b8173b2d44606
+  date: '2019-02-22T21:33:56+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- aggregate
+- fn:count
+- index
+- join
+- join_cross
+- join_left
+split: dev
+notes: test case from regression-test (test/where.test:where-23.0)

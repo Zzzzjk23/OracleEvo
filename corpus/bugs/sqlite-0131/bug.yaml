@@ -1,0 +1,33 @@
+id: sqlite-0131
+candidate_id: cand-0202
+title: Fix a problem in the REGEXP extension for the {M,N} construct where M is zero. See [forum:/forumpost/8694e55a2c29963c|forum
+  post 8694e55a2c29963c] for more information.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/18934137ddfd765025e73b2eb1a1bb83ee5fc03b
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/8694e55a2c29963c
+fix:
+  fossil:
+  - af15bb75306a4b94593b8431a34768b3de3d6689293e85ca02db16bf3e9f39e2
+  git_fixed: 18934137ddfd765025e73b2eb1a1bb83ee5fc03b
+  git_buggy: 67a0bf383f00d4f25d9ca27864caabf2a0f572b2
+  date: '2022-07-18T13:10:53+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 20
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_subcompile_string
+features:
+- fn:hex
+- fn:length
+- like
+split: dev
+notes: test case from regression-test (test/regexp1.test:regexp1-5.1)

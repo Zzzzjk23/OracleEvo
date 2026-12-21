@@ -1,0 +1,30 @@
+id: sqlite-0224
+candidate_id: cand-0363
+title: Fix boundary cases of rowid lookup using very large floating point values - values near the minimum
+  and maximum 64-bit signed integer. [forum:/info/2026-07-19T07:31:46Z|Forum 2026-07-19T07:31:46Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/73fbc0b152c40bffdfde8be3aa6ac59bed63cb89
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 987ba5a3dc5f2a2294b77ef3ec1ea06682f0530a7268777c6b64985dd0e90d40
+  git_fixed: 73fbc0b152c40bffdfde8be3aa6ac59bed63cb89
+  git_buggy: a4398ebbc6c6585a2f4094285f44cec6577055fe
+  date: '2026-07-19T19:49:24+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions: []
+features:
+- order_by
+split: heldout
+notes: test case from regression-test (test/intpkey.test:intpkey-18.2)

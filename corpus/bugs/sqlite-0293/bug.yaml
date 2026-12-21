@@ -1,0 +1,30 @@
+id: sqlite-0293
+candidate_id: cand-0496
+title: Fix the REGEXP extension so that "|" has higher precedence than "^". [bugs:/info/2026-10-27T07:20:52Z|Bug
+  2026-10-27T07:20:52Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/47b4187a62d3fabc64cc9d779546eba9c29e233b
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - c6399317f07d9a58e5f2817095eba48a343bcb8d34aa5352e184dba30abc6a40
+  git_fixed: 47b4187a62d3fabc64cc9d779546eba9c29e233b
+  git_buggy: f47440713d2751286d8ca27306019f80bd7ae769
+  date: '2026-10-31T00:22:07+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_compile
+features: []
+split: heldout
+notes: test case from regression-test (test/regexp1.test:regexp1-9.1); reduced from 51 to 1 statements

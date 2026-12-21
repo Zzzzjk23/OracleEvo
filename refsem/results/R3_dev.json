@@ -1,0 +1,141 @@
+{
+  "evaluator": "R3",
+  "split": "dev",
+  "bugs": 161,
+  "covered": 35,
+  "unsupported": 118,
+  "wrong": 8,
+  "coverage": 0.2174,
+  "unsupported_reasons": [
+    [
+      "ParserException: Parser Error: Column c0 must have a type or be define",
+      34
+    ],
+    [
+      "ParserException: Parser Error: syntax error at or near …",
+      14
+    ],
+    [
+      "ParserException: Parser Error: Column a must have a type or be defined",
+      11
+    ],
+    [
+      "CatalogException: Catalog Error: unrecognized configuration parameter ",
+      7
+    ],
+    [
+      "ParserException: Parser Error: Column c1 must have a type or be define",
+      5
+    ],
+    [
+      "ParserException: Parser Error: Only VARCHAR columns can have collation",
+      4
+    ],
+    [
+      "ParserException: Parser Error: Column x must have a type or be defined",
+      4
+    ],
+    [
+      "BinderException: Binder Error: No function matches the given name and ",
+      3
+    ],
+    [
+      "ConversionException: Conversion Error: Could not convert string … to I",
+      2
+    ],
+    [
+      "BinderException: Binder Error: Constraints on generated columns are no",
+      2
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name quote does ",
+      2
+    ],
+    [
+      "ConstraintException: Constraint Error: NOT NULL constraint failed: t2.",
+      1
+    ],
+    [
+      "ConversionException: Conversion Error: Could not convert string … to D",
+      1
+    ],
+    [
+      "ParserException: Parser Error: zero-length delimited identifier",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Could not choose a best candidate funct",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name likely does",
+      1
+    ],
+    [
+      "BinderException: Binder Error: collations are only supported for type ",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Cannot mix values of type VARCHAR and I",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column c2 must have a type or be define",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Cannot compare values of type TUPLE(VAR",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 1, Col: 36.",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 1, Col: 51.",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Failed to create foreign key: reference",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column aaa must have a type or be defin",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column w must have a type or be defined",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column k must have a type or be defined",
+      1
+    ],
+    [
+      "ConversionException: Conversion Error: Type INT64 with value 922337203",
+      1
+    ],
+    [
+      "ParseError: Expecting ). Line 6, Col: 12.",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Can only vacuum or analyze base tables",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Table with name sqlite_stat1 does not",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0004",
+    "sqlite-0022",
+    "sqlite-0025",
+    "sqlite-0028",
+    "sqlite-0037",
+    "sqlite-0041",
+    "sqlite-0044",
+    "sqlite-0050"
+  ]
+}

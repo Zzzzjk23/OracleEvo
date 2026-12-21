@@ -1,0 +1,39 @@
+id: sqlite-0086
+candidate_id: cand-0131
+title: UNION operator malfunctions in LEFT JOIN on view
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 451
+found_by: TLP
+report_url: https://www.sqlite.org/src/tktview?name=45f4bf4eb4
+fix:
+  fossil:
+  - ac31edd3eeafcef46164a4506bbc32c711bb7cd78378aeaa4c9bb12524ac5ea1
+  git_fixed: 07f9e8f4f3a473e4efac5f421b59b945a79e22a5
+  git_buggy: ab2172e69f5dfb5017a6a7b230862c0a54f41e7d
+  date: '2020-04-25T15:01:53Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/select.c
+  functions:
+  - src/expr.c:sqlite3ExprAffinity
+  - src/expr.c:sqlite3ExprSkipCollate
+  - src/expr.c:sqlite3ExprSkipCollateAndLikely
+  - src/select.c:substExpr
+features:
+- cast
+- compound
+- join
+- join_left
+- view
+split: dev
+notes: test case from sqlancer-bugs (entry 451)

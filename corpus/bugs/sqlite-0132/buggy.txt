@@ -1,0 +1,54 @@
+## statement 1
+## statement 2
+## statement 3
+'日本語','E697A5E69CACE8AA9E',3
+## statement 4
+1,'日本語'
+## statement 5
+1,'日本語'
+## statement 6
+1,'日本語'
+## statement 7
+1
+## statement 8
+1
+## statement 9
+0
+## statement 10
+1
+## statement 11
+1
+## statement 12
+1
+## statement 13
+0
+## statement 14
+1
+## statement 15
+1
+## statement 16
+1
+## statement 17
+0
+## statement 18
+1
+## statement 19
+1
+## statement 20
+0
+## statement 21
+1
+## statement 22
+1
+## statement 23
+0
+## statement 24
+1
+## statement 25
+1
+## statement 26
+1
+## statement 27
+1
+## statement 28
+0

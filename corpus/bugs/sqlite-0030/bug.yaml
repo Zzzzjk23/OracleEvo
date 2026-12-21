@@ -1,0 +1,43 @@
+id: sqlite-0030
+candidate_id: cand-0037
+title: Built-in RTRIM collating sequence yields incorrect comparisons
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 48
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 33
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/821afa44c13e1bbe0de726dbace1145bf38b057f
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=f1580ba1b5
+fix:
+  fossil:
+  - 86fa0087cd1f5c79ed51b99a226ec2eef5b0fa0a23981d469bec0e02fadf2a68
+  git_fixed: 821afa44c13e1bbe0de726dbace1145bf38b057f
+  git_buggy: 060b7fa9745e1439ce1d9be96bb921b98b0a6da3
+  date: '2019-06-14T13:24:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/main.c
+  functions:
+  - src/main.c:sqlite3_db_config
+  - src/main.c:allSpaces
+  - src/main.c:binCollFunc
+  - src/main.c:sqlite3IsBinary
+  - src/main.c:openDatabase
+features:
+- collate
+- collate_rtrim
+- without_rowid
+split: dev
+notes: test case from sqlancer-bugs (entry 48)

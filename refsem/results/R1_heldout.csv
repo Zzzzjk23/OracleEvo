@@ -1,0 +1,315 @@
+bug_id,evaluator,split,status,evaluator_output,fixed_output,diagnosis
+sqlite-0162,R1,heldout,unsupported,statement 5: column constraint,,
+sqlite-0163,R1,heldout,unsupported,statement 5: ExecuteError: Step 'Join: v0_2 (131008981063120)' failed: name 'LIKELY' is not defined,"'NULL','''0'''",
+sqlite-0164,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008982555856)' failed: name 'TYPEOF' is not defined,'text',
+sqlite-0165,R1,heldout,unsupported,"statement 1: OptimizeError: Column '$c' could not be resolved. Line: 1, Col: 35",1,
+sqlite-0166,R1,heldout,unsupported,statement 1: statement type Pragma,'ok',
+sqlite-0167,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _0 (131008980356560)' failed: 'NoneType' object has no attribute 'range_reader',"'{""a"":[1,2,3]}'",
+sqlite-0168,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008982053968)' failed: name 'FORMAT' is not defined,'1 0.09 2',
+sqlite-0169,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008980794320)' failed: name 'QUOTE' is not defined,"'9.0e+999','-9.0e+999'",
+sqlite-0170,R1,heldout,covered,"0.2,NULL,NULL,0.2","0.2,NULL,NULL,0.2",
+sqlite-0171,R1,heldout,unsupported,statement 1: column constraint,"11,33",
+sqlite-0172,R1,heldout,unsupported,statement 2: ExecuteError: Step 'Aggregate: t1 (131008980863120)' failed: 'a',"1,0,0",
+sqlite-0173,R1,heldout,unsupported,statement 1: column constraint,"'t2','t1','d','a',1",
+sqlite-0174,R1,heldout,unsupported,statement 1: column constraint,"1,2,8,4.6
+2,3,8,5.25
+4,3,8,5.67
+6,3,8,5.5
+8,3,3,3.0",
+sqlite-0175,R1,heldout,unsupported,statement 1: column constraint,'two',
+sqlite-0176,R1,heldout,unsupported,"statement 4: ExecuteError: Step 'Aggregate: t1 (131008982811600)' failed: invalid syntax (MAX(scope[None][""_a_0""]) FILTER(WHERE True), line 1)",'''''',
+sqlite-0177,R1,heldout,unsupported,statement 1: column constraint,"33,2
+33,1",
+sqlite-0178,R1,heldout,unsupported,"statement 3: ExecuteError: Step 'Aggregate: t1 (131008981018832)' failed: invalid syntax (MIN(scope[""t1""][""a""]) FILTER(WHERE GT(scope[""t1""][""b""], 0)) OVER ""win"", line 1)","5,2,5
+10,1,5
+15,0,10
+20,-1,25
+25,3,25",
+sqlite-0179,R1,heldout,unsupported,"statement 12: OptimizeError: Column 'w1' could not be resolved. Line: 7, Col: 32","1,2",
+sqlite-0180,R1,heldout,unsupported,statement 1: statement type Pragma,,
+sqlite-0181,R1,heldout,covered,1,1,
+sqlite-0182,R1,heldout,covered,123.456,123.456,
+sqlite-0183,R1,heldout,unsupported,statement 2: ExecuteError: Step 'Scan: (131008980924304)' failed: name 'TYPEOF' is not defined,'''Gäste''',
+sqlite-0184,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _0 (131008980884688)' failed: 'NoneType' object has no attribute 'range_reader',66,
+sqlite-0185,R1,heldout,covered,404,404,
+sqlite-0186,R1,heldout,unsupported,"statement 1: OptimizeError: Column 'start' could not be resolved. Line: 1, Col: 46","30,30
+25,25
+20,20
+15,15
+10,10
+5,5
+0,0",
+sqlite-0187,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _0 (131008980956112)' failed: 'NoneType' object has no attribute 'range_reader',"1
+2
+3
+4
+5",
+sqlite-0188,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,"1,2,'ok'
+2,2,'ok'
+3,3,'ok'
+4,5,'ok'",
+sqlite-0189,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _values (131008981053264)' failed: 'Values' object has no attribute 'parts',"'{""a"":1,""b"":2.0,""c"":null,""e"":""four""}'",
+sqlite-0190,R1,heldout,unsupported,statement 15: ExecuteError: Step 'Join: t1 (131008976223824)' failed: name 'QUOTE' is not defined,'NULL',
+sqlite-0191,R1,heldout,covered,"NULL,4,NULL","NULL,4,NULL",
+sqlite-0192,R1,heldout,wrong,"NULL,9","'1.0',9",
+sqlite-0193,R1,heldout,unsupported,statement 2: ExecuteError: Step 'Scan: (131008973523472)' failed: name 'TYPEOF' is not defined,"'1,2,3,4,,6,7,8,9,10,11,12'",
+sqlite-0194,R1,heldout,unsupported,statement 3: column constraint,"NULL,NULL,123,NULL",
+sqlite-0195,R1,heldout,unsupported,statement 3: statement type Alter,"'CREATE TABLE t2 (c1)'
+'CREATE INDEX i2 ON t2((LIKELIHOOD(c1, 1.0) IN ()))'",
+sqlite-0196,R1,heldout,unsupported,"statement 4: ParseError: Expecting ). Line 1, Col: 49.
+  CREATE VIRTUAL TABLE t1 USING rtree(c0, c1, c2, [4m+[0mc3 BLOB );",,
+sqlite-0197,R1,heldout,covered,,,
+sqlite-0198,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,1,
+sqlite-0199,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008982814352)' failed: name 'DECIMAL' is not defined,,
+sqlite-0200,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008981061456)' failed: name 'IEEE754' is not defined,"'ieee754(-1,-3071)','8000000000000000'",
+sqlite-0201,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008973545936)' failed: name 'DECIMAL' is not defined,1,
+sqlite-0202,R1,heldout,unsupported,statement 3: statement type Pragma,1234,
+sqlite-0203,R1,heldout,covered,NULL,NULL,
+sqlite-0204,R1,heldout,unsupported,"statement 4: OptimizeError: Column 'aaa' could not be resolved. Line: 4, Col: 30","1,'p1'",
+sqlite-0205,R1,heldout,unsupported,statement 1: CREATE TABLE,1,
+sqlite-0206,R1,heldout,unsupported,statement 2: INSERT without VALUES,1,
+sqlite-0207,R1,heldout,unsupported,statement 2: INSERT without VALUES,'X''0B''',
+sqlite-0208,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008980848272)' failed: name 'JSONREMOVE' is not defined,"'[0,1,2,3,4]'",
+sqlite-0209,R1,heldout,unsupported,statement 16: column constraint,"1234,'abc',1234,'ABCD'",
+sqlite-0210,R1,heldout,covered,"NULL,2,555","NULL,2,555",
+sqlite-0211,R1,heldout,unsupported,statement 16: column constraint,"'BBB','a'",
+sqlite-0212,R1,heldout,unsupported,statement 7: statement type Pragma,"7,10",
+sqlite-0213,R1,heldout,unsupported,statement 3: statement type Transaction,"4
+5",
+sqlite-0214,R1,heldout,covered,'match','match',
+sqlite-0215,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,0,
+sqlite-0216,R1,heldout,unsupported,statement 1: table constraint Constraint,"1,55
+2,66
+3,77",
+sqlite-0217,R1,heldout,unsupported,statement 4: ExecuteError: Step 'Join: t1 (131008981012240)' failed: name 'COLLATE' is not defined,"'a',NULL
+'b','ABCD'",
+sqlite-0218,R1,heldout,unsupported,statement 1: column constraint,"'A'
+'b'",
+sqlite-0219,R1,heldout,unsupported,statement 1: column constraint,"1,'{""b"":2}'
+2,'{""b"":2,""c"":3}'
+3,'{""b"":2,""c"":3,""d"":4}'
+4,'{""c"":3,""d"":4,""f"":5}'
+5,'{""d"":4,""f"":5,""g"":6}'
+6,'{""f"":5,""g"":6,""h"":7}'
+7,'{""g"":6,""h"":7}'",
+sqlite-0220,R1,heldout,wrong,,"'abc','abc'",
+sqlite-0221,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008980542288)' failed: name 'DECIMAL_EXP' is not defined,'1000000000000000',
+sqlite-0222,R1,heldout,unsupported,statement 1: statement type Command,"22.0,23.0,555.0,555",
+sqlite-0223,R1,heldout,unsupported,statement 1: statement type Transaction,"'aaa'
+'bbb'",
+sqlite-0224,R1,heldout,unsupported,"statement 3: OptimizeError: Column 'rowid' could not be resolved. Line: 1, Col: 12",'min-int',
+sqlite-0225,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,'-89807229',
+sqlite-0226,R1,heldout,unsupported,statement 6: ExecuteError: Step 'Join: v0 (131008973449936)' failed: name 'NULLSAFEEQ' is not defined,"'0'
+'0'",
+sqlite-0227,R1,heldout,unsupported,statement 1: table constraint UniqueColumnConstraint,-1,
+sqlite-0228,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Join: t0 (131008973186832)' failed: Subquery used as an expression returned 2 columns,"1,1",
+sqlite-0229,R1,heldout,unsupported,statement 1: column constraint,"'x',1",
+sqlite-0230,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 1, Col: 52.
+  CREATE VIRTUAL TABLE t1 USING fts4(a, b, languageid[4m=[0ml);","'234567890123456789'
+'234567890123456789'
+'a'
+'a'
+'b'
+'b'
+'c'
+'c'",
+sqlite-0231,R1,heldout,unsupported,statement 5: ExecuteError: Step 'Join: t0_2 (131008981117520)' failed: Subquery used as an expression returned 2 columns,"NULL,1,10
+NULL,1,20",
+sqlite-0232,R1,heldout,unsupported,statement 1: CREATE TABLE,1,
+sqlite-0233,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 1, Col: 48.
+  CREATE VIRTUAL TABLE t0 USING fts5(c0, tokenize[4m=[0m'trigram', detail=column);",2,
+sqlite-0234,R1,heldout,unsupported,statement 1: column constraint,,
+sqlite-0235,R1,heldout,covered,,,
+sqlite-0236,R1,heldout,unsupported,statement 5: ExecuteError: Step 'Sort: t0 (131008980760144)' failed: bad operand type for unary +: 'str',' 1',
+sqlite-0237,R1,heldout,unsupported,statement 1: column constraint,"1
+2
+3",
+sqlite-0238,R1,heldout,covered,"'z',9","'z',9",
+sqlite-0239,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 1, Col: 45.
+  CREATE VIRTUAL TABLE t1 USING fts5(c, detail[4m=[0m'none');","1
+2",
+sqlite-0240,R1,heldout,unsupported,statement 2: unknown table t1,,
+sqlite-0241,R1,heldout,unsupported,statement 1: column constraint,,
+sqlite-0242,R1,heldout,unsupported,"statement 3: ExecuteError: Step 'Join: t1 (131008980954000)' failed: Could not rename NullSafeEQ(
+  this=JSONObject(
+    expressions=[
+      JSONKeyValue(
+        this=Literal(this='c', is_string=True, _type=DataType(this=DType",,
+sqlite-0243,R1,heldout,unsupported,statement 2: statement type Delete,'abcdefghijklmnop',
+sqlite-0244,R1,heldout,unsupported,statement 1: statement type Pragma,"1,0
+2,1024
+3,2048
+4,3072
+5,4096",
+sqlite-0245,R1,heldout,unsupported,statement 1: CREATE TABLE,"0,-2000000000,2000000000,-2147483648,2147483647,2147483647,2147483647",
+sqlite-0246,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Scan: _0 (131008982021584)' failed: 'Values' object has no attribute 'parts',"0,NULL
+3,1
+3,1
+0,NULL
+5,1
+5,1",
+sqlite-0247,R1,heldout,unsupported,"statement 2: ParseError: Expecting ). Line 1, Col: 39.
+  CREATE TABLE t1(a INT, CHECK( a!=5 ) [4mON[0m CONFLICT ignore);",0,
+sqlite-0248,R1,heldout,covered,"40,50,NULL,90,NULL,NULL,NULL,40,50,90,40,50,NULL,90","40,50,NULL,90,NULL,NULL,NULL,40,50,90,40,50,NULL,90",
+sqlite-0249,R1,heldout,unsupported,statement 1: column constraint,"1,NULL,5,NULL,NULL,NULL,'|'
+2,NULL,NULL,NULL,NULL,NULL,'|'",
+sqlite-0250,R1,heldout,unsupported,"statement 8: ExecuteError: Step 'Aggregate: t3 (131008980950800)' failed: invalid syntax (COUNT(scope[None][""_a_0""]) OVER (), line 1)","1,1",
+sqlite-0251,R1,heldout,covered,7,7,
+sqlite-0252,R1,heldout,unsupported,statement 1: column constraint,"'[31,2]',1",
+sqlite-0253,R1,heldout,unsupported,statement 8: ExecuteError: Step 'Join: t1 (131008973538704)' failed: name 'JSON_ARRAY' is not defined,"99,0,'xyzzy',1",
+sqlite-0254,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Aggregate: (131008980912528)' failed: 'Column' object has no attribute 'selects',"'{""key"":""0""}','{""key"":""0""}'",
+sqlite-0255,R1,heldout,unsupported,"statement 5: ExecuteError: Step 'Aggregate: t1 (131008980727312)' failed: invalid syntax (scope[""t2""][""b""] ORDER BY ORDERED(scope[""t1""][""a""], False, True), line 1)",2,
+sqlite-0256,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Aggregate: (131008973066960)' failed: 'Column' object has no attribute 'selects',"'{""key"":""0""}','{""key"":""0""}'",
+sqlite-0257,R1,heldout,unsupported,"statement 3: OptimizeError: Column 'rowid' could not be resolved. Line: 1, Col: 12",1,
+sqlite-0258,R1,heldout,wrong,,"'5.0','text'",
+sqlite-0259,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: jj (131008972851216)' failed: 'NoneType' object has no attribute 'range_reader',"4,'integer'
+'c','text'
+'bb','text'
+2,'integer'",
+sqlite-0260,R1,heldout,unsupported,statement 5: ExecuteError: Step 'Aggregate: _u_0 (131008980879568)' failed: name 'COLLATE' is not defined,"'a'
+'A'",
+sqlite-0261,R1,heldout,unsupported,statement 3: INSERT without VALUES,"1,'X''41'''
+2,'''A'''",
+sqlite-0262,R1,heldout,unsupported,statement 1: statement type Pragma,'match',
+sqlite-0263,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008973054544)' failed: name 'CEIL' is not defined,"3.0,3.0,NULL,NULL",
+sqlite-0264,R1,heldout,unsupported,statement 1: column constraint,1,
+sqlite-0265,R1,heldout,unsupported,statement 7: ExecuteError: Step 'Sort: (131008980844624)' failed: name 'COLLATE' is not defined,"'abc'
+'DEF'",
+sqlite-0266,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008972855312)' failed: name 'HEX' is not defined,'6162',
+sqlite-0267,R1,heldout,unsupported,statement 1: statement type Pragma,"-1,-1,0,0,-1",
+sqlite-0268,R1,heldout,unsupported,statement 1: column constraint,1,
+sqlite-0269,R1,heldout,unsupported,statement 1: CREATE TABLE,,
+sqlite-0270,R1,heldout,wrong,,"3
+4
+5",
+sqlite-0271,R1,heldout,unsupported,statement 3: statement type Alter,'100.0',
+sqlite-0272,R1,heldout,unsupported,statement 1: column constraint,1,
+sqlite-0273,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _5 (131008980900368)' failed: 'NoneType' object has no attribute 'range_reader',"'1'
+'2'
+''''''
+''' '''",
+sqlite-0274,R1,heldout,unsupported,"statement 1: OptimizeError: Column 'i' could not be resolved. Line: 1, Col: 41",65535,
+sqlite-0275,R1,heldout,unsupported,statement 1: statement type Pragma,"11,'1002'",
+sqlite-0276,R1,heldout,unsupported,statement 1: CREATE TABLE,,
+sqlite-0277,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 2, Col: 20.
+  CREATE VIRTUAL TABLE ft USING fts5(
+      a, b [4mUNINDEXED[0m, content='', contentless_unindexed=1
+  );","'ft2'
+'ft2_config'
+'ft2_content'
+'ft2_data'
+'ft2_docsize'
+'ft2_idx'",
+sqlite-0278,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Join: t1 (131008980575632)' failed: name 'TYPEOF' is not defined,1,
+sqlite-0279,R1,heldout,unsupported,statement 2: CREATE TABLE,"0
+1
+6
+7
+10",
+sqlite-0280,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008980937168)' failed: name 'IEEE754' is not defined,"0.0,0.0,0.0,0.0,0.0,0.0",
+sqlite-0281,R1,heldout,unsupported,"statement 1: OptimizeError: Column '$val' could not be resolved. Line: 1, Col: 30","'NULL','NULL'",
+sqlite-0282,R1,heldout,unsupported,statement 6: statement type Analyze,"2,1
+1,1",
+sqlite-0283,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 1, Col: 49.
+  CREATE VIRTUAL TABLE t1 USING fts5(a, b [4mUNINDEXED[0m, tokenize=trigram);",1,
+sqlite-0284,R1,heldout,unsupported,statement 1: CREATE TABLE,"1,'[h] e d [c]'
+2,'p q s t u'",
+sqlite-0285,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Join: t1 (131008982704272)' failed: name 'COLLATE' is not defined,,
+sqlite-0286,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Join: t0 (131008972734160)' failed: Subquery used as an expression returned 2 columns,"3,1",
+sqlite-0287,R1,heldout,unsupported,"statement 5: ParseError: Required keyword: 'end' missing for <class 'sqlglot.expressions.array.GenerateSeries'>. Line 1, Col: 36.
+  SELECT value FROM generate_series(1[4m)[0m WHERE value>1e19 LIMIT 3;",,
+sqlite-0288,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008970745168)' failed: name 'CEIL' is not defined,"3.0,3.0,NULL,NULL,-3.0,NULL,NULL",
+sqlite-0289,R1,heldout,unsupported,statement 5: non-literal value in INSERT: HexString,1,
+sqlite-0290,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: _2 (131008973321744)' failed: 'NoneType' object has no attribute 'range_reader',"'A'
+'x'",
+sqlite-0291,R1,heldout,unsupported,statement 1: column constraint,"'CREATE TABLE t1(z INTEGER PRIMARY KEY, d, CHECK(rowid>0))'
+'CREATE VIEW v1 AS SELECT rowid, oid, z FROM t1'
+'CREATE TRIGGER tr1 AFTER INSERT ON t1 BEGIN
+    SELECT new.rowid, new.z;
+    UPDATE t1 SET d=rowid WHERE _rowid_=new.z;
+  END'",
+sqlite-0292,R1,heldout,unsupported,statement 1: column constraint,"'CREATE TRIGGER tr AFTER UPDATE ON t BEGIN
+    INSERT INTO t VALUES(1,2,3)
+      ON CONFLICT(a) DO UPDATE SET x=old.x
+      ON CONFLICT(b) DO UPDATE SET x=old.x;
+  END'",
+sqlite-0293,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008976005456)' failed: name 'REGEXPLIKE' is not defined,"1,1,1,1",
+sqlite-0294,R1,heldout,unsupported,statement 4: statement type Block,,
+sqlite-0295,R1,heldout,unsupported,statement 3: statement type Block,"'CREATE TABLE t(a, b, cc)'
+'CREATE TRIGGER tr AFTER UPDATE ON t BEGIN SELECT new.cc; END'",
+sqlite-0296,R1,heldout,unsupported,statement 7: ExecuteError: Step 'Sort: _0 (131008981012240)' failed: name 'COLLATE' is not defined,"'A'
+'B'
+'a'
+'b'",
+sqlite-0297,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,"'two',2,'TWO'
+'two',2,'two'",
+sqlite-0298,R1,heldout,covered,"0,0,0","0,0,0",
+sqlite-0299,R1,heldout,unsupported,statement 1: CREATE TABLE,"'b'
+'x'",
+sqlite-0300,R1,heldout,unsupported,statement 1: CREATE TABLE,"'a',0
+'a','*'
+'x',0
+'x','*'",
+sqlite-0301,R1,heldout,unsupported,statement 1: column constraint,"1,1
+1,1
+1,2
+1,2
+1,3
+1,3
+2,1
+2,2
+2,3
+3,1
+3,2
+3,3
+5,1
+5,2
+5,3",
+sqlite-0302,R1,heldout,unsupported,statement 1: column constraint,"1,10,9,'integer,integer'",
+sqlite-0303,R1,heldout,unsupported,statement 8: ExecuteError: Step 'Join: t1 (131008973230416)' failed: name 'JSON_ARRAY' is not defined,"1,'b'
+2,'zz'
+3,'zz'
+4,'zz'",
+sqlite-0304,R1,heldout,unsupported,statement 11: statement type Block,"2
+3",
+sqlite-0305,R1,heldout,unsupported,statement 2: column constraint,6,
+sqlite-0306,R1,heldout,unsupported,statement 7: ExecuteError: Step 'Aggregate: t28 (131008980859536)' failed: 'Column' object has no attribute 'selects',"1,1
+2,2",
+sqlite-0307,R1,heldout,covered,"1,1,1
+3,3,1
+2,NULL,NULL","1,1,1
+2,NULL,NULL
+3,3,1",
+sqlite-0308,R1,heldout,unsupported,statement 2: statement type Delete,"'X''''','blob'",
+sqlite-0309,R1,heldout,unsupported,"statement 1: ParseError: Expecting ). Line 6, Col: 14.
+  lways as (a+5),
+      c text    GENERATED   ALWAYS as (printf('%08x',a)),
+      d Generated
+        [4mAlways[0m
+        AS ('xyzzy'),
+      e int                    ","'a','INTEGER'
+'b','INT'
+'c','TEXT'
+'d',''
+'e','int                         Always'",
+sqlite-0310,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Sort: t0 (131008973455312)' failed: 'c0',0,
+sqlite-0311,R1,heldout,unsupported,statement 1: statement type Pragma,"1.5,'real',1.5,1.5
+2000,'integer',2000.0,2000.0
+12,'integer',12,12.0
+1.5,'real',1.5,1.5
+1.5,'real',1.5,1.5",
+sqlite-0312,R1,heldout,unsupported,statement 1: statement type Pragma,"1,65536",
+sqlite-0313,R1,heldout,unsupported,statement 1: CREATE TABLE,'0mysecretz',
+sqlite-0314,R1,heldout,unsupported,statement 1: CREATE TABLE,4,
+sqlite-0315,R1,heldout,unsupported,statement 1: CREATE TABLE,500,
+sqlite-0316,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008973357200)' failed: name 'IEEE754' is not defined,,
+sqlite-0317,R1,heldout,unsupported,statement 1: ExecuteError: Step 'Scan: (131008981025296)' failed: Step 'Scan: (131008980954832)' failed: name 'COLLATE' is not defined,0,
+sqlite-0318,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,"'x','p','q'
+'y','p','q'",
+sqlite-0319,R1,heldout,unsupported,statement 1: column constraint,"-140737488355328.0,'real'
+1.0,'real'
+140737488355327.0,'real'",
+sqlite-0320,R1,heldout,unsupported,statement 1: table constraint PrimaryKey,"1,'ann','red'
+2,'bob','red'
+3,'cy','blue'",
+sqlite-0321,R1,heldout,unsupported,statement 3: ExecuteError: Step 'Join: t0 (131008973564176)' failed: name 'VALUES' is not defined,0,

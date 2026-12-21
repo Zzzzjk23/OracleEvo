@@ -1,0 +1,53 @@
+{
+ "instances": 542,
+ "table": {
+  "equivalent": {
+   "passed": 330
+  },
+  "different": {
+   "rejected": 134
+  },
+  "no_known_counterexample": {
+   "passed": 78
+  }
+ },
+ "different_total": 134,
+ "different_rejected": 134,
+ "equivalent_total": 330,
+ "equivalent_rejected": 0,
+ "r2_evaluates": 542,
+ "cards": 10,
+ "oracles": [
+  {
+   "name": "TLP",
+   "verdict": "passed",
+   "cases": 120,
+   "cases_run": 120,
+   "counterexamples": 0,
+   "heldout_total": 38,
+   "heldout_caught": 0,
+   "cards_with_a_catch": []
+  },
+  {
+   "name": "NoREC",
+   "verdict": "passed",
+   "cases": 60,
+   "cases_run": 60,
+   "counterexamples": 0,
+   "heldout_total": 38,
+   "heldout_caught": 0,
+   "cards_with_a_catch": []
+  },
+  {
+   "name": "EET",
+   "verdict": "passed",
+   "cases": 360,
+   "cases_run": 360,
+   "counterexamples": 0,
+   "heldout_total": 38,
+   "heldout_caught": 0,
+   "cards_with_a_catch": []
+  }
+ ],
+ "missed_different": []
+}

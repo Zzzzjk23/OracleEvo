@@ -1,0 +1,24 @@
+{
+ "columns": [
+  "target_id",
+  "function",
+  "hist_sets",
+  "hist_sets_total",
+  "hist_sets_new_only",
+  "copy_subsets",
+  "copy_subsets_total",
+  "m0_sets",
+  "templates_copied_exact",
+  "templates_copied_structure",
+  "templates_other_old",
+  "templates_new",
+  "source",
+  "no_copy_subset",
+  "new_and_no_copy_subset"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 8,
+ "scope": "H",
+ "unit": "strictly covered targets",
+ "weighting": "none"
+}

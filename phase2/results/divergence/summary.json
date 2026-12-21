@@ -1,0 +1,316 @@
+{
+ "rev": "693d3460f96ac790bca11e4923a52f4835d342c3",
+ "databases": 93,
+ "mutants": 378,
+ "mapped": 377,
+ "unmapped": [
+  "mech2:sqlite3ExprAffinity#000"
+ ],
+ "test1": {
+  "killed_pairs": 642280,
+  "killed_asym": 537464,
+  "frac": 0.8368063772809367,
+  "mutants": 223,
+  "verdict": "不满足"
+ },
+ "test1_p_only": {
+  "killed_pairs": 642280,
+  "killed_asym": 411260,
+  "frac": 0.6403126362334185,
+  "mutants": 223,
+  "verdict": "不满足"
+ },
+ "test1_incl_setup": {
+  "killed_pairs": 1336399,
+  "killed_asym": 1165557,
+  "frac": 0.8721624305316003,
+  "mutants": 325,
+  "verdict": "不满足"
+ },
+ "test2": {
+  "eligible": 152,
+  "sym_only": 34,
+  "no_sound": 0,
+  "frac": 0.2236842105263158,
+  "verdict": "不满足"
+ },
+ "test2_p_only": {
+  "eligible": 152,
+  "sym_only": 65,
+  "no_sound": 0,
+  "frac": 0.4276315789473684,
+  "verdict": "不满足"
+ },
+ "caught_mutants_status": {
+  "asym": 201,
+  "sym_only": 24
+ },
+ "tiers_query_only": {
+  "N": [
+   25809751,
+   25728978,
+   32200
+  ],
+  "S": [
+   2951434,
+   2929031,
+   72616
+  ],
+  "C": [
+   1842672,
+   1803136,
+   126204
+  ],
+  "P": [
+   2215036,
+   2176198,
+   411260
+  ]
+ },
+ "tiers_setup": {
+  "N": [
+   7955690,
+   7461571,
+   10896
+  ],
+  "S": [
+   6892240,
+   6414069,
+   55130
+  ],
+  "C": [
+   6065828,
+   5686969,
+   208237
+  ],
+  "P": [
+   1878543,
+   1711648,
+   419856
+  ]
+ },
+ "checks": {
+  "fwd_chunks": 5026,
+  "fwd_overhead_mismatch_chunks": 0,
+  "fwd_negative_slots": 0,
+  "fwd_result_mismatch": 0,
+  "bwd_chunks": 5026,
+  "bwd_overhead_mismatch_chunks": 0,
+  "bwd_negative_slots": 0,
+  "bwd_result_mismatch": 0
+ },
+ "excluded_pairs": 6679,
+ "consistency": {
+  "candidates": [
+   14855,
+   14863,
+   40,
+   48
+  ],
+  "baselines": [
+   706,
+   705,
+   1,
+   0
+  ]
+ },
+ "passed": false,
+ "posthoc": {
+  "test1_without_continuation_lines": {
+   "killed_pairs": 559949,
+   "killed_asym": 490774,
+   "frac": 0.8764619635002473,
+   "mutants": 194,
+   "verdict": "不满足"
+  },
+  "killed_by_class": {
+   "机械：其他（比较符、常量、单行内的逻辑运算）": {
+    "C": 53859,
+    "P": 148433,
+    "S": 34023,
+    "N": 32
+   },
+   "机械：整个 if 条件取反": {
+    "C": 26469,
+    "P": 114479,
+    "S": 16393
+   },
+   "模型改写": {
+    "C": 32440,
+    "P": 115094,
+    "S": 18727
+   },
+   "机械：续行上的 &&/||": {
+    "C": 13436,
+    "P": 33254,
+    "S": 3473,
+    "N": 32168
+   }
+  },
+  "killed_by_function": {
+   "generateSortTail": {
+    "C": 8868,
+    "P": 57251,
+    "S": 8672
+   },
+   "flattenSubquery": {
+    "C": 676,
+    "P": 725,
+    "S": 245,
+    "N": 22
+   },
+   "impliesNotNullRow": {
+    "C": 427,
+    "S": 299,
+    "P": 5070
+   },
+   "sqlite3ExprCodeIN": {
+    "C": 2998,
+    "P": 10923,
+    "S": 1964
+   },
+   "sqlite3ExprCodeTarget": {
+    "N": 32,
+    "C": 3825,
+    "P": 8731,
+    "S": 2598
+   },
+   "sqlite3ExprImpliesNonNullRow": {
+    "C": 31396,
+    "P": 104216,
+    "S": 108
+   },
+   "substExpr": {
+    "C": 8455,
+    "P": 28059,
+    "S": 4082,
+    "N": 1557
+   },
+   "sqlite3AtoF": {
+    "P": 12599,
+    "C": 2165,
+    "S": 6833
+   },
+   "resolveExprStep": {
+    "C": 5030,
+    "P": 26195,
+    "S": 2315
+   },
+   "disableUnusedSubqueryResultColumns": {
+    "C": 33964,
+    "P": 98718,
+    "S": 22767
+   },
+   "constructAutomaticIndex": {
+    "C": 886,
+    "P": 4173,
+    "S": 334
+   },
+   "exprCommute": {
+    "C": 357,
+    "P": 2119,
+    "S": 580
+   },
+   "sqlite3ExprCompare": {
+    "C": 2583,
+    "P": 5768,
+    "S": 18
+   },
+   "exprAnalyze": {
+    "N": 20
+   },
+   "sqlite3ExprAnd": {
+    "N": 56
+   },
+   "computeNumericType": {
+    "C": 1935,
+    "P": 2193,
+    "S": 17887
+   },
+   "isLikeOrGlob": {
+    "C": 756,
+    "P": 3033,
+    "S": 1060
+   },
+   "whereLoopAddBtreeIndex": {
+    "C": 4,
+    "P": 188,
+    "S": 6
+   },
+   "whereLoopAddAll": {
+    "C": 5625,
+    "P": 4135,
+    "S": 1034
+   },
+   "sqlite3WhereCodeOneLoopStart": {
+    "C": 1419,
+    "P": 2870,
+    "S": 936
+   },
+   "whereUsablePartialIndex": {
+    "C": 14283,
+    "P": 32483,
+    "N": 30064,
+    "S": 471
+   },
+   "sqlite3WhereEnd": {
+    "N": 62,
+    "P": 31,
+    "S": 2
+   },
+   "pushDownWhereTerms": {
+    "C": 112,
+    "P": 206,
+    "S": 37
+   },
+   "exprImpliesNotNull": {
+    "C": 34,
+    "P": 453,
+    "S": 59
+   },
+   "sqlite3ExprImpliesExpr": {
+    "C": 180,
+    "P": 45,
+    "S": 75,
+    "N": 300
+   },
+   "sqlite3GenerateIndexKey": {
+    "C": 6,
+    "S": 12,
+    "P": 185
+   },
+   "sqlite3ExprCollSeq": {
+    "C": 96,
+    "P": 180,
+    "S": 18
+   },
+   "sqlite3ExprAffinity": {
+    "C": 6,
+    "P": 104,
+    "S": 12
+   },
+   "allocateIndexInfo": {
+    "C": 80
+   },
+   "selectInnerLoop": {
+    "C": 33,
+    "P": 68,
+    "S": 82
+   },
+   "sqlite3ConstructBloomFilter": {
+    "P": 272
+   },
+   "sqlite3DeleteFrom": {
+    "N": 24
+   },
+   "sqlite3Select": {
+    "N": 63,
+    "C": 5,
+    "S": 110
+   },
+   "optimizeAggregateUseOfIndexedExpr": {
+    "P": 267
+   }
+  }
+ }
+}

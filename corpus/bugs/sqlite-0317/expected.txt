@@ -1,0 +1,20 @@
+## statement 1
+0
+## statement 2
+1
+## statement 3
+0
+## statement 4
+0
+## statement 5
+1
+## statement 6
+0
+## statement 7
+1
+## statement 8
+0
+## statement 9
+1
+## statement 10
+0

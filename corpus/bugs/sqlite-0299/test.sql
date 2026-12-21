@@ -1,0 +1,4 @@
+CREATE VIRTUAL TABLE f4 USING fts4(c0);
+INSERT INTO f4 VALUES('a ab abc b x');
+CREATE VIRTUAL TABLE aux USING fts4aux(f4);
+SELECT DISTINCT term FROM aux WHERE term >= 'b' AND term < x'00';

@@ -1,0 +1,35 @@
+id: sqlite-0228
+candidate_id: cand-0375
+title: When comparing row values that are sub-selects, do not consider the collation sequences of the
+  expressions returned by the sub-select when determining the collation sequences to use for the compariso…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/24ad808809ae04bb7db7a5060e3518e1875807a9
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 88580851be734d1917809a4254f2f117df58c71b4c118509ccb4756a300fa6e6
+  git_fixed: 24ad808809ae04bb7db7a5060e3518e1875807a9
+  git_buggy: cde725f23ce94357e2631351acc8ef9412ac80e5
+  date: '2026-08-10T15:57:42+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:exprVectorRegister
+  - src/expr.c:codeVectorCompare
+features:
+- collate
+- collate_nocase
+- row_value
+- subquery
+split: heldout
+notes: test case from regression-test (test/rowvalue.test:23.110); reduced from 190 to 5 statements

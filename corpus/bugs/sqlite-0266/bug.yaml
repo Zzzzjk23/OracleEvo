@@ -1,0 +1,32 @@
+id: sqlite-0266
+candidate_id: cand-0445
+title: Fix JSON parsing to properly recognize a backslash-continuation at the end of a string. [bugs:/info/2026-10-18T04:42:37Z|Bug
+  2026-10-18T04:42:37Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9c6e3568ba8eb0f72c0943ded76de86be32e8082
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d8c93a5f2c19622d1da29f503145223ff433e1597235510273fbebefe455c4c4
+  git_fixed: 9c6e3568ba8eb0f72c0943ded76de86be32e8082
+  git_buggy: ee16b84fb6b36c486cc36280e7fd026232425de9
+  date: '2026-10-19T17:24:43+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonReturnFromBlob
+features:
+- fn:char
+- fn:hex
+split: heldout
+notes: test case from regression-test (test/json501.test:14.1); reduced from 65 to 1 statements

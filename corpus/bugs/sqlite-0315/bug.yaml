@@ -1,0 +1,38 @@
+id: sqlite-0315
+candidate_id: cand-0553
+title: Fix a problem in fts5 secure-delete mode triggered by deleting all entries for a term with a doclist-index
+  when that term is not the first term on its leaf page. Report [bugs:/info/2026-11-27T17:50:3…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a31b4a7cd91139f71281b28f1da08e42d815137f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - bb458794a275bda818e0609d4a51da23fb8576b0b5764aa9205deb9a2c2a3247
+  git_fixed: a31b4a7cd91139f71281b28f1da08e42d815137f
+  git_buggy: 2a63967ce5f4e81e62e901f1494a2766edd51cd0
+  date: '2026-11-28T17:25:29+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 13
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_index.c
+  functions:
+  - ext/fts5/fts5_index.c:fts5SecureUpdateIdxEntry
+  - ext/fts5/fts5_index.c:fts5DoSecureDelete
+  - ext/fts5/fts5_index.c:sqlite3Fts5IndexClose
+features:
+- between
+- compound
+- cte
+- dml_delete
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5secure8.test:5.3)

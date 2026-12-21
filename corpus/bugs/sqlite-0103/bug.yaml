@@ -1,0 +1,39 @@
+id: sqlite-0103
+candidate_id: cand-0158
+title: Fix the truncate optimization so that PRAGMA count_changes and changes() return correct values
+  even for a WITHOUT ROWID table. [forum:/forumpost/07dedbf9a1|Forum post 07dedbf9a1].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a6df0e693f0362c7f2b33d91ffa29770ae98b1ef
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/07dedbf9a1
+fix:
+  fossil:
+  - 820ae3b117c2d8c117c0c5a4e440a7d06886772516c7fc0a84606388f91be195
+  git_fixed: a6df0e693f0362c7f2b33d91ffa29770ae98b1ef
+  git_buggy: 6468990e7bf81db203a1d6abbf9ab806880fc750
+  date: '2021-06-03T18:51:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 11
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/btree.c
+  - src/delete.c
+  - src/vdbe.c
+  functions:
+  - src/btree.c:clearDatabasePage
+  - src/delete.c:sqlite3DeleteFrom
+features:
+- compound
+- cte
+- dml_delete
+- fn:changes
+- fn:printf
+- without_rowid
+split: dev
+notes: test case from regression-test (test/delete4.test:3.0.2)

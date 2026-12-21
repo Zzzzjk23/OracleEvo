@@ -1,0 +1,42 @@
+id: sqlite-0032
+candidate_id: cand-0040
+title: ANALYZE causes DISTINCT to malfunction in CROSS JOIN
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 103
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 34
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=ccbe5759fb
+fix:
+  fossil:
+  - 6ac0f822450b26c7d67c33cdb2a90189cd3cf65a052af8497b795c3f71a23813
+  git_fixed: ed9d12dbc216d6eac10e186b756582bf1c3ff18d
+  git_buggy: 337cc3992a688d2e44b4a6e09c1fad088dec423d
+  date: '2019-07-29T15:32:01Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  - src/whereInt.h
+  functions:
+  - src/where.c:wherePathSatisfiesOrderBy
+  - src/where.c:sqlite3WhereEnd
+features:
+- analyze
+- distinct
+- join
+- join_cross
+- order_by
+split: dev
+notes: first fix ed9d12dbc2 is a merge commit; buggy = its first parent; test case from sqlancer-bugs
+  (entry 103)

@@ -1,0 +1,34 @@
+id: sqlite-0135
+candidate_id: cand-0206
+title: Fix a problem that occurred when using a bloom filter to optimize an (ipk = ?) lookup in the case
+  where the RHS of the expression is a TEXT value. First reported by [forum:/forumpost/f61a8b7053|forum…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/73ac958c749a383208f78af79e637ecc2f593f5a
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/f61a8b7053
+fix:
+  fossil:
+  - 8e14c351b29bb434ac4e2510681e95716424a73e340d39feff4919f0431c2e00
+  git_fixed: 73ac958c749a383208f78af79e637ecc2f593f5a
+  git_buggy: 2eca06141feae3d241776e59b798b4aa1ce128b6
+  date: '2022-10-06T14:10:11+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:filterPullDown
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- analyze
+- join
+- join_cross
+split: dev
+notes: test case from regression-test (test/bloom1.test:1.3)

@@ -1,0 +1,17 @@
+{
+ "columns": [
+  "cohort",
+  "L_reach",
+  "L_change",
+  "L_strict",
+  "R_reach",
+  "R_change",
+  "R_strict",
+  "sets"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 8,
+ "scope": "G",
+ "unit": "expected number of (target, arm, repeat) sets",
+ "weighting": "draws equal"
+}

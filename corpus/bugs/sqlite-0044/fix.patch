@@ -1,0 +1,118 @@
+diff --git a/src/expr.c b/src/expr.c
+index aac706644c..fbb5ffafaf 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -44,7 +44,6 @@ char sqlite3TableColumnAffinity(Table *pTab, int iCol){
+ */
+ char sqlite3ExprAffinity(Expr *pExpr){
+   int op;
+-  if( pExpr->flags & EP_Generic ) return 0;
+   while( ExprHasProperty(pExpr, EP_Skip) ){
+     assert( pExpr->op==TK_COLLATE );
+     pExpr = pExpr->pLeft;
+@@ -156,7 +155,6 @@ CollSeq *sqlite3ExprCollSeq(Parse *pParse, Expr *pExpr){
+   Expr *p = pExpr;
+   while( p ){
+     int op = p->op;
+-    if( p->flags & EP_Generic ) break;
+     if( op==TK_REGISTER ) op = p->op2;
+     if( (op==TK_AGG_COLUMN || op==TK_COLUMN || op==TK_TRIGGER)
+      && p->y.pTab!=0
+diff --git a/src/parse.y b/src/parse.y
+index 648e79d9e3..e84a9a18e6 100644
+--- a/src/parse.y
++++ b/src/parse.y
+@@ -1176,33 +1176,6 @@ expr(A) ::= expr(A) between_op(N) expr(X) AND expr(Y). [BETWEEN] {
+       */
+       sqlite3ExprUnmapAndDelete(pParse, A);
+       A = sqlite3ExprAlloc(pParse->db, TK_INTEGER,&sqlite3IntTokens[N],1);
+-    }else if( Y->nExpr==1 ){
+-      /* Expressions of the form:
+-      **
+-      **      expr1 IN (?1)
+-      **      expr1 NOT IN (?2)
+-      **
+-      ** with exactly one value on the RHS can be simplified to something
+-      ** like this:
+-      **
+-      **      expr1 == ?1
+-      **      expr1 <> ?2
+-      **
+-      ** But, the RHS of the == or <> is marked with the EP_Generic flag
+-      ** so that it may not contribute to the computation of comparison
+-      ** affinity or the collating sequence to use for comparison.  Otherwise,
+-      ** the semantics would be subtly different from IN or NOT IN.
+-      */
+-      Expr *pRHS = Y->a[0].pExpr;
+-      Y->a[0].pExpr = 0;
+-      sqlite3ExprListDelete(pParse->db, Y);
+-      /* pRHS cannot be NULL because a malloc error would have been detected
+-      ** before now and control would have never reached this point */
+-      if( ALWAYS(pRHS) ){
+-        pRHS->flags &= ~EP_Collate;
+-        pRHS->flags |= EP_Generic;
+-      }
+-      A = sqlite3PExpr(pParse, N ? TK_NE : TK_EQ, A, pRHS);
+     }else{
+       A = sqlite3PExpr(pParse, TK_IN, A, 0);
+       if( A ){
+diff --git a/src/select.c b/src/select.c
+index 9cfcddf8da..af87e4d2be 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -3476,9 +3476,6 @@ static Expr *substExpr(
+           pNew->iRightJoinTable = pExpr->iRightJoinTable;
+           ExprSetProperty(pNew, EP_FromJoin);
+         }
+-        if( pNew && ExprHasProperty(pExpr,EP_Generic) ){
+-          ExprSetProperty(pNew, EP_Generic);
+-        }
+         sqlite3ExprDelete(db, pExpr);
+         pExpr = pNew;
+       }
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index 9492da17a1..70b2f0ba77 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -2508,7 +2508,7 @@ struct Expr {
+ #define EP_DblQuoted  0x000040 /* token.z was originally in "..." */
+ #define EP_InfixFunc  0x000080 /* True for an infix function: LIKE, GLOB, etc */
+ #define EP_Collate    0x000100 /* Tree contains a TK_COLLATE operator */
+-#define EP_Generic    0x000200 /* Ignore COLLATE or affinity on this tree */
++  /*                  0x000200 Available for reuse */
+ #define EP_IntValue   0x000400 /* Integer value contained in u.iValue */
+ #define EP_xIsSelect  0x000800 /* x.pSelect is valid (otherwise x.pList is) */
+ #define EP_Skip       0x001000 /* Operator does not contribute to affinity */
+diff --git a/src/vdbe.c b/src/vdbe.c
+index c50e2a0b50..8c5c684af7 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -5444,11 +5444,12 @@ case OP_Next:          /* jump */
+   ** The Prev opcode is only used after SeekLT, SeekLE, and Last. */
+   assert( pOp->opcode!=OP_Next
+        || pC->seekOp==OP_SeekGT || pC->seekOp==OP_SeekGE
+-       || pC->seekOp==OP_Rewind || pC->seekOp==OP_Found 
+-       || pC->seekOp==OP_NullRow|| pC->seekOp==OP_SeekRowid);
++       || pC->seekOp==OP_Rewind || pC->seekOp==OP_Found
++       || pC->seekOp==OP_NullRow|| pC->seekOp==OP_SeekRowid
++       || pC->seekOp==OP_IfNoHope);
+   assert( pOp->opcode!=OP_Prev
+        || pC->seekOp==OP_SeekLT || pC->seekOp==OP_SeekLE
+-       || pC->seekOp==OP_Last 
++       || pC->seekOp==OP_Last   || pC->seekOp==OP_IfNoHope
+        || pC->seekOp==OP_NullRow);
+ 
+   rc = pOp->p4.xAdvance(pC->uc.pCursor, pOp->p3);
+diff --git a/src/where.c b/src/where.c
+index 6e9d9cb9a2..e566e9e689 100644
+--- a/src/where.c
++++ b/src/where.c
+@@ -2517,8 +2517,6 @@ static int whereLoopAddBtreeIndex(
+       }else if( ALWAYS(pExpr->x.pList && pExpr->x.pList->nExpr) ){
+         /* "x IN (value, value, ...)" */
+         nIn = sqlite3LogEst(pExpr->x.pList->nExpr);
+-        assert( nIn>0 );  /* RHS always has 2 or more terms...  The parser
+-                          ** changes "x IN (?)" into "x=?". */
+       }
+       if( pProbe->hasStat1 ){
+         LogEst M, logK, safetyMargin;

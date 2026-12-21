@@ -1,0 +1,39 @@
+id: sqlite-0052
+candidate_id: cand-0069
+title: Different rounding when converting TEXT to REAL
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 128
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/dd668c26b5d7a7526638e39239844e01a1d251e0
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=2841e99d10
+fix:
+  fossil:
+  - 88833a9c2849c959a37a80e0e4d2b211ce3c83a48319724c89b172b060c876b4
+  git_fixed: dd668c26b5d7a7526638e39239844e01a1d251e0
+  git_buggy: 0167ef202b2279af622956a4a1a073531759c216
+  date: '2019-09-02T02:21:58+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 18
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- cast
+- collate
+- collate_nocase
+- in
+- index
+- order_by
+- subquery
+split: dev
+notes: test case from regression-test (test/in.test:in-19.2)

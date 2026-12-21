@@ -1,0 +1,302 @@
+{
+ "by_fix_year": {
+  "2004": {
+   "ok": 6
+  },
+  "2005": {
+   "ok": 28
+  },
+  "2006": {
+   "build_failed": 1,
+   "ok": 21
+  },
+  "2007": {
+   "build_failed": 1,
+   "ok": 36
+  },
+  "2008": {
+   "build_failed": 3,
+   "ok": 33
+  },
+  "2009": {
+   "build_failed": 14,
+   "ok": 25
+  },
+  "2010": {
+   "build_failed": 8,
+   "ok": 10
+  },
+  "2011": {
+   "build_failed": 2,
+   "ok": 10
+  },
+  "2012": {
+   "ok": 6
+  },
+  "2013": {
+   "build_failed": 3,
+   "ok": 13
+  },
+  "2014": {
+   "ok": 25
+  },
+  "2015": {
+   "ok": 12
+  },
+  "2016": {
+   "build_failed": 1,
+   "ok": 14
+  },
+  "2017": {
+   "ok": 28
+  },
+  "2018": {
+   "ok": 23
+  }
+ },
+ "candidate_failure_rate": 0.1022,
+ "candidates": 323,
+ "candidates_build_failed": 33,
+ "candidates_ok": 290,
+ "candidates_with_flags": 5,
+ "candidates_with_notes": 0,
+ "command": "python -m oracleevo.newbugs build --out independent --workers 8 --force",
+ "failures": [
+  {
+   "candidate_id": "old-0048",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0090",
+   "errors": {
+    "buggy": "requested flags not in compile_options: ['SQLITE_ENABLE_FTS4']",
+    "fixed": "requested flags not in compile_options: ['SQLITE_ENABLE_FTS4']"
+   }
+  },
+  {
+   "candidate_id": "old-0119",
+   "errors": {
+    "buggy": "requested flags not in compile_options: ['SQLITE_ENABLE_RTREE']",
+    "fixed": "requested flags not in compile_options: ['SQLITE_ENABLE_RTREE']"
+   }
+  },
+  {
+   "candidate_id": "old-0125",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0129",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0138",
+   "errors": {
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0143",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0148",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0149",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0150",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0156",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0157",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0158",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0163",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0164",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0165",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0166",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0167",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0168",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0169",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0170",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0171",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0172",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0173",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'",
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0184",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0185",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0186",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0187",
+   "errors": {
+    "buggy": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0188",
+   "errors": {
+    "fixed": "PermissionError: [Errno 13] Permission denied: './configure'"
+   }
+  },
+  {
+   "candidate_id": "old-0212",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0213",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0214",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  },
+  {
+   "candidate_id": "old-0268",
+   "errors": {
+    "buggy": "configure/make failed for all variants; see build.log",
+    "fixed": "configure/make failed for all variants; see build.log"
+   }
+  }
+ ],
+ "flag_counts": {
+  "SQLITE_ENABLE_FTS4": 1,
+  "SQLITE_ENABLE_RTREE": 3,
+  "SQLITE_ENABLE_STAT3": 1
+ },
+ "versions": 620,
+ "versions_failed": 61,
+ "versions_needing_retry": 0
+}

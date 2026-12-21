@@ -1,0 +1,15 @@
+{
+  "cases": 6000,
+  "first_seed": 1,
+  "sqlite": "693d3460f96ac790bca11e4923a52f4835d342c3",
+  "agree": 5992,
+  "both_error": 0,
+  "unsupported": 4,
+  "differ": 4,
+  "differing_seeds": [
+    293,
+    1941,
+    2422,
+    2443
+  ]
+}

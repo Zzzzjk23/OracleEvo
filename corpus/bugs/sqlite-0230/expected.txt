@@ -1,0 +1,84 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+'zero',1,4,0
+## statement 5
+'zero','*',1,4
+'zero',0,1,2
+'zero',1,1,2
+## statement 6
+## statement 7
+## statement 8
+## statement 9
+## statement 10
+## statement 11
+'four',1,1,1
+'one',1,1,1
+'three',1,1,1
+'two',1,1,1
+## statement 12
+'four','*',1,1,1
+'four',1,1,1,1
+'one','*',1,1,1
+'one',0,1,1,1
+'three','*',1,1,1
+'three',1,1,1,1
+'two','*',1,1,1
+'two',0,1,1,1
+## statement 13
+## statement 14
+'two','*',1,1,1
+'two',0,1,1,1
+## statement 15
+'one','*',1,1,1
+'one',0,1,1,1
+'three','*',1,1,1
+'three',1,1,1,1
+'two','*',1,1,1
+'two',0,1,1,1
+## statement 16
+'eight',1,1,2
+'five',1,1,2
+'seven',1,1,2
+'six',1,1,2
+## statement 17
+'eight','*',1,1,2
+'eight',1,1,1,2
+'five','*',1,1,2
+'five',0,1,1,2
+'seven','*',1,1,2
+'seven',1,1,1,2
+'six','*',1,1,2
+'six',0,1,1,2
+## statement 18
+'five','*',1,1,2
+'five',0,1,1,2
+## statement 19
+'five','*',1,1,2
+'five',0,1,1,2
+## statement 20
+'seven','*',1,1,2
+'seven',1,1,1,2
+'six','*',1,1,2
+'six',0,1,1,2
+## statement 21
+'eight','*',1,1,2
+'eight',1,1,1,2
+'five','*',1,1,2
+'five',0,1,1,2
+## statement 22
+## statement 23
+## statement 24
+## statement 25
+## statement 26
+## statement 27
+## statement 28
+'234567890123456789'
+'234567890123456789'
+'a'
+'a'
+'b'
+'b'
+'c'
+'c'

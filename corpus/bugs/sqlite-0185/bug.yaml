@@ -1,0 +1,34 @@
+id: sqlite-0185
+candidate_id: cand-0288
+title: Fix a problem that could occur when the RHS of an IN operator was a compound SELECT featuring an
+  ORDER BY on a subquery that was flattened into one of the component SELECTs introduced by [baa83b460c6…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/31fd886576455c071efd9d7b939fa7225ec9a6ec
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 7101ccd5331e36fd1a539f540e79ce0ce159be76ec422e1d9436eec6f3908c6e
+  git_fixed: 31fd886576455c071efd9d7b939fa7225ec9a6ec
+  git_buggy: e435547beb9ffc3f88670e218248801f96956ccc
+  date: '2025-03-18T19:21:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:multiSelect
+features:
+- compound
+- in
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/bloom1.test:5.2)

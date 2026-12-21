@@ -1,0 +1,14 @@
+{
+ "alone": {
+  "F1;F1;F1": 40,
+  "Hit;Hit;Hit": 5,
+  "target_unknown;target_unknown;target_unknown": 3
+ },
+ "arms_that_could_gain": [],
+ "cells": 48,
+ "cells_in_sets": 48,
+ "hits_alone": 5,
+ "pairs_that_could_turn_strict": [],
+ "repeats": 3,
+ "target": "mech2:sqlite3Select#036"
+}

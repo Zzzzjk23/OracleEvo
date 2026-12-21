@@ -1,0 +1,9 @@
+cohort,L_reach,L_change,L_strict,R_reach,R_change,R_strict,sets
+G14,not_reached,unchanged,none,not_reached,unchanged,none,60
+G14,reached,changed,none,not_reached,unchanged,none,11.4
+G14,reached,changed,none,reached,changed,none,105.3
+G14,reached,changed,none,reached,unchanged,none,18.3
+G14,reached,unchanged,none,not_reached,unchanged,none,0.35
+G14,reached,unchanged,none,reached,unchanged,none,14.65
+G5V,reached,changed,none,reached,changed,none,75
+G7T,not_reached,unchanged,none,not_reached,unchanged,none,105

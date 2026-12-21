@@ -1,0 +1,39 @@
+id: sqlite-0179
+candidate_id: cand-0282
+title: Bug fix in the SubrtnSig logic from [c9a3498113074bbc], if a subquery is copied and then changes
+  are made to the copy, be sure to give the copy a unique Select.selId value so that the original will
+  n…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2722e2e822a26eb62cdf0e12683de1c5f61bf2b9
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0b9ded2f8428ac00
+fix:
+  fossil:
+  - 19d1bede5654bcfa9f7a151b9b2616a3d10873b8e3f8cf54a3a7e810da08f844
+  git_fixed: 2722e2e822a26eb62cdf0e12683de1c5f61bf2b9
+  git_buggy: d4a65cfc51c5dffebc23d29a91cd369c36943f4c
+  date: '2024-11-20T14:59:32+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 22
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:removeUnindexableInClauseTerms
+features:
+- compound
+- cte
+- in
+- join
+- join_cross
+- row_value
+- subquery
+- view
+split: heldout
+notes: test case from regression-test (test/in7.test:3.8)

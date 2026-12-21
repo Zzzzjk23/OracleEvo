@@ -1,0 +1,107 @@
+card: sqlite-0031
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0031__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0031
+  - sqlite-0150
+  function: whereLoopAddAll
+  line_in_amalgamation: 178946
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0
+    new: (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0
+  explanation: The JT_OUTER flag is no longer considered when adding join-order prerequisites, so outer-join
+    operands can be reordered and a LEFT or RIGHT JOIN can return incorrect rows.
+  observable_in:
+    databases: 67
+    queries: 129
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup:
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup: &id001
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0031__whereLoopAddAll__1
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0031
+  function: whereLoopAddAll
+  line_in_amalgamation: 179000
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    mPrior |= pNew->maskSelf;'
+    new: '    mPrior |= pItem->fg.jointype;'
+  explanation: mPrior is supposed to accumulate the cursor bitmask of already-processed FROM terms, but
+    it now records join-type flag bits instead. Later outer-join prerequisite masks are therefore incomplete,
+    allow
+  observable_in:
+    databases: 10
+    queries: 16
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0017
+    setup: *id001
+    query: SELECT CAST(qb."c0" AS TEXT) FROM "t0" AS qa LEFT JOIN "t0" AS qb ON (+qb."c0" = 1) AND (qa."c0"
+      LIKE '')
+    baseline:
+    - 'NULL'
+    mutant: []
+  - database_of: sqlite-0039
+    setup:
+    - CREATE TABLE t0(c0);
+    - CREATE VIEW v0(c0) AS SELECT TYPEOF(1) FROM t0;
+    - INSERT INTO t0(c0) VALUES (0), (1);
+    query: SELECT * FROM t0 LEFT JOIN v0 ON t0.c0 WHERE (NOT(v0.c0 = 'a')) IS NULL
+    baseline:
+    - 0,NULL
+    mutant: []
+  - database_of: sqlite-0014
+    setup:
+    - CREATE TABLE t0 (c0 PRIMARY KEY DESC, c1 UNIQUE DEFAULT NULL) WITHOUT ROWID;
+    - INSERT INTO t0(c0) VALUES (1), (2), (3), (4), (5);
+    - REINDEX;
+    query: SELECT * FROM "t0" AS qa LEFT JOIN "t0" AS qb ON (qb."c1" IS qb."c0") AND (qa."c1" = qa."c1")
+    baseline:
+    - 1,NULL,NULL,NULL
+    - 2,NULL,NULL,NULL
+    - 3,NULL,NULL,NULL
+    - 4,NULL,NULL,NULL
+    - 5,NULL,NULL,NULL
+    mutant: []

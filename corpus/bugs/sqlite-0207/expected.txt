@@ -1,0 +1,12 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+'[]'
+## statement 8
+error: JSON cannot hold BLOB values
+## statement 9
+'X''0B'''

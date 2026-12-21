@@ -1,0 +1,33 @@
+id: sqlite-0061
+candidate_id: cand-0081
+title: Comparison of row values results in incorrect result (incomplete fix)
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 156
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=b47e3627ec
+fix:
+  fossil:
+  - c7da1c01f1f239e68c2173ac5748b8c5798271e43bdcee68f51f97cd0ca92bd5
+  git_fixed: 98c94e60d0b6a59c63cb0618be8307d34e3b97a6
+  git_buggy: a5d0911546c0d41f142a33fc3622df7ef7d8a81d
+  date: '2019-10-22T11:29:22Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprCommute
+features:
+- collate
+- collate_nocase
+- row_value
+split: dev
+notes: test case from sqlancer-bugs (entry 156)

@@ -1,0 +1,10 @@
+stage,wall_seconds,worker_seconds,units,cached_units,peak_rss_kib,retries
+replay:alarms,1.9,NA,328,NA,NA,NA
+replay:cards,0.4,NA,240,NA,NA,NA
+replay:confirm,3.3,NA,NA,42,NA,NA
+replay:events,153.3,1470,1870712,NA,266724,0
+replay:overlap,7.3,NA,1000,NA,NA,NA
+trace:measure,30.3,142.21,238412,81365,NA,NA
+trace:sample,4.7,NA,364204,NA,NA,NA
+trace:supplement,65.8,237.46,1062115,NA,NA,NA
+model_requests,0,NA,0,NA,NA,NA

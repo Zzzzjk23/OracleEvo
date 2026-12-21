@@ -1,0 +1,43 @@
+id: sqlite-0219
+candidate_id: cand-0337
+title: Fix the window-function variant of the json_group_object() function so that it correctly handles
+  NULL entries. [bugs:/forumpost/0de87b23b3|Bug report 0de87b23b3].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/de94ec87fc1baa796d6f515f66fe2ab9ffa81b24
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - ac3a958b0ab7766544bb406aa990668d2235ab26fb68c75ded3f71273d97b18c
+  git_fixed: de94ec87fc1baa796d6f515f66fe2ab9ffa81b24
+  git_buggy: e087d0f266fce5bc1d2ea804a83bad68c427f654
+  date: '2026-05-18T17:55:40+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 21
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonGroupInverse
+  - src/json.c:jsonObjectStep
+  - src/json.c:jsonObjectCompute
+features:
+- aggregate
+- dml_update
+- fn:char
+- fn:group_concat
+- fn:if
+- fn:json
+- fn:json_group_array
+- fn:json_group_object
+- fn:replace
+- order_by
+- window
+split: heldout
+notes: test case from regression-test (test/windowB.test:3.9)

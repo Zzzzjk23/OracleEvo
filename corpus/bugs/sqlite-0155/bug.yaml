@@ -1,0 +1,34 @@
+id: sqlite-0155
+candidate_id: cand-0246
+title: When a floating-point RTREE is presented with large integer constraints - integers that are too
+  big to be represented exactly by a float - then take extra steps to ensure that all possibly relevant
+  e…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0503cd6d11211a6b549194f248b1f9fb76e080d8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/da70ee0d0d
+fix:
+  fossil:
+  - bfd8d9100015f3e3fb011698963d670bd89b64ec8a8ab931e0c6c3076b029377
+  git_fixed: 0503cd6d11211a6b549194f248b1f9fb76e080d8
+  git_buggy: b838a229be26ffb08bf2c221e040103438724074
+  date: '2023-05-22T16:35:21+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:rtreeFilter
+  - ext/rtree/rtree.c:rtreeBestIndex
+features:
+- virtual_table
+split: dev
+notes: test case from regression-test (ext/rtree/rtree1.test:22.0)

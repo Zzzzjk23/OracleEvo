@@ -1,0 +1,27 @@
+{
+ "columns": [
+  "view",
+  "targets",
+  "keys",
+  "comparable_keys",
+  "shared_keys",
+  "shared_targets",
+  "raw_hit_keys",
+  "raw_hit_targets",
+  "rescued_targets",
+  "rescued_functions",
+  "rescued_keys",
+  "fixed_side_targets",
+  "fixed_side_keys",
+  "cross_database_targets",
+  "planned_pairs",
+  "admitted_pairs",
+  "planned_targets",
+  "targets_only_here"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 4,
+ "scope": "F",
+ "unit": "keys and targets",
+ "weighting": "each key once"
+}

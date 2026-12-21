@@ -1,0 +1,428 @@
+{
+ "archive": {
+  "added": [],
+  "against": "builds/_oracleevo/old_archive_before.json",
+  "before": 12793,
+  "changed": []
+ },
+ "cases": [
+  {
+   "case": "T01",
+   "checks": {
+    "replay:feedback.control_batch": "pass",
+    "replay:feedback.disabled": "pass",
+    "replay:feedback.path": "pass",
+    "replay:feedback.regression": "pass",
+    "replay:feedback.same_input": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t01_feedback_causes_the_request_and_the_release_is_used": "passed"
+   },
+   "title": "双向因果"
+  },
+  {
+   "case": "T02",
+   "checks": {
+    "replay:replay.A.builds": "pass",
+    "replay:replay.A.new_panel": "pass",
+    "replay:replay.A.old_panel": "pass",
+    "replay:replay.B.archive": "pass",
+    "replay:replay.B.builds": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t02_the_old_regression_gives_the_archived_counts": "passed"
+   },
+   "title": "真实回归"
+  },
+  {
+   "case": "T03",
+   "checks": {
+    "replay:negative.counterexample": "pass",
+    "replay:negative.duplicate": "pass",
+    "replay:negative.novelty": "pass",
+    "replay:negative.pools": "pass",
+    "replay:negative.repair": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t03_a_wrong_relation_is_refused_repaired_and_does_not_ban_its_neighbours": "passed"
+   },
+   "title": "误报与修订"
+  },
+  {
+   "case": "T04",
+   "checks": {},
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t04_without_a_reference_equal_stays_equal": "passed"
+   },
+   "title": "无报警且无真值"
+  },
+  {
+   "case": "T05",
+   "checks": {},
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t05_a_relation_that_was_not_scheduled_is_not_written_again": "passed",
+    "test_t05_an_archived_relation_is_reused_before_anything_new": "passed",
+    "test_t05_without_any_relation_that_works_a_new_one_is_asked_for": "passed"
+   },
+   "title": "选择还是库存"
+  },
+  {
+   "case": "T06",
+   "checks": {},
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t06_an_empty_pool_is_a_result_not_a_crash": "passed",
+    "test_t06_bad_answers_use_their_slots_and_end_normally[duplicate-kw0-want0]": "passed",
+    "test_t06_bad_answers_use_their_slots_and_end_normally[garbage-kw3-want3]": "passed",
+    "test_t06_bad_answers_use_their_slots_and_end_normally[timeout-kw4-want4]": "passed",
+    "test_t06_bad_answers_use_their_slots_and_end_normally[twice-kw1-want1]": "passed",
+    "test_t06_bad_answers_use_their_slots_and_end_normally[write-kw2-want2]": "passed",
+    "test_t06_nothing_applicable_and_nothing_decidable": "passed"
+   },
+   "title": "停滞与故障"
+  },
+  {
+   "case": "T07",
+   "checks": {
+    "pilot:async.B5.overlap": "pass",
+    "pilot:async.B5.schedule": "pass",
+    "pilot:async.B5.versions": "pass",
+    "pilot:async.B5.withdrawals": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t07_a_confirmed_counterexample_removes_the_member_at_once": "passed",
+    "test_t07_a_crash_before_the_withdrawal_does_not_bring_the_relation_back": "passed",
+    "test_t07_the_fast_loop_keeps_running_on_the_old_version": "passed"
+   },
+   "title": "并发与回滚"
+  },
+  {
+   "case": "T08",
+   "checks": {
+    "replay:recovery.publish.boundary": "pass",
+    "replay:recovery.publish.decisions": "pass",
+    "replay:recovery.response.boundary": "pass",
+    "replay:recovery.response.decisions": "pass",
+    "replay:recovery.shard.boundary": "pass",
+    "replay:recovery.shard.decisions": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_a_request_sent_before_a_crash_is_not_repeated": "passed",
+    "test_t08_a_killed_process_continues_to_the_same_decisions[answer]": "passed",
+    "test_t08_a_killed_process_continues_to_the_same_decisions[view]": "passed"
+   },
+   "title": "断点与幂等"
+  },
+  {
+   "case": "T09",
+   "checks": {},
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_only_the_harness_reads_the_fixture": "passed",
+    "test_readers_cannot_write": "passed",
+    "test_t09_hidden_labels_change_neither_dispatch_nor_prompts": "passed",
+    "test_the_fast_loop_never_opens_private_files": "passed"
+   },
+   "title": "信息隔离"
+  },
+  {
+   "case": "T10",
+   "checks": {
+    "pilot:consumption.B5.releases": "pass",
+    "pilot:live.B5.decisions": "pass",
+    "pilot:live.B5.limits": "pass",
+    "pilot:live.B5.provenance": "pass",
+    "pilot:live.B5.received": "pass",
+    "pilot:live.B5.sent": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_an_unclear_delivery_is_final": "passed",
+    "test_the_request_limit_and_a_missing_key_block": "passed"
+   },
+   "title": "真实模型与消费"
+  },
+  {
+   "case": "T11",
+   "checks": {},
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_t11_a_fixed_bank_takes_no_new_question": "passed",
+    "test_t11_a_reference_failure_takes_a_solution_back": "passed",
+    "test_t11_new_questions_have_a_parent_and_a_lost_one_is_reopened": "passed"
+   },
+   "title": "双种群更新"
+  },
+  {
+   "case": "T12",
+   "checks": {
+    "pilot:accounts.B5.parents": "pass",
+    "pilot:accounts.B5.pools": "pass",
+    "pilot:accounts.B5.repeats": "pass",
+    "pilot:accounts.B5.requests": "pass",
+    "pilot:accounts.B5.reviews": "pass",
+    "pilot:accounts.B5.shards": "pass",
+    "pilot:accounts.B5.slots": "pass",
+    "pilot:accounts.manifest": "pass",
+    "replay:accounts.A.parents": "pass",
+    "replay:accounts.A.pools": "pass",
+    "replay:accounts.A.repeats": "pass",
+    "replay:accounts.A.requests": "pass",
+    "replay:accounts.A.reviews": "pass",
+    "replay:accounts.A.shards": "pass",
+    "replay:accounts.A.slots": "pass",
+    "replay:accounts.A_crash_publish.parents": "pass",
+    "replay:accounts.A_crash_publish.pools": "pass",
+    "replay:accounts.A_crash_publish.repeats": "pass",
+    "replay:accounts.A_crash_publish.requests": "pass",
+    "replay:accounts.A_crash_publish.reviews": "pass",
+    "replay:accounts.A_crash_publish.shards": "pass",
+    "replay:accounts.A_crash_publish.slots": "pass",
+    "replay:accounts.A_crash_response.parents": "pass",
+    "replay:accounts.A_crash_response.pools": "pass",
+    "replay:accounts.A_crash_response.repeats": "pass",
+    "replay:accounts.A_crash_response.requests": "pass",
+    "replay:accounts.A_crash_response.reviews": "pass",
+    "replay:accounts.A_crash_response.shards": "pass",
+    "replay:accounts.A_crash_response.slots": "pass",
+    "replay:accounts.A_crash_shard.parents": "pass",
+    "replay:accounts.A_crash_shard.pools": "pass",
+    "replay:accounts.A_crash_shard.repeats": "pass",
+    "replay:accounts.A_crash_shard.requests": "pass",
+    "replay:accounts.A_crash_shard.reviews": "pass",
+    "replay:accounts.A_crash_shard.shards": "pass",
+    "replay:accounts.A_crash_shard.slots": "pass",
+    "replay:accounts.A_nofeedback.parents": "pass",
+    "replay:accounts.A_nofeedback.pools": "pass",
+    "replay:accounts.A_nofeedback.repeats": "pass",
+    "replay:accounts.A_nofeedback.requests": "pass",
+    "replay:accounts.A_nofeedback.reviews": "pass",
+    "replay:accounts.A_nofeedback.shards": "pass",
+    "replay:accounts.A_nofeedback.slots": "pass",
+    "replay:accounts.B.parents": "pass",
+    "replay:accounts.B.pools": "pass",
+    "replay:accounts.B.repeats": "pass",
+    "replay:accounts.B.requests": "pass",
+    "replay:accounts.B.reviews": "pass",
+    "replay:accounts.B.shards": "pass",
+    "replay:accounts.B.slots": "pass",
+    "replay:accounts.C.parents": "pass",
+    "replay:accounts.C.pools": "pass",
+    "replay:accounts.C.repeats": "pass",
+    "replay:accounts.C.requests": "pass",
+    "replay:accounts.C.reviews": "pass",
+    "replay:accounts.C.shards": "pass",
+    "replay:accounts.C.slots": "pass",
+    "replay:accounts.fixtures": "pass",
+    "replay:accounts.manifest": "pass"
+   },
+   "missing": [],
+   "status": "pass",
+   "tests": {
+    "test_forged_outcome": "passed",
+    "test_missing_review": "passed",
+    "test_repeats[None-insufficient_evidence]": "passed",
+    "test_repeats[equal-fail]": "passed",
+    "test_repeats[one-fail]": "passed",
+    "test_repeats[recheck neutral-fail]": "passed",
+    "test_repeats[recheck-pass]": "passed",
+    "test_shard_byte": "passed"
+   },
+   "title": "账目核对"
+  }
+ ],
+ "code": {
+  "compare": {
+   "changed": [],
+   "commit": "ff05506"
+  },
+  "current": {
+   "changed": [],
+   "commit": "ff05506"
+  },
+  "pilot": {
+   "changed": [
+    "oracleevo/__main__.py",
+    "oracleevo/audit/review.py",
+    "oracleevo/common.py",
+    "oracleevo/controller.py",
+    "oracleevo/fast/execute.py",
+    "oracleevo/feedback.py",
+    "oracleevo/harness/scenario.py",
+    "oracleevo/runs.py",
+    "oracleevo/slow/population.py",
+    "oracleevo/slow/providers.py",
+    "oracleevo/slow/synthesize.py",
+    "oracleevo/slow/validate.py"
+   ],
+   "commit": "5d124ea"
+  },
+  "replay": {
+   "changed": [],
+   "commit": "ff05506"
+  }
+ },
+ "runs": {
+  "compare": "v1_compare",
+  "current": "v1_current",
+  "pilot": "v1_pilot",
+  "replay": "v1_replay"
+ },
+ "tests": {
+  "test_a_case_needs_every_piece_of_evidence[tests0-checks0-pass]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests1-checks1-insufficient_evidence]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests2-checks2-insufficient_evidence]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests3-checks3-insufficient_evidence]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests4-checks4-insufficient_evidence]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests5-checks5-fail]": "passed",
+  "test_a_case_needs_every_piece_of_evidence[tests6-checks6-fail]": "passed",
+  "test_a_cut_off_answer_is_named_as_such[length-cut_off]": "passed",
+  "test_a_cut_off_answer_is_named_as_such[stop-unparseable]": "passed",
+  "test_a_failed_transaction_leaves_nothing": "passed",
+  "test_a_failure_in_any_file_stays_a_failure": "passed",
+  "test_a_narrower_precondition_is_a_revision_not_a_structure": "passed",
+  "test_a_new_member_gets_the_exploration_slot": "passed",
+  "test_a_request_sent_before_a_crash_is_not_repeated": "passed",
+  "test_a_server_error_is_an_unclear_delivery[400-http_fatal-failed]": "passed",
+  "test_a_server_error_is_an_unclear_delivery[429-http_retryable-failed]": "passed",
+  "test_a_server_error_is_an_unclear_delivery[500-http_retryable-unknown]": "passed",
+  "test_a_server_error_is_an_unclear_delivery[503-http_retryable-unknown]": "passed",
+  "test_a_server_error_is_an_unclear_delivery[None-broken-unknown]": "passed",
+  "test_a_used_run_id_is_refused": "passed",
+  "test_an_answer_always_fills_the_fixed_number_of_slots[None-want2]": "passed",
+  "test_an_answer_always_fills_the_fixed_number_of_slots[content3-want3]": "passed",
+  "test_an_answer_always_fills_the_fixed_number_of_slots[content4-want4]": "passed",
+  "test_an_answer_always_fills_the_fixed_number_of_slots[not json-want0]": "passed",
+  "test_an_answer_always_fills_the_fixed_number_of_slots[{\"x\": 1}-want1]": "passed",
+  "test_an_answer_on_disk_is_not_bought_again": "passed",
+  "test_an_event_is_written_once_and_keeps_its_parents": "passed",
+  "test_an_unclear_delivery_is_final": "passed",
+  "test_another_configuration_cannot_continue_a_run": "passed",
+  "test_broken_parent": "passed",
+  "test_build_twice_is_identical": "passed",
+  "test_changed_old_files_fail_the_last_case[None-insufficient_evidence]": "passed",
+  "test_changed_old_files_fail_the_last_case[archive0-pass]": "passed",
+  "test_changed_old_files_fail_the_last_case[archive2-fail]": "passed",
+  "test_children_change_one_thing_and_are_not_the_parent": "passed",
+  "test_classify[target0-hashes0-reference0-ref_hashes0-F1]": "passed",
+  "test_classify[target1-hashes1-reference1-ref_hashes1-F2]": "passed",
+  "test_classify[target2-hashes2-reference2-ref_hashes2-Hit]": "passed",
+  "test_classify[target3-hashes3-reference3-ref_hashes3-ref_alarm]": "passed",
+  "test_classify[target4-hashes4-reference4-ref_hashes4-ref_unknown]": "passed",
+  "test_classify[target5-hashes5-reference5-ref_hashes5-target_unknown]": "passed",
+  "test_classify[target6-hashes6-None-None-None]": "passed",
+  "test_cold_start_panel_and_regressions": "passed",
+  "test_compare_never_calls_a_failure_equal[left0-right0-equal]": "passed",
+  "test_compare_never_calls_a_failure_equal[left1-right1-alarm]": "passed",
+  "test_compare_never_calls_a_failure_equal[left2-right2-execution_error]": "passed",
+  "test_compare_never_calls_a_failure_equal[left3-right3-unknown]": "passed",
+  "test_conclusion_by_order": "passed",
+  "test_conclusion_no_promotion": "passed",
+  "test_conclusion_real_model_promotion": "passed",
+  "test_conclusion_recorded": "passed",
+  "test_configuration_refuses_typos_and_recorded_answers_in_a_pilot": "passed",
+  "test_consumption_witness": "passed",
+  "test_costs_are_not_billed_twice": "passed",
+  "test_decisions_and_alarm_denominators": "passed",
+  "test_development_data_cannot_pass_as_independent": "passed",
+  "test_eval_pair_table": "passed",
+  "test_evaluation_counts_only_what_the_budget_would_have_run": "passed",
+  "test_every_confirmed_error_gets_a_witness_whatever_the_limit": "passed",
+  "test_every_member_has_one_row_and_the_budget_holds": "passed",
+  "test_every_memory_table_is_written_and_read": "passed",
+  "test_existing_structure_and_stop_conditions": "passed",
+  "test_first_consumption_differs_from_effective": "passed",
+  "test_fixture_copy_is_identical": "passed",
+  "test_forged_outcome": "passed",
+  "test_frozen_pools_cannot_be_replaced_or_edited": "passed",
+  "test_generated_inputs_depend_on_the_seed_only": "passed",
+  "test_import_mode_exports_stops_and_continues": "passed",
+  "test_import_mode_stops_and_checks_the_prompt": "passed",
+  "test_informational": "passed",
+  "test_input_id_ignores_where_the_input_came_from": "passed",
+  "test_late_veto_and_repeated_bug_across_arms": "passed",
+  "test_limit": "passed",
+  "test_missing_field": "passed",
+  "test_missing_overlap": "passed",
+  "test_missing_predicate_is_not_hidden": "passed",
+  "test_missing_review": "passed",
+  "test_no_live[blocked_provider-blocked]": "passed",
+  "test_no_live[finished-insufficient_evidence]": "passed",
+  "test_no_promotion": "passed",
+  "test_one_input_counts_once_for_the_shadow_threshold": "passed",
+  "test_only_the_harness_reads_the_fixture": "passed",
+  "test_only_the_reuse_baseline_enters_on_training_gain": "passed",
+  "test_pilot_default": "passed",
+  "test_preconditions[slots0-rules0-None]": "passed",
+  "test_preconditions[slots1-rules1-predicate_present]": "passed",
+  "test_preconditions[slots2-rules2-deterministic]": "passed",
+  "test_preconditions[slots3-rules3-row_projection]": "passed",
+  "test_readers_cannot_write": "passed",
+  "test_recording": "passed",
+  "test_repeats[None-insufficient_evidence]": "passed",
+  "test_repeats[equal-fail]": "passed",
+  "test_repeats[one-fail]": "passed",
+  "test_repeats[recheck neutral-fail]": "passed",
+  "test_repeats[recheck-pass]": "passed",
+  "test_reversed_baseline_and_exclusive_coverage": "passed",
+  "test_same_bug_twice_counts_once": "passed",
+  "test_selection_and_memory": "passed",
+  "test_shard_byte": "passed",
+  "test_shipped_configurations_load_and_hold_no_key[compare]": "passed",
+  "test_shipped_configurations_load_and_hold_no_key[current]": "passed",
+  "test_shipped_configurations_load_and_hold_no_key[pilot]": "passed",
+  "test_shipped_configurations_load_and_hold_no_key[replay]": "passed",
+  "test_t01_feedback_causes_the_request_and_the_release_is_used": "passed",
+  "test_t02_the_old_regression_gives_the_archived_counts": "passed",
+  "test_t03_a_wrong_relation_is_refused_repaired_and_does_not_ban_its_neighbours": "passed",
+  "test_t04_without_a_reference_equal_stays_equal": "passed",
+  "test_t05_a_relation_that_was_not_scheduled_is_not_written_again": "passed",
+  "test_t05_an_archived_relation_is_reused_before_anything_new": "passed",
+  "test_t05_without_any_relation_that_works_a_new_one_is_asked_for": "passed",
+  "test_t06_an_empty_pool_is_a_result_not_a_crash": "passed",
+  "test_t06_bad_answers_use_their_slots_and_end_normally[duplicate-kw0-want0]": "passed",
+  "test_t06_bad_answers_use_their_slots_and_end_normally[garbage-kw3-want3]": "passed",
+  "test_t06_bad_answers_use_their_slots_and_end_normally[timeout-kw4-want4]": "passed",
+  "test_t06_bad_answers_use_their_slots_and_end_normally[twice-kw1-want1]": "passed",
+  "test_t06_bad_answers_use_their_slots_and_end_normally[write-kw2-want2]": "passed",
+  "test_t06_nothing_applicable_and_nothing_decidable": "passed",
+  "test_t07_a_confirmed_counterexample_removes_the_member_at_once": "passed",
+  "test_t07_a_crash_before_the_withdrawal_does_not_bring_the_relation_back": "passed",
+  "test_t07_the_fast_loop_keeps_running_on_the_old_version": "passed",
+  "test_t08_a_killed_process_continues_to_the_same_decisions[answer]": "passed",
+  "test_t08_a_killed_process_continues_to_the_same_decisions[view]": "passed",
+  "test_t09_hidden_labels_change_neither_dispatch_nor_prompts": "passed",
+  "test_t11_a_fixed_bank_takes_no_new_question": "passed",
+  "test_t11_a_reference_failure_takes_a_solution_back": "passed",
+  "test_t11_new_questions_have_a_parent_and_a_lost_one_is_reopened": "passed",
+  "test_template_ids_equal_the_archive[A-recorded_proposal]": "passed",
+  "test_template_ids_equal_the_archive[A-seed_template]": "passed",
+  "test_template_ids_equal_the_archive[B-template]": "passed",
+  "test_the_fast_loop_never_opens_private_files": "passed",
+  "test_the_five_base_relations_are_separate": "passed",
+  "test_the_request_limit_and_a_missing_key_block": "passed",
+  "test_train_and_dev_share_no_function_fix_or_fixed_sample": "passed",
+  "test_unknown": "passed",
+  "test_unknown_precondition_is_refused": "passed",
+  "test_withdrawn_revision": "passed",
+  "test_zero_denominator_is_null_and_na": "passed"
+ }
+}

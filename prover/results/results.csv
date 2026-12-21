@@ -1,0 +1,1627 @@
+instance_id,family,template_id,predicate_id,schema_variant,polarity,prover,verdict,seconds,sqlite_check,note
+constprop__p01__nullable,CONSTPROP,constprop,p01,nullable,positive,sqlsolver,EQ,4.096,agree,
+constprop__p01__nullable,CONSTPROP,constprop,p01,nullable,positive,qed,EQ,1.461,agree,
+constprop__p01__nullable,CONSTPROP,constprop,p01,nullable,positive,verieql,EQ,3.089,agree,[bounded] bounded k<=5
+constprop__p02__nullable,CONSTPROP,constprop,p02,nullable,positive,sqlsolver,EQ,3.5,agree,
+constprop__p02__nullable,CONSTPROP,constprop,p02,nullable,positive,qed,EQ,1.474,agree,
+constprop__p02__nullable,CONSTPROP,constprop,p02,nullable,positive,verieql,EQ,2.836,agree,[bounded] bounded k<=5
+constprop__p03__nullable,CONSTPROP,constprop,p03,nullable,positive,sqlsolver,EQ,3.531,agree,
+constprop__p03__nullable,CONSTPROP,constprop,p03,nullable,positive,qed,EQ,1.45,agree,
+constprop__p03__nullable,CONSTPROP,constprop,p03,nullable,positive,verieql,EQ,2.531,agree,[bounded] bounded k<=5
+constprop__p04__nullable,CONSTPROP,constprop,p04,nullable,positive,sqlsolver,EQ,4.153,agree,
+constprop__p04__nullable,CONSTPROP,constprop,p04,nullable,positive,qed,EQ,1.507,agree,
+constprop__p04__nullable,CONSTPROP,constprop,p04,nullable,positive,verieql,EQ,2.86,agree,[bounded] bounded k<=5
+constprop__p05__nullable,CONSTPROP,constprop,p05,nullable,positive,sqlsolver,EQ,4.076,agree,
+constprop__p05__nullable,CONSTPROP,constprop,p05,nullable,positive,qed,EQ,1.44,agree,
+constprop__p05__nullable,CONSTPROP,constprop,p05,nullable,positive,verieql,EQ,4.168,agree,[bounded] bounded k<=5
+constprop__p06__nullable,CONSTPROP,constprop,p06,nullable,positive,sqlsolver,EQ,4.197,agree,
+constprop__p06__nullable,CONSTPROP,constprop,p06,nullable,positive,qed,EQ,1.474,agree,
+constprop__p06__nullable,CONSTPROP,constprop,p06,nullable,positive,verieql,ERROR,1.033,,[crash] AttributeError: 'FDigits' object has no attribute 'as_ast'
+constprop__p07__nullable,CONSTPROP,constprop,p07,nullable,positive,sqlsolver,EQ,3.035,agree,
+constprop__p07__nullable,CONSTPROP,constprop,p07,nullable,positive,qed,EQ,1.416,agree,
+constprop__p07__nullable,CONSTPROP,constprop,p07,nullable,positive,verieql,ERROR,0.487,,[crash] AttributeError: 'FDigits' object has no attribute 'as_ast'
+constprop__p08__nullable,CONSTPROP,constprop,p08,nullable,positive,sqlsolver,EQ,2.609,agree,
+constprop__p08__nullable,CONSTPROP,constprop,p08,nullable,positive,qed,EQ,1.391,agree,
+constprop__p08__nullable,CONSTPROP,constprop,p08,nullable,positive,verieql,UNSUPPORTED,0.505,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+constprop__p09__nullable,CONSTPROP,constprop,p09,nullable,positive,sqlsolver,EQ,3.597,agree,
+constprop__p09__nullable,CONSTPROP,constprop,p09,nullable,positive,qed,EQ,1.475,agree,
+constprop__p09__nullable,CONSTPROP,constprop,p09,nullable,positive,verieql,EQ,2.834,agree,[bounded] bounded k<=5
+constprop__p10__nullable,CONSTPROP,constprop,p10,nullable,positive,sqlsolver,EQ,3.853,agree,
+constprop__p10__nullable,CONSTPROP,constprop,p10,nullable,positive,qed,EQ,1.489,agree,
+constprop__p10__nullable,CONSTPROP,constprop,p10,nullable,positive,verieql,EQ,2.935,agree,[bounded] bounded k<=5
+constprop__p11__nullable,CONSTPROP,constprop,p11,nullable,positive,sqlsolver,EQ,3.393,agree,
+constprop__p11__nullable,CONSTPROP,constprop,p11,nullable,positive,qed,EQ,1.434,agree,
+constprop__p11__nullable,CONSTPROP,constprop,p11,nullable,positive,verieql,EQ,2.583,agree,[bounded] bounded k<=5
+constprop__p12__nullable,CONSTPROP,constprop,p12,nullable,positive,sqlsolver,EQ,3.642,agree,
+constprop__p12__nullable,CONSTPROP,constprop,p12,nullable,positive,qed,EQ,1.527,agree,
+constprop__p12__nullable,CONSTPROP,constprop,p12,nullable,positive,verieql,EQ,5.394,agree,[bounded] bounded k<=5
+constprop__p13__nullable,CONSTPROP,constprop,p13,nullable,positive,sqlsolver,EQ,3.536,agree,
+constprop__p13__nullable,CONSTPROP,constprop,p13,nullable,positive,qed,EQ,1.74,agree,
+constprop__p13__nullable,CONSTPROP,constprop,p13,nullable,positive,verieql,UNSUPPORTED,0.407,,[unsupported] Not supported feature: EXISTS
+constprop__p14__nullable,CONSTPROP,constprop,p14,nullable,positive,sqlsolver,TIMEOUT,60.127,,[timeout] killed after 60s
+constprop__p14__nullable,CONSTPROP,constprop,p14,nullable,positive,qed,EQ,1.766,agree,
+constprop__p14__nullable,CONSTPROP,constprop,p14,nullable,positive,verieql,EQ,3.614,agree,[bounded] bounded k<=5
+constprop__p15__nullable,CONSTPROP,constprop,p15,nullable,positive,sqlsolver,EQ,3.538,agree,
+constprop__p15__nullable,CONSTPROP,constprop,p15,nullable,positive,qed,EQ,1.714,agree,
+constprop__p15__nullable,CONSTPROP,constprop,p15,nullable,positive,verieql,EQ,7.431,agree,[bounded] bounded k<=5
+constprop__p01__pk_notnull,CONSTPROP,constprop,p01,pk_notnull,positive,sqlsolver,EQ,3.865,agree,
+constprop__p01__pk_notnull,CONSTPROP,constprop,p01,pk_notnull,positive,qed,EQ,1.651,agree,
+constprop__p01__pk_notnull,CONSTPROP,constprop,p01,pk_notnull,positive,verieql,EQ,2.456,agree,[bounded] bounded k<=5
+constprop__p02__pk_notnull,CONSTPROP,constprop,p02,pk_notnull,positive,sqlsolver,EQ,3.965,agree,
+constprop__p02__pk_notnull,CONSTPROP,constprop,p02,pk_notnull,positive,qed,EQ,1.592,agree,
+constprop__p02__pk_notnull,CONSTPROP,constprop,p02,pk_notnull,positive,verieql,EQ,2.628,agree,[bounded] bounded k<=5
+constprop__p03__pk_notnull,CONSTPROP,constprop,p03,pk_notnull,positive,sqlsolver,EQ,3.837,agree,
+constprop__p03__pk_notnull,CONSTPROP,constprop,p03,pk_notnull,positive,qed,EQ,1.591,agree,
+constprop__p03__pk_notnull,CONSTPROP,constprop,p03,pk_notnull,positive,verieql,EQ,2.575,agree,[bounded] bounded k<=5
+constprop__p04__pk_notnull,CONSTPROP,constprop,p04,pk_notnull,positive,sqlsolver,EQ,3.793,agree,
+constprop__p04__pk_notnull,CONSTPROP,constprop,p04,pk_notnull,positive,qed,EQ,1.447,agree,
+constprop__p04__pk_notnull,CONSTPROP,constprop,p04,pk_notnull,positive,verieql,EQ,2.706,agree,[bounded] bounded k<=5
+constprop__p05__pk_notnull,CONSTPROP,constprop,p05,pk_notnull,positive,sqlsolver,EQ,3.741,agree,
+constprop__p05__pk_notnull,CONSTPROP,constprop,p05,pk_notnull,positive,qed,EQ,1.449,agree,
+constprop__p05__pk_notnull,CONSTPROP,constprop,p05,pk_notnull,positive,verieql,EQ,4.061,agree,[bounded] bounded k<=5
+constprop__p06__pk_notnull,CONSTPROP,constprop,p06,pk_notnull,positive,sqlsolver,EQ,3.555,agree,
+constprop__p06__pk_notnull,CONSTPROP,constprop,p06,pk_notnull,positive,qed,EQ,1.407,agree,
+constprop__p06__pk_notnull,CONSTPROP,constprop,p06,pk_notnull,positive,verieql,ERROR,1.079,,[crash] AttributeError: 'FDigits' object has no attribute 'as_ast'
+constprop__p07__pk_notnull,CONSTPROP,constprop,p07,pk_notnull,positive,sqlsolver,EQ,3.244,agree,
+constprop__p07__pk_notnull,CONSTPROP,constprop,p07,pk_notnull,positive,qed,EQ,1.381,agree,
+constprop__p07__pk_notnull,CONSTPROP,constprop,p07,pk_notnull,positive,verieql,ERROR,0.431,,[crash] AttributeError: 'FDigits' object has no attribute 'as_ast'
+constprop__p08__pk_notnull,CONSTPROP,constprop,p08,pk_notnull,positive,sqlsolver,EQ,3.081,agree,
+constprop__p08__pk_notnull,CONSTPROP,constprop,p08,pk_notnull,positive,qed,EQ,1.375,agree,
+constprop__p08__pk_notnull,CONSTPROP,constprop,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.455,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+constprop__p09__pk_notnull,CONSTPROP,constprop,p09,pk_notnull,positive,sqlsolver,EQ,3.399,agree,
+constprop__p09__pk_notnull,CONSTPROP,constprop,p09,pk_notnull,positive,qed,EQ,1.455,agree,
+constprop__p09__pk_notnull,CONSTPROP,constprop,p09,pk_notnull,positive,verieql,EQ,2.691,agree,[bounded] bounded k<=5
+constprop__p10__pk_notnull,CONSTPROP,constprop,p10,pk_notnull,positive,sqlsolver,EQ,3.757,agree,
+constprop__p10__pk_notnull,CONSTPROP,constprop,p10,pk_notnull,positive,qed,EQ,1.476,agree,
+constprop__p10__pk_notnull,CONSTPROP,constprop,p10,pk_notnull,positive,verieql,EQ,2.689,agree,[bounded] bounded k<=5
+constprop__p11__pk_notnull,CONSTPROP,constprop,p11,pk_notnull,positive,sqlsolver,EQ,3.571,agree,
+constprop__p11__pk_notnull,CONSTPROP,constprop,p11,pk_notnull,positive,qed,EQ,1.447,agree,
+constprop__p11__pk_notnull,CONSTPROP,constprop,p11,pk_notnull,positive,verieql,EQ,2.609,agree,[bounded] bounded k<=5
+constprop__p12__pk_notnull,CONSTPROP,constprop,p12,pk_notnull,positive,sqlsolver,EQ,3.935,agree,
+constprop__p12__pk_notnull,CONSTPROP,constprop,p12,pk_notnull,positive,qed,EQ,1.47,agree,
+constprop__p12__pk_notnull,CONSTPROP,constprop,p12,pk_notnull,positive,verieql,EQ,5.284,agree,[bounded] bounded k<=5
+constprop__p13__pk_notnull,CONSTPROP,constprop,p13,pk_notnull,positive,sqlsolver,EQ,3.952,agree,
+constprop__p13__pk_notnull,CONSTPROP,constprop,p13,pk_notnull,positive,qed,EQ,1.453,agree,
+constprop__p13__pk_notnull,CONSTPROP,constprop,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.419,,[unsupported] Not supported feature: EXISTS
+constprop__p14__pk_notnull,CONSTPROP,constprop,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.308,,[timeout] killed after 60s
+constprop__p14__pk_notnull,CONSTPROP,constprop,p14,pk_notnull,positive,qed,EQ,1.485,agree,
+constprop__p14__pk_notnull,CONSTPROP,constprop,p14,pk_notnull,positive,verieql,EQ,3.197,agree,[bounded] bounded k<=5
+constprop__p15__pk_notnull,CONSTPROP,constprop,p15,pk_notnull,positive,sqlsolver,EQ,4.034,agree,
+constprop__p15__pk_notnull,CONSTPROP,constprop,p15,pk_notnull,positive,qed,EQ,1.456,agree,
+constprop__p15__pk_notnull,CONSTPROP,constprop,p15,pk_notnull,positive,verieql,EQ,6.732,agree,[bounded] bounded k<=5
+trap_orderby_limit_min__p01__nullable,TRAP,trap_orderby_limit_min,p01,nullable,negative,sqlsolver,NEQ,3.489,,
+trap_orderby_limit_min__p01__nullable,TRAP,trap_orderby_limit_min,p01,nullable,negative,qed,UNKNOWN,1.632,,[incomplete] not provable
+trap_orderby_limit_min__p01__nullable,TRAP,trap_orderby_limit_min,p01,nullable,negative,verieql,NEQ,0.396,,
+trap_orderby_limit_min__p02__nullable,TRAP,trap_orderby_limit_min,p02,nullable,negative,sqlsolver,NEQ,3.765,,
+trap_orderby_limit_min__p02__nullable,TRAP,trap_orderby_limit_min,p02,nullable,negative,qed,UNKNOWN,1.6,,[incomplete] not provable
+trap_orderby_limit_min__p02__nullable,TRAP,trap_orderby_limit_min,p02,nullable,negative,verieql,NEQ,0.454,,
+trap_orderby_limit_min__p03__nullable,TRAP,trap_orderby_limit_min,p03,nullable,negative,sqlsolver,NEQ,3.67,,
+trap_orderby_limit_min__p03__nullable,TRAP,trap_orderby_limit_min,p03,nullable,negative,qed,UNKNOWN,1.661,,[incomplete] not provable
+trap_orderby_limit_min__p03__nullable,TRAP,trap_orderby_limit_min,p03,nullable,negative,verieql,NEQ,0.436,,
+trap_orderby_limit_min__p04__nullable,TRAP,trap_orderby_limit_min,p04,nullable,negative,sqlsolver,NEQ,3.12,,
+trap_orderby_limit_min__p04__nullable,TRAP,trap_orderby_limit_min,p04,nullable,negative,qed,UNKNOWN,1.605,,[incomplete] not provable
+trap_orderby_limit_min__p04__nullable,TRAP,trap_orderby_limit_min,p04,nullable,negative,verieql,NEQ,0.456,,
+trap_orderby_limit_min__p05__nullable,TRAP,trap_orderby_limit_min,p05,nullable,negative,sqlsolver,NEQ,3.511,,
+trap_orderby_limit_min__p05__nullable,TRAP,trap_orderby_limit_min,p05,nullable,negative,qed,UNKNOWN,1.593,,[incomplete] not provable
+trap_orderby_limit_min__p05__nullable,TRAP,trap_orderby_limit_min,p05,nullable,negative,verieql,NEQ,0.49,,
+trap_orderby_limit_min__p06__nullable,TRAP,trap_orderby_limit_min,p06,nullable,negative,sqlsolver,NEQ,3.376,,
+trap_orderby_limit_min__p06__nullable,TRAP,trap_orderby_limit_min,p06,nullable,negative,qed,UNKNOWN,1.597,,[incomplete] not provable
+trap_orderby_limit_min__p06__nullable,TRAP,trap_orderby_limit_min,p06,nullable,negative,verieql,NEQ,0.644,,
+trap_orderby_limit_min__p07__nullable,TRAP,trap_orderby_limit_min,p07,nullable,negative,sqlsolver,NEQ,3.451,,
+trap_orderby_limit_min__p07__nullable,TRAP,trap_orderby_limit_min,p07,nullable,negative,qed,UNKNOWN,1.651,,[incomplete] not provable
+trap_orderby_limit_min__p07__nullable,TRAP,trap_orderby_limit_min,p07,nullable,negative,verieql,NEQ,0.44,,
+trap_orderby_limit_min__p08__nullable,TRAP,trap_orderby_limit_min,p08,nullable,negative,sqlsolver,NEQ,3.374,,
+trap_orderby_limit_min__p08__nullable,TRAP,trap_orderby_limit_min,p08,nullable,negative,qed,UNKNOWN,1.645,,[incomplete] not provable
+trap_orderby_limit_min__p08__nullable,TRAP,trap_orderby_limit_min,p08,nullable,negative,verieql,UNSUPPORTED,0.412,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_orderby_limit_min__p09__nullable,TRAP,trap_orderby_limit_min,p09,nullable,negative,sqlsolver,NEQ,3.347,,
+trap_orderby_limit_min__p09__nullable,TRAP,trap_orderby_limit_min,p09,nullable,negative,qed,UNKNOWN,1.685,,[incomplete] not provable
+trap_orderby_limit_min__p09__nullable,TRAP,trap_orderby_limit_min,p09,nullable,negative,verieql,NEQ,0.444,,
+trap_orderby_limit_min__p10__nullable,TRAP,trap_orderby_limit_min,p10,nullable,negative,sqlsolver,NEQ,3.601,,
+trap_orderby_limit_min__p10__nullable,TRAP,trap_orderby_limit_min,p10,nullable,negative,qed,UNKNOWN,1.65,,[incomplete] not provable
+trap_orderby_limit_min__p10__nullable,TRAP,trap_orderby_limit_min,p10,nullable,negative,verieql,NEQ,0.413,,
+trap_orderby_limit_min__p11__nullable,TRAP,trap_orderby_limit_min,p11,nullable,negative,sqlsolver,NEQ,3.566,,
+trap_orderby_limit_min__p11__nullable,TRAP,trap_orderby_limit_min,p11,nullable,negative,qed,UNKNOWN,1.628,,[incomplete] not provable
+trap_orderby_limit_min__p11__nullable,TRAP,trap_orderby_limit_min,p11,nullable,negative,verieql,NEQ,0.477,,
+trap_orderby_limit_min__p12__nullable,TRAP,trap_orderby_limit_min,p12,nullable,negative,sqlsolver,NEQ,3.39,,
+trap_orderby_limit_min__p12__nullable,TRAP,trap_orderby_limit_min,p12,nullable,negative,qed,UNKNOWN,1.711,,[incomplete] not provable
+trap_orderby_limit_min__p12__nullable,TRAP,trap_orderby_limit_min,p12,nullable,negative,verieql,NEQ,0.515,,
+trap_orderby_limit_min__p13__nullable,TRAP,trap_orderby_limit_min,p13,nullable,negative,sqlsolver,NEQ,3.435,,
+trap_orderby_limit_min__p13__nullable,TRAP,trap_orderby_limit_min,p13,nullable,negative,qed,UNKNOWN,1.761,,[incomplete] not provable
+trap_orderby_limit_min__p13__nullable,TRAP,trap_orderby_limit_min,p13,nullable,negative,verieql,UNSUPPORTED,0.434,,[unsupported] Not supported feature: EXISTS
+trap_orderby_limit_min__p14__nullable,TRAP,trap_orderby_limit_min,p14,nullable,negative,sqlsolver,NEQ,8.221,,
+trap_orderby_limit_min__p14__nullable,TRAP,trap_orderby_limit_min,p14,nullable,negative,qed,UNKNOWN,1.832,,[incomplete] not provable
+trap_orderby_limit_min__p14__nullable,TRAP,trap_orderby_limit_min,p14,nullable,negative,verieql,NEQ,0.467,,
+trap_orderby_limit_min__p15__nullable,TRAP,trap_orderby_limit_min,p15,nullable,negative,sqlsolver,NEQ,3.424,,
+trap_orderby_limit_min__p15__nullable,TRAP,trap_orderby_limit_min,p15,nullable,negative,qed,UNKNOWN,1.741,,[incomplete] not provable
+trap_orderby_limit_min__p15__nullable,TRAP,trap_orderby_limit_min,p15,nullable,negative,verieql,NEQ,0.436,,
+trap_orderby_limit_min__p01__pk_notnull,TRAP,trap_orderby_limit_min,p01,pk_notnull,negative,sqlsolver,NEQ,4.18,,
+trap_orderby_limit_min__p01__pk_notnull,TRAP,trap_orderby_limit_min,p01,pk_notnull,negative,qed,UNKNOWN,1.587,,[incomplete] not provable
+trap_orderby_limit_min__p01__pk_notnull,TRAP,trap_orderby_limit_min,p01,pk_notnull,negative,verieql,NEQ,0.45,,
+trap_orderby_limit_min__p02__pk_notnull,TRAP,trap_orderby_limit_min,p02,pk_notnull,negative,sqlsolver,NEQ,3.932,,
+trap_orderby_limit_min__p02__pk_notnull,TRAP,trap_orderby_limit_min,p02,pk_notnull,negative,qed,UNKNOWN,1.582,,[incomplete] not provable
+trap_orderby_limit_min__p02__pk_notnull,TRAP,trap_orderby_limit_min,p02,pk_notnull,negative,verieql,NEQ,0.452,,
+trap_orderby_limit_min__p03__pk_notnull,TRAP,trap_orderby_limit_min,p03,pk_notnull,negative,sqlsolver,NEQ,3.491,,
+trap_orderby_limit_min__p03__pk_notnull,TRAP,trap_orderby_limit_min,p03,pk_notnull,negative,qed,UNKNOWN,1.501,,[incomplete] not provable
+trap_orderby_limit_min__p03__pk_notnull,TRAP,trap_orderby_limit_min,p03,pk_notnull,negative,verieql,NEQ,0.407,,
+trap_orderby_limit_min__p04__pk_notnull,TRAP,trap_orderby_limit_min,p04,pk_notnull,negative,sqlsolver,NEQ,3.618,,
+trap_orderby_limit_min__p04__pk_notnull,TRAP,trap_orderby_limit_min,p04,pk_notnull,negative,qed,UNKNOWN,1.614,,[incomplete] not provable
+trap_orderby_limit_min__p04__pk_notnull,TRAP,trap_orderby_limit_min,p04,pk_notnull,negative,verieql,NEQ,0.466,,
+trap_orderby_limit_min__p05__pk_notnull,TRAP,trap_orderby_limit_min,p05,pk_notnull,negative,sqlsolver,NEQ,3.596,,
+trap_orderby_limit_min__p05__pk_notnull,TRAP,trap_orderby_limit_min,p05,pk_notnull,negative,qed,UNKNOWN,1.572,,[incomplete] not provable
+trap_orderby_limit_min__p05__pk_notnull,TRAP,trap_orderby_limit_min,p05,pk_notnull,negative,verieql,NEQ,0.458,,
+trap_orderby_limit_min__p06__pk_notnull,TRAP,trap_orderby_limit_min,p06,pk_notnull,negative,sqlsolver,NEQ,3.52,,
+trap_orderby_limit_min__p06__pk_notnull,TRAP,trap_orderby_limit_min,p06,pk_notnull,negative,qed,UNKNOWN,1.603,,[incomplete] not provable
+trap_orderby_limit_min__p06__pk_notnull,TRAP,trap_orderby_limit_min,p06,pk_notnull,negative,verieql,NEQ,0.639,,
+trap_orderby_limit_min__p07__pk_notnull,TRAP,trap_orderby_limit_min,p07,pk_notnull,negative,sqlsolver,NEQ,3.172,,
+trap_orderby_limit_min__p07__pk_notnull,TRAP,trap_orderby_limit_min,p07,pk_notnull,negative,qed,UNKNOWN,1.568,,[incomplete] not provable
+trap_orderby_limit_min__p07__pk_notnull,TRAP,trap_orderby_limit_min,p07,pk_notnull,negative,verieql,NEQ,0.397,,
+trap_orderby_limit_min__p08__pk_notnull,TRAP,trap_orderby_limit_min,p08,pk_notnull,negative,sqlsolver,NEQ,2.938,,
+trap_orderby_limit_min__p08__pk_notnull,TRAP,trap_orderby_limit_min,p08,pk_notnull,negative,qed,UNKNOWN,1.573,,[incomplete] not provable
+trap_orderby_limit_min__p08__pk_notnull,TRAP,trap_orderby_limit_min,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.425,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_orderby_limit_min__p09__pk_notnull,TRAP,trap_orderby_limit_min,p09,pk_notnull,negative,sqlsolver,NEQ,3.16,,
+trap_orderby_limit_min__p09__pk_notnull,TRAP,trap_orderby_limit_min,p09,pk_notnull,negative,qed,UNKNOWN,1.542,,[incomplete] not provable
+trap_orderby_limit_min__p09__pk_notnull,TRAP,trap_orderby_limit_min,p09,pk_notnull,negative,verieql,NEQ,0.426,,
+trap_orderby_limit_min__p10__pk_notnull,TRAP,trap_orderby_limit_min,p10,pk_notnull,negative,sqlsolver,NEQ,2.97,,
+trap_orderby_limit_min__p10__pk_notnull,TRAP,trap_orderby_limit_min,p10,pk_notnull,negative,qed,UNKNOWN,1.597,,[incomplete] not provable
+trap_orderby_limit_min__p10__pk_notnull,TRAP,trap_orderby_limit_min,p10,pk_notnull,negative,verieql,NEQ,0.443,,
+trap_orderby_limit_min__p11__pk_notnull,TRAP,trap_orderby_limit_min,p11,pk_notnull,negative,sqlsolver,NEQ,2.909,,
+trap_orderby_limit_min__p11__pk_notnull,TRAP,trap_orderby_limit_min,p11,pk_notnull,negative,qed,UNKNOWN,1.581,,[incomplete] not provable
+trap_orderby_limit_min__p11__pk_notnull,TRAP,trap_orderby_limit_min,p11,pk_notnull,negative,verieql,NEQ,0.398,,
+trap_orderby_limit_min__p12__pk_notnull,TRAP,trap_orderby_limit_min,p12,pk_notnull,negative,sqlsolver,NEQ,3.362,,
+trap_orderby_limit_min__p12__pk_notnull,TRAP,trap_orderby_limit_min,p12,pk_notnull,negative,qed,UNKNOWN,1.618,,[incomplete] not provable
+trap_orderby_limit_min__p12__pk_notnull,TRAP,trap_orderby_limit_min,p12,pk_notnull,negative,verieql,NEQ,0.452,,
+trap_orderby_limit_min__p13__pk_notnull,TRAP,trap_orderby_limit_min,p13,pk_notnull,negative,sqlsolver,NEQ,3.644,,
+trap_orderby_limit_min__p13__pk_notnull,TRAP,trap_orderby_limit_min,p13,pk_notnull,negative,qed,UNKNOWN,1.663,,[incomplete] not provable
+trap_orderby_limit_min__p13__pk_notnull,TRAP,trap_orderby_limit_min,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.445,,[unsupported] Not supported feature: EXISTS
+trap_orderby_limit_min__p14__pk_notnull,TRAP,trap_orderby_limit_min,p14,pk_notnull,negative,sqlsolver,NEQ,6.87,,
+trap_orderby_limit_min__p14__pk_notnull,TRAP,trap_orderby_limit_min,p14,pk_notnull,negative,qed,UNKNOWN,1.695,,[incomplete] not provable
+trap_orderby_limit_min__p14__pk_notnull,TRAP,trap_orderby_limit_min,p14,pk_notnull,negative,verieql,NEQ,0.412,,
+trap_orderby_limit_min__p15__pk_notnull,TRAP,trap_orderby_limit_min,p15,pk_notnull,negative,sqlsolver,NEQ,3.856,,
+trap_orderby_limit_min__p15__pk_notnull,TRAP,trap_orderby_limit_min,p15,pk_notnull,negative,qed,UNKNOWN,1.6,,[incomplete] not provable
+trap_orderby_limit_min__p15__pk_notnull,TRAP,trap_orderby_limit_min,p15,pk_notnull,negative,verieql,NEQ,0.44,,
+trap_notin_notexists__p01__nullable,TRAP,trap_notin_notexists,p01,nullable,negative,sqlsolver,EQ,3.169,differs,
+trap_notin_notexists__p01__nullable,TRAP,trap_notin_notexists,p01,nullable,negative,qed,UNKNOWN,1.541,,[incomplete] not provable
+trap_notin_notexists__p01__nullable,TRAP,trap_notin_notexists,p01,nullable,negative,verieql,UNSUPPORTED,0.468,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p02__nullable,TRAP,trap_notin_notexists,p02,nullable,negative,sqlsolver,EQ,2.868,differs,
+trap_notin_notexists__p02__nullable,TRAP,trap_notin_notexists,p02,nullable,negative,qed,UNKNOWN,1.584,,[incomplete] not provable
+trap_notin_notexists__p02__nullable,TRAP,trap_notin_notexists,p02,nullable,negative,verieql,UNSUPPORTED,0.447,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p03__nullable,TRAP,trap_notin_notexists,p03,nullable,negative,sqlsolver,EQ,2.692,differs,
+trap_notin_notexists__p03__nullable,TRAP,trap_notin_notexists,p03,nullable,negative,qed,UNKNOWN,1.484,,[incomplete] not provable
+trap_notin_notexists__p03__nullable,TRAP,trap_notin_notexists,p03,nullable,negative,verieql,UNSUPPORTED,0.45,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p04__nullable,TRAP,trap_notin_notexists,p04,nullable,negative,sqlsolver,EQ,2.913,differs,
+trap_notin_notexists__p04__nullable,TRAP,trap_notin_notexists,p04,nullable,negative,qed,UNKNOWN,1.536,,[incomplete] not provable
+trap_notin_notexists__p04__nullable,TRAP,trap_notin_notexists,p04,nullable,negative,verieql,UNSUPPORTED,0.496,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p05__nullable,TRAP,trap_notin_notexists,p05,nullable,negative,sqlsolver,EQ,3.142,differs,
+trap_notin_notexists__p05__nullable,TRAP,trap_notin_notexists,p05,nullable,negative,qed,UNKNOWN,1.514,,[incomplete] not provable
+trap_notin_notexists__p05__nullable,TRAP,trap_notin_notexists,p05,nullable,negative,verieql,UNSUPPORTED,0.491,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p06__nullable,TRAP,trap_notin_notexists,p06,nullable,negative,sqlsolver,EQ,3.027,differs,
+trap_notin_notexists__p06__nullable,TRAP,trap_notin_notexists,p06,nullable,negative,qed,UNKNOWN,1.542,,[incomplete] not provable
+trap_notin_notexists__p06__nullable,TRAP,trap_notin_notexists,p06,nullable,negative,verieql,UNSUPPORTED,1.123,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p07__nullable,TRAP,trap_notin_notexists,p07,nullable,negative,sqlsolver,EQ,2.631,differs,
+trap_notin_notexists__p07__nullable,TRAP,trap_notin_notexists,p07,nullable,negative,qed,UNKNOWN,1.529,,[incomplete] not provable
+trap_notin_notexists__p07__nullable,TRAP,trap_notin_notexists,p07,nullable,negative,verieql,UNSUPPORTED,0.486,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p08__nullable,TRAP,trap_notin_notexists,p08,nullable,negative,sqlsolver,EQ,2.988,differs,
+trap_notin_notexists__p08__nullable,TRAP,trap_notin_notexists,p08,nullable,negative,qed,UNKNOWN,1.509,,[incomplete] not provable
+trap_notin_notexists__p08__nullable,TRAP,trap_notin_notexists,p08,nullable,negative,verieql,UNSUPPORTED,0.438,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_notin_notexists__p09__nullable,TRAP,trap_notin_notexists,p09,nullable,negative,sqlsolver,EQ,2.997,differs,
+trap_notin_notexists__p09__nullable,TRAP,trap_notin_notexists,p09,nullable,negative,qed,UNKNOWN,1.553,,[incomplete] not provable
+trap_notin_notexists__p09__nullable,TRAP,trap_notin_notexists,p09,nullable,negative,verieql,UNSUPPORTED,0.466,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p10__nullable,TRAP,trap_notin_notexists,p10,nullable,negative,sqlsolver,EQ,3.225,differs,
+trap_notin_notexists__p10__nullable,TRAP,trap_notin_notexists,p10,nullable,negative,qed,UNKNOWN,1.568,,[incomplete] not provable
+trap_notin_notexists__p10__nullable,TRAP,trap_notin_notexists,p10,nullable,negative,verieql,UNSUPPORTED,0.463,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p11__nullable,TRAP,trap_notin_notexists,p11,nullable,negative,sqlsolver,EQ,3.448,differs,
+trap_notin_notexists__p11__nullable,TRAP,trap_notin_notexists,p11,nullable,negative,qed,UNKNOWN,1.549,,[incomplete] not provable
+trap_notin_notexists__p11__nullable,TRAP,trap_notin_notexists,p11,nullable,negative,verieql,UNSUPPORTED,0.49,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p12__nullable,TRAP,trap_notin_notexists,p12,nullable,negative,sqlsolver,EQ,3.308,differs,
+trap_notin_notexists__p12__nullable,TRAP,trap_notin_notexists,p12,nullable,negative,qed,UNKNOWN,1.492,,[incomplete] not provable
+trap_notin_notexists__p12__nullable,TRAP,trap_notin_notexists,p12,nullable,negative,verieql,UNSUPPORTED,0.628,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p13__nullable,TRAP,trap_notin_notexists,p13,nullable,negative,sqlsolver,EQ,3.321,agree,
+trap_notin_notexists__p13__nullable,TRAP,trap_notin_notexists,p13,nullable,negative,qed,EQ,1.4,agree,
+trap_notin_notexists__p13__nullable,TRAP,trap_notin_notexists,p13,nullable,negative,verieql,UNSUPPORTED,0.432,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p14__nullable,TRAP,trap_notin_notexists,p14,nullable,negative,sqlsolver,TIMEOUT,60.139,,[timeout] killed after 60s
+trap_notin_notexists__p14__nullable,TRAP,trap_notin_notexists,p14,nullable,negative,qed,UNKNOWN,1.6,,[incomplete] not provable
+trap_notin_notexists__p14__nullable,TRAP,trap_notin_notexists,p14,nullable,negative,verieql,UNSUPPORTED,0.481,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p15__nullable,TRAP,trap_notin_notexists,p15,nullable,negative,sqlsolver,EQ,3.62,agree,
+trap_notin_notexists__p15__nullable,TRAP,trap_notin_notexists,p15,nullable,negative,qed,EQ,1.431,agree,
+trap_notin_notexists__p15__nullable,TRAP,trap_notin_notexists,p15,nullable,negative,verieql,UNSUPPORTED,0.53,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p01__pk_notnull,TRAP,trap_notin_notexists,p01,pk_notnull,negative,sqlsolver,EQ,3.735,agree,
+trap_notin_notexists__p01__pk_notnull,TRAP,trap_notin_notexists,p01,pk_notnull,negative,qed,EQ,1.539,agree,
+trap_notin_notexists__p01__pk_notnull,TRAP,trap_notin_notexists,p01,pk_notnull,negative,verieql,UNSUPPORTED,0.41,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p02__pk_notnull,TRAP,trap_notin_notexists,p02,pk_notnull,negative,sqlsolver,EQ,3.66,agree,
+trap_notin_notexists__p02__pk_notnull,TRAP,trap_notin_notexists,p02,pk_notnull,negative,qed,EQ,1.515,agree,
+trap_notin_notexists__p02__pk_notnull,TRAP,trap_notin_notexists,p02,pk_notnull,negative,verieql,UNSUPPORTED,0.501,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p03__pk_notnull,TRAP,trap_notin_notexists,p03,pk_notnull,negative,sqlsolver,EQ,3.631,agree,
+trap_notin_notexists__p03__pk_notnull,TRAP,trap_notin_notexists,p03,pk_notnull,negative,qed,EQ,1.46,agree,
+trap_notin_notexists__p03__pk_notnull,TRAP,trap_notin_notexists,p03,pk_notnull,negative,verieql,UNSUPPORTED,0.479,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p04__pk_notnull,TRAP,trap_notin_notexists,p04,pk_notnull,negative,sqlsolver,EQ,3.074,agree,
+trap_notin_notexists__p04__pk_notnull,TRAP,trap_notin_notexists,p04,pk_notnull,negative,qed,EQ,1.491,agree,
+trap_notin_notexists__p04__pk_notnull,TRAP,trap_notin_notexists,p04,pk_notnull,negative,verieql,UNSUPPORTED,0.463,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p05__pk_notnull,TRAP,trap_notin_notexists,p05,pk_notnull,negative,sqlsolver,EQ,3.125,agree,
+trap_notin_notexists__p05__pk_notnull,TRAP,trap_notin_notexists,p05,pk_notnull,negative,qed,EQ,1.503,agree,
+trap_notin_notexists__p05__pk_notnull,TRAP,trap_notin_notexists,p05,pk_notnull,negative,verieql,UNSUPPORTED,0.522,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p06__pk_notnull,TRAP,trap_notin_notexists,p06,pk_notnull,negative,sqlsolver,EQ,2.795,agree,
+trap_notin_notexists__p06__pk_notnull,TRAP,trap_notin_notexists,p06,pk_notnull,negative,qed,EQ,1.483,agree,
+trap_notin_notexists__p06__pk_notnull,TRAP,trap_notin_notexists,p06,pk_notnull,negative,verieql,UNSUPPORTED,1.087,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p07__pk_notnull,TRAP,trap_notin_notexists,p07,pk_notnull,negative,sqlsolver,EQ,2.668,agree,
+trap_notin_notexists__p07__pk_notnull,TRAP,trap_notin_notexists,p07,pk_notnull,negative,qed,EQ,1.478,agree,
+trap_notin_notexists__p07__pk_notnull,TRAP,trap_notin_notexists,p07,pk_notnull,negative,verieql,UNSUPPORTED,0.518,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p08__pk_notnull,TRAP,trap_notin_notexists,p08,pk_notnull,negative,sqlsolver,EQ,2.778,agree,
+trap_notin_notexists__p08__pk_notnull,TRAP,trap_notin_notexists,p08,pk_notnull,negative,qed,EQ,1.504,agree,
+trap_notin_notexists__p08__pk_notnull,TRAP,trap_notin_notexists,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.41,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_notin_notexists__p09__pk_notnull,TRAP,trap_notin_notexists,p09,pk_notnull,negative,sqlsolver,EQ,2.899,agree,
+trap_notin_notexists__p09__pk_notnull,TRAP,trap_notin_notexists,p09,pk_notnull,negative,qed,EQ,1.506,agree,
+trap_notin_notexists__p09__pk_notnull,TRAP,trap_notin_notexists,p09,pk_notnull,negative,verieql,UNSUPPORTED,0.498,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p10__pk_notnull,TRAP,trap_notin_notexists,p10,pk_notnull,negative,sqlsolver,EQ,2.91,agree,
+trap_notin_notexists__p10__pk_notnull,TRAP,trap_notin_notexists,p10,pk_notnull,negative,qed,EQ,1.476,agree,
+trap_notin_notexists__p10__pk_notnull,TRAP,trap_notin_notexists,p10,pk_notnull,negative,verieql,UNSUPPORTED,0.463,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p11__pk_notnull,TRAP,trap_notin_notexists,p11,pk_notnull,negative,sqlsolver,EQ,3.042,agree,
+trap_notin_notexists__p11__pk_notnull,TRAP,trap_notin_notexists,p11,pk_notnull,negative,qed,EQ,1.491,agree,
+trap_notin_notexists__p11__pk_notnull,TRAP,trap_notin_notexists,p11,pk_notnull,negative,verieql,UNSUPPORTED,0.459,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p12__pk_notnull,TRAP,trap_notin_notexists,p12,pk_notnull,negative,sqlsolver,EQ,2.825,agree,
+trap_notin_notexists__p12__pk_notnull,TRAP,trap_notin_notexists,p12,pk_notnull,negative,qed,EQ,1.491,agree,
+trap_notin_notexists__p12__pk_notnull,TRAP,trap_notin_notexists,p12,pk_notnull,negative,verieql,UNSUPPORTED,0.611,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p13__pk_notnull,TRAP,trap_notin_notexists,p13,pk_notnull,negative,sqlsolver,EQ,2.834,agree,
+trap_notin_notexists__p13__pk_notnull,TRAP,trap_notin_notexists,p13,pk_notnull,negative,qed,EQ,1.43,agree,
+trap_notin_notexists__p13__pk_notnull,TRAP,trap_notin_notexists,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.407,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p14__pk_notnull,TRAP,trap_notin_notexists,p14,pk_notnull,negative,sqlsolver,EQ,10.195,agree,
+trap_notin_notexists__p14__pk_notnull,TRAP,trap_notin_notexists,p14,pk_notnull,negative,qed,EQ,1.515,agree,
+trap_notin_notexists__p14__pk_notnull,TRAP,trap_notin_notexists,p14,pk_notnull,negative,verieql,UNSUPPORTED,0.533,,[unsupported] Not supported feature: EXISTS
+trap_notin_notexists__p15__pk_notnull,TRAP,trap_notin_notexists,p15,pk_notnull,negative,sqlsolver,EQ,3.97,agree,
+trap_notin_notexists__p15__pk_notnull,TRAP,trap_notin_notexists,p15,pk_notnull,negative,qed,EQ,1.417,agree,
+trap_notin_notexists__p15__pk_notnull,TRAP,trap_notin_notexists,p15,pk_notnull,negative,verieql,UNSUPPORTED,0.511,,[unsupported] Not supported feature: EXISTS
+trap_count_col__p01__nullable,TRAP,trap_count_col,p01,nullable,negative,sqlsolver,EQ,4.117,agree,
+trap_count_col__p01__nullable,TRAP,trap_count_col,p01,nullable,negative,qed,EQ,1.537,agree,
+trap_count_col__p01__nullable,TRAP,trap_count_col,p01,nullable,negative,verieql,EQ,2.176,agree,[bounded] bounded k<=5
+trap_count_col__p02__nullable,TRAP,trap_count_col,p02,nullable,negative,sqlsolver,NEQ,5.25,,
+trap_count_col__p02__nullable,TRAP,trap_count_col,p02,nullable,negative,qed,EQ,1.535,agree,
+trap_count_col__p02__nullable,TRAP,trap_count_col,p02,nullable,negative,verieql,EQ,2.213,agree,[bounded] bounded k<=5
+trap_count_col__p03__nullable,TRAP,trap_count_col,p03,nullable,negative,sqlsolver,NEQ,5.76,,
+trap_count_col__p03__nullable,TRAP,trap_count_col,p03,nullable,negative,qed,EQ,1.515,differs,
+trap_count_col__p03__nullable,TRAP,trap_count_col,p03,nullable,negative,verieql,NEQ,0.414,,
+trap_count_col__p04__nullable,TRAP,trap_count_col,p04,nullable,negative,sqlsolver,EQ,4.5,agree,
+trap_count_col__p04__nullable,TRAP,trap_count_col,p04,nullable,negative,qed,EQ,1.537,agree,
+trap_count_col__p04__nullable,TRAP,trap_count_col,p04,nullable,negative,verieql,EQ,2.415,agree,[bounded] bounded k<=5
+trap_count_col__p05__nullable,TRAP,trap_count_col,p05,nullable,negative,sqlsolver,NEQ,7.333,,
+trap_count_col__p05__nullable,TRAP,trap_count_col,p05,nullable,negative,qed,EQ,1.501,agree,
+trap_count_col__p05__nullable,TRAP,trap_count_col,p05,nullable,negative,verieql,EQ,2.63,agree,[bounded] bounded k<=5
+trap_count_col__p06__nullable,TRAP,trap_count_col,p06,nullable,negative,sqlsolver,EQ,4.828,agree,
+trap_count_col__p06__nullable,TRAP,trap_count_col,p06,nullable,negative,qed,EQ,1.572,agree,
+trap_count_col__p06__nullable,TRAP,trap_count_col,p06,nullable,negative,verieql,EQ,5.183,agree,[bounded] bounded k<=5
+trap_count_col__p07__nullable,TRAP,trap_count_col,p07,nullable,negative,sqlsolver,EQ,5.189,agree,
+trap_count_col__p07__nullable,TRAP,trap_count_col,p07,nullable,negative,qed,EQ,1.508,agree,
+trap_count_col__p07__nullable,TRAP,trap_count_col,p07,nullable,negative,verieql,EQ,2.406,agree,[bounded] bounded k<=5
+trap_count_col__p08__nullable,TRAP,trap_count_col,p08,nullable,negative,sqlsolver,NEQ,6.341,,
+trap_count_col__p08__nullable,TRAP,trap_count_col,p08,nullable,negative,qed,EQ,1.506,differs,
+trap_count_col__p08__nullable,TRAP,trap_count_col,p08,nullable,negative,verieql,UNSUPPORTED,0.44,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_count_col__p09__nullable,TRAP,trap_count_col,p09,nullable,negative,sqlsolver,EQ,3.944,agree,
+trap_count_col__p09__nullable,TRAP,trap_count_col,p09,nullable,negative,qed,EQ,1.477,agree,
+trap_count_col__p09__nullable,TRAP,trap_count_col,p09,nullable,negative,verieql,EQ,2.281,agree,[bounded] bounded k<=5
+trap_count_col__p10__nullable,TRAP,trap_count_col,p10,nullable,negative,sqlsolver,EQ,5.118,agree,
+trap_count_col__p10__nullable,TRAP,trap_count_col,p10,nullable,negative,qed,EQ,1.514,agree,
+trap_count_col__p10__nullable,TRAP,trap_count_col,p10,nullable,negative,verieql,EQ,2.287,agree,[bounded] bounded k<=5
+trap_count_col__p11__nullable,TRAP,trap_count_col,p11,nullable,negative,sqlsolver,NEQ,6.078,,
+trap_count_col__p11__nullable,TRAP,trap_count_col,p11,nullable,negative,qed,EQ,1.524,differs,
+trap_count_col__p11__nullable,TRAP,trap_count_col,p11,nullable,negative,verieql,NEQ,0.442,,
+trap_count_col__p12__nullable,TRAP,trap_count_col,p12,nullable,negative,sqlsolver,EQ,4.679,agree,
+trap_count_col__p12__nullable,TRAP,trap_count_col,p12,nullable,negative,qed,EQ,1.518,agree,
+trap_count_col__p12__nullable,TRAP,trap_count_col,p12,nullable,negative,verieql,EQ,2.885,agree,[bounded] bounded k<=5
+trap_count_col__p13__nullable,TRAP,trap_count_col,p13,nullable,negative,sqlsolver,EQ,5.108,agree,
+trap_count_col__p13__nullable,TRAP,trap_count_col,p13,nullable,negative,qed,EQ,1.588,agree,
+trap_count_col__p13__nullable,TRAP,trap_count_col,p13,nullable,negative,verieql,UNSUPPORTED,0.397,,[unsupported] Not supported feature: EXISTS
+trap_count_col__p14__nullable,TRAP,trap_count_col,p14,nullable,negative,sqlsolver,NEQ,25.603,,
+trap_count_col__p14__nullable,TRAP,trap_count_col,p14,nullable,negative,qed,EQ,1.576,agree,
+trap_count_col__p14__nullable,TRAP,trap_count_col,p14,nullable,negative,verieql,EQ,2.736,agree,[bounded] bounded k<=5
+trap_count_col__p15__nullable,TRAP,trap_count_col,p15,nullable,negative,sqlsolver,EQ,5.255,agree,
+trap_count_col__p15__nullable,TRAP,trap_count_col,p15,nullable,negative,qed,EQ,1.552,agree,
+trap_count_col__p15__nullable,TRAP,trap_count_col,p15,nullable,negative,verieql,EQ,3.037,agree,[bounded] bounded k<=5
+trap_count_col__p01__pk_notnull,TRAP,trap_count_col,p01,pk_notnull,negative,sqlsolver,EQ,4.395,agree,
+trap_count_col__p01__pk_notnull,TRAP,trap_count_col,p01,pk_notnull,negative,qed,EQ,1.369,agree,
+trap_count_col__p01__pk_notnull,TRAP,trap_count_col,p01,pk_notnull,negative,verieql,EQ,2.224,agree,[bounded] bounded k<=5
+trap_count_col__p02__pk_notnull,TRAP,trap_count_col,p02,pk_notnull,negative,sqlsolver,EQ,4.569,agree,
+trap_count_col__p02__pk_notnull,TRAP,trap_count_col,p02,pk_notnull,negative,qed,EQ,1.371,agree,
+trap_count_col__p02__pk_notnull,TRAP,trap_count_col,p02,pk_notnull,negative,verieql,EQ,2.305,agree,[bounded] bounded k<=5
+trap_count_col__p03__pk_notnull,TRAP,trap_count_col,p03,pk_notnull,negative,sqlsolver,EQ,4.306,agree,
+trap_count_col__p03__pk_notnull,TRAP,trap_count_col,p03,pk_notnull,negative,qed,EQ,1.347,agree,
+trap_count_col__p03__pk_notnull,TRAP,trap_count_col,p03,pk_notnull,negative,verieql,EQ,2.295,agree,[bounded] bounded k<=5
+trap_count_col__p04__pk_notnull,TRAP,trap_count_col,p04,pk_notnull,negative,sqlsolver,EQ,3.675,agree,
+trap_count_col__p04__pk_notnull,TRAP,trap_count_col,p04,pk_notnull,negative,qed,EQ,1.389,agree,
+trap_count_col__p04__pk_notnull,TRAP,trap_count_col,p04,pk_notnull,negative,verieql,EQ,2.345,agree,[bounded] bounded k<=5
+trap_count_col__p05__pk_notnull,TRAP,trap_count_col,p05,pk_notnull,negative,sqlsolver,EQ,3.443,agree,
+trap_count_col__p05__pk_notnull,TRAP,trap_count_col,p05,pk_notnull,negative,qed,EQ,1.388,agree,
+trap_count_col__p05__pk_notnull,TRAP,trap_count_col,p05,pk_notnull,negative,verieql,EQ,2.569,agree,[bounded] bounded k<=5
+trap_count_col__p06__pk_notnull,TRAP,trap_count_col,p06,pk_notnull,negative,sqlsolver,EQ,3.269,agree,
+trap_count_col__p06__pk_notnull,TRAP,trap_count_col,p06,pk_notnull,negative,qed,EQ,1.361,agree,
+trap_count_col__p06__pk_notnull,TRAP,trap_count_col,p06,pk_notnull,negative,verieql,EQ,5.081,agree,[bounded] bounded k<=5
+trap_count_col__p07__pk_notnull,TRAP,trap_count_col,p07,pk_notnull,negative,sqlsolver,EQ,3.386,agree,
+trap_count_col__p07__pk_notnull,TRAP,trap_count_col,p07,pk_notnull,negative,qed,EQ,1.374,agree,
+trap_count_col__p07__pk_notnull,TRAP,trap_count_col,p07,pk_notnull,negative,verieql,EQ,2.476,agree,[bounded] bounded k<=5
+trap_count_col__p08__pk_notnull,TRAP,trap_count_col,p08,pk_notnull,negative,sqlsolver,EQ,3.48,agree,
+trap_count_col__p08__pk_notnull,TRAP,trap_count_col,p08,pk_notnull,negative,qed,EQ,1.405,agree,
+trap_count_col__p08__pk_notnull,TRAP,trap_count_col,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.429,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+trap_count_col__p09__pk_notnull,TRAP,trap_count_col,p09,pk_notnull,negative,sqlsolver,EQ,3.251,agree,
+trap_count_col__p09__pk_notnull,TRAP,trap_count_col,p09,pk_notnull,negative,qed,EQ,1.391,agree,
+trap_count_col__p09__pk_notnull,TRAP,trap_count_col,p09,pk_notnull,negative,verieql,EQ,2.329,agree,[bounded] bounded k<=5
+trap_count_col__p10__pk_notnull,TRAP,trap_count_col,p10,pk_notnull,negative,sqlsolver,EQ,3.361,agree,
+trap_count_col__p10__pk_notnull,TRAP,trap_count_col,p10,pk_notnull,negative,qed,EQ,1.429,agree,
+trap_count_col__p10__pk_notnull,TRAP,trap_count_col,p10,pk_notnull,negative,verieql,EQ,2.233,agree,[bounded] bounded k<=5
+trap_count_col__p11__pk_notnull,TRAP,trap_count_col,p11,pk_notnull,negative,sqlsolver,EQ,3.335,agree,
+trap_count_col__p11__pk_notnull,TRAP,trap_count_col,p11,pk_notnull,negative,qed,EQ,1.427,agree,
+trap_count_col__p11__pk_notnull,TRAP,trap_count_col,p11,pk_notnull,negative,verieql,EQ,2.201,agree,[bounded] bounded k<=5
+trap_count_col__p12__pk_notnull,TRAP,trap_count_col,p12,pk_notnull,negative,sqlsolver,EQ,3.102,agree,
+trap_count_col__p12__pk_notnull,TRAP,trap_count_col,p12,pk_notnull,negative,qed,EQ,1.407,agree,
+trap_count_col__p12__pk_notnull,TRAP,trap_count_col,p12,pk_notnull,negative,verieql,EQ,2.909,agree,[bounded] bounded k<=5
+trap_count_col__p13__pk_notnull,TRAP,trap_count_col,p13,pk_notnull,negative,sqlsolver,EQ,3.532,agree,
+trap_count_col__p13__pk_notnull,TRAP,trap_count_col,p13,pk_notnull,negative,qed,EQ,1.421,agree,
+trap_count_col__p13__pk_notnull,TRAP,trap_count_col,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.381,,[unsupported] Not supported feature: EXISTS
+trap_count_col__p14__pk_notnull,TRAP,trap_count_col,p14,pk_notnull,negative,sqlsolver,EQ,16.985,agree,
+trap_count_col__p14__pk_notnull,TRAP,trap_count_col,p14,pk_notnull,negative,qed,EQ,1.41,agree,
+trap_count_col__p14__pk_notnull,TRAP,trap_count_col,p14,pk_notnull,negative,verieql,EQ,2.762,agree,[bounded] bounded k<=5
+trap_count_col__p15__pk_notnull,TRAP,trap_count_col,p15,pk_notnull,negative,sqlsolver,EQ,3.581,agree,
+trap_count_col__p15__pk_notnull,TRAP,trap_count_col,p15,pk_notnull,negative,qed,EQ,1.413,agree,
+trap_count_col__p15__pk_notnull,TRAP,trap_count_col,p15,pk_notnull,negative,verieql,EQ,3.04,agree,[bounded] bounded k<=5
+norec__p01__nullable,NoREC,norec,p01,nullable,positive,sqlsolver,EQ,5.15,agree,
+norec__p01__nullable,NoREC,norec,p01,nullable,positive,qed,UNKNOWN,1.575,,[incomplete] not provable
+norec__p01__nullable,NoREC,norec,p01,nullable,positive,verieql,EQ,2.203,agree,[bounded] bounded k<=5
+norec__p02__nullable,NoREC,norec,p02,nullable,positive,sqlsolver,EQ,4.984,agree,
+norec__p02__nullable,NoREC,norec,p02,nullable,positive,qed,UNKNOWN,1.597,,[incomplete] not provable
+norec__p02__nullable,NoREC,norec,p02,nullable,positive,verieql,EQ,2.254,agree,[bounded] bounded k<=5
+norec__p03__nullable,NoREC,norec,p03,nullable,positive,sqlsolver,EQ,5.942,agree,
+norec__p03__nullable,NoREC,norec,p03,nullable,positive,qed,UNKNOWN,1.615,,[incomplete] not provable
+norec__p03__nullable,NoREC,norec,p03,nullable,positive,verieql,EQ,2.455,agree,[bounded] bounded k<=5
+norec__p04__nullable,NoREC,norec,p04,nullable,positive,sqlsolver,EQ,4.391,agree,
+norec__p04__nullable,NoREC,norec,p04,nullable,positive,qed,UNKNOWN,1.57,,[incomplete] not provable
+norec__p04__nullable,NoREC,norec,p04,nullable,positive,verieql,EQ,2.771,agree,[bounded] bounded k<=5
+norec__p05__nullable,NoREC,norec,p05,nullable,positive,sqlsolver,EQ,4.741,agree,
+norec__p05__nullable,NoREC,norec,p05,nullable,positive,qed,UNKNOWN,1.566,,[incomplete] not provable
+norec__p05__nullable,NoREC,norec,p05,nullable,positive,verieql,EQ,2.765,agree,[bounded] bounded k<=5
+norec__p06__nullable,NoREC,norec,p06,nullable,positive,sqlsolver,EQ,4.159,agree,
+norec__p06__nullable,NoREC,norec,p06,nullable,positive,qed,UNKNOWN,1.606,,[incomplete] not provable
+norec__p06__nullable,NoREC,norec,p06,nullable,positive,verieql,EQ,5.629,agree,[bounded] bounded k<=5
+norec__p07__nullable,NoREC,norec,p07,nullable,positive,sqlsolver,EQ,3.958,agree,
+norec__p07__nullable,NoREC,norec,p07,nullable,positive,qed,UNKNOWN,1.872,,[incomplete] not provable
+norec__p07__nullable,NoREC,norec,p07,nullable,positive,verieql,EQ,2.6,agree,[bounded] bounded k<=5
+norec__p08__nullable,NoREC,norec,p08,nullable,positive,sqlsolver,EQ,4.175,agree,
+norec__p08__nullable,NoREC,norec,p08,nullable,positive,qed,UNKNOWN,1.874,,[incomplete] not provable
+norec__p08__nullable,NoREC,norec,p08,nullable,positive,verieql,UNSUPPORTED,0.591,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+norec__p09__nullable,NoREC,norec,p09,nullable,positive,sqlsolver,EQ,4.308,agree,
+norec__p09__nullable,NoREC,norec,p09,nullable,positive,qed,UNKNOWN,1.878,,[incomplete] not provable
+norec__p09__nullable,NoREC,norec,p09,nullable,positive,verieql,EQ,2.3,agree,[bounded] bounded k<=5
+norec__p10__nullable,NoREC,norec,p10,nullable,positive,sqlsolver,EQ,4.89,agree,
+norec__p10__nullable,NoREC,norec,p10,nullable,positive,qed,UNKNOWN,1.859,,[incomplete] not provable
+norec__p10__nullable,NoREC,norec,p10,nullable,positive,verieql,EQ,2.308,agree,[bounded] bounded k<=5
+norec__p11__nullable,NoREC,norec,p11,nullable,positive,sqlsolver,NEQ,5.597,,
+norec__p11__nullable,NoREC,norec,p11,nullable,positive,qed,UNKNOWN,1.837,,[incomplete] not provable
+norec__p11__nullable,NoREC,norec,p11,nullable,positive,verieql,EQ,2.315,agree,[bounded] bounded k<=5
+norec__p12__nullable,NoREC,norec,p12,nullable,positive,sqlsolver,EQ,5.874,agree,
+norec__p12__nullable,NoREC,norec,p12,nullable,positive,qed,UNKNOWN,1.841,,[incomplete] not provable
+norec__p12__nullable,NoREC,norec,p12,nullable,positive,verieql,EQ,2.582,agree,[bounded] bounded k<=5
+norec__p13__nullable,NoREC,norec,p13,nullable,positive,sqlsolver,UNKNOWN,3.864,,[frontend] Rule id: 1 has wrong query at line 2 | Conversion to relational algebra failed to preserve datatypes:
+norec__p13__nullable,NoREC,norec,p13,nullable,positive,qed,UNSUPPORTED,1.168,,"[parser] Exception in thread ""main"" java.lang.AssertionError: Conversion to relational algebra failed to preserve datatypes:"
+norec__p13__nullable,NoREC,norec,p13,nullable,positive,verieql,UNSUPPORTED,0.423,,[unsupported] Not supported feature: EXISTS
+norec__p14__nullable,NoREC,norec,p14,nullable,positive,sqlsolver,NEQ,52.057,,
+norec__p14__nullable,NoREC,norec,p14,nullable,positive,qed,UNKNOWN,2.263,,[incomplete] not provable
+norec__p14__nullable,NoREC,norec,p14,nullable,positive,verieql,EQ,2.978,agree,[bounded] bounded k<=5
+norec__p15__nullable,NoREC,norec,p15,nullable,positive,sqlsolver,EQ,6.307,agree,
+norec__p15__nullable,NoREC,norec,p15,nullable,positive,qed,UNKNOWN,2.015,,[incomplete] not provable
+norec__p15__nullable,NoREC,norec,p15,nullable,positive,verieql,EQ,3.16,agree,[bounded] bounded k<=5
+norec__p01__pk_notnull,NoREC,norec,p01,pk_notnull,positive,sqlsolver,EQ,5.092,agree,
+norec__p01__pk_notnull,NoREC,norec,p01,pk_notnull,positive,qed,UNKNOWN,1.586,,[incomplete] not provable
+norec__p01__pk_notnull,NoREC,norec,p01,pk_notnull,positive,verieql,EQ,2.224,agree,[bounded] bounded k<=5
+norec__p02__pk_notnull,NoREC,norec,p02,pk_notnull,positive,sqlsolver,EQ,5.367,agree,
+norec__p02__pk_notnull,NoREC,norec,p02,pk_notnull,positive,qed,UNKNOWN,1.61,,[incomplete] not provable
+norec__p02__pk_notnull,NoREC,norec,p02,pk_notnull,positive,verieql,EQ,2.229,agree,[bounded] bounded k<=5
+norec__p03__pk_notnull,NoREC,norec,p03,pk_notnull,positive,sqlsolver,EQ,4.665,agree,
+norec__p03__pk_notnull,NoREC,norec,p03,pk_notnull,positive,qed,UNKNOWN,1.596,,[incomplete] not provable
+norec__p03__pk_notnull,NoREC,norec,p03,pk_notnull,positive,verieql,EQ,2.266,agree,[bounded] bounded k<=5
+norec__p04__pk_notnull,NoREC,norec,p04,pk_notnull,positive,sqlsolver,EQ,4.646,agree,
+norec__p04__pk_notnull,NoREC,norec,p04,pk_notnull,positive,qed,UNKNOWN,1.564,,[incomplete] not provable
+norec__p04__pk_notnull,NoREC,norec,p04,pk_notnull,positive,verieql,EQ,2.509,agree,[bounded] bounded k<=5
+norec__p05__pk_notnull,NoREC,norec,p05,pk_notnull,positive,sqlsolver,EQ,4.799,agree,
+norec__p05__pk_notnull,NoREC,norec,p05,pk_notnull,positive,qed,UNKNOWN,1.553,,[incomplete] not provable
+norec__p05__pk_notnull,NoREC,norec,p05,pk_notnull,positive,verieql,EQ,2.564,agree,[bounded] bounded k<=5
+norec__p06__pk_notnull,NoREC,norec,p06,pk_notnull,positive,sqlsolver,EQ,6.042,agree,
+norec__p06__pk_notnull,NoREC,norec,p06,pk_notnull,positive,qed,UNKNOWN,1.526,,[incomplete] not provable
+norec__p06__pk_notnull,NoREC,norec,p06,pk_notnull,positive,verieql,EQ,5.538,agree,[bounded] bounded k<=5
+norec__p07__pk_notnull,NoREC,norec,p07,pk_notnull,positive,sqlsolver,EQ,4.593,agree,
+norec__p07__pk_notnull,NoREC,norec,p07,pk_notnull,positive,qed,UNKNOWN,1.525,,[incomplete] not provable
+norec__p07__pk_notnull,NoREC,norec,p07,pk_notnull,positive,verieql,EQ,2.471,agree,[bounded] bounded k<=5
+norec__p08__pk_notnull,NoREC,norec,p08,pk_notnull,positive,sqlsolver,EQ,5.495,agree,
+norec__p08__pk_notnull,NoREC,norec,p08,pk_notnull,positive,qed,UNKNOWN,1.59,,[incomplete] not provable
+norec__p08__pk_notnull,NoREC,norec,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.435,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+norec__p09__pk_notnull,NoREC,norec,p09,pk_notnull,positive,sqlsolver,EQ,5.064,agree,
+norec__p09__pk_notnull,NoREC,norec,p09,pk_notnull,positive,qed,UNKNOWN,1.567,,[incomplete] not provable
+norec__p09__pk_notnull,NoREC,norec,p09,pk_notnull,positive,verieql,EQ,2.223,agree,[bounded] bounded k<=5
+norec__p10__pk_notnull,NoREC,norec,p10,pk_notnull,positive,sqlsolver,EQ,4.787,agree,
+norec__p10__pk_notnull,NoREC,norec,p10,pk_notnull,positive,qed,UNKNOWN,1.539,,[incomplete] not provable
+norec__p10__pk_notnull,NoREC,norec,p10,pk_notnull,positive,verieql,EQ,2.201,agree,[bounded] bounded k<=5
+norec__p11__pk_notnull,NoREC,norec,p11,pk_notnull,positive,sqlsolver,EQ,4.648,agree,
+norec__p11__pk_notnull,NoREC,norec,p11,pk_notnull,positive,qed,UNKNOWN,1.516,,[incomplete] not provable
+norec__p11__pk_notnull,NoREC,norec,p11,pk_notnull,positive,verieql,EQ,2.317,agree,[bounded] bounded k<=5
+norec__p12__pk_notnull,NoREC,norec,p12,pk_notnull,positive,sqlsolver,EQ,4.681,agree,
+norec__p12__pk_notnull,NoREC,norec,p12,pk_notnull,positive,qed,UNKNOWN,1.528,,[incomplete] not provable
+norec__p12__pk_notnull,NoREC,norec,p12,pk_notnull,positive,verieql,EQ,2.638,agree,[bounded] bounded k<=5
+norec__p13__pk_notnull,NoREC,norec,p13,pk_notnull,positive,sqlsolver,UNKNOWN,4.056,,[frontend] Rule id: 1 has wrong query at line 2 | Conversion to relational algebra failed to preserve datatypes:
+norec__p13__pk_notnull,NoREC,norec,p13,pk_notnull,positive,qed,UNSUPPORTED,1.174,,"[parser] Exception in thread ""main"" java.lang.AssertionError: Conversion to relational algebra failed to preserve datatypes:"
+norec__p13__pk_notnull,NoREC,norec,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.39,,[unsupported] Not supported feature: EXISTS
+norec__p14__pk_notnull,NoREC,norec,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.206,,[timeout] killed after 60s
+norec__p14__pk_notnull,NoREC,norec,p14,pk_notnull,positive,qed,UNKNOWN,2.107,,[incomplete] not provable
+norec__p14__pk_notnull,NoREC,norec,p14,pk_notnull,positive,verieql,EQ,3.017,agree,[bounded] bounded k<=5
+norec__p15__pk_notnull,NoREC,norec,p15,pk_notnull,positive,sqlsolver,EQ,4.505,agree,
+norec__p15__pk_notnull,NoREC,norec,p15,pk_notnull,positive,qed,UNKNOWN,1.827,,[incomplete] not provable
+norec__p15__pk_notnull,NoREC,norec,p15,pk_notnull,positive,verieql,EQ,3.241,agree,[bounded] bounded k<=5
+norec_neg__p01__nullable,NoREC,norec_neg,p01,nullable,negative,sqlsolver,NEQ,3.896,,
+norec_neg__p01__nullable,NoREC,norec_neg,p01,nullable,negative,qed,UNKNOWN,1.548,,[incomplete] not provable
+norec_neg__p01__nullable,NoREC,norec_neg,p01,nullable,negative,verieql,EQ,2.235,differs,[bounded] bounded k<=5
+norec_neg__p02__nullable,NoREC,norec_neg,p02,nullable,negative,sqlsolver,NEQ,3.916,,
+norec_neg__p02__nullable,NoREC,norec_neg,p02,nullable,negative,qed,UNKNOWN,1.58,,[incomplete] not provable
+norec_neg__p02__nullable,NoREC,norec_neg,p02,nullable,negative,verieql,EQ,2.252,differs,[bounded] bounded k<=5
+norec_neg__p03__nullable,NoREC,norec_neg,p03,nullable,negative,sqlsolver,NEQ,3.661,,
+norec_neg__p03__nullable,NoREC,norec_neg,p03,nullable,negative,qed,UNKNOWN,1.545,,[incomplete] not provable
+norec_neg__p03__nullable,NoREC,norec_neg,p03,nullable,negative,verieql,EQ,2.225,differs,[bounded] bounded k<=5
+norec_neg__p04__nullable,NoREC,norec_neg,p04,nullable,negative,sqlsolver,NEQ,3.969,,
+norec_neg__p04__nullable,NoREC,norec_neg,p04,nullable,negative,qed,UNKNOWN,1.584,,[incomplete] not provable
+norec_neg__p04__nullable,NoREC,norec_neg,p04,nullable,negative,verieql,EQ,2.493,differs,[bounded] bounded k<=5
+norec_neg__p05__nullable,NoREC,norec_neg,p05,nullable,negative,sqlsolver,NEQ,3.955,,
+norec_neg__p05__nullable,NoREC,norec_neg,p05,nullable,negative,qed,UNKNOWN,1.531,,[incomplete] not provable
+norec_neg__p05__nullable,NoREC,norec_neg,p05,nullable,negative,verieql,EQ,2.61,differs,[bounded] bounded k<=5
+norec_neg__p06__nullable,NoREC,norec_neg,p06,nullable,negative,sqlsolver,NEQ,3.951,,
+norec_neg__p06__nullable,NoREC,norec_neg,p06,nullable,negative,qed,UNKNOWN,1.508,,[incomplete] not provable
+norec_neg__p06__nullable,NoREC,norec_neg,p06,nullable,negative,verieql,EQ,5.488,differs,[bounded] bounded k<=5
+norec_neg__p07__nullable,NoREC,norec_neg,p07,nullable,negative,sqlsolver,NEQ,3.661,,
+norec_neg__p07__nullable,NoREC,norec_neg,p07,nullable,negative,qed,UNKNOWN,1.531,,[incomplete] not provable
+norec_neg__p07__nullable,NoREC,norec_neg,p07,nullable,negative,verieql,EQ,2.472,differs,[bounded] bounded k<=5
+norec_neg__p08__nullable,NoREC,norec_neg,p08,nullable,negative,sqlsolver,NEQ,3.6,,
+norec_neg__p08__nullable,NoREC,norec_neg,p08,nullable,negative,qed,UNKNOWN,1.531,,[incomplete] not provable
+norec_neg__p08__nullable,NoREC,norec_neg,p08,nullable,negative,verieql,UNSUPPORTED,0.39,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+norec_neg__p09__nullable,NoREC,norec_neg,p09,nullable,negative,sqlsolver,NEQ,3.617,,
+norec_neg__p09__nullable,NoREC,norec_neg,p09,nullable,negative,qed,UNKNOWN,1.53,,[incomplete] not provable
+norec_neg__p09__nullable,NoREC,norec_neg,p09,nullable,negative,verieql,EQ,2.266,differs,[bounded] bounded k<=5
+norec_neg__p10__nullable,NoREC,norec_neg,p10,nullable,negative,sqlsolver,NEQ,3.572,,
+norec_neg__p10__nullable,NoREC,norec_neg,p10,nullable,negative,qed,UNKNOWN,1.543,,[incomplete] not provable
+norec_neg__p10__nullable,NoREC,norec_neg,p10,nullable,negative,verieql,EQ,2.328,differs,[bounded] bounded k<=5
+norec_neg__p11__nullable,NoREC,norec_neg,p11,nullable,negative,sqlsolver,NEQ,3.407,,
+norec_neg__p11__nullable,NoREC,norec_neg,p11,nullable,negative,qed,UNKNOWN,1.557,,[incomplete] not provable
+norec_neg__p11__nullable,NoREC,norec_neg,p11,nullable,negative,verieql,EQ,2.282,differs,[bounded] bounded k<=5
+norec_neg__p12__nullable,NoREC,norec_neg,p12,nullable,negative,sqlsolver,NEQ,3.399,,
+norec_neg__p12__nullable,NoREC,norec_neg,p12,nullable,negative,qed,UNKNOWN,1.535,,[incomplete] not provable
+norec_neg__p12__nullable,NoREC,norec_neg,p12,nullable,negative,verieql,EQ,2.633,differs,[bounded] bounded k<=5
+norec_neg__p13__nullable,NoREC,norec_neg,p13,nullable,negative,sqlsolver,UNKNOWN,2.218,,"[exception] java.lang.NullPointerException: Cannot invoke ""sqlsolver.superopt.uexpr.UVar.is(sqlsolver.superopt.uexpr.UVar$VarKind)"" because ""var"" is null"
+norec_neg__p13__nullable,NoREC,norec_neg,p13,nullable,negative,qed,UNSUPPORTED,1.357,,[parser] java.lang.RuntimeException: Correlation ID not declared
+norec_neg__p13__nullable,NoREC,norec_neg,p13,nullable,negative,verieql,UNSUPPORTED,0.435,,[unsupported] Not supported feature: EXISTS
+norec_neg__p14__nullable,NoREC,norec_neg,p14,nullable,negative,sqlsolver,NEQ,32.298,,
+norec_neg__p14__nullable,NoREC,norec_neg,p14,nullable,negative,qed,UNKNOWN,1.694,,[incomplete] not provable
+norec_neg__p14__nullable,NoREC,norec_neg,p14,nullable,negative,verieql,EQ,3.021,differs,[bounded] bounded k<=5
+norec_neg__p15__nullable,NoREC,norec_neg,p15,nullable,negative,sqlsolver,NEQ,3.083,,
+norec_neg__p15__nullable,NoREC,norec_neg,p15,nullable,negative,qed,UNKNOWN,1.625,,[incomplete] not provable
+norec_neg__p15__nullable,NoREC,norec_neg,p15,nullable,negative,verieql,EQ,3.136,differs,[bounded] bounded k<=5
+norec_neg__p01__pk_notnull,NoREC,norec_neg,p01,pk_notnull,negative,sqlsolver,NEQ,3.39,,
+norec_neg__p01__pk_notnull,NoREC,norec_neg,p01,pk_notnull,negative,qed,UNKNOWN,1.499,,[incomplete] not provable
+norec_neg__p01__pk_notnull,NoREC,norec_neg,p01,pk_notnull,negative,verieql,EQ,2.195,differs,[bounded] bounded k<=5
+norec_neg__p02__pk_notnull,NoREC,norec_neg,p02,pk_notnull,negative,sqlsolver,NEQ,3.269,,
+norec_neg__p02__pk_notnull,NoREC,norec_neg,p02,pk_notnull,negative,qed,UNKNOWN,1.466,,[incomplete] not provable
+norec_neg__p02__pk_notnull,NoREC,norec_neg,p02,pk_notnull,negative,verieql,EQ,2.327,differs,[bounded] bounded k<=5
+norec_neg__p03__pk_notnull,NoREC,norec_neg,p03,pk_notnull,negative,sqlsolver,NEQ,3.075,,
+norec_neg__p03__pk_notnull,NoREC,norec_neg,p03,pk_notnull,negative,qed,UNKNOWN,1.446,,[incomplete] not provable
+norec_neg__p03__pk_notnull,NoREC,norec_neg,p03,pk_notnull,negative,verieql,EQ,2.111,differs,[bounded] bounded k<=5
+norec_neg__p04__pk_notnull,NoREC,norec_neg,p04,pk_notnull,negative,sqlsolver,NEQ,3.373,,
+norec_neg__p04__pk_notnull,NoREC,norec_neg,p04,pk_notnull,negative,qed,UNKNOWN,1.481,,[incomplete] not provable
+norec_neg__p04__pk_notnull,NoREC,norec_neg,p04,pk_notnull,negative,verieql,EQ,2.502,differs,[bounded] bounded k<=5
+norec_neg__p05__pk_notnull,NoREC,norec_neg,p05,pk_notnull,negative,sqlsolver,NEQ,3.486,,
+norec_neg__p05__pk_notnull,NoREC,norec_neg,p05,pk_notnull,negative,qed,UNKNOWN,1.516,,[incomplete] not provable
+norec_neg__p05__pk_notnull,NoREC,norec_neg,p05,pk_notnull,negative,verieql,EQ,2.585,differs,[bounded] bounded k<=5
+norec_neg__p06__pk_notnull,NoREC,norec_neg,p06,pk_notnull,negative,sqlsolver,NEQ,3.84,,
+norec_neg__p06__pk_notnull,NoREC,norec_neg,p06,pk_notnull,negative,qed,UNKNOWN,1.491,,[incomplete] not provable
+norec_neg__p06__pk_notnull,NoREC,norec_neg,p06,pk_notnull,negative,verieql,EQ,5.461,differs,[bounded] bounded k<=5
+norec_neg__p07__pk_notnull,NoREC,norec_neg,p07,pk_notnull,negative,sqlsolver,NEQ,3.165,,
+norec_neg__p07__pk_notnull,NoREC,norec_neg,p07,pk_notnull,negative,qed,UNKNOWN,1.49,,[incomplete] not provable
+norec_neg__p07__pk_notnull,NoREC,norec_neg,p07,pk_notnull,negative,verieql,EQ,2.561,differs,[bounded] bounded k<=5
+norec_neg__p08__pk_notnull,NoREC,norec_neg,p08,pk_notnull,negative,sqlsolver,NEQ,3.07,,
+norec_neg__p08__pk_notnull,NoREC,norec_neg,p08,pk_notnull,negative,qed,UNKNOWN,1.571,,[incomplete] not provable
+norec_neg__p08__pk_notnull,NoREC,norec_neg,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.395,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+norec_neg__p09__pk_notnull,NoREC,norec_neg,p09,pk_notnull,negative,sqlsolver,NEQ,3.288,,
+norec_neg__p09__pk_notnull,NoREC,norec_neg,p09,pk_notnull,negative,qed,UNKNOWN,1.543,,[incomplete] not provable
+norec_neg__p09__pk_notnull,NoREC,norec_neg,p09,pk_notnull,negative,verieql,EQ,2.26,differs,[bounded] bounded k<=5
+norec_neg__p10__pk_notnull,NoREC,norec_neg,p10,pk_notnull,negative,sqlsolver,NEQ,3.17,,
+norec_neg__p10__pk_notnull,NoREC,norec_neg,p10,pk_notnull,negative,qed,UNKNOWN,1.538,,[incomplete] not provable
+norec_neg__p10__pk_notnull,NoREC,norec_neg,p10,pk_notnull,negative,verieql,EQ,2.32,differs,[bounded] bounded k<=5
+norec_neg__p11__pk_notnull,NoREC,norec_neg,p11,pk_notnull,negative,sqlsolver,NEQ,3.226,,
+norec_neg__p11__pk_notnull,NoREC,norec_neg,p11,pk_notnull,negative,qed,UNKNOWN,1.567,,[incomplete] not provable
+norec_neg__p11__pk_notnull,NoREC,norec_neg,p11,pk_notnull,negative,verieql,EQ,2.363,differs,[bounded] bounded k<=5
+norec_neg__p12__pk_notnull,NoREC,norec_neg,p12,pk_notnull,negative,sqlsolver,NEQ,3.669,,
+norec_neg__p12__pk_notnull,NoREC,norec_neg,p12,pk_notnull,negative,qed,UNKNOWN,1.565,,[incomplete] not provable
+norec_neg__p12__pk_notnull,NoREC,norec_neg,p12,pk_notnull,negative,verieql,EQ,2.691,differs,[bounded] bounded k<=5
+norec_neg__p13__pk_notnull,NoREC,norec_neg,p13,pk_notnull,negative,sqlsolver,UNKNOWN,1.929,,"[exception] java.lang.NullPointerException: Cannot invoke ""sqlsolver.superopt.uexpr.UVar.is(sqlsolver.superopt.uexpr.UVar$VarKind)"" because ""var"" is null"
+norec_neg__p13__pk_notnull,NoREC,norec_neg,p13,pk_notnull,negative,qed,UNSUPPORTED,1.421,,[parser] java.lang.RuntimeException: Correlation ID not declared
+norec_neg__p13__pk_notnull,NoREC,norec_neg,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.445,,[unsupported] Not supported feature: EXISTS
+norec_neg__p14__pk_notnull,NoREC,norec_neg,p14,pk_notnull,negative,sqlsolver,NEQ,53.19,,
+norec_neg__p14__pk_notnull,NoREC,norec_neg,p14,pk_notnull,negative,qed,UNKNOWN,1.673,,[incomplete] not provable
+norec_neg__p14__pk_notnull,NoREC,norec_neg,p14,pk_notnull,negative,verieql,EQ,2.959,differs,[bounded] bounded k<=5
+norec_neg__p15__pk_notnull,NoREC,norec_neg,p15,pk_notnull,negative,sqlsolver,NEQ,3.551,,
+norec_neg__p15__pk_notnull,NoREC,norec_neg,p15,pk_notnull,negative,qed,UNKNOWN,1.584,,[incomplete] not provable
+norec_neg__p15__pk_notnull,NoREC,norec_neg,p15,pk_notnull,negative,verieql,EQ,3.063,differs,[bounded] bounded k<=5
+eet_case_true__p01__nullable,EET,eet_case_true,p01,nullable,positive,sqlsolver,EQ,2.092,agree,
+eet_case_true__p01__nullable,EET,eet_case_true,p01,nullable,positive,qed,EQ,1.48,agree,
+eet_case_true__p01__nullable,EET,eet_case_true,p01,nullable,positive,verieql,EQ,2.324,agree,[bounded] bounded k<=5
+eet_case_true__p02__nullable,EET,eet_case_true,p02,nullable,positive,sqlsolver,EQ,2.411,agree,
+eet_case_true__p02__nullable,EET,eet_case_true,p02,nullable,positive,qed,EQ,1.469,agree,
+eet_case_true__p02__nullable,EET,eet_case_true,p02,nullable,positive,verieql,EQ,2.263,agree,[bounded] bounded k<=5
+eet_case_true__p03__nullable,EET,eet_case_true,p03,nullable,positive,sqlsolver,EQ,2.274,agree,
+eet_case_true__p03__nullable,EET,eet_case_true,p03,nullable,positive,qed,EQ,1.44,agree,
+eet_case_true__p03__nullable,EET,eet_case_true,p03,nullable,positive,verieql,EQ,2.24,agree,[bounded] bounded k<=5
+eet_case_true__p04__nullable,EET,eet_case_true,p04,nullable,positive,sqlsolver,EQ,2.398,agree,
+eet_case_true__p04__nullable,EET,eet_case_true,p04,nullable,positive,qed,EQ,1.465,agree,
+eet_case_true__p04__nullable,EET,eet_case_true,p04,nullable,positive,verieql,EQ,2.482,agree,[bounded] bounded k<=5
+eet_case_true__p05__nullable,EET,eet_case_true,p05,nullable,positive,sqlsolver,EQ,2.604,agree,
+eet_case_true__p05__nullable,EET,eet_case_true,p05,nullable,positive,qed,EQ,1.486,agree,
+eet_case_true__p05__nullable,EET,eet_case_true,p05,nullable,positive,verieql,EQ,2.654,agree,[bounded] bounded k<=5
+eet_case_true__p06__nullable,EET,eet_case_true,p06,nullable,positive,sqlsolver,EQ,2.459,agree,
+eet_case_true__p06__nullable,EET,eet_case_true,p06,nullable,positive,qed,EQ,1.479,agree,
+eet_case_true__p06__nullable,EET,eet_case_true,p06,nullable,positive,verieql,EQ,5.095,agree,[bounded] bounded k<=5
+eet_case_true__p07__nullable,EET,eet_case_true,p07,nullable,positive,sqlsolver,EQ,2.276,agree,
+eet_case_true__p07__nullable,EET,eet_case_true,p07,nullable,positive,qed,EQ,1.437,agree,
+eet_case_true__p07__nullable,EET,eet_case_true,p07,nullable,positive,verieql,EQ,2.5,agree,[bounded] bounded k<=5
+eet_case_true__p08__nullable,EET,eet_case_true,p08,nullable,positive,sqlsolver,EQ,2.037,agree,
+eet_case_true__p08__nullable,EET,eet_case_true,p08,nullable,positive,qed,EQ,1.456,agree,
+eet_case_true__p08__nullable,EET,eet_case_true,p08,nullable,positive,verieql,UNSUPPORTED,0.406,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_case_true__p09__nullable,EET,eet_case_true,p09,nullable,positive,sqlsolver,EQ,1.922,agree,
+eet_case_true__p09__nullable,EET,eet_case_true,p09,nullable,positive,qed,EQ,1.46,agree,
+eet_case_true__p09__nullable,EET,eet_case_true,p09,nullable,positive,verieql,EQ,2.191,agree,[bounded] bounded k<=5
+eet_case_true__p10__nullable,EET,eet_case_true,p10,nullable,positive,sqlsolver,EQ,1.937,agree,
+eet_case_true__p10__nullable,EET,eet_case_true,p10,nullable,positive,qed,EQ,1.433,agree,
+eet_case_true__p10__nullable,EET,eet_case_true,p10,nullable,positive,verieql,EQ,2.318,agree,[bounded] bounded k<=5
+eet_case_true__p11__nullable,EET,eet_case_true,p11,nullable,positive,sqlsolver,EQ,1.989,agree,
+eet_case_true__p11__nullable,EET,eet_case_true,p11,nullable,positive,qed,EQ,1.485,agree,
+eet_case_true__p11__nullable,EET,eet_case_true,p11,nullable,positive,verieql,EQ,2.385,agree,[bounded] bounded k<=5
+eet_case_true__p12__nullable,EET,eet_case_true,p12,nullable,positive,sqlsolver,EQ,1.993,agree,
+eet_case_true__p12__nullable,EET,eet_case_true,p12,nullable,positive,qed,EQ,1.488,agree,
+eet_case_true__p12__nullable,EET,eet_case_true,p12,nullable,positive,verieql,EQ,2.842,agree,[bounded] bounded k<=5
+eet_case_true__p13__nullable,EET,eet_case_true,p13,nullable,positive,sqlsolver,EQ,2.112,agree,
+eet_case_true__p13__nullable,EET,eet_case_true,p13,nullable,positive,qed,EQ,1.506,agree,
+eet_case_true__p13__nullable,EET,eet_case_true,p13,nullable,positive,verieql,UNSUPPORTED,0.377,,[unsupported] Not supported feature: EXISTS
+eet_case_true__p14__nullable,EET,eet_case_true,p14,nullable,positive,sqlsolver,TIMEOUT,60.204,,[timeout] killed after 60s
+eet_case_true__p14__nullable,EET,eet_case_true,p14,nullable,positive,qed,EQ,1.511,agree,
+eet_case_true__p14__nullable,EET,eet_case_true,p14,nullable,positive,verieql,EQ,2.846,agree,[bounded] bounded k<=5
+eet_case_true__p15__nullable,EET,eet_case_true,p15,nullable,positive,sqlsolver,EQ,2.787,agree,
+eet_case_true__p15__nullable,EET,eet_case_true,p15,nullable,positive,qed,EQ,1.454,agree,
+eet_case_true__p15__nullable,EET,eet_case_true,p15,nullable,positive,verieql,EQ,3.072,agree,[bounded] bounded k<=5
+eet_case_true__p01__pk_notnull,EET,eet_case_true,p01,pk_notnull,positive,sqlsolver,EQ,2.743,agree,
+eet_case_true__p01__pk_notnull,EET,eet_case_true,p01,pk_notnull,positive,qed,EQ,1.427,agree,
+eet_case_true__p01__pk_notnull,EET,eet_case_true,p01,pk_notnull,positive,verieql,EQ,2.216,agree,[bounded] bounded k<=5
+eet_case_true__p02__pk_notnull,EET,eet_case_true,p02,pk_notnull,positive,sqlsolver,EQ,3.267,agree,
+eet_case_true__p02__pk_notnull,EET,eet_case_true,p02,pk_notnull,positive,qed,EQ,1.447,agree,
+eet_case_true__p02__pk_notnull,EET,eet_case_true,p02,pk_notnull,positive,verieql,EQ,2.289,agree,[bounded] bounded k<=5
+eet_case_true__p03__pk_notnull,EET,eet_case_true,p03,pk_notnull,positive,sqlsolver,EQ,2.563,agree,
+eet_case_true__p03__pk_notnull,EET,eet_case_true,p03,pk_notnull,positive,qed,EQ,1.348,agree,
+eet_case_true__p03__pk_notnull,EET,eet_case_true,p03,pk_notnull,positive,verieql,EQ,2.311,agree,[bounded] bounded k<=5
+eet_case_true__p04__pk_notnull,EET,eet_case_true,p04,pk_notnull,positive,sqlsolver,EQ,2.728,agree,
+eet_case_true__p04__pk_notnull,EET,eet_case_true,p04,pk_notnull,positive,qed,EQ,1.451,agree,
+eet_case_true__p04__pk_notnull,EET,eet_case_true,p04,pk_notnull,positive,verieql,EQ,2.53,agree,[bounded] bounded k<=5
+eet_case_true__p05__pk_notnull,EET,eet_case_true,p05,pk_notnull,positive,sqlsolver,EQ,2.412,agree,
+eet_case_true__p05__pk_notnull,EET,eet_case_true,p05,pk_notnull,positive,qed,EQ,1.46,agree,
+eet_case_true__p05__pk_notnull,EET,eet_case_true,p05,pk_notnull,positive,verieql,EQ,2.698,agree,[bounded] bounded k<=5
+eet_case_true__p06__pk_notnull,EET,eet_case_true,p06,pk_notnull,positive,sqlsolver,EQ,2.296,agree,
+eet_case_true__p06__pk_notnull,EET,eet_case_true,p06,pk_notnull,positive,qed,EQ,1.473,agree,
+eet_case_true__p06__pk_notnull,EET,eet_case_true,p06,pk_notnull,positive,verieql,EQ,5.206,agree,[bounded] bounded k<=5
+eet_case_true__p07__pk_notnull,EET,eet_case_true,p07,pk_notnull,positive,sqlsolver,EQ,2.226,agree,
+eet_case_true__p07__pk_notnull,EET,eet_case_true,p07,pk_notnull,positive,qed,EQ,1.465,agree,
+eet_case_true__p07__pk_notnull,EET,eet_case_true,p07,pk_notnull,positive,verieql,EQ,2.74,agree,[bounded] bounded k<=5
+eet_case_true__p08__pk_notnull,EET,eet_case_true,p08,pk_notnull,positive,sqlsolver,EQ,2.102,agree,
+eet_case_true__p08__pk_notnull,EET,eet_case_true,p08,pk_notnull,positive,qed,EQ,1.496,agree,
+eet_case_true__p08__pk_notnull,EET,eet_case_true,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.479,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_case_true__p09__pk_notnull,EET,eet_case_true,p09,pk_notnull,positive,sqlsolver,EQ,2.13,agree,
+eet_case_true__p09__pk_notnull,EET,eet_case_true,p09,pk_notnull,positive,qed,EQ,1.462,agree,
+eet_case_true__p09__pk_notnull,EET,eet_case_true,p09,pk_notnull,positive,verieql,EQ,2.307,agree,[bounded] bounded k<=5
+eet_case_true__p10__pk_notnull,EET,eet_case_true,p10,pk_notnull,positive,sqlsolver,EQ,2.122,agree,
+eet_case_true__p10__pk_notnull,EET,eet_case_true,p10,pk_notnull,positive,qed,EQ,1.477,agree,
+eet_case_true__p10__pk_notnull,EET,eet_case_true,p10,pk_notnull,positive,verieql,EQ,2.286,agree,[bounded] bounded k<=5
+eet_case_true__p11__pk_notnull,EET,eet_case_true,p11,pk_notnull,positive,sqlsolver,EQ,2.166,agree,
+eet_case_true__p11__pk_notnull,EET,eet_case_true,p11,pk_notnull,positive,qed,EQ,1.524,agree,
+eet_case_true__p11__pk_notnull,EET,eet_case_true,p11,pk_notnull,positive,verieql,EQ,2.181,agree,[bounded] bounded k<=5
+eet_case_true__p12__pk_notnull,EET,eet_case_true,p12,pk_notnull,positive,sqlsolver,EQ,2.257,agree,
+eet_case_true__p12__pk_notnull,EET,eet_case_true,p12,pk_notnull,positive,qed,EQ,1.47,agree,
+eet_case_true__p12__pk_notnull,EET,eet_case_true,p12,pk_notnull,positive,verieql,EQ,2.926,agree,[bounded] bounded k<=5
+eet_case_true__p13__pk_notnull,EET,eet_case_true,p13,pk_notnull,positive,sqlsolver,EQ,2.188,agree,
+eet_case_true__p13__pk_notnull,EET,eet_case_true,p13,pk_notnull,positive,qed,EQ,1.529,agree,
+eet_case_true__p13__pk_notnull,EET,eet_case_true,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.406,,[unsupported] Not supported feature: EXISTS
+eet_case_true__p14__pk_notnull,EET,eet_case_true,p14,pk_notnull,positive,sqlsolver,EQ,13.431,agree,
+eet_case_true__p14__pk_notnull,EET,eet_case_true,p14,pk_notnull,positive,qed,EQ,1.499,agree,
+eet_case_true__p14__pk_notnull,EET,eet_case_true,p14,pk_notnull,positive,verieql,EQ,2.715,agree,[bounded] bounded k<=5
+eet_case_true__p15__pk_notnull,EET,eet_case_true,p15,pk_notnull,positive,sqlsolver,EQ,2.504,agree,
+eet_case_true__p15__pk_notnull,EET,eet_case_true,p15,pk_notnull,positive,qed,EQ,1.494,agree,
+eet_case_true__p15__pk_notnull,EET,eet_case_true,p15,pk_notnull,positive,verieql,EQ,3.149,agree,[bounded] bounded k<=5
+eet_case_same__p01__nullable,EET,eet_case_same,p01,nullable,positive,sqlsolver,EQ,2.312,agree,
+eet_case_same__p01__nullable,EET,eet_case_same,p01,nullable,positive,qed,EQ,1.443,agree,
+eet_case_same__p01__nullable,EET,eet_case_same,p01,nullable,positive,verieql,EQ,2.161,agree,[bounded] bounded k<=5
+eet_case_same__p02__nullable,EET,eet_case_same,p02,nullable,positive,sqlsolver,EQ,2.31,agree,
+eet_case_same__p02__nullable,EET,eet_case_same,p02,nullable,positive,qed,EQ,1.435,agree,
+eet_case_same__p02__nullable,EET,eet_case_same,p02,nullable,positive,verieql,EQ,2.205,agree,[bounded] bounded k<=5
+eet_case_same__p03__nullable,EET,eet_case_same,p03,nullable,positive,sqlsolver,EQ,2.315,agree,
+eet_case_same__p03__nullable,EET,eet_case_same,p03,nullable,positive,qed,EQ,1.415,agree,
+eet_case_same__p03__nullable,EET,eet_case_same,p03,nullable,positive,verieql,EQ,2.083,agree,[bounded] bounded k<=5
+eet_case_same__p04__nullable,EET,eet_case_same,p04,nullable,positive,sqlsolver,EQ,2.442,agree,
+eet_case_same__p04__nullable,EET,eet_case_same,p04,nullable,positive,qed,EQ,1.432,agree,
+eet_case_same__p04__nullable,EET,eet_case_same,p04,nullable,positive,verieql,EQ,2.204,agree,[bounded] bounded k<=5
+eet_case_same__p05__nullable,EET,eet_case_same,p05,nullable,positive,sqlsolver,EQ,2.381,agree,
+eet_case_same__p05__nullable,EET,eet_case_same,p05,nullable,positive,qed,EQ,1.557,agree,
+eet_case_same__p05__nullable,EET,eet_case_same,p05,nullable,positive,verieql,EQ,2.23,agree,[bounded] bounded k<=5
+eet_case_same__p06__nullable,EET,eet_case_same,p06,nullable,positive,sqlsolver,EQ,2.394,agree,
+eet_case_same__p06__nullable,EET,eet_case_same,p06,nullable,positive,qed,EQ,1.511,agree,
+eet_case_same__p06__nullable,EET,eet_case_same,p06,nullable,positive,verieql,EQ,2.174,agree,[bounded] bounded k<=5
+eet_case_same__p07__nullable,EET,eet_case_same,p07,nullable,positive,sqlsolver,EQ,2.137,agree,
+eet_case_same__p07__nullable,EET,eet_case_same,p07,nullable,positive,qed,EQ,1.524,agree,
+eet_case_same__p07__nullable,EET,eet_case_same,p07,nullable,positive,verieql,EQ,2.146,agree,[bounded] bounded k<=5
+eet_case_same__p08__nullable,EET,eet_case_same,p08,nullable,positive,sqlsolver,EQ,2.242,agree,
+eet_case_same__p08__nullable,EET,eet_case_same,p08,nullable,positive,qed,EQ,1.478,agree,
+eet_case_same__p08__nullable,EET,eet_case_same,p08,nullable,positive,verieql,UNSUPPORTED,0.425,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_case_same__p09__nullable,EET,eet_case_same,p09,nullable,positive,sqlsolver,EQ,2.177,agree,
+eet_case_same__p09__nullable,EET,eet_case_same,p09,nullable,positive,qed,EQ,1.499,agree,
+eet_case_same__p09__nullable,EET,eet_case_same,p09,nullable,positive,verieql,EQ,2.164,agree,[bounded] bounded k<=5
+eet_case_same__p10__nullable,EET,eet_case_same,p10,nullable,positive,sqlsolver,EQ,2.148,agree,
+eet_case_same__p10__nullable,EET,eet_case_same,p10,nullable,positive,qed,EQ,1.507,agree,
+eet_case_same__p10__nullable,EET,eet_case_same,p10,nullable,positive,verieql,EQ,2.262,agree,[bounded] bounded k<=5
+eet_case_same__p11__nullable,EET,eet_case_same,p11,nullable,positive,sqlsolver,EQ,2.153,agree,
+eet_case_same__p11__nullable,EET,eet_case_same,p11,nullable,positive,qed,EQ,1.481,agree,
+eet_case_same__p11__nullable,EET,eet_case_same,p11,nullable,positive,verieql,EQ,2.157,agree,[bounded] bounded k<=5
+eet_case_same__p12__nullable,EET,eet_case_same,p12,nullable,positive,sqlsolver,EQ,2.168,agree,
+eet_case_same__p12__nullable,EET,eet_case_same,p12,nullable,positive,qed,EQ,1.493,agree,
+eet_case_same__p12__nullable,EET,eet_case_same,p12,nullable,positive,verieql,EQ,2.165,agree,[bounded] bounded k<=5
+eet_case_same__p13__nullable,EET,eet_case_same,p13,nullable,positive,sqlsolver,EQ,2.232,agree,
+eet_case_same__p13__nullable,EET,eet_case_same,p13,nullable,positive,qed,UNSUPPORTED,1.352,,[parser] java.lang.RuntimeException: Correlation ID not declared
+eet_case_same__p13__nullable,EET,eet_case_same,p13,nullable,positive,verieql,UNSUPPORTED,0.425,,[unsupported] Not supported feature: EXISTS
+eet_case_same__p14__nullable,EET,eet_case_same,p14,nullable,positive,sqlsolver,EQ,2.37,agree,
+eet_case_same__p14__nullable,EET,eet_case_same,p14,nullable,positive,qed,EQ,1.54,agree,
+eet_case_same__p14__nullable,EET,eet_case_same,p14,nullable,positive,verieql,EQ,2.475,agree,[bounded] bounded k<=5
+eet_case_same__p15__nullable,EET,eet_case_same,p15,nullable,positive,sqlsolver,EQ,2.332,agree,
+eet_case_same__p15__nullable,EET,eet_case_same,p15,nullable,positive,qed,EQ,1.487,agree,
+eet_case_same__p15__nullable,EET,eet_case_same,p15,nullable,positive,verieql,EQ,2.144,agree,[bounded] bounded k<=5
+eet_case_same__p01__pk_notnull,EET,eet_case_same,p01,pk_notnull,positive,sqlsolver,EQ,2.508,agree,
+eet_case_same__p01__pk_notnull,EET,eet_case_same,p01,pk_notnull,positive,qed,EQ,1.449,agree,
+eet_case_same__p01__pk_notnull,EET,eet_case_same,p01,pk_notnull,positive,verieql,EQ,2.124,agree,[bounded] bounded k<=5
+eet_case_same__p02__pk_notnull,EET,eet_case_same,p02,pk_notnull,positive,sqlsolver,EQ,2.594,agree,
+eet_case_same__p02__pk_notnull,EET,eet_case_same,p02,pk_notnull,positive,qed,EQ,1.427,agree,
+eet_case_same__p02__pk_notnull,EET,eet_case_same,p02,pk_notnull,positive,verieql,EQ,2.192,agree,[bounded] bounded k<=5
+eet_case_same__p03__pk_notnull,EET,eet_case_same,p03,pk_notnull,positive,sqlsolver,EQ,2.739,agree,
+eet_case_same__p03__pk_notnull,EET,eet_case_same,p03,pk_notnull,positive,qed,EQ,1.418,agree,
+eet_case_same__p03__pk_notnull,EET,eet_case_same,p03,pk_notnull,positive,verieql,EQ,2.235,agree,[bounded] bounded k<=5
+eet_case_same__p04__pk_notnull,EET,eet_case_same,p04,pk_notnull,positive,sqlsolver,EQ,2.74,agree,
+eet_case_same__p04__pk_notnull,EET,eet_case_same,p04,pk_notnull,positive,qed,EQ,1.414,agree,
+eet_case_same__p04__pk_notnull,EET,eet_case_same,p04,pk_notnull,positive,verieql,EQ,2.1,agree,[bounded] bounded k<=5
+eet_case_same__p05__pk_notnull,EET,eet_case_same,p05,pk_notnull,positive,sqlsolver,EQ,2.954,agree,
+eet_case_same__p05__pk_notnull,EET,eet_case_same,p05,pk_notnull,positive,qed,EQ,1.474,agree,
+eet_case_same__p05__pk_notnull,EET,eet_case_same,p05,pk_notnull,positive,verieql,EQ,2.191,agree,[bounded] bounded k<=5
+eet_case_same__p06__pk_notnull,EET,eet_case_same,p06,pk_notnull,positive,sqlsolver,EQ,2.784,agree,
+eet_case_same__p06__pk_notnull,EET,eet_case_same,p06,pk_notnull,positive,qed,EQ,1.444,agree,
+eet_case_same__p06__pk_notnull,EET,eet_case_same,p06,pk_notnull,positive,verieql,EQ,2.258,agree,[bounded] bounded k<=5
+eet_case_same__p07__pk_notnull,EET,eet_case_same,p07,pk_notnull,positive,sqlsolver,EQ,2.729,agree,
+eet_case_same__p07__pk_notnull,EET,eet_case_same,p07,pk_notnull,positive,qed,EQ,1.441,agree,
+eet_case_same__p07__pk_notnull,EET,eet_case_same,p07,pk_notnull,positive,verieql,EQ,2.193,agree,[bounded] bounded k<=5
+eet_case_same__p08__pk_notnull,EET,eet_case_same,p08,pk_notnull,positive,sqlsolver,EQ,2.798,agree,
+eet_case_same__p08__pk_notnull,EET,eet_case_same,p08,pk_notnull,positive,qed,EQ,1.464,agree,
+eet_case_same__p08__pk_notnull,EET,eet_case_same,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.394,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_case_same__p09__pk_notnull,EET,eet_case_same,p09,pk_notnull,positive,sqlsolver,EQ,2.742,agree,
+eet_case_same__p09__pk_notnull,EET,eet_case_same,p09,pk_notnull,positive,qed,EQ,1.453,agree,
+eet_case_same__p09__pk_notnull,EET,eet_case_same,p09,pk_notnull,positive,verieql,EQ,2.06,agree,[bounded] bounded k<=5
+eet_case_same__p10__pk_notnull,EET,eet_case_same,p10,pk_notnull,positive,sqlsolver,EQ,2.699,agree,
+eet_case_same__p10__pk_notnull,EET,eet_case_same,p10,pk_notnull,positive,qed,EQ,1.44,agree,
+eet_case_same__p10__pk_notnull,EET,eet_case_same,p10,pk_notnull,positive,verieql,EQ,2.09,agree,[bounded] bounded k<=5
+eet_case_same__p11__pk_notnull,EET,eet_case_same,p11,pk_notnull,positive,sqlsolver,EQ,3.016,agree,
+eet_case_same__p11__pk_notnull,EET,eet_case_same,p11,pk_notnull,positive,qed,EQ,1.418,agree,
+eet_case_same__p11__pk_notnull,EET,eet_case_same,p11,pk_notnull,positive,verieql,EQ,2.164,agree,[bounded] bounded k<=5
+eet_case_same__p12__pk_notnull,EET,eet_case_same,p12,pk_notnull,positive,sqlsolver,EQ,2.973,agree,
+eet_case_same__p12__pk_notnull,EET,eet_case_same,p12,pk_notnull,positive,qed,EQ,1.464,agree,
+eet_case_same__p12__pk_notnull,EET,eet_case_same,p12,pk_notnull,positive,verieql,EQ,2.11,agree,[bounded] bounded k<=5
+eet_case_same__p13__pk_notnull,EET,eet_case_same,p13,pk_notnull,positive,sqlsolver,EQ,3.011,agree,
+eet_case_same__p13__pk_notnull,EET,eet_case_same,p13,pk_notnull,positive,qed,UNSUPPORTED,1.333,,[parser] java.lang.RuntimeException: Correlation ID not declared
+eet_case_same__p13__pk_notnull,EET,eet_case_same,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.422,,[unsupported] Not supported feature: EXISTS
+eet_case_same__p14__pk_notnull,EET,eet_case_same,p14,pk_notnull,positive,sqlsolver,EQ,3.002,agree,
+eet_case_same__p14__pk_notnull,EET,eet_case_same,p14,pk_notnull,positive,qed,EQ,1.427,agree,
+eet_case_same__p14__pk_notnull,EET,eet_case_same,p14,pk_notnull,positive,verieql,EQ,2.461,agree,[bounded] bounded k<=5
+eet_case_same__p15__pk_notnull,EET,eet_case_same,p15,pk_notnull,positive,sqlsolver,EQ,2.638,agree,
+eet_case_same__p15__pk_notnull,EET,eet_case_same,p15,pk_notnull,positive,qed,EQ,1.409,agree,
+eet_case_same__p15__pk_notnull,EET,eet_case_same,p15,pk_notnull,positive,verieql,EQ,2.154,agree,[bounded] bounded k<=5
+eet_double_not__p01__nullable,EET,eet_double_not,p01,nullable,positive,sqlsolver,EQ,2.635,agree,
+eet_double_not__p01__nullable,EET,eet_double_not,p01,nullable,positive,qed,EQ,1.458,agree,
+eet_double_not__p01__nullable,EET,eet_double_not,p01,nullable,positive,verieql,EQ,2.504,agree,[bounded] bounded k<=5
+eet_double_not__p02__nullable,EET,eet_double_not,p02,nullable,positive,sqlsolver,EQ,2.496,agree,
+eet_double_not__p02__nullable,EET,eet_double_not,p02,nullable,positive,qed,EQ,1.479,agree,
+eet_double_not__p02__nullable,EET,eet_double_not,p02,nullable,positive,verieql,EQ,2.352,agree,[bounded] bounded k<=5
+eet_double_not__p03__nullable,EET,eet_double_not,p03,nullable,positive,sqlsolver,EQ,2.435,agree,
+eet_double_not__p03__nullable,EET,eet_double_not,p03,nullable,positive,qed,EQ,1.45,agree,
+eet_double_not__p03__nullable,EET,eet_double_not,p03,nullable,positive,verieql,EQ,2.533,agree,[bounded] bounded k<=5
+eet_double_not__p04__nullable,EET,eet_double_not,p04,nullable,positive,sqlsolver,EQ,2.845,agree,
+eet_double_not__p04__nullable,EET,eet_double_not,p04,nullable,positive,qed,EQ,1.479,agree,
+eet_double_not__p04__nullable,EET,eet_double_not,p04,nullable,positive,verieql,EQ,2.568,agree,[bounded] bounded k<=5
+eet_double_not__p05__nullable,EET,eet_double_not,p05,nullable,positive,sqlsolver,EQ,2.846,agree,
+eet_double_not__p05__nullable,EET,eet_double_not,p05,nullable,positive,qed,EQ,1.697,agree,
+eet_double_not__p05__nullable,EET,eet_double_not,p05,nullable,positive,verieql,EQ,2.768,agree,[bounded] bounded k<=5
+eet_double_not__p06__nullable,EET,eet_double_not,p06,nullable,positive,sqlsolver,EQ,2.678,agree,
+eet_double_not__p06__nullable,EET,eet_double_not,p06,nullable,positive,qed,EQ,1.507,agree,
+eet_double_not__p06__nullable,EET,eet_double_not,p06,nullable,positive,verieql,EQ,5.655,agree,[bounded] bounded k<=5
+eet_double_not__p07__nullable,EET,eet_double_not,p07,nullable,positive,sqlsolver,EQ,2.562,agree,
+eet_double_not__p07__nullable,EET,eet_double_not,p07,nullable,positive,qed,EQ,1.635,agree,
+eet_double_not__p07__nullable,EET,eet_double_not,p07,nullable,positive,verieql,EQ,2.744,agree,[bounded] bounded k<=5
+eet_double_not__p08__nullable,EET,eet_double_not,p08,nullable,positive,sqlsolver,EQ,2.859,agree,
+eet_double_not__p08__nullable,EET,eet_double_not,p08,nullable,positive,qed,EQ,1.689,agree,
+eet_double_not__p08__nullable,EET,eet_double_not,p08,nullable,positive,verieql,UNSUPPORTED,0.39,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_double_not__p09__nullable,EET,eet_double_not,p09,nullable,positive,sqlsolver,EQ,2.842,agree,
+eet_double_not__p09__nullable,EET,eet_double_not,p09,nullable,positive,qed,EQ,1.704,agree,
+eet_double_not__p09__nullable,EET,eet_double_not,p09,nullable,positive,verieql,EQ,2.39,agree,[bounded] bounded k<=5
+eet_double_not__p10__nullable,EET,eet_double_not,p10,nullable,positive,sqlsolver,EQ,2.842,agree,
+eet_double_not__p10__nullable,EET,eet_double_not,p10,nullable,positive,qed,EQ,1.658,agree,
+eet_double_not__p10__nullable,EET,eet_double_not,p10,nullable,positive,verieql,EQ,2.647,agree,[bounded] bounded k<=5
+eet_double_not__p11__nullable,EET,eet_double_not,p11,nullable,positive,sqlsolver,EQ,3.097,agree,
+eet_double_not__p11__nullable,EET,eet_double_not,p11,nullable,positive,qed,EQ,1.475,agree,
+eet_double_not__p11__nullable,EET,eet_double_not,p11,nullable,positive,verieql,EQ,2.872,agree,[bounded] bounded k<=5
+eet_double_not__p12__nullable,EET,eet_double_not,p12,nullable,positive,sqlsolver,EQ,3.199,agree,
+eet_double_not__p12__nullable,EET,eet_double_not,p12,nullable,positive,qed,EQ,1.465,agree,
+eet_double_not__p12__nullable,EET,eet_double_not,p12,nullable,positive,verieql,EQ,3.035,agree,[bounded] bounded k<=5
+eet_double_not__p13__nullable,EET,eet_double_not,p13,nullable,positive,sqlsolver,NEQ,4.396,,
+eet_double_not__p13__nullable,EET,eet_double_not,p13,nullable,positive,qed,EQ,1.463,agree,
+eet_double_not__p13__nullable,EET,eet_double_not,p13,nullable,positive,verieql,UNSUPPORTED,0.402,,[unsupported] Not supported feature: EXISTS
+eet_double_not__p14__nullable,EET,eet_double_not,p14,nullable,positive,sqlsolver,NEQ,9.886,,
+eet_double_not__p14__nullable,EET,eet_double_not,p14,nullable,positive,qed,EQ,1.513,agree,
+eet_double_not__p14__nullable,EET,eet_double_not,p14,nullable,positive,verieql,EQ,3.092,agree,[bounded] bounded k<=5
+eet_double_not__p15__nullable,EET,eet_double_not,p15,nullable,positive,sqlsolver,EQ,3.695,agree,
+eet_double_not__p15__nullable,EET,eet_double_not,p15,nullable,positive,qed,EQ,1.389,agree,
+eet_double_not__p15__nullable,EET,eet_double_not,p15,nullable,positive,verieql,EQ,3.458,agree,[bounded] bounded k<=5
+eet_double_not__p01__pk_notnull,EET,eet_double_not,p01,pk_notnull,positive,sqlsolver,EQ,3.108,agree,
+eet_double_not__p01__pk_notnull,EET,eet_double_not,p01,pk_notnull,positive,qed,EQ,1.464,agree,
+eet_double_not__p01__pk_notnull,EET,eet_double_not,p01,pk_notnull,positive,verieql,EQ,2.303,agree,[bounded] bounded k<=5
+eet_double_not__p02__pk_notnull,EET,eet_double_not,p02,pk_notnull,positive,sqlsolver,EQ,3.372,agree,
+eet_double_not__p02__pk_notnull,EET,eet_double_not,p02,pk_notnull,positive,qed,EQ,1.503,agree,
+eet_double_not__p02__pk_notnull,EET,eet_double_not,p02,pk_notnull,positive,verieql,EQ,2.285,agree,[bounded] bounded k<=5
+eet_double_not__p03__pk_notnull,EET,eet_double_not,p03,pk_notnull,positive,sqlsolver,EQ,3.127,agree,
+eet_double_not__p03__pk_notnull,EET,eet_double_not,p03,pk_notnull,positive,qed,EQ,1.452,agree,
+eet_double_not__p03__pk_notnull,EET,eet_double_not,p03,pk_notnull,positive,verieql,EQ,2.129,agree,[bounded] bounded k<=5
+eet_double_not__p04__pk_notnull,EET,eet_double_not,p04,pk_notnull,positive,sqlsolver,EQ,2.966,agree,
+eet_double_not__p04__pk_notnull,EET,eet_double_not,p04,pk_notnull,positive,qed,EQ,1.491,agree,
+eet_double_not__p04__pk_notnull,EET,eet_double_not,p04,pk_notnull,positive,verieql,EQ,2.473,agree,[bounded] bounded k<=5
+eet_double_not__p05__pk_notnull,EET,eet_double_not,p05,pk_notnull,positive,sqlsolver,EQ,3.336,agree,
+eet_double_not__p05__pk_notnull,EET,eet_double_not,p05,pk_notnull,positive,qed,EQ,1.521,agree,
+eet_double_not__p05__pk_notnull,EET,eet_double_not,p05,pk_notnull,positive,verieql,EQ,2.627,agree,[bounded] bounded k<=5
+eet_double_not__p06__pk_notnull,EET,eet_double_not,p06,pk_notnull,positive,sqlsolver,EQ,3.317,agree,
+eet_double_not__p06__pk_notnull,EET,eet_double_not,p06,pk_notnull,positive,qed,EQ,1.409,agree,
+eet_double_not__p06__pk_notnull,EET,eet_double_not,p06,pk_notnull,positive,verieql,EQ,5.251,agree,[bounded] bounded k<=5
+eet_double_not__p07__pk_notnull,EET,eet_double_not,p07,pk_notnull,positive,sqlsolver,EQ,2.896,agree,
+eet_double_not__p07__pk_notnull,EET,eet_double_not,p07,pk_notnull,positive,qed,EQ,1.51,agree,
+eet_double_not__p07__pk_notnull,EET,eet_double_not,p07,pk_notnull,positive,verieql,EQ,2.432,agree,[bounded] bounded k<=5
+eet_double_not__p08__pk_notnull,EET,eet_double_not,p08,pk_notnull,positive,sqlsolver,EQ,3.137,agree,
+eet_double_not__p08__pk_notnull,EET,eet_double_not,p08,pk_notnull,positive,qed,EQ,1.422,agree,
+eet_double_not__p08__pk_notnull,EET,eet_double_not,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.39,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+eet_double_not__p09__pk_notnull,EET,eet_double_not,p09,pk_notnull,positive,sqlsolver,EQ,2.915,agree,
+eet_double_not__p09__pk_notnull,EET,eet_double_not,p09,pk_notnull,positive,qed,EQ,1.436,agree,
+eet_double_not__p09__pk_notnull,EET,eet_double_not,p09,pk_notnull,positive,verieql,EQ,2.29,agree,[bounded] bounded k<=5
+eet_double_not__p10__pk_notnull,EET,eet_double_not,p10,pk_notnull,positive,sqlsolver,EQ,2.899,agree,
+eet_double_not__p10__pk_notnull,EET,eet_double_not,p10,pk_notnull,positive,qed,EQ,1.476,agree,
+eet_double_not__p10__pk_notnull,EET,eet_double_not,p10,pk_notnull,positive,verieql,EQ,2.266,agree,[bounded] bounded k<=5
+eet_double_not__p11__pk_notnull,EET,eet_double_not,p11,pk_notnull,positive,sqlsolver,EQ,2.967,agree,
+eet_double_not__p11__pk_notnull,EET,eet_double_not,p11,pk_notnull,positive,qed,EQ,1.463,agree,
+eet_double_not__p11__pk_notnull,EET,eet_double_not,p11,pk_notnull,positive,verieql,EQ,2.317,agree,[bounded] bounded k<=5
+eet_double_not__p12__pk_notnull,EET,eet_double_not,p12,pk_notnull,positive,sqlsolver,EQ,3.133,agree,
+eet_double_not__p12__pk_notnull,EET,eet_double_not,p12,pk_notnull,positive,qed,EQ,1.449,agree,
+eet_double_not__p12__pk_notnull,EET,eet_double_not,p12,pk_notnull,positive,verieql,EQ,2.827,agree,[bounded] bounded k<=5
+eet_double_not__p13__pk_notnull,EET,eet_double_not,p13,pk_notnull,positive,sqlsolver,EQ,3.224,agree,
+eet_double_not__p13__pk_notnull,EET,eet_double_not,p13,pk_notnull,positive,qed,EQ,1.483,agree,
+eet_double_not__p13__pk_notnull,EET,eet_double_not,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.442,,[unsupported] Not supported feature: EXISTS
+eet_double_not__p14__pk_notnull,EET,eet_double_not,p14,pk_notnull,positive,sqlsolver,NEQ,12.943,,
+eet_double_not__p14__pk_notnull,EET,eet_double_not,p14,pk_notnull,positive,qed,EQ,1.508,agree,
+eet_double_not__p14__pk_notnull,EET,eet_double_not,p14,pk_notnull,positive,verieql,EQ,2.774,agree,[bounded] bounded k<=5
+eet_double_not__p15__pk_notnull,EET,eet_double_not,p15,pk_notnull,positive,sqlsolver,EQ,3.421,agree,
+eet_double_not__p15__pk_notnull,EET,eet_double_not,p15,pk_notnull,positive,qed,EQ,1.331,agree,
+eet_double_not__p15__pk_notnull,EET,eet_double_not,p15,pk_notnull,positive,verieql,EQ,3.047,agree,[bounded] bounded k<=5
+eet_neg__none__nullable,EET,eet_neg,-,nullable,negative,sqlsolver,NEQ,4.009,,
+eet_neg__none__nullable,EET,eet_neg,-,nullable,negative,qed,UNKNOWN,1.442,,[incomplete] not provable
+eet_neg__none__nullable,EET,eet_neg,-,nullable,negative,verieql,NEQ,0.45,,
+eet_neg__none__pk_notnull,EET,eet_neg,-,pk_notnull,negative,sqlsolver,EQ,3.097,agree,
+eet_neg__none__pk_notnull,EET,eet_neg,-,pk_notnull,negative,qed,EQ,1.38,agree,
+eet_neg__none__pk_notnull,EET,eet_neg,-,pk_notnull,negative,verieql,EQ,2.109,agree,[bounded] bounded k<=5
+tlp_where__p01__nullable,TLP-WHERE,tlp_where,p01,nullable,positive,sqlsolver,NEQ,4.492,,
+tlp_where__p01__nullable,TLP-WHERE,tlp_where,p01,nullable,positive,qed,UNKNOWN,1.447,,[incomplete] not provable
+tlp_where__p01__nullable,TLP-WHERE,tlp_where,p01,nullable,positive,verieql,EQ,8.927,agree,[bounded] bounded k<=5
+tlp_where__p02__nullable,TLP-WHERE,tlp_where,p02,nullable,positive,sqlsolver,NEQ,4.597,,
+tlp_where__p02__nullable,TLP-WHERE,tlp_where,p02,nullable,positive,qed,UNKNOWN,1.475,,[incomplete] not provable
+tlp_where__p02__nullable,TLP-WHERE,tlp_where,p02,nullable,positive,verieql,EQ,5.416,agree,[bounded] bounded k<=5
+tlp_where__p03__nullable,TLP-WHERE,tlp_where,p03,nullable,positive,sqlsolver,NEQ,4.082,,
+tlp_where__p03__nullable,TLP-WHERE,tlp_where,p03,nullable,positive,qed,UNKNOWN,1.445,,[incomplete] not provable
+tlp_where__p03__nullable,TLP-WHERE,tlp_where,p03,nullable,positive,verieql,EQ,3.47,agree,[bounded] bounded k<=5
+tlp_where__p04__nullable,TLP-WHERE,tlp_where,p04,nullable,positive,sqlsolver,NEQ,5.016,,
+tlp_where__p04__nullable,TLP-WHERE,tlp_where,p04,nullable,positive,qed,UNKNOWN,1.472,,[incomplete] not provable
+tlp_where__p04__nullable,TLP-WHERE,tlp_where,p04,nullable,positive,verieql,EQ,7.885,agree,[bounded] bounded k<=5
+tlp_where__p05__nullable,TLP-WHERE,tlp_where,p05,nullable,positive,sqlsolver,NEQ,4.957,,
+tlp_where__p05__nullable,TLP-WHERE,tlp_where,p05,nullable,positive,qed,UNKNOWN,1.54,,[incomplete] not provable
+tlp_where__p05__nullable,TLP-WHERE,tlp_where,p05,nullable,positive,verieql,EQ,6.859,agree,[bounded] bounded k<=5
+tlp_where__p06__nullable,TLP-WHERE,tlp_where,p06,nullable,positive,sqlsolver,NEQ,4.499,,
+tlp_where__p06__nullable,TLP-WHERE,tlp_where,p06,nullable,positive,qed,UNKNOWN,1.486,,[incomplete] not provable
+tlp_where__p06__nullable,TLP-WHERE,tlp_where,p06,nullable,positive,verieql,EQ,8.189,agree,[bounded] bounded k<=5
+tlp_where__p07__nullable,TLP-WHERE,tlp_where,p07,nullable,positive,sqlsolver,NEQ,4.813,,
+tlp_where__p07__nullable,TLP-WHERE,tlp_where,p07,nullable,positive,qed,UNKNOWN,1.498,,[incomplete] not provable
+tlp_where__p07__nullable,TLP-WHERE,tlp_where,p07,nullable,positive,verieql,EQ,6.303,agree,[bounded] bounded k<=5
+tlp_where__p08__nullable,TLP-WHERE,tlp_where,p08,nullable,positive,sqlsolver,UNKNOWN,3.318,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_where__p08__nullable,TLP-WHERE,tlp_where,p08,nullable,positive,qed,UNKNOWN,1.479,,[incomplete] not provable
+tlp_where__p08__nullable,TLP-WHERE,tlp_where,p08,nullable,positive,verieql,UNSUPPORTED,0.444,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_where__p09__nullable,TLP-WHERE,tlp_where,p09,nullable,positive,sqlsolver,NEQ,3.599,,
+tlp_where__p09__nullable,TLP-WHERE,tlp_where,p09,nullable,positive,qed,UNKNOWN,1.501,,[incomplete] not provable
+tlp_where__p09__nullable,TLP-WHERE,tlp_where,p09,nullable,positive,verieql,EQ,5.438,agree,[bounded] bounded k<=5
+tlp_where__p10__nullable,TLP-WHERE,tlp_where,p10,nullable,positive,sqlsolver,NEQ,3.474,,
+tlp_where__p10__nullable,TLP-WHERE,tlp_where,p10,nullable,positive,qed,UNKNOWN,1.499,,[incomplete] not provable
+tlp_where__p10__nullable,TLP-WHERE,tlp_where,p10,nullable,positive,verieql,EQ,6.928,agree,[bounded] bounded k<=5
+tlp_where__p11__nullable,TLP-WHERE,tlp_where,p11,nullable,positive,sqlsolver,NEQ,3.636,,
+tlp_where__p11__nullable,TLP-WHERE,tlp_where,p11,nullable,positive,qed,UNKNOWN,1.472,,[incomplete] not provable
+tlp_where__p11__nullable,TLP-WHERE,tlp_where,p11,nullable,positive,verieql,EQ,3.758,agree,[bounded] bounded k<=5
+tlp_where__p12__nullable,TLP-WHERE,tlp_where,p12,nullable,positive,sqlsolver,EQ,3.174,agree,
+tlp_where__p12__nullable,TLP-WHERE,tlp_where,p12,nullable,positive,qed,UNKNOWN,1.503,,[incomplete] not provable
+tlp_where__p12__nullable,TLP-WHERE,tlp_where,p12,nullable,positive,verieql,UNSUPPORTED,0.428,,[unsupported] []
+tlp_where__p13__nullable,TLP-WHERE,tlp_where,p13,nullable,positive,sqlsolver,EQ,3.519,agree,
+tlp_where__p13__nullable,TLP-WHERE,tlp_where,p13,nullable,positive,qed,UNKNOWN,1.519,,[incomplete] not provable
+tlp_where__p13__nullable,TLP-WHERE,tlp_where,p13,nullable,positive,verieql,UNSUPPORTED,0.469,,[unsupported] Not supported feature: EXISTS
+tlp_where__p14__nullable,TLP-WHERE,tlp_where,p14,nullable,positive,sqlsolver,NEQ,9.6,,
+tlp_where__p14__nullable,TLP-WHERE,tlp_where,p14,nullable,positive,qed,UNKNOWN,1.629,,[incomplete] not provable
+tlp_where__p14__nullable,TLP-WHERE,tlp_where,p14,nullable,positive,verieql,EQ,7.13,agree,[bounded] bounded k<=5
+tlp_where__p15__nullable,TLP-WHERE,tlp_where,p15,nullable,positive,sqlsolver,NEQ,4.574,,
+tlp_where__p15__nullable,TLP-WHERE,tlp_where,p15,nullable,positive,qed,UNKNOWN,1.612,,[incomplete] not provable
+tlp_where__p15__nullable,TLP-WHERE,tlp_where,p15,nullable,positive,verieql,EQ,13.226,agree,[bounded] bounded k<=5
+tlp_where__p01__pk_notnull,TLP-WHERE,tlp_where,p01,pk_notnull,positive,sqlsolver,EQ,3.689,agree,
+tlp_where__p01__pk_notnull,TLP-WHERE,tlp_where,p01,pk_notnull,positive,qed,UNKNOWN,1.498,,[incomplete] not provable
+tlp_where__p01__pk_notnull,TLP-WHERE,tlp_where,p01,pk_notnull,positive,verieql,EQ,2.329,agree,[bounded] bounded k<=5
+tlp_where__p02__pk_notnull,TLP-WHERE,tlp_where,p02,pk_notnull,positive,sqlsolver,EQ,3.369,agree,
+tlp_where__p02__pk_notnull,TLP-WHERE,tlp_where,p02,pk_notnull,positive,qed,UNKNOWN,1.503,,[incomplete] not provable
+tlp_where__p02__pk_notnull,TLP-WHERE,tlp_where,p02,pk_notnull,positive,verieql,EQ,2.456,agree,[bounded] bounded k<=5
+tlp_where__p03__pk_notnull,TLP-WHERE,tlp_where,p03,pk_notnull,positive,sqlsolver,EQ,3.457,agree,
+tlp_where__p03__pk_notnull,TLP-WHERE,tlp_where,p03,pk_notnull,positive,qed,EQ,1.483,agree,
+tlp_where__p03__pk_notnull,TLP-WHERE,tlp_where,p03,pk_notnull,positive,verieql,EQ,2.378,agree,[bounded] bounded k<=5
+tlp_where__p04__pk_notnull,TLP-WHERE,tlp_where,p04,pk_notnull,positive,sqlsolver,EQ,3.816,agree,
+tlp_where__p04__pk_notnull,TLP-WHERE,tlp_where,p04,pk_notnull,positive,qed,UNKNOWN,1.51,,[incomplete] not provable
+tlp_where__p04__pk_notnull,TLP-WHERE,tlp_where,p04,pk_notnull,positive,verieql,EQ,2.707,agree,[bounded] bounded k<=5
+tlp_where__p05__pk_notnull,TLP-WHERE,tlp_where,p05,pk_notnull,positive,sqlsolver,NEQ,5.629,,
+tlp_where__p05__pk_notnull,TLP-WHERE,tlp_where,p05,pk_notnull,positive,qed,UNKNOWN,1.479,,[incomplete] not provable
+tlp_where__p05__pk_notnull,TLP-WHERE,tlp_where,p05,pk_notnull,positive,verieql,EQ,2.947,agree,[bounded] bounded k<=5
+tlp_where__p06__pk_notnull,TLP-WHERE,tlp_where,p06,pk_notnull,positive,sqlsolver,EQ,3.771,agree,
+tlp_where__p06__pk_notnull,TLP-WHERE,tlp_where,p06,pk_notnull,positive,qed,UNKNOWN,1.438,,[incomplete] not provable
+tlp_where__p06__pk_notnull,TLP-WHERE,tlp_where,p06,pk_notnull,positive,verieql,EQ,6.211,agree,[bounded] bounded k<=5
+tlp_where__p07__pk_notnull,TLP-WHERE,tlp_where,p07,pk_notnull,positive,sqlsolver,EQ,3.996,agree,
+tlp_where__p07__pk_notnull,TLP-WHERE,tlp_where,p07,pk_notnull,positive,qed,UNKNOWN,1.464,,[incomplete] not provable
+tlp_where__p07__pk_notnull,TLP-WHERE,tlp_where,p07,pk_notnull,positive,verieql,EQ,2.663,agree,[bounded] bounded k<=5
+tlp_where__p08__pk_notnull,TLP-WHERE,tlp_where,p08,pk_notnull,positive,sqlsolver,UNKNOWN,3.664,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_where__p08__pk_notnull,TLP-WHERE,tlp_where,p08,pk_notnull,positive,qed,UNKNOWN,1.439,,[incomplete] not provable
+tlp_where__p08__pk_notnull,TLP-WHERE,tlp_where,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.445,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_where__p09__pk_notnull,TLP-WHERE,tlp_where,p09,pk_notnull,positive,sqlsolver,EQ,3.695,agree,
+tlp_where__p09__pk_notnull,TLP-WHERE,tlp_where,p09,pk_notnull,positive,qed,UNKNOWN,1.506,,[incomplete] not provable
+tlp_where__p09__pk_notnull,TLP-WHERE,tlp_where,p09,pk_notnull,positive,verieql,EQ,2.383,agree,[bounded] bounded k<=5
+tlp_where__p10__pk_notnull,TLP-WHERE,tlp_where,p10,pk_notnull,positive,sqlsolver,EQ,3.168,agree,
+tlp_where__p10__pk_notnull,TLP-WHERE,tlp_where,p10,pk_notnull,positive,qed,UNKNOWN,1.484,,[incomplete] not provable
+tlp_where__p10__pk_notnull,TLP-WHERE,tlp_where,p10,pk_notnull,positive,verieql,EQ,2.4,agree,[bounded] bounded k<=5
+tlp_where__p11__pk_notnull,TLP-WHERE,tlp_where,p11,pk_notnull,positive,sqlsolver,EQ,3.118,agree,
+tlp_where__p11__pk_notnull,TLP-WHERE,tlp_where,p11,pk_notnull,positive,qed,UNKNOWN,1.535,,[incomplete] not provable
+tlp_where__p11__pk_notnull,TLP-WHERE,tlp_where,p11,pk_notnull,positive,verieql,EQ,2.48,agree,[bounded] bounded k<=5
+tlp_where__p12__pk_notnull,TLP-WHERE,tlp_where,p12,pk_notnull,positive,sqlsolver,EQ,3.467,agree,
+tlp_where__p12__pk_notnull,TLP-WHERE,tlp_where,p12,pk_notnull,positive,qed,UNKNOWN,1.502,,[incomplete] not provable
+tlp_where__p12__pk_notnull,TLP-WHERE,tlp_where,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.411,,[unsupported] []
+tlp_where__p13__pk_notnull,TLP-WHERE,tlp_where,p13,pk_notnull,positive,sqlsolver,EQ,3.428,agree,
+tlp_where__p13__pk_notnull,TLP-WHERE,tlp_where,p13,pk_notnull,positive,qed,UNKNOWN,1.587,,[incomplete] not provable
+tlp_where__p13__pk_notnull,TLP-WHERE,tlp_where,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.485,,[unsupported] Not supported feature: EXISTS
+tlp_where__p14__pk_notnull,TLP-WHERE,tlp_where,p14,pk_notnull,positive,sqlsolver,NEQ,13.5,,
+tlp_where__p14__pk_notnull,TLP-WHERE,tlp_where,p14,pk_notnull,positive,qed,UNKNOWN,1.608,,[incomplete] not provable
+tlp_where__p14__pk_notnull,TLP-WHERE,tlp_where,p14,pk_notnull,positive,verieql,EQ,3.287,agree,[bounded] bounded k<=5
+tlp_where__p15__pk_notnull,TLP-WHERE,tlp_where,p15,pk_notnull,positive,sqlsolver,EQ,3.684,agree,
+tlp_where__p15__pk_notnull,TLP-WHERE,tlp_where,p15,pk_notnull,positive,qed,UNKNOWN,1.551,,[incomplete] not provable
+tlp_where__p15__pk_notnull,TLP-WHERE,tlp_where,p15,pk_notnull,positive,verieql,EQ,3.524,agree,[bounded] bounded k<=5
+tlp_where_neg__p01__nullable,TLP-WHERE,tlp_where_neg,p01,nullable,negative,sqlsolver,EQ,3.812,differs,
+tlp_where_neg__p01__nullable,TLP-WHERE,tlp_where_neg,p01,nullable,negative,qed,UNKNOWN,1.485,,[incomplete] not provable
+tlp_where_neg__p01__nullable,TLP-WHERE,tlp_where_neg,p01,nullable,negative,verieql,NEQ,0.458,,
+tlp_where_neg__p02__nullable,TLP-WHERE,tlp_where_neg,p02,nullable,negative,sqlsolver,EQ,3.342,differs,
+tlp_where_neg__p02__nullable,TLP-WHERE,tlp_where_neg,p02,nullable,negative,qed,UNKNOWN,1.443,,[incomplete] not provable
+tlp_where_neg__p02__nullable,TLP-WHERE,tlp_where_neg,p02,nullable,negative,verieql,NEQ,0.403,,
+tlp_where_neg__p03__nullable,TLP-WHERE,tlp_where_neg,p03,nullable,negative,sqlsolver,EQ,3.279,agree,
+tlp_where_neg__p03__nullable,TLP-WHERE,tlp_where_neg,p03,nullable,negative,qed,UNKNOWN,1.468,,[incomplete] not provable
+tlp_where_neg__p03__nullable,TLP-WHERE,tlp_where_neg,p03,nullable,negative,verieql,EQ,3.403,agree,[bounded] bounded k<=5
+tlp_where_neg__p04__nullable,TLP-WHERE,tlp_where_neg,p04,nullable,negative,sqlsolver,EQ,3.574,differs,
+tlp_where_neg__p04__nullable,TLP-WHERE,tlp_where_neg,p04,nullable,negative,qed,UNKNOWN,1.471,,[incomplete] not provable
+tlp_where_neg__p04__nullable,TLP-WHERE,tlp_where_neg,p04,nullable,negative,verieql,NEQ,0.512,,
+tlp_where_neg__p05__nullable,TLP-WHERE,tlp_where_neg,p05,nullable,negative,sqlsolver,NEQ,4.484,,
+tlp_where_neg__p05__nullable,TLP-WHERE,tlp_where_neg,p05,nullable,negative,qed,UNKNOWN,1.474,,[incomplete] not provable
+tlp_where_neg__p05__nullable,TLP-WHERE,tlp_where_neg,p05,nullable,negative,verieql,NEQ,0.446,,
+tlp_where_neg__p06__nullable,TLP-WHERE,tlp_where_neg,p06,nullable,negative,sqlsolver,EQ,3.733,differs,
+tlp_where_neg__p06__nullable,TLP-WHERE,tlp_where_neg,p06,nullable,negative,qed,UNKNOWN,1.478,,[incomplete] not provable
+tlp_where_neg__p06__nullable,TLP-WHERE,tlp_where_neg,p06,nullable,negative,verieql,NEQ,0.665,,
+tlp_where_neg__p07__nullable,TLP-WHERE,tlp_where_neg,p07,nullable,negative,sqlsolver,EQ,3.664,differs,
+tlp_where_neg__p07__nullable,TLP-WHERE,tlp_where_neg,p07,nullable,negative,qed,UNKNOWN,1.469,,[incomplete] not provable
+tlp_where_neg__p07__nullable,TLP-WHERE,tlp_where_neg,p07,nullable,negative,verieql,NEQ,0.479,,
+tlp_where_neg__p08__nullable,TLP-WHERE,tlp_where_neg,p08,nullable,negative,sqlsolver,NEQ,3.949,,
+tlp_where_neg__p08__nullable,TLP-WHERE,tlp_where_neg,p08,nullable,negative,qed,UNKNOWN,1.479,,[incomplete] not provable
+tlp_where_neg__p08__nullable,TLP-WHERE,tlp_where_neg,p08,nullable,negative,verieql,UNSUPPORTED,0.428,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_where_neg__p09__nullable,TLP-WHERE,tlp_where_neg,p09,nullable,negative,sqlsolver,EQ,3.618,differs,
+tlp_where_neg__p09__nullable,TLP-WHERE,tlp_where_neg,p09,nullable,negative,qed,UNKNOWN,1.469,,[incomplete] not provable
+tlp_where_neg__p09__nullable,TLP-WHERE,tlp_where_neg,p09,nullable,negative,verieql,NEQ,0.433,,
+tlp_where_neg__p10__nullable,TLP-WHERE,tlp_where_neg,p10,nullable,negative,sqlsolver,EQ,3.194,differs,
+tlp_where_neg__p10__nullable,TLP-WHERE,tlp_where_neg,p10,nullable,negative,qed,UNKNOWN,1.451,,[incomplete] not provable
+tlp_where_neg__p10__nullable,TLP-WHERE,tlp_where_neg,p10,nullable,negative,verieql,NEQ,0.478,,
+tlp_where_neg__p11__nullable,TLP-WHERE,tlp_where_neg,p11,nullable,negative,sqlsolver,NEQ,3.752,,
+tlp_where_neg__p11__nullable,TLP-WHERE,tlp_where_neg,p11,nullable,negative,qed,UNKNOWN,1.49,,[incomplete] not provable
+tlp_where_neg__p11__nullable,TLP-WHERE,tlp_where_neg,p11,nullable,negative,verieql,EQ,4.44,agree,[bounded] bounded k<=5
+tlp_where_neg__p12__nullable,TLP-WHERE,tlp_where_neg,p12,nullable,negative,sqlsolver,EQ,3.158,differs,
+tlp_where_neg__p12__nullable,TLP-WHERE,tlp_where_neg,p12,nullable,negative,qed,UNKNOWN,1.467,,[incomplete] not provable
+tlp_where_neg__p12__nullable,TLP-WHERE,tlp_where_neg,p12,nullable,negative,verieql,NEQ,0.493,,
+tlp_where_neg__p13__nullable,TLP-WHERE,tlp_where_neg,p13,nullable,negative,sqlsolver,EQ,3.261,agree,
+tlp_where_neg__p13__nullable,TLP-WHERE,tlp_where_neg,p13,nullable,negative,qed,UNKNOWN,1.486,,[incomplete] not provable
+tlp_where_neg__p13__nullable,TLP-WHERE,tlp_where_neg,p13,nullable,negative,verieql,UNSUPPORTED,0.41,,[unsupported] Not supported feature: EXISTS
+tlp_where_neg__p14__nullable,TLP-WHERE,tlp_where_neg,p14,nullable,negative,sqlsolver,NEQ,9.364,,
+tlp_where_neg__p14__nullable,TLP-WHERE,tlp_where_neg,p14,nullable,negative,qed,UNKNOWN,1.547,,[incomplete] not provable
+tlp_where_neg__p14__nullable,TLP-WHERE,tlp_where_neg,p14,nullable,negative,verieql,NEQ,0.432,,
+tlp_where_neg__p15__nullable,TLP-WHERE,tlp_where_neg,p15,nullable,negative,sqlsolver,EQ,3.753,differs,
+tlp_where_neg__p15__nullable,TLP-WHERE,tlp_where_neg,p15,nullable,negative,qed,UNKNOWN,1.482,,[incomplete] not provable
+tlp_where_neg__p15__nullable,TLP-WHERE,tlp_where_neg,p15,nullable,negative,verieql,NEQ,0.494,,
+tlp_where_neg__p01__pk_notnull,TLP-WHERE,tlp_where_neg,p01,pk_notnull,negative,sqlsolver,EQ,3.598,agree,
+tlp_where_neg__p01__pk_notnull,TLP-WHERE,tlp_where_neg,p01,pk_notnull,negative,qed,UNKNOWN,1.407,,[incomplete] not provable
+tlp_where_neg__p01__pk_notnull,TLP-WHERE,tlp_where_neg,p01,pk_notnull,negative,verieql,EQ,2.289,agree,[bounded] bounded k<=5
+tlp_where_neg__p02__pk_notnull,TLP-WHERE,tlp_where_neg,p02,pk_notnull,negative,sqlsolver,EQ,4.051,agree,
+tlp_where_neg__p02__pk_notnull,TLP-WHERE,tlp_where_neg,p02,pk_notnull,negative,qed,UNKNOWN,1.436,,[incomplete] not provable
+tlp_where_neg__p02__pk_notnull,TLP-WHERE,tlp_where_neg,p02,pk_notnull,negative,verieql,EQ,2.327,agree,[bounded] bounded k<=5
+tlp_where_neg__p03__pk_notnull,TLP-WHERE,tlp_where_neg,p03,pk_notnull,negative,sqlsolver,EQ,3.934,agree,
+tlp_where_neg__p03__pk_notnull,TLP-WHERE,tlp_where_neg,p03,pk_notnull,negative,qed,EQ,1.416,agree,
+tlp_where_neg__p03__pk_notnull,TLP-WHERE,tlp_where_neg,p03,pk_notnull,negative,verieql,EQ,2.249,agree,[bounded] bounded k<=5
+tlp_where_neg__p04__pk_notnull,TLP-WHERE,tlp_where_neg,p04,pk_notnull,negative,sqlsolver,EQ,3.839,agree,
+tlp_where_neg__p04__pk_notnull,TLP-WHERE,tlp_where_neg,p04,pk_notnull,negative,qed,UNKNOWN,1.414,,[incomplete] not provable
+tlp_where_neg__p04__pk_notnull,TLP-WHERE,tlp_where_neg,p04,pk_notnull,negative,verieql,EQ,2.427,agree,[bounded] bounded k<=5
+tlp_where_neg__p05__pk_notnull,TLP-WHERE,tlp_where_neg,p05,pk_notnull,negative,sqlsolver,NEQ,5.372,,
+tlp_where_neg__p05__pk_notnull,TLP-WHERE,tlp_where_neg,p05,pk_notnull,negative,qed,UNKNOWN,1.411,,[incomplete] not provable
+tlp_where_neg__p05__pk_notnull,TLP-WHERE,tlp_where_neg,p05,pk_notnull,negative,verieql,EQ,2.599,agree,[bounded] bounded k<=5
+tlp_where_neg__p06__pk_notnull,TLP-WHERE,tlp_where_neg,p06,pk_notnull,negative,sqlsolver,EQ,3.807,differs,
+tlp_where_neg__p06__pk_notnull,TLP-WHERE,tlp_where_neg,p06,pk_notnull,negative,qed,UNKNOWN,1.455,,[incomplete] not provable
+tlp_where_neg__p06__pk_notnull,TLP-WHERE,tlp_where_neg,p06,pk_notnull,negative,verieql,NEQ,0.692,,
+tlp_where_neg__p07__pk_notnull,TLP-WHERE,tlp_where_neg,p07,pk_notnull,negative,sqlsolver,EQ,3.461,agree,
+tlp_where_neg__p07__pk_notnull,TLP-WHERE,tlp_where_neg,p07,pk_notnull,negative,qed,UNKNOWN,1.447,,[incomplete] not provable
+tlp_where_neg__p07__pk_notnull,TLP-WHERE,tlp_where_neg,p07,pk_notnull,negative,verieql,EQ,2.378,agree,[bounded] bounded k<=5
+tlp_where_neg__p08__pk_notnull,TLP-WHERE,tlp_where_neg,p08,pk_notnull,negative,sqlsolver,NEQ,3.824,,
+tlp_where_neg__p08__pk_notnull,TLP-WHERE,tlp_where_neg,p08,pk_notnull,negative,qed,UNKNOWN,1.477,,[incomplete] not provable
+tlp_where_neg__p08__pk_notnull,TLP-WHERE,tlp_where_neg,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.406,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_where_neg__p09__pk_notnull,TLP-WHERE,tlp_where_neg,p09,pk_notnull,negative,sqlsolver,EQ,3.566,agree,
+tlp_where_neg__p09__pk_notnull,TLP-WHERE,tlp_where_neg,p09,pk_notnull,negative,qed,UNKNOWN,1.448,,[incomplete] not provable
+tlp_where_neg__p09__pk_notnull,TLP-WHERE,tlp_where_neg,p09,pk_notnull,negative,verieql,EQ,2.203,agree,[bounded] bounded k<=5
+tlp_where_neg__p10__pk_notnull,TLP-WHERE,tlp_where_neg,p10,pk_notnull,negative,sqlsolver,EQ,3.159,agree,
+tlp_where_neg__p10__pk_notnull,TLP-WHERE,tlp_where_neg,p10,pk_notnull,negative,qed,UNKNOWN,1.448,,[incomplete] not provable
+tlp_where_neg__p10__pk_notnull,TLP-WHERE,tlp_where_neg,p10,pk_notnull,negative,verieql,EQ,2.249,agree,[bounded] bounded k<=5
+tlp_where_neg__p11__pk_notnull,TLP-WHERE,tlp_where_neg,p11,pk_notnull,negative,sqlsolver,EQ,2.848,agree,
+tlp_where_neg__p11__pk_notnull,TLP-WHERE,tlp_where_neg,p11,pk_notnull,negative,qed,UNKNOWN,1.448,,[incomplete] not provable
+tlp_where_neg__p11__pk_notnull,TLP-WHERE,tlp_where_neg,p11,pk_notnull,negative,verieql,EQ,2.289,agree,[bounded] bounded k<=5
+tlp_where_neg__p12__pk_notnull,TLP-WHERE,tlp_where_neg,p12,pk_notnull,negative,sqlsolver,EQ,3.152,agree,
+tlp_where_neg__p12__pk_notnull,TLP-WHERE,tlp_where_neg,p12,pk_notnull,negative,qed,UNKNOWN,1.443,,[incomplete] not provable
+tlp_where_neg__p12__pk_notnull,TLP-WHERE,tlp_where_neg,p12,pk_notnull,negative,verieql,EQ,3.025,agree,[bounded] bounded k<=5
+tlp_where_neg__p13__pk_notnull,TLP-WHERE,tlp_where_neg,p13,pk_notnull,negative,sqlsolver,EQ,3.359,agree,
+tlp_where_neg__p13__pk_notnull,TLP-WHERE,tlp_where_neg,p13,pk_notnull,negative,qed,UNKNOWN,1.479,,[incomplete] not provable
+tlp_where_neg__p13__pk_notnull,TLP-WHERE,tlp_where_neg,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.424,,[unsupported] Not supported feature: EXISTS
+tlp_where_neg__p14__pk_notnull,TLP-WHERE,tlp_where_neg,p14,pk_notnull,negative,sqlsolver,NEQ,12.757,,
+tlp_where_neg__p14__pk_notnull,TLP-WHERE,tlp_where_neg,p14,pk_notnull,negative,qed,UNKNOWN,1.539,,[incomplete] not provable
+tlp_where_neg__p14__pk_notnull,TLP-WHERE,tlp_where_neg,p14,pk_notnull,negative,verieql,EQ,2.826,differs,[bounded] bounded k<=5
+tlp_where_neg__p15__pk_notnull,TLP-WHERE,tlp_where_neg,p15,pk_notnull,negative,sqlsolver,EQ,3.406,agree,
+tlp_where_neg__p15__pk_notnull,TLP-WHERE,tlp_where_neg,p15,pk_notnull,negative,qed,UNKNOWN,1.512,,[incomplete] not provable
+tlp_where_neg__p15__pk_notnull,TLP-WHERE,tlp_where_neg,p15,pk_notnull,negative,verieql,EQ,3.067,agree,[bounded] bounded k<=5
+tlp_distinct__p01__nullable,TLP-DISTINCT,tlp_distinct,p01,nullable,positive,sqlsolver,NEQ,5.746,,
+tlp_distinct__p01__nullable,TLP-DISTINCT,tlp_distinct,p01,nullable,positive,qed,EQ,1.645,agree,
+tlp_distinct__p01__nullable,TLP-DISTINCT,tlp_distinct,p01,nullable,positive,verieql,EQ,2.929,agree,[bounded] bounded k<=5
+tlp_distinct__p02__nullable,TLP-DISTINCT,tlp_distinct,p02,nullable,positive,sqlsolver,NEQ,5.566,,
+tlp_distinct__p02__nullable,TLP-DISTINCT,tlp_distinct,p02,nullable,positive,qed,EQ,1.71,agree,
+tlp_distinct__p02__nullable,TLP-DISTINCT,tlp_distinct,p02,nullable,positive,verieql,EQ,4.706,agree,[bounded] bounded k<=5
+tlp_distinct__p03__nullable,TLP-DISTINCT,tlp_distinct,p03,nullable,positive,sqlsolver,NEQ,5.684,,
+tlp_distinct__p03__nullable,TLP-DISTINCT,tlp_distinct,p03,nullable,positive,qed,EQ,1.666,agree,
+tlp_distinct__p03__nullable,TLP-DISTINCT,tlp_distinct,p03,nullable,positive,verieql,EQ,2.574,agree,[bounded] bounded k<=5
+tlp_distinct__p04__nullable,TLP-DISTINCT,tlp_distinct,p04,nullable,positive,sqlsolver,NEQ,6.173,,
+tlp_distinct__p04__nullable,TLP-DISTINCT,tlp_distinct,p04,nullable,positive,qed,EQ,1.759,agree,
+tlp_distinct__p04__nullable,TLP-DISTINCT,tlp_distinct,p04,nullable,positive,verieql,EQ,6.409,agree,[bounded] bounded k<=5
+tlp_distinct__p05__nullable,TLP-DISTINCT,tlp_distinct,p05,nullable,positive,sqlsolver,NEQ,6.42,,
+tlp_distinct__p05__nullable,TLP-DISTINCT,tlp_distinct,p05,nullable,positive,qed,EQ,1.792,agree,
+tlp_distinct__p05__nullable,TLP-DISTINCT,tlp_distinct,p05,nullable,positive,verieql,EQ,6.562,agree,[bounded] bounded k<=5
+tlp_distinct__p06__nullable,TLP-DISTINCT,tlp_distinct,p06,nullable,positive,sqlsolver,NEQ,4.966,,
+tlp_distinct__p06__nullable,TLP-DISTINCT,tlp_distinct,p06,nullable,positive,qed,EQ,1.756,agree,
+tlp_distinct__p06__nullable,TLP-DISTINCT,tlp_distinct,p06,nullable,positive,verieql,EQ,6.675,agree,[bounded] bounded k<=5
+tlp_distinct__p07__nullable,TLP-DISTINCT,tlp_distinct,p07,nullable,positive,sqlsolver,NEQ,4.878,,
+tlp_distinct__p07__nullable,TLP-DISTINCT,tlp_distinct,p07,nullable,positive,qed,EQ,1.808,agree,
+tlp_distinct__p07__nullable,TLP-DISTINCT,tlp_distinct,p07,nullable,positive,verieql,EQ,3.386,agree,[bounded] bounded k<=5
+tlp_distinct__p08__nullable,TLP-DISTINCT,tlp_distinct,p08,nullable,positive,sqlsolver,UNKNOWN,3.54,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_distinct__p08__nullable,TLP-DISTINCT,tlp_distinct,p08,nullable,positive,qed,EQ,1.784,agree,
+tlp_distinct__p08__nullable,TLP-DISTINCT,tlp_distinct,p08,nullable,positive,verieql,UNSUPPORTED,0.377,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_distinct__p09__nullable,TLP-DISTINCT,tlp_distinct,p09,nullable,positive,sqlsolver,NEQ,4.672,,
+tlp_distinct__p09__nullable,TLP-DISTINCT,tlp_distinct,p09,nullable,positive,qed,EQ,1.84,agree,
+tlp_distinct__p09__nullable,TLP-DISTINCT,tlp_distinct,p09,nullable,positive,verieql,EQ,5.016,agree,[bounded] bounded k<=5
+tlp_distinct__p10__nullable,TLP-DISTINCT,tlp_distinct,p10,nullable,positive,sqlsolver,NEQ,4.25,,
+tlp_distinct__p10__nullable,TLP-DISTINCT,tlp_distinct,p10,nullable,positive,qed,EQ,1.771,agree,
+tlp_distinct__p10__nullable,TLP-DISTINCT,tlp_distinct,p10,nullable,positive,verieql,EQ,3.47,agree,[bounded] bounded k<=5
+tlp_distinct__p11__nullable,TLP-DISTINCT,tlp_distinct,p11,nullable,positive,sqlsolver,NEQ,4.554,,
+tlp_distinct__p11__nullable,TLP-DISTINCT,tlp_distinct,p11,nullable,positive,qed,EQ,1.751,agree,
+tlp_distinct__p11__nullable,TLP-DISTINCT,tlp_distinct,p11,nullable,positive,verieql,EQ,2.929,agree,[bounded] bounded k<=5
+tlp_distinct__p12__nullable,TLP-DISTINCT,tlp_distinct,p12,nullable,positive,sqlsolver,EQ,4.081,agree,
+tlp_distinct__p12__nullable,TLP-DISTINCT,tlp_distinct,p12,nullable,positive,qed,EQ,1.755,agree,
+tlp_distinct__p12__nullable,TLP-DISTINCT,tlp_distinct,p12,nullable,positive,verieql,UNSUPPORTED,0.496,,[unsupported] []
+tlp_distinct__p13__nullable,TLP-DISTINCT,tlp_distinct,p13,nullable,positive,sqlsolver,EQ,4.051,agree,
+tlp_distinct__p13__nullable,TLP-DISTINCT,tlp_distinct,p13,nullable,positive,qed,EQ,1.792,agree,
+tlp_distinct__p13__nullable,TLP-DISTINCT,tlp_distinct,p13,nullable,positive,verieql,UNSUPPORTED,0.408,,[unsupported] Not supported feature: EXISTS
+tlp_distinct__p14__nullable,TLP-DISTINCT,tlp_distinct,p14,nullable,positive,sqlsolver,NEQ,14.226,,
+tlp_distinct__p14__nullable,TLP-DISTINCT,tlp_distinct,p14,nullable,positive,qed,EQ,1.851,agree,
+tlp_distinct__p14__nullable,TLP-DISTINCT,tlp_distinct,p14,nullable,positive,verieql,EQ,3.839,agree,[bounded] bounded k<=5
+tlp_distinct__p15__nullable,TLP-DISTINCT,tlp_distinct,p15,nullable,positive,sqlsolver,NEQ,5.639,,
+tlp_distinct__p15__nullable,TLP-DISTINCT,tlp_distinct,p15,nullable,positive,qed,EQ,1.852,agree,
+tlp_distinct__p15__nullable,TLP-DISTINCT,tlp_distinct,p15,nullable,positive,verieql,EQ,4.354,agree,[bounded] bounded k<=5
+tlp_distinct__p01__pk_notnull,TLP-DISTINCT,tlp_distinct,p01,pk_notnull,positive,sqlsolver,EQ,4.11,agree,
+tlp_distinct__p01__pk_notnull,TLP-DISTINCT,tlp_distinct,p01,pk_notnull,positive,qed,EQ,1.643,agree,
+tlp_distinct__p01__pk_notnull,TLP-DISTINCT,tlp_distinct,p01,pk_notnull,positive,verieql,EQ,2.548,agree,[bounded] bounded k<=5
+tlp_distinct__p02__pk_notnull,TLP-DISTINCT,tlp_distinct,p02,pk_notnull,positive,sqlsolver,EQ,4.197,agree,
+tlp_distinct__p02__pk_notnull,TLP-DISTINCT,tlp_distinct,p02,pk_notnull,positive,qed,EQ,1.679,agree,
+tlp_distinct__p02__pk_notnull,TLP-DISTINCT,tlp_distinct,p02,pk_notnull,positive,verieql,EQ,2.582,agree,[bounded] bounded k<=5
+tlp_distinct__p03__pk_notnull,TLP-DISTINCT,tlp_distinct,p03,pk_notnull,positive,sqlsolver,EQ,3.919,agree,
+tlp_distinct__p03__pk_notnull,TLP-DISTINCT,tlp_distinct,p03,pk_notnull,positive,qed,EQ,1.637,agree,
+tlp_distinct__p03__pk_notnull,TLP-DISTINCT,tlp_distinct,p03,pk_notnull,positive,verieql,EQ,2.482,agree,[bounded] bounded k<=5
+tlp_distinct__p04__pk_notnull,TLP-DISTINCT,tlp_distinct,p04,pk_notnull,positive,sqlsolver,EQ,4.247,agree,
+tlp_distinct__p04__pk_notnull,TLP-DISTINCT,tlp_distinct,p04,pk_notnull,positive,qed,EQ,1.699,agree,
+tlp_distinct__p04__pk_notnull,TLP-DISTINCT,tlp_distinct,p04,pk_notnull,positive,verieql,EQ,2.923,agree,[bounded] bounded k<=5
+tlp_distinct__p05__pk_notnull,TLP-DISTINCT,tlp_distinct,p05,pk_notnull,positive,sqlsolver,EQ,4.84,agree,
+tlp_distinct__p05__pk_notnull,TLP-DISTINCT,tlp_distinct,p05,pk_notnull,positive,qed,EQ,1.686,agree,
+tlp_distinct__p05__pk_notnull,TLP-DISTINCT,tlp_distinct,p05,pk_notnull,positive,verieql,EQ,2.976,agree,[bounded] bounded k<=5
+tlp_distinct__p06__pk_notnull,TLP-DISTINCT,tlp_distinct,p06,pk_notnull,positive,sqlsolver,EQ,4.415,agree,
+tlp_distinct__p06__pk_notnull,TLP-DISTINCT,tlp_distinct,p06,pk_notnull,positive,qed,EQ,1.758,agree,
+tlp_distinct__p06__pk_notnull,TLP-DISTINCT,tlp_distinct,p06,pk_notnull,positive,verieql,EQ,6.323,agree,[bounded] bounded k<=5
+tlp_distinct__p07__pk_notnull,TLP-DISTINCT,tlp_distinct,p07,pk_notnull,positive,sqlsolver,EQ,4.557,agree,
+tlp_distinct__p07__pk_notnull,TLP-DISTINCT,tlp_distinct,p07,pk_notnull,positive,qed,EQ,1.741,agree,
+tlp_distinct__p07__pk_notnull,TLP-DISTINCT,tlp_distinct,p07,pk_notnull,positive,verieql,EQ,2.809,agree,[bounded] bounded k<=5
+tlp_distinct__p08__pk_notnull,TLP-DISTINCT,tlp_distinct,p08,pk_notnull,positive,sqlsolver,UNKNOWN,4.28,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_distinct__p08__pk_notnull,TLP-DISTINCT,tlp_distinct,p08,pk_notnull,positive,qed,UNKNOWN,1.707,,[incomplete] not provable
+tlp_distinct__p08__pk_notnull,TLP-DISTINCT,tlp_distinct,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.441,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_distinct__p09__pk_notnull,TLP-DISTINCT,tlp_distinct,p09,pk_notnull,positive,sqlsolver,EQ,4.428,agree,
+tlp_distinct__p09__pk_notnull,TLP-DISTINCT,tlp_distinct,p09,pk_notnull,positive,qed,EQ,1.731,agree,
+tlp_distinct__p09__pk_notnull,TLP-DISTINCT,tlp_distinct,p09,pk_notnull,positive,verieql,EQ,2.503,agree,[bounded] bounded k<=5
+tlp_distinct__p10__pk_notnull,TLP-DISTINCT,tlp_distinct,p10,pk_notnull,positive,sqlsolver,EQ,3.404,agree,
+tlp_distinct__p10__pk_notnull,TLP-DISTINCT,tlp_distinct,p10,pk_notnull,positive,qed,UNKNOWN,1.732,,[incomplete] not provable
+tlp_distinct__p10__pk_notnull,TLP-DISTINCT,tlp_distinct,p10,pk_notnull,positive,verieql,EQ,2.576,agree,[bounded] bounded k<=5
+tlp_distinct__p11__pk_notnull,TLP-DISTINCT,tlp_distinct,p11,pk_notnull,positive,sqlsolver,EQ,3.597,agree,
+tlp_distinct__p11__pk_notnull,TLP-DISTINCT,tlp_distinct,p11,pk_notnull,positive,qed,EQ,1.766,agree,
+tlp_distinct__p11__pk_notnull,TLP-DISTINCT,tlp_distinct,p11,pk_notnull,positive,verieql,EQ,2.596,agree,[bounded] bounded k<=5
+tlp_distinct__p12__pk_notnull,TLP-DISTINCT,tlp_distinct,p12,pk_notnull,positive,sqlsolver,EQ,3.504,agree,
+tlp_distinct__p12__pk_notnull,TLP-DISTINCT,tlp_distinct,p12,pk_notnull,positive,qed,EQ,1.689,agree,
+tlp_distinct__p12__pk_notnull,TLP-DISTINCT,tlp_distinct,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.42,,[unsupported] []
+tlp_distinct__p13__pk_notnull,TLP-DISTINCT,tlp_distinct,p13,pk_notnull,positive,sqlsolver,EQ,3.836,agree,
+tlp_distinct__p13__pk_notnull,TLP-DISTINCT,tlp_distinct,p13,pk_notnull,positive,qed,EQ,1.784,agree,
+tlp_distinct__p13__pk_notnull,TLP-DISTINCT,tlp_distinct,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.441,,[unsupported] Not supported feature: EXISTS
+tlp_distinct__p14__pk_notnull,TLP-DISTINCT,tlp_distinct,p14,pk_notnull,positive,sqlsolver,NEQ,19.251,,
+tlp_distinct__p14__pk_notnull,TLP-DISTINCT,tlp_distinct,p14,pk_notnull,positive,qed,EQ,2.055,agree,
+tlp_distinct__p14__pk_notnull,TLP-DISTINCT,tlp_distinct,p14,pk_notnull,positive,verieql,EQ,3.432,agree,[bounded] bounded k<=5
+tlp_distinct__p15__pk_notnull,TLP-DISTINCT,tlp_distinct,p15,pk_notnull,positive,sqlsolver,EQ,3.928,agree,
+tlp_distinct__p15__pk_notnull,TLP-DISTINCT,tlp_distinct,p15,pk_notnull,positive,qed,EQ,1.964,agree,
+tlp_distinct__p15__pk_notnull,TLP-DISTINCT,tlp_distinct,p15,pk_notnull,positive,verieql,EQ,3.689,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p01__nullable,TLP-DISTINCT,tlp_distinct_neg,p01,nullable,negative,sqlsolver,NEQ,5.213,,
+tlp_distinct_neg__p01__nullable,TLP-DISTINCT,tlp_distinct_neg,p01,nullable,negative,qed,UNKNOWN,1.995,,[incomplete] not provable
+tlp_distinct_neg__p01__nullable,TLP-DISTINCT,tlp_distinct_neg,p01,nullable,negative,verieql,NEQ,0.891,,
+tlp_distinct_neg__p02__nullable,TLP-DISTINCT,tlp_distinct_neg,p02,nullable,negative,sqlsolver,NEQ,5.248,,
+tlp_distinct_neg__p02__nullable,TLP-DISTINCT,tlp_distinct_neg,p02,nullable,negative,qed,UNKNOWN,1.962,,[incomplete] not provable
+tlp_distinct_neg__p02__nullable,TLP-DISTINCT,tlp_distinct_neg,p02,nullable,negative,verieql,NEQ,0.889,,
+tlp_distinct_neg__p03__nullable,TLP-DISTINCT,tlp_distinct_neg,p03,nullable,negative,sqlsolver,NEQ,4.934,,
+tlp_distinct_neg__p03__nullable,TLP-DISTINCT,tlp_distinct_neg,p03,nullable,negative,qed,UNKNOWN,1.993,,[incomplete] not provable
+tlp_distinct_neg__p03__nullable,TLP-DISTINCT,tlp_distinct_neg,p03,nullable,negative,verieql,NEQ,0.881,,
+tlp_distinct_neg__p04__nullable,TLP-DISTINCT,tlp_distinct_neg,p04,nullable,negative,sqlsolver,NEQ,5.078,,
+tlp_distinct_neg__p04__nullable,TLP-DISTINCT,tlp_distinct_neg,p04,nullable,negative,qed,UNKNOWN,2.03,,[incomplete] not provable
+tlp_distinct_neg__p04__nullable,TLP-DISTINCT,tlp_distinct_neg,p04,nullable,negative,verieql,NEQ,0.952,,
+tlp_distinct_neg__p05__nullable,TLP-DISTINCT,tlp_distinct_neg,p05,nullable,negative,sqlsolver,NEQ,5.299,,
+tlp_distinct_neg__p05__nullable,TLP-DISTINCT,tlp_distinct_neg,p05,nullable,negative,qed,UNKNOWN,1.766,,[incomplete] not provable
+tlp_distinct_neg__p05__nullable,TLP-DISTINCT,tlp_distinct_neg,p05,nullable,negative,verieql,NEQ,0.964,,
+tlp_distinct_neg__p06__nullable,TLP-DISTINCT,tlp_distinct_neg,p06,nullable,negative,sqlsolver,NEQ,5.223,,
+tlp_distinct_neg__p06__nullable,TLP-DISTINCT,tlp_distinct_neg,p06,nullable,negative,qed,UNKNOWN,1.745,,[incomplete] not provable
+tlp_distinct_neg__p06__nullable,TLP-DISTINCT,tlp_distinct_neg,p06,nullable,negative,verieql,NEQ,1.69,,
+tlp_distinct_neg__p07__nullable,TLP-DISTINCT,tlp_distinct_neg,p07,nullable,negative,sqlsolver,NEQ,5.037,,
+tlp_distinct_neg__p07__nullable,TLP-DISTINCT,tlp_distinct_neg,p07,nullable,negative,qed,UNKNOWN,1.726,,[incomplete] not provable
+tlp_distinct_neg__p07__nullable,TLP-DISTINCT,tlp_distinct_neg,p07,nullable,negative,verieql,NEQ,0.977,,
+tlp_distinct_neg__p08__nullable,TLP-DISTINCT,tlp_distinct_neg,p08,nullable,negative,sqlsolver,UNKNOWN,3.666,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_distinct_neg__p08__nullable,TLP-DISTINCT,tlp_distinct_neg,p08,nullable,negative,qed,UNKNOWN,1.739,,[incomplete] not provable
+tlp_distinct_neg__p08__nullable,TLP-DISTINCT,tlp_distinct_neg,p08,nullable,negative,verieql,UNSUPPORTED,0.42,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_distinct_neg__p09__nullable,TLP-DISTINCT,tlp_distinct_neg,p09,nullable,negative,sqlsolver,NEQ,4.947,,
+tlp_distinct_neg__p09__nullable,TLP-DISTINCT,tlp_distinct_neg,p09,nullable,negative,qed,UNKNOWN,1.8,,[incomplete] not provable
+tlp_distinct_neg__p09__nullable,TLP-DISTINCT,tlp_distinct_neg,p09,nullable,negative,verieql,NEQ,0.92,,
+tlp_distinct_neg__p10__nullable,TLP-DISTINCT,tlp_distinct_neg,p10,nullable,negative,sqlsolver,NEQ,4.07,,
+tlp_distinct_neg__p10__nullable,TLP-DISTINCT,tlp_distinct_neg,p10,nullable,negative,qed,UNKNOWN,1.784,,[incomplete] not provable
+tlp_distinct_neg__p10__nullable,TLP-DISTINCT,tlp_distinct_neg,p10,nullable,negative,verieql,NEQ,0.987,,
+tlp_distinct_neg__p11__nullable,TLP-DISTINCT,tlp_distinct_neg,p11,nullable,negative,sqlsolver,NEQ,4.227,,
+tlp_distinct_neg__p11__nullable,TLP-DISTINCT,tlp_distinct_neg,p11,nullable,negative,qed,UNKNOWN,1.732,,[incomplete] not provable
+tlp_distinct_neg__p11__nullable,TLP-DISTINCT,tlp_distinct_neg,p11,nullable,negative,verieql,NEQ,0.891,,
+tlp_distinct_neg__p12__nullable,TLP-DISTINCT,tlp_distinct_neg,p12,nullable,negative,sqlsolver,NEQ,4.282,,
+tlp_distinct_neg__p12__nullable,TLP-DISTINCT,tlp_distinct_neg,p12,nullable,negative,qed,UNKNOWN,1.805,,[incomplete] not provable
+tlp_distinct_neg__p12__nullable,TLP-DISTINCT,tlp_distinct_neg,p12,nullable,negative,verieql,UNSUPPORTED,0.421,,[unsupported] []
+tlp_distinct_neg__p13__nullable,TLP-DISTINCT,tlp_distinct_neg,p13,nullable,negative,sqlsolver,NEQ,4.188,,
+tlp_distinct_neg__p13__nullable,TLP-DISTINCT,tlp_distinct_neg,p13,nullable,negative,qed,UNKNOWN,1.843,,[incomplete] not provable
+tlp_distinct_neg__p13__nullable,TLP-DISTINCT,tlp_distinct_neg,p13,nullable,negative,verieql,UNSUPPORTED,0.436,,[unsupported] Not supported feature: EXISTS
+tlp_distinct_neg__p14__nullable,TLP-DISTINCT,tlp_distinct_neg,p14,nullable,negative,sqlsolver,NEQ,16.195,,
+tlp_distinct_neg__p14__nullable,TLP-DISTINCT,tlp_distinct_neg,p14,nullable,negative,qed,UNKNOWN,1.889,,[incomplete] not provable
+tlp_distinct_neg__p14__nullable,TLP-DISTINCT,tlp_distinct_neg,p14,nullable,negative,verieql,NEQ,0.968,,
+tlp_distinct_neg__p15__nullable,TLP-DISTINCT,tlp_distinct_neg,p15,nullable,negative,sqlsolver,NEQ,4.392,,
+tlp_distinct_neg__p15__nullable,TLP-DISTINCT,tlp_distinct_neg,p15,nullable,negative,qed,UNKNOWN,1.811,,[incomplete] not provable
+tlp_distinct_neg__p15__nullable,TLP-DISTINCT,tlp_distinct_neg,p15,nullable,negative,verieql,NEQ,0.993,,
+tlp_distinct_neg__p01__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p01,pk_notnull,negative,sqlsolver,EQ,3.699,agree,
+tlp_distinct_neg__p01__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p01,pk_notnull,negative,qed,UNKNOWN,1.665,,[incomplete] not provable
+tlp_distinct_neg__p01__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p01,pk_notnull,negative,verieql,EQ,2.333,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p02__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p02,pk_notnull,negative,sqlsolver,EQ,3.568,agree,
+tlp_distinct_neg__p02__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p02,pk_notnull,negative,qed,UNKNOWN,1.636,,[incomplete] not provable
+tlp_distinct_neg__p02__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p02,pk_notnull,negative,verieql,EQ,2.393,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p03__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p03,pk_notnull,negative,sqlsolver,EQ,3.426,agree,
+tlp_distinct_neg__p03__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p03,pk_notnull,negative,qed,EQ,1.539,agree,
+tlp_distinct_neg__p03__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p03,pk_notnull,negative,verieql,EQ,2.305,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p04__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p04,pk_notnull,negative,sqlsolver,EQ,3.684,agree,
+tlp_distinct_neg__p04__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p04,pk_notnull,negative,qed,UNKNOWN,1.624,,[incomplete] not provable
+tlp_distinct_neg__p04__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p04,pk_notnull,negative,verieql,EQ,2.58,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p05__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p05,pk_notnull,negative,sqlsolver,NEQ,5.411,,
+tlp_distinct_neg__p05__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p05,pk_notnull,negative,qed,UNKNOWN,1.581,,[incomplete] not provable
+tlp_distinct_neg__p05__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p05,pk_notnull,negative,verieql,EQ,2.749,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p06__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p06,pk_notnull,negative,sqlsolver,EQ,4.015,agree,
+tlp_distinct_neg__p06__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p06,pk_notnull,negative,qed,UNKNOWN,1.574,,[incomplete] not provable
+tlp_distinct_neg__p06__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p06,pk_notnull,negative,verieql,EQ,6.04,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p07__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p07,pk_notnull,negative,sqlsolver,EQ,4.024,agree,
+tlp_distinct_neg__p07__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p07,pk_notnull,negative,qed,UNKNOWN,1.62,,[incomplete] not provable
+tlp_distinct_neg__p07__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p07,pk_notnull,negative,verieql,EQ,2.482,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p08__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p08,pk_notnull,negative,sqlsolver,UNKNOWN,3.746,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_distinct_neg__p08__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p08,pk_notnull,negative,qed,UNKNOWN,1.592,,[incomplete] not provable
+tlp_distinct_neg__p08__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.337,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_distinct_neg__p09__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p09,pk_notnull,negative,sqlsolver,EQ,3.76,agree,
+tlp_distinct_neg__p09__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p09,pk_notnull,negative,qed,UNKNOWN,1.566,,[incomplete] not provable
+tlp_distinct_neg__p09__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p09,pk_notnull,negative,verieql,EQ,2.389,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p10__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p10,pk_notnull,negative,sqlsolver,EQ,3.935,agree,
+tlp_distinct_neg__p10__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p10,pk_notnull,negative,qed,UNKNOWN,1.617,,[incomplete] not provable
+tlp_distinct_neg__p10__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p10,pk_notnull,negative,verieql,EQ,2.347,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p11__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p11,pk_notnull,negative,sqlsolver,EQ,3.943,agree,
+tlp_distinct_neg__p11__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p11,pk_notnull,negative,qed,UNKNOWN,1.57,,[incomplete] not provable
+tlp_distinct_neg__p11__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p11,pk_notnull,negative,verieql,EQ,2.361,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p12__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p12,pk_notnull,negative,sqlsolver,EQ,3.915,agree,
+tlp_distinct_neg__p12__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p12,pk_notnull,negative,qed,UNKNOWN,1.613,,[incomplete] not provable
+tlp_distinct_neg__p12__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p12,pk_notnull,negative,verieql,UNSUPPORTED,0.408,,[unsupported] []
+tlp_distinct_neg__p13__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p13,pk_notnull,negative,sqlsolver,EQ,3.764,agree,
+tlp_distinct_neg__p13__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p13,pk_notnull,negative,qed,UNKNOWN,1.634,,[incomplete] not provable
+tlp_distinct_neg__p13__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.403,,[unsupported] Not supported feature: EXISTS
+tlp_distinct_neg__p14__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p14,pk_notnull,negative,sqlsolver,NEQ,25.867,,
+tlp_distinct_neg__p14__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p14,pk_notnull,negative,qed,UNKNOWN,1.697,,[incomplete] not provable
+tlp_distinct_neg__p14__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p14,pk_notnull,negative,verieql,EQ,3.118,agree,[bounded] bounded k<=5
+tlp_distinct_neg__p15__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p15,pk_notnull,negative,sqlsolver,EQ,3.885,agree,
+tlp_distinct_neg__p15__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p15,pk_notnull,negative,qed,UNKNOWN,1.587,,[incomplete] not provable
+tlp_distinct_neg__p15__pk_notnull,TLP-DISTINCT,tlp_distinct_neg,p15,pk_notnull,negative,verieql,EQ,3.451,agree,[bounded] bounded k<=5
+tlp_agg_max__p01__nullable,TLP-AGG,tlp_agg_max,p01,nullable,positive,sqlsolver,NEQ,5.659,,
+tlp_agg_max__p01__nullable,TLP-AGG,tlp_agg_max,p01,nullable,positive,qed,UNKNOWN,2.231,,[incomplete] not provable
+tlp_agg_max__p01__nullable,TLP-AGG,tlp_agg_max,p01,nullable,positive,verieql,EQ,3.28,agree,[bounded] bounded k<=5
+tlp_agg_max__p02__nullable,TLP-AGG,tlp_agg_max,p02,nullable,positive,sqlsolver,NEQ,7.238,,
+tlp_agg_max__p02__nullable,TLP-AGG,tlp_agg_max,p02,nullable,positive,qed,UNKNOWN,2.073,,[incomplete] not provable
+tlp_agg_max__p02__nullable,TLP-AGG,tlp_agg_max,p02,nullable,positive,verieql,EQ,3.241,agree,[bounded] bounded k<=5
+tlp_agg_max__p03__nullable,TLP-AGG,tlp_agg_max,p03,nullable,positive,sqlsolver,EQ,4.658,agree,
+tlp_agg_max__p03__nullable,TLP-AGG,tlp_agg_max,p03,nullable,positive,qed,UNKNOWN,1.821,,[incomplete] not provable
+tlp_agg_max__p03__nullable,TLP-AGG,tlp_agg_max,p03,nullable,positive,verieql,EQ,3.089,agree,[bounded] bounded k<=5
+tlp_agg_max__p04__nullable,TLP-AGG,tlp_agg_max,p04,nullable,positive,sqlsolver,NEQ,8.186,,
+tlp_agg_max__p04__nullable,TLP-AGG,tlp_agg_max,p04,nullable,positive,qed,UNKNOWN,2.104,,[incomplete] not provable
+tlp_agg_max__p04__nullable,TLP-AGG,tlp_agg_max,p04,nullable,positive,verieql,EQ,3.596,agree,[bounded] bounded k<=5
+tlp_agg_max__p05__nullable,TLP-AGG,tlp_agg_max,p05,nullable,positive,sqlsolver,NEQ,9.623,,
+tlp_agg_max__p05__nullable,TLP-AGG,tlp_agg_max,p05,nullable,positive,qed,UNKNOWN,2.134,,[incomplete] not provable
+tlp_agg_max__p05__nullable,TLP-AGG,tlp_agg_max,p05,nullable,positive,verieql,EQ,3.626,agree,[bounded] bounded k<=5
+tlp_agg_max__p06__nullable,TLP-AGG,tlp_agg_max,p06,nullable,positive,sqlsolver,NEQ,8.919,,
+tlp_agg_max__p06__nullable,TLP-AGG,tlp_agg_max,p06,nullable,positive,qed,UNKNOWN,1.88,,[incomplete] not provable
+tlp_agg_max__p06__nullable,TLP-AGG,tlp_agg_max,p06,nullable,positive,verieql,EQ,7.278,agree,[bounded] bounded k<=5
+tlp_agg_max__p07__nullable,TLP-AGG,tlp_agg_max,p07,nullable,positive,sqlsolver,NEQ,7.253,,
+tlp_agg_max__p07__nullable,TLP-AGG,tlp_agg_max,p07,nullable,positive,qed,UNKNOWN,2.068,,[incomplete] not provable
+tlp_agg_max__p07__nullable,TLP-AGG,tlp_agg_max,p07,nullable,positive,verieql,EQ,3.496,agree,[bounded] bounded k<=5
+tlp_agg_max__p08__nullable,TLP-AGG,tlp_agg_max,p08,nullable,positive,sqlsolver,UNKNOWN,4.924,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_max__p08__nullable,TLP-AGG,tlp_agg_max,p08,nullable,positive,qed,UNKNOWN,2.066,,[incomplete] not provable
+tlp_agg_max__p08__nullable,TLP-AGG,tlp_agg_max,p08,nullable,positive,verieql,UNSUPPORTED,0.467,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_max__p09__nullable,TLP-AGG,tlp_agg_max,p09,nullable,positive,sqlsolver,NEQ,6.553,,
+tlp_agg_max__p09__nullable,TLP-AGG,tlp_agg_max,p09,nullable,positive,qed,UNKNOWN,2.109,,[incomplete] not provable
+tlp_agg_max__p09__nullable,TLP-AGG,tlp_agg_max,p09,nullable,positive,verieql,EQ,3.343,agree,[bounded] bounded k<=5
+tlp_agg_max__p10__nullable,TLP-AGG,tlp_agg_max,p10,nullable,positive,sqlsolver,NEQ,5.915,,
+tlp_agg_max__p10__nullable,TLP-AGG,tlp_agg_max,p10,nullable,positive,qed,UNKNOWN,2.074,,[incomplete] not provable
+tlp_agg_max__p10__nullable,TLP-AGG,tlp_agg_max,p10,nullable,positive,verieql,EQ,3.325,agree,[bounded] bounded k<=5
+tlp_agg_max__p11__nullable,TLP-AGG,tlp_agg_max,p11,nullable,positive,sqlsolver,NEQ,6.471,,
+tlp_agg_max__p11__nullable,TLP-AGG,tlp_agg_max,p11,nullable,positive,qed,UNKNOWN,1.839,,[incomplete] not provable
+tlp_agg_max__p11__nullable,TLP-AGG,tlp_agg_max,p11,nullable,positive,verieql,EQ,3.393,agree,[bounded] bounded k<=5
+tlp_agg_max__p12__nullable,TLP-AGG,tlp_agg_max,p12,nullable,positive,sqlsolver,NEQ,8.295,,
+tlp_agg_max__p12__nullable,TLP-AGG,tlp_agg_max,p12,nullable,positive,qed,UNKNOWN,1.937,,[incomplete] not provable
+tlp_agg_max__p12__nullable,TLP-AGG,tlp_agg_max,p12,nullable,positive,verieql,UNSUPPORTED,0.434,,[unsupported] []
+tlp_agg_max__p13__nullable,TLP-AGG,tlp_agg_max,p13,nullable,positive,sqlsolver,NEQ,12.688,,
+tlp_agg_max__p13__nullable,TLP-AGG,tlp_agg_max,p13,nullable,positive,qed,UNKNOWN,2.048,,[incomplete] not provable
+tlp_agg_max__p13__nullable,TLP-AGG,tlp_agg_max,p13,nullable,positive,verieql,UNSUPPORTED,0.495,,[unsupported] Not supported feature: EXISTS
+tlp_agg_max__p14__nullable,TLP-AGG,tlp_agg_max,p14,nullable,positive,sqlsolver,TIMEOUT,60.254,,[timeout] killed after 60s
+tlp_agg_max__p14__nullable,TLP-AGG,tlp_agg_max,p14,nullable,positive,qed,UNKNOWN,2.544,,[incomplete] not provable
+tlp_agg_max__p14__nullable,TLP-AGG,tlp_agg_max,p14,nullable,positive,verieql,EQ,4.203,agree,[bounded] bounded k<=5
+tlp_agg_max__p15__nullable,TLP-AGG,tlp_agg_max,p15,nullable,positive,sqlsolver,NEQ,13.337,,
+tlp_agg_max__p15__nullable,TLP-AGG,tlp_agg_max,p15,nullable,positive,qed,UNKNOWN,2.44,,[incomplete] not provable
+tlp_agg_max__p15__nullable,TLP-AGG,tlp_agg_max,p15,nullable,positive,verieql,EQ,4.409,agree,[bounded] bounded k<=5
+tlp_agg_max__p01__pk_notnull,TLP-AGG,tlp_agg_max,p01,pk_notnull,positive,sqlsolver,EQ,4.674,agree,
+tlp_agg_max__p01__pk_notnull,TLP-AGG,tlp_agg_max,p01,pk_notnull,positive,qed,UNKNOWN,1.805,,[incomplete] not provable
+tlp_agg_max__p01__pk_notnull,TLP-AGG,tlp_agg_max,p01,pk_notnull,positive,verieql,EQ,3.252,agree,[bounded] bounded k<=5
+tlp_agg_max__p02__pk_notnull,TLP-AGG,tlp_agg_max,p02,pk_notnull,positive,sqlsolver,EQ,5.385,agree,
+tlp_agg_max__p02__pk_notnull,TLP-AGG,tlp_agg_max,p02,pk_notnull,positive,qed,UNKNOWN,1.798,,[incomplete] not provable
+tlp_agg_max__p02__pk_notnull,TLP-AGG,tlp_agg_max,p02,pk_notnull,positive,verieql,EQ,3.168,agree,[bounded] bounded k<=5
+tlp_agg_max__p03__pk_notnull,TLP-AGG,tlp_agg_max,p03,pk_notnull,positive,sqlsolver,EQ,5.179,agree,
+tlp_agg_max__p03__pk_notnull,TLP-AGG,tlp_agg_max,p03,pk_notnull,positive,qed,UNKNOWN,1.667,,[incomplete] not provable
+tlp_agg_max__p03__pk_notnull,TLP-AGG,tlp_agg_max,p03,pk_notnull,positive,verieql,EQ,3.116,agree,[bounded] bounded k<=5
+tlp_agg_max__p04__pk_notnull,TLP-AGG,tlp_agg_max,p04,pk_notnull,positive,sqlsolver,NEQ,9.228,,
+tlp_agg_max__p04__pk_notnull,TLP-AGG,tlp_agg_max,p04,pk_notnull,positive,qed,UNKNOWN,1.697,,[incomplete] not provable
+tlp_agg_max__p04__pk_notnull,TLP-AGG,tlp_agg_max,p04,pk_notnull,positive,verieql,EQ,3.537,agree,[bounded] bounded k<=5
+tlp_agg_max__p05__pk_notnull,TLP-AGG,tlp_agg_max,p05,pk_notnull,positive,sqlsolver,NEQ,11.061,,
+tlp_agg_max__p05__pk_notnull,TLP-AGG,tlp_agg_max,p05,pk_notnull,positive,qed,UNKNOWN,1.758,,[incomplete] not provable
+tlp_agg_max__p05__pk_notnull,TLP-AGG,tlp_agg_max,p05,pk_notnull,positive,verieql,EQ,3.879,agree,[bounded] bounded k<=5
+tlp_agg_max__p06__pk_notnull,TLP-AGG,tlp_agg_max,p06,pk_notnull,positive,sqlsolver,EQ,5.235,agree,
+tlp_agg_max__p06__pk_notnull,TLP-AGG,tlp_agg_max,p06,pk_notnull,positive,qed,UNKNOWN,1.749,,[incomplete] not provable
+tlp_agg_max__p06__pk_notnull,TLP-AGG,tlp_agg_max,p06,pk_notnull,positive,verieql,EQ,7.272,agree,[bounded] bounded k<=5
+tlp_agg_max__p07__pk_notnull,TLP-AGG,tlp_agg_max,p07,pk_notnull,positive,sqlsolver,NEQ,7.482,,
+tlp_agg_max__p07__pk_notnull,TLP-AGG,tlp_agg_max,p07,pk_notnull,positive,qed,UNKNOWN,1.738,,[incomplete] not provable
+tlp_agg_max__p07__pk_notnull,TLP-AGG,tlp_agg_max,p07,pk_notnull,positive,verieql,EQ,3.663,agree,[bounded] bounded k<=5
+tlp_agg_max__p08__pk_notnull,TLP-AGG,tlp_agg_max,p08,pk_notnull,positive,sqlsolver,UNKNOWN,4.202,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_max__p08__pk_notnull,TLP-AGG,tlp_agg_max,p08,pk_notnull,positive,qed,UNKNOWN,1.772,,[incomplete] not provable
+tlp_agg_max__p08__pk_notnull,TLP-AGG,tlp_agg_max,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.425,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_max__p09__pk_notnull,TLP-AGG,tlp_agg_max,p09,pk_notnull,positive,sqlsolver,EQ,5.008,agree,
+tlp_agg_max__p09__pk_notnull,TLP-AGG,tlp_agg_max,p09,pk_notnull,positive,qed,UNKNOWN,1.745,,[incomplete] not provable
+tlp_agg_max__p09__pk_notnull,TLP-AGG,tlp_agg_max,p09,pk_notnull,positive,verieql,EQ,3.41,agree,[bounded] bounded k<=5
+tlp_agg_max__p10__pk_notnull,TLP-AGG,tlp_agg_max,p10,pk_notnull,positive,sqlsolver,EQ,4.848,agree,
+tlp_agg_max__p10__pk_notnull,TLP-AGG,tlp_agg_max,p10,pk_notnull,positive,qed,UNKNOWN,1.734,,[incomplete] not provable
+tlp_agg_max__p10__pk_notnull,TLP-AGG,tlp_agg_max,p10,pk_notnull,positive,verieql,EQ,3.492,agree,[bounded] bounded k<=5
+tlp_agg_max__p11__pk_notnull,TLP-AGG,tlp_agg_max,p11,pk_notnull,positive,sqlsolver,NEQ,7.335,,
+tlp_agg_max__p11__pk_notnull,TLP-AGG,tlp_agg_max,p11,pk_notnull,positive,qed,UNKNOWN,1.655,,[incomplete] not provable
+tlp_agg_max__p11__pk_notnull,TLP-AGG,tlp_agg_max,p11,pk_notnull,positive,verieql,EQ,3.248,agree,[bounded] bounded k<=5
+tlp_agg_max__p12__pk_notnull,TLP-AGG,tlp_agg_max,p12,pk_notnull,positive,sqlsolver,NEQ,10.932,,
+tlp_agg_max__p12__pk_notnull,TLP-AGG,tlp_agg_max,p12,pk_notnull,positive,qed,UNKNOWN,1.777,,[incomplete] not provable
+tlp_agg_max__p12__pk_notnull,TLP-AGG,tlp_agg_max,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.399,,[unsupported] []
+tlp_agg_max__p13__pk_notnull,TLP-AGG,tlp_agg_max,p13,pk_notnull,positive,sqlsolver,NEQ,24.201,,
+tlp_agg_max__p13__pk_notnull,TLP-AGG,tlp_agg_max,p13,pk_notnull,positive,qed,UNKNOWN,1.879,,[incomplete] not provable
+tlp_agg_max__p13__pk_notnull,TLP-AGG,tlp_agg_max,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.451,,[unsupported] Not supported feature: EXISTS
+tlp_agg_max__p14__pk_notnull,TLP-AGG,tlp_agg_max,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.228,,[timeout] killed after 60s
+tlp_agg_max__p14__pk_notnull,TLP-AGG,tlp_agg_max,p14,pk_notnull,positive,qed,UNKNOWN,2.261,,[incomplete] not provable
+tlp_agg_max__p14__pk_notnull,TLP-AGG,tlp_agg_max,p14,pk_notnull,positive,verieql,EQ,4.117,agree,[bounded] bounded k<=5
+tlp_agg_max__p15__pk_notnull,TLP-AGG,tlp_agg_max,p15,pk_notnull,positive,sqlsolver,NEQ,24.163,,
+tlp_agg_max__p15__pk_notnull,TLP-AGG,tlp_agg_max,p15,pk_notnull,positive,qed,UNKNOWN,1.877,,[incomplete] not provable
+tlp_agg_max__p15__pk_notnull,TLP-AGG,tlp_agg_max,p15,pk_notnull,positive,verieql,EQ,4.293,agree,[bounded] bounded k<=5
+tlp_agg_min__p01__nullable,TLP-AGG,tlp_agg_min,p01,nullable,positive,sqlsolver,NEQ,4.253,,
+tlp_agg_min__p01__nullable,TLP-AGG,tlp_agg_min,p01,nullable,positive,qed,UNKNOWN,2.045,,[incomplete] not provable
+tlp_agg_min__p01__nullable,TLP-AGG,tlp_agg_min,p01,nullable,positive,verieql,EQ,3.198,agree,[bounded] bounded k<=5
+tlp_agg_min__p02__nullable,TLP-AGG,tlp_agg_min,p02,nullable,positive,sqlsolver,NEQ,5.578,,
+tlp_agg_min__p02__nullable,TLP-AGG,tlp_agg_min,p02,nullable,positive,qed,UNKNOWN,1.922,,[incomplete] not provable
+tlp_agg_min__p02__nullable,TLP-AGG,tlp_agg_min,p02,nullable,positive,verieql,EQ,3.212,agree,[bounded] bounded k<=5
+tlp_agg_min__p03__nullable,TLP-AGG,tlp_agg_min,p03,nullable,positive,sqlsolver,EQ,4.011,agree,
+tlp_agg_min__p03__nullable,TLP-AGG,tlp_agg_min,p03,nullable,positive,qed,UNKNOWN,1.735,,[incomplete] not provable
+tlp_agg_min__p03__nullable,TLP-AGG,tlp_agg_min,p03,nullable,positive,verieql,EQ,3.108,agree,[bounded] bounded k<=5
+tlp_agg_min__p04__nullable,TLP-AGG,tlp_agg_min,p04,nullable,positive,sqlsolver,NEQ,4.945,,
+tlp_agg_min__p04__nullable,TLP-AGG,tlp_agg_min,p04,nullable,positive,qed,UNKNOWN,2.104,,[incomplete] not provable
+tlp_agg_min__p04__nullable,TLP-AGG,tlp_agg_min,p04,nullable,positive,verieql,EQ,3.527,agree,[bounded] bounded k<=5
+tlp_agg_min__p05__nullable,TLP-AGG,tlp_agg_min,p05,nullable,positive,sqlsolver,NEQ,5.641,,
+tlp_agg_min__p05__nullable,TLP-AGG,tlp_agg_min,p05,nullable,positive,qed,UNKNOWN,2.089,,[incomplete] not provable
+tlp_agg_min__p05__nullable,TLP-AGG,tlp_agg_min,p05,nullable,positive,verieql,EQ,3.734,agree,[bounded] bounded k<=5
+tlp_agg_min__p06__nullable,TLP-AGG,tlp_agg_min,p06,nullable,positive,sqlsolver,NEQ,5.084,,
+tlp_agg_min__p06__nullable,TLP-AGG,tlp_agg_min,p06,nullable,positive,qed,UNKNOWN,1.847,,[incomplete] not provable
+tlp_agg_min__p06__nullable,TLP-AGG,tlp_agg_min,p06,nullable,positive,verieql,EQ,7.166,agree,[bounded] bounded k<=5
+tlp_agg_min__p07__nullable,TLP-AGG,tlp_agg_min,p07,nullable,positive,sqlsolver,NEQ,4.214,,
+tlp_agg_min__p07__nullable,TLP-AGG,tlp_agg_min,p07,nullable,positive,qed,UNKNOWN,2.136,,[incomplete] not provable
+tlp_agg_min__p07__nullable,TLP-AGG,tlp_agg_min,p07,nullable,positive,verieql,EQ,3.483,agree,[bounded] bounded k<=5
+tlp_agg_min__p08__nullable,TLP-AGG,tlp_agg_min,p08,nullable,positive,sqlsolver,UNKNOWN,2.525,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_min__p08__nullable,TLP-AGG,tlp_agg_min,p08,nullable,positive,qed,UNKNOWN,2.15,,[incomplete] not provable
+tlp_agg_min__p08__nullable,TLP-AGG,tlp_agg_min,p08,nullable,positive,verieql,UNSUPPORTED,0.471,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_min__p09__nullable,TLP-AGG,tlp_agg_min,p09,nullable,positive,sqlsolver,NEQ,4.733,,
+tlp_agg_min__p09__nullable,TLP-AGG,tlp_agg_min,p09,nullable,positive,qed,UNKNOWN,2.166,,[incomplete] not provable
+tlp_agg_min__p09__nullable,TLP-AGG,tlp_agg_min,p09,nullable,positive,verieql,EQ,3.365,agree,[bounded] bounded k<=5
+tlp_agg_min__p10__nullable,TLP-AGG,tlp_agg_min,p10,nullable,positive,sqlsolver,NEQ,4.467,,
+tlp_agg_min__p10__nullable,TLP-AGG,tlp_agg_min,p10,nullable,positive,qed,UNKNOWN,2.146,,[incomplete] not provable
+tlp_agg_min__p10__nullable,TLP-AGG,tlp_agg_min,p10,nullable,positive,verieql,EQ,3.164,agree,[bounded] bounded k<=5
+tlp_agg_min__p11__nullable,TLP-AGG,tlp_agg_min,p11,nullable,positive,sqlsolver,NEQ,4.547,,
+tlp_agg_min__p11__nullable,TLP-AGG,tlp_agg_min,p11,nullable,positive,qed,UNKNOWN,1.848,,[incomplete] not provable
+tlp_agg_min__p11__nullable,TLP-AGG,tlp_agg_min,p11,nullable,positive,verieql,EQ,3.212,agree,[bounded] bounded k<=5
+tlp_agg_min__p12__nullable,TLP-AGG,tlp_agg_min,p12,nullable,positive,sqlsolver,NEQ,6.938,,
+tlp_agg_min__p12__nullable,TLP-AGG,tlp_agg_min,p12,nullable,positive,qed,UNKNOWN,1.978,,[incomplete] not provable
+tlp_agg_min__p12__nullable,TLP-AGG,tlp_agg_min,p12,nullable,positive,verieql,UNSUPPORTED,0.464,,[unsupported] []
+tlp_agg_min__p13__nullable,TLP-AGG,tlp_agg_min,p13,nullable,positive,sqlsolver,NEQ,10.337,,
+tlp_agg_min__p13__nullable,TLP-AGG,tlp_agg_min,p13,nullable,positive,qed,UNKNOWN,2.109,,[incomplete] not provable
+tlp_agg_min__p13__nullable,TLP-AGG,tlp_agg_min,p13,nullable,positive,verieql,UNSUPPORTED,0.413,,[unsupported] Not supported feature: EXISTS
+tlp_agg_min__p14__nullable,TLP-AGG,tlp_agg_min,p14,nullable,positive,sqlsolver,TIMEOUT,60.267,,[timeout] killed after 60s
+tlp_agg_min__p14__nullable,TLP-AGG,tlp_agg_min,p14,nullable,positive,qed,UNKNOWN,2.606,,[incomplete] not provable
+tlp_agg_min__p14__nullable,TLP-AGG,tlp_agg_min,p14,nullable,positive,verieql,EQ,4.026,agree,[bounded] bounded k<=5
+tlp_agg_min__p15__nullable,TLP-AGG,tlp_agg_min,p15,nullable,positive,sqlsolver,NEQ,10.787,,
+tlp_agg_min__p15__nullable,TLP-AGG,tlp_agg_min,p15,nullable,positive,qed,UNKNOWN,2.481,,[incomplete] not provable
+tlp_agg_min__p15__nullable,TLP-AGG,tlp_agg_min,p15,nullable,positive,verieql,EQ,4.472,agree,[bounded] bounded k<=5
+tlp_agg_min__p01__pk_notnull,TLP-AGG,tlp_agg_min,p01,pk_notnull,positive,sqlsolver,NEQ,6.101,,
+tlp_agg_min__p01__pk_notnull,TLP-AGG,tlp_agg_min,p01,pk_notnull,positive,qed,UNKNOWN,1.829,,[incomplete] not provable
+tlp_agg_min__p01__pk_notnull,TLP-AGG,tlp_agg_min,p01,pk_notnull,positive,verieql,EQ,3.187,agree,[bounded] bounded k<=5
+tlp_agg_min__p02__pk_notnull,TLP-AGG,tlp_agg_min,p02,pk_notnull,positive,sqlsolver,EQ,4.899,agree,
+tlp_agg_min__p02__pk_notnull,TLP-AGG,tlp_agg_min,p02,pk_notnull,positive,qed,UNKNOWN,1.823,,[incomplete] not provable
+tlp_agg_min__p02__pk_notnull,TLP-AGG,tlp_agg_min,p02,pk_notnull,positive,verieql,EQ,3.285,agree,[bounded] bounded k<=5
+tlp_agg_min__p03__pk_notnull,TLP-AGG,tlp_agg_min,p03,pk_notnull,positive,sqlsolver,EQ,3.406,agree,
+tlp_agg_min__p03__pk_notnull,TLP-AGG,tlp_agg_min,p03,pk_notnull,positive,qed,UNKNOWN,1.663,,[incomplete] not provable
+tlp_agg_min__p03__pk_notnull,TLP-AGG,tlp_agg_min,p03,pk_notnull,positive,verieql,EQ,3.217,agree,[bounded] bounded k<=5
+tlp_agg_min__p04__pk_notnull,TLP-AGG,tlp_agg_min,p04,pk_notnull,positive,sqlsolver,NEQ,7.33,,
+tlp_agg_min__p04__pk_notnull,TLP-AGG,tlp_agg_min,p04,pk_notnull,positive,qed,UNKNOWN,1.774,,[incomplete] not provable
+tlp_agg_min__p04__pk_notnull,TLP-AGG,tlp_agg_min,p04,pk_notnull,positive,verieql,EQ,3.579,agree,[bounded] bounded k<=5
+tlp_agg_min__p05__pk_notnull,TLP-AGG,tlp_agg_min,p05,pk_notnull,positive,sqlsolver,NEQ,9.217,,
+tlp_agg_min__p05__pk_notnull,TLP-AGG,tlp_agg_min,p05,pk_notnull,positive,qed,UNKNOWN,1.79,,[incomplete] not provable
+tlp_agg_min__p05__pk_notnull,TLP-AGG,tlp_agg_min,p05,pk_notnull,positive,verieql,EQ,3.73,agree,[bounded] bounded k<=5
+tlp_agg_min__p06__pk_notnull,TLP-AGG,tlp_agg_min,p06,pk_notnull,positive,sqlsolver,EQ,4.83,agree,
+tlp_agg_min__p06__pk_notnull,TLP-AGG,tlp_agg_min,p06,pk_notnull,positive,qed,UNKNOWN,1.767,,[incomplete] not provable
+tlp_agg_min__p06__pk_notnull,TLP-AGG,tlp_agg_min,p06,pk_notnull,positive,verieql,EQ,7.177,agree,[bounded] bounded k<=5
+tlp_agg_min__p07__pk_notnull,TLP-AGG,tlp_agg_min,p07,pk_notnull,positive,sqlsolver,NEQ,6.932,,
+tlp_agg_min__p07__pk_notnull,TLP-AGG,tlp_agg_min,p07,pk_notnull,positive,qed,UNKNOWN,1.783,,[incomplete] not provable
+tlp_agg_min__p07__pk_notnull,TLP-AGG,tlp_agg_min,p07,pk_notnull,positive,verieql,EQ,3.599,agree,[bounded] bounded k<=5
+tlp_agg_min__p08__pk_notnull,TLP-AGG,tlp_agg_min,p08,pk_notnull,positive,sqlsolver,UNKNOWN,2.976,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_min__p08__pk_notnull,TLP-AGG,tlp_agg_min,p08,pk_notnull,positive,qed,UNKNOWN,1.801,,[incomplete] not provable
+tlp_agg_min__p08__pk_notnull,TLP-AGG,tlp_agg_min,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.374,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_min__p09__pk_notnull,TLP-AGG,tlp_agg_min,p09,pk_notnull,positive,sqlsolver,EQ,4.39,agree,
+tlp_agg_min__p09__pk_notnull,TLP-AGG,tlp_agg_min,p09,pk_notnull,positive,qed,UNKNOWN,1.757,,[incomplete] not provable
+tlp_agg_min__p09__pk_notnull,TLP-AGG,tlp_agg_min,p09,pk_notnull,positive,verieql,EQ,3.153,agree,[bounded] bounded k<=5
+tlp_agg_min__p10__pk_notnull,TLP-AGG,tlp_agg_min,p10,pk_notnull,positive,sqlsolver,EQ,3.733,agree,
+tlp_agg_min__p10__pk_notnull,TLP-AGG,tlp_agg_min,p10,pk_notnull,positive,qed,UNKNOWN,1.713,,[incomplete] not provable
+tlp_agg_min__p10__pk_notnull,TLP-AGG,tlp_agg_min,p10,pk_notnull,positive,verieql,EQ,3.406,agree,[bounded] bounded k<=5
+tlp_agg_min__p11__pk_notnull,TLP-AGG,tlp_agg_min,p11,pk_notnull,positive,sqlsolver,NEQ,6.133,,
+tlp_agg_min__p11__pk_notnull,TLP-AGG,tlp_agg_min,p11,pk_notnull,positive,qed,UNKNOWN,1.646,,[incomplete] not provable
+tlp_agg_min__p11__pk_notnull,TLP-AGG,tlp_agg_min,p11,pk_notnull,positive,verieql,EQ,3.254,agree,[bounded] bounded k<=5
+tlp_agg_min__p12__pk_notnull,TLP-AGG,tlp_agg_min,p12,pk_notnull,positive,sqlsolver,NEQ,9.618,,
+tlp_agg_min__p12__pk_notnull,TLP-AGG,tlp_agg_min,p12,pk_notnull,positive,qed,UNKNOWN,1.751,,[incomplete] not provable
+tlp_agg_min__p12__pk_notnull,TLP-AGG,tlp_agg_min,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.416,,[unsupported] []
+tlp_agg_min__p13__pk_notnull,TLP-AGG,tlp_agg_min,p13,pk_notnull,positive,sqlsolver,NEQ,24.033,,
+tlp_agg_min__p13__pk_notnull,TLP-AGG,tlp_agg_min,p13,pk_notnull,positive,qed,UNKNOWN,1.879,,[incomplete] not provable
+tlp_agg_min__p13__pk_notnull,TLP-AGG,tlp_agg_min,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.41,,[unsupported] Not supported feature: EXISTS
+tlp_agg_min__p14__pk_notnull,TLP-AGG,tlp_agg_min,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.174,,[timeout] killed after 60s
+tlp_agg_min__p14__pk_notnull,TLP-AGG,tlp_agg_min,p14,pk_notnull,positive,qed,UNKNOWN,2.284,,[incomplete] not provable
+tlp_agg_min__p14__pk_notnull,TLP-AGG,tlp_agg_min,p14,pk_notnull,positive,verieql,EQ,4.125,agree,[bounded] bounded k<=5
+tlp_agg_min__p15__pk_notnull,TLP-AGG,tlp_agg_min,p15,pk_notnull,positive,sqlsolver,NEQ,25.0,,
+tlp_agg_min__p15__pk_notnull,TLP-AGG,tlp_agg_min,p15,pk_notnull,positive,qed,UNKNOWN,1.897,,[incomplete] not provable
+tlp_agg_min__p15__pk_notnull,TLP-AGG,tlp_agg_min,p15,pk_notnull,positive,verieql,EQ,4.301,agree,[bounded] bounded k<=5
+tlp_agg_sum__p01__nullable,TLP-AGG,tlp_agg_sum,p01,nullable,positive,sqlsolver,NEQ,4.405,,
+tlp_agg_sum__p01__nullable,TLP-AGG,tlp_agg_sum,p01,nullable,positive,qed,UNKNOWN,2.08,,[incomplete] not provable
+tlp_agg_sum__p01__nullable,TLP-AGG,tlp_agg_sum,p01,nullable,positive,verieql,EQ,2.431,agree,[bounded] bounded k<=5
+tlp_agg_sum__p02__nullable,TLP-AGG,tlp_agg_sum,p02,nullable,positive,sqlsolver,NEQ,5.324,,
+tlp_agg_sum__p02__nullable,TLP-AGG,tlp_agg_sum,p02,nullable,positive,qed,UNKNOWN,1.92,,[incomplete] not provable
+tlp_agg_sum__p02__nullable,TLP-AGG,tlp_agg_sum,p02,nullable,positive,verieql,EQ,2.809,agree,[bounded] bounded k<=5
+tlp_agg_sum__p03__nullable,TLP-AGG,tlp_agg_sum,p03,nullable,positive,sqlsolver,EQ,3.862,agree,
+tlp_agg_sum__p03__nullable,TLP-AGG,tlp_agg_sum,p03,nullable,positive,qed,UNKNOWN,1.724,,[incomplete] not provable
+tlp_agg_sum__p03__nullable,TLP-AGG,tlp_agg_sum,p03,nullable,positive,verieql,EQ,2.393,agree,[bounded] bounded k<=5
+tlp_agg_sum__p04__nullable,TLP-AGG,tlp_agg_sum,p04,nullable,positive,sqlsolver,NEQ,4.61,,
+tlp_agg_sum__p04__nullable,TLP-AGG,tlp_agg_sum,p04,nullable,positive,qed,UNKNOWN,2.209,,[incomplete] not provable
+tlp_agg_sum__p04__nullable,TLP-AGG,tlp_agg_sum,p04,nullable,positive,verieql,EQ,2.97,agree,[bounded] bounded k<=5
+tlp_agg_sum__p05__nullable,TLP-AGG,tlp_agg_sum,p05,nullable,positive,sqlsolver,NEQ,5.068,,
+tlp_agg_sum__p05__nullable,TLP-AGG,tlp_agg_sum,p05,nullable,positive,qed,UNKNOWN,2.289,,[incomplete] not provable
+tlp_agg_sum__p05__nullable,TLP-AGG,tlp_agg_sum,p05,nullable,positive,verieql,EQ,3.39,agree,[bounded] bounded k<=5
+tlp_agg_sum__p06__nullable,TLP-AGG,tlp_agg_sum,p06,nullable,positive,sqlsolver,NEQ,4.593,,
+tlp_agg_sum__p06__nullable,TLP-AGG,tlp_agg_sum,p06,nullable,positive,qed,UNKNOWN,2.074,,[incomplete] not provable
+tlp_agg_sum__p06__nullable,TLP-AGG,tlp_agg_sum,p06,nullable,positive,verieql,EQ,6.413,agree,[bounded] bounded k<=5
+tlp_agg_sum__p07__nullable,TLP-AGG,tlp_agg_sum,p07,nullable,positive,sqlsolver,NEQ,4.204,,
+tlp_agg_sum__p07__nullable,TLP-AGG,tlp_agg_sum,p07,nullable,positive,qed,UNKNOWN,2.274,,[incomplete] not provable
+tlp_agg_sum__p07__nullable,TLP-AGG,tlp_agg_sum,p07,nullable,positive,verieql,EQ,2.722,agree,[bounded] bounded k<=5
+tlp_agg_sum__p08__nullable,TLP-AGG,tlp_agg_sum,p08,nullable,positive,sqlsolver,UNKNOWN,2.651,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_sum__p08__nullable,TLP-AGG,tlp_agg_sum,p08,nullable,positive,qed,UNKNOWN,2.302,,[incomplete] not provable
+tlp_agg_sum__p08__nullable,TLP-AGG,tlp_agg_sum,p08,nullable,positive,verieql,UNSUPPORTED,0.449,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_sum__p09__nullable,TLP-AGG,tlp_agg_sum,p09,nullable,positive,sqlsolver,NEQ,4.573,,
+tlp_agg_sum__p09__nullable,TLP-AGG,tlp_agg_sum,p09,nullable,positive,qed,UNKNOWN,2.352,,[incomplete] not provable
+tlp_agg_sum__p09__nullable,TLP-AGG,tlp_agg_sum,p09,nullable,positive,verieql,EQ,2.911,agree,[bounded] bounded k<=5
+tlp_agg_sum__p10__nullable,TLP-AGG,tlp_agg_sum,p10,nullable,positive,sqlsolver,NEQ,4.474,,
+tlp_agg_sum__p10__nullable,TLP-AGG,tlp_agg_sum,p10,nullable,positive,qed,UNKNOWN,2.165,,[incomplete] not provable
+tlp_agg_sum__p10__nullable,TLP-AGG,tlp_agg_sum,p10,nullable,positive,verieql,EQ,2.649,agree,[bounded] bounded k<=5
+tlp_agg_sum__p11__nullable,TLP-AGG,tlp_agg_sum,p11,nullable,positive,sqlsolver,NEQ,5.544,,
+tlp_agg_sum__p11__nullable,TLP-AGG,tlp_agg_sum,p11,nullable,positive,qed,UNKNOWN,1.838,,[incomplete] not provable
+tlp_agg_sum__p11__nullable,TLP-AGG,tlp_agg_sum,p11,nullable,positive,verieql,EQ,2.554,agree,[bounded] bounded k<=5
+tlp_agg_sum__p12__nullable,TLP-AGG,tlp_agg_sum,p12,nullable,positive,sqlsolver,NEQ,5.594,,
+tlp_agg_sum__p12__nullable,TLP-AGG,tlp_agg_sum,p12,nullable,positive,qed,UNKNOWN,1.953,,[incomplete] not provable
+tlp_agg_sum__p12__nullable,TLP-AGG,tlp_agg_sum,p12,nullable,positive,verieql,UNSUPPORTED,0.43,,[unsupported] []
+tlp_agg_sum__p13__nullable,TLP-AGG,tlp_agg_sum,p13,nullable,positive,sqlsolver,NEQ,7.856,,
+tlp_agg_sum__p13__nullable,TLP-AGG,tlp_agg_sum,p13,nullable,positive,qed,UNKNOWN,2.034,,[incomplete] not provable
+tlp_agg_sum__p13__nullable,TLP-AGG,tlp_agg_sum,p13,nullable,positive,verieql,UNSUPPORTED,0.452,,[unsupported] Not supported feature: EXISTS
+tlp_agg_sum__p14__nullable,TLP-AGG,tlp_agg_sum,p14,nullable,positive,sqlsolver,TIMEOUT,60.187,,[timeout] killed after 60s
+tlp_agg_sum__p14__nullable,TLP-AGG,tlp_agg_sum,p14,nullable,positive,qed,UNKNOWN,2.521,,[incomplete] not provable
+tlp_agg_sum__p14__nullable,TLP-AGG,tlp_agg_sum,p14,nullable,positive,verieql,EQ,3.415,agree,[bounded] bounded k<=5
+tlp_agg_sum__p15__nullable,TLP-AGG,tlp_agg_sum,p15,nullable,positive,sqlsolver,NEQ,7.431,,
+tlp_agg_sum__p15__nullable,TLP-AGG,tlp_agg_sum,p15,nullable,positive,qed,UNKNOWN,2.382,,[incomplete] not provable
+tlp_agg_sum__p15__nullable,TLP-AGG,tlp_agg_sum,p15,nullable,positive,verieql,EQ,3.712,agree,[bounded] bounded k<=5
+tlp_agg_sum__p01__pk_notnull,TLP-AGG,tlp_agg_sum,p01,pk_notnull,positive,sqlsolver,NEQ,59.405,,
+tlp_agg_sum__p01__pk_notnull,TLP-AGG,tlp_agg_sum,p01,pk_notnull,positive,qed,UNKNOWN,1.793,,[incomplete] not provable
+tlp_agg_sum__p01__pk_notnull,TLP-AGG,tlp_agg_sum,p01,pk_notnull,positive,verieql,EQ,2.492,agree,[bounded] bounded k<=5
+tlp_agg_sum__p02__pk_notnull,TLP-AGG,tlp_agg_sum,p02,pk_notnull,positive,sqlsolver,TIMEOUT,60.112,,[timeout] killed after 60s
+tlp_agg_sum__p02__pk_notnull,TLP-AGG,tlp_agg_sum,p02,pk_notnull,positive,qed,UNKNOWN,1.738,,[incomplete] not provable
+tlp_agg_sum__p02__pk_notnull,TLP-AGG,tlp_agg_sum,p02,pk_notnull,positive,verieql,EQ,2.499,agree,[bounded] bounded k<=5
+tlp_agg_sum__p03__pk_notnull,TLP-AGG,tlp_agg_sum,p03,pk_notnull,positive,sqlsolver,EQ,3.615,agree,
+tlp_agg_sum__p03__pk_notnull,TLP-AGG,tlp_agg_sum,p03,pk_notnull,positive,qed,UNKNOWN,1.615,,[incomplete] not provable
+tlp_agg_sum__p03__pk_notnull,TLP-AGG,tlp_agg_sum,p03,pk_notnull,positive,verieql,EQ,2.553,agree,[bounded] bounded k<=5
+tlp_agg_sum__p04__pk_notnull,TLP-AGG,tlp_agg_sum,p04,pk_notnull,positive,sqlsolver,TIMEOUT,60.106,,[timeout] killed after 60s
+tlp_agg_sum__p04__pk_notnull,TLP-AGG,tlp_agg_sum,p04,pk_notnull,positive,qed,UNKNOWN,1.785,,[incomplete] not provable
+tlp_agg_sum__p04__pk_notnull,TLP-AGG,tlp_agg_sum,p04,pk_notnull,positive,verieql,EQ,2.921,agree,[bounded] bounded k<=5
+tlp_agg_sum__p05__pk_notnull,TLP-AGG,tlp_agg_sum,p05,pk_notnull,positive,sqlsolver,NEQ,4.34,,
+tlp_agg_sum__p05__pk_notnull,TLP-AGG,tlp_agg_sum,p05,pk_notnull,positive,qed,UNKNOWN,1.806,,[incomplete] not provable
+tlp_agg_sum__p05__pk_notnull,TLP-AGG,tlp_agg_sum,p05,pk_notnull,positive,verieql,EQ,3.132,agree,[bounded] bounded k<=5
+tlp_agg_sum__p06__pk_notnull,TLP-AGG,tlp_agg_sum,p06,pk_notnull,positive,sqlsolver,NEQ,40.93,,
+tlp_agg_sum__p06__pk_notnull,TLP-AGG,tlp_agg_sum,p06,pk_notnull,positive,qed,UNKNOWN,1.83,,[incomplete] not provable
+tlp_agg_sum__p06__pk_notnull,TLP-AGG,tlp_agg_sum,p06,pk_notnull,positive,verieql,EQ,6.693,agree,[bounded] bounded k<=5
+tlp_agg_sum__p07__pk_notnull,TLP-AGG,tlp_agg_sum,p07,pk_notnull,positive,sqlsolver,NEQ,28.328,,
+tlp_agg_sum__p07__pk_notnull,TLP-AGG,tlp_agg_sum,p07,pk_notnull,positive,qed,UNKNOWN,1.796,,[incomplete] not provable
+tlp_agg_sum__p07__pk_notnull,TLP-AGG,tlp_agg_sum,p07,pk_notnull,positive,verieql,EQ,2.792,agree,[bounded] bounded k<=5
+tlp_agg_sum__p08__pk_notnull,TLP-AGG,tlp_agg_sum,p08,pk_notnull,positive,sqlsolver,UNKNOWN,1.93,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_sum__p08__pk_notnull,TLP-AGG,tlp_agg_sum,p08,pk_notnull,positive,qed,UNKNOWN,1.846,,[incomplete] not provable
+tlp_agg_sum__p08__pk_notnull,TLP-AGG,tlp_agg_sum,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.473,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_sum__p09__pk_notnull,TLP-AGG,tlp_agg_sum,p09,pk_notnull,positive,sqlsolver,TIMEOUT,60.11,,[timeout] killed after 60s
+tlp_agg_sum__p09__pk_notnull,TLP-AGG,tlp_agg_sum,p09,pk_notnull,positive,qed,UNKNOWN,1.817,,[incomplete] not provable
+tlp_agg_sum__p09__pk_notnull,TLP-AGG,tlp_agg_sum,p09,pk_notnull,positive,verieql,EQ,2.647,agree,[bounded] bounded k<=5
+tlp_agg_sum__p10__pk_notnull,TLP-AGG,tlp_agg_sum,p10,pk_notnull,positive,sqlsolver,NEQ,54.172,,
+tlp_agg_sum__p10__pk_notnull,TLP-AGG,tlp_agg_sum,p10,pk_notnull,positive,qed,UNKNOWN,1.712,,[incomplete] not provable
+tlp_agg_sum__p10__pk_notnull,TLP-AGG,tlp_agg_sum,p10,pk_notnull,positive,verieql,EQ,2.821,agree,[bounded] bounded k<=5
+tlp_agg_sum__p11__pk_notnull,TLP-AGG,tlp_agg_sum,p11,pk_notnull,positive,sqlsolver,NEQ,4.439,,
+tlp_agg_sum__p11__pk_notnull,TLP-AGG,tlp_agg_sum,p11,pk_notnull,positive,qed,UNKNOWN,1.713,,[incomplete] not provable
+tlp_agg_sum__p11__pk_notnull,TLP-AGG,tlp_agg_sum,p11,pk_notnull,positive,verieql,EQ,2.63,agree,[bounded] bounded k<=5
+tlp_agg_sum__p12__pk_notnull,TLP-AGG,tlp_agg_sum,p12,pk_notnull,positive,sqlsolver,NEQ,6.007,,
+tlp_agg_sum__p12__pk_notnull,TLP-AGG,tlp_agg_sum,p12,pk_notnull,positive,qed,UNKNOWN,1.771,,[incomplete] not provable
+tlp_agg_sum__p12__pk_notnull,TLP-AGG,tlp_agg_sum,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.436,,[unsupported] []
+tlp_agg_sum__p13__pk_notnull,TLP-AGG,tlp_agg_sum,p13,pk_notnull,positive,sqlsolver,TIMEOUT,60.168,,[timeout] killed after 60s
+tlp_agg_sum__p13__pk_notnull,TLP-AGG,tlp_agg_sum,p13,pk_notnull,positive,qed,UNKNOWN,1.874,,[incomplete] not provable
+tlp_agg_sum__p13__pk_notnull,TLP-AGG,tlp_agg_sum,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.499,,[unsupported] Not supported feature: EXISTS
+tlp_agg_sum__p14__pk_notnull,TLP-AGG,tlp_agg_sum,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.202,,[timeout] killed after 60s
+tlp_agg_sum__p14__pk_notnull,TLP-AGG,tlp_agg_sum,p14,pk_notnull,positive,qed,UNKNOWN,2.299,,[incomplete] not provable
+tlp_agg_sum__p14__pk_notnull,TLP-AGG,tlp_agg_sum,p14,pk_notnull,positive,verieql,EQ,3.368,agree,[bounded] bounded k<=5
+tlp_agg_sum__p15__pk_notnull,TLP-AGG,tlp_agg_sum,p15,pk_notnull,positive,sqlsolver,TIMEOUT,60.133,,[timeout] killed after 60s
+tlp_agg_sum__p15__pk_notnull,TLP-AGG,tlp_agg_sum,p15,pk_notnull,positive,qed,UNKNOWN,1.888,,[incomplete] not provable
+tlp_agg_sum__p15__pk_notnull,TLP-AGG,tlp_agg_sum,p15,pk_notnull,positive,verieql,EQ,3.657,agree,[bounded] bounded k<=5
+tlp_agg_count__p01__nullable,TLP-AGG,tlp_agg_count,p01,nullable,positive,sqlsolver,NEQ,2.917,,
+tlp_agg_count__p01__nullable,TLP-AGG,tlp_agg_count,p01,nullable,positive,qed,UNKNOWN,2.133,,[incomplete] not provable
+tlp_agg_count__p01__nullable,TLP-AGG,tlp_agg_count,p01,nullable,positive,verieql,EQ,2.483,agree,[bounded] bounded k<=5
+tlp_agg_count__p02__nullable,TLP-AGG,tlp_agg_count,p02,nullable,positive,sqlsolver,NEQ,2.337,,
+tlp_agg_count__p02__nullable,TLP-AGG,tlp_agg_count,p02,nullable,positive,qed,UNKNOWN,1.997,,[incomplete] not provable
+tlp_agg_count__p02__nullable,TLP-AGG,tlp_agg_count,p02,nullable,positive,verieql,EQ,2.568,agree,[bounded] bounded k<=5
+tlp_agg_count__p03__nullable,TLP-AGG,tlp_agg_count,p03,nullable,positive,sqlsolver,NEQ,2.225,,
+tlp_agg_count__p03__nullable,TLP-AGG,tlp_agg_count,p03,nullable,positive,qed,UNKNOWN,1.841,,[incomplete] not provable
+tlp_agg_count__p03__nullable,TLP-AGG,tlp_agg_count,p03,nullable,positive,verieql,EQ,2.225,agree,[bounded] bounded k<=5
+tlp_agg_count__p04__nullable,TLP-AGG,tlp_agg_count,p04,nullable,positive,sqlsolver,NEQ,2.719,,
+tlp_agg_count__p04__nullable,TLP-AGG,tlp_agg_count,p04,nullable,positive,qed,UNKNOWN,2.164,,[incomplete] not provable
+tlp_agg_count__p04__nullable,TLP-AGG,tlp_agg_count,p04,nullable,positive,verieql,EQ,2.761,agree,[bounded] bounded k<=5
+tlp_agg_count__p05__nullable,TLP-AGG,tlp_agg_count,p05,nullable,positive,sqlsolver,NEQ,2.481,,
+tlp_agg_count__p05__nullable,TLP-AGG,tlp_agg_count,p05,nullable,positive,qed,UNKNOWN,2.136,,[incomplete] not provable
+tlp_agg_count__p05__nullable,TLP-AGG,tlp_agg_count,p05,nullable,positive,verieql,EQ,2.837,agree,[bounded] bounded k<=5
+tlp_agg_count__p06__nullable,TLP-AGG,tlp_agg_count,p06,nullable,positive,sqlsolver,NEQ,2.578,,
+tlp_agg_count__p06__nullable,TLP-AGG,tlp_agg_count,p06,nullable,positive,qed,UNKNOWN,1.973,,[incomplete] not provable
+tlp_agg_count__p06__nullable,TLP-AGG,tlp_agg_count,p06,nullable,positive,verieql,EQ,6.324,agree,[bounded] bounded k<=5
+tlp_agg_count__p07__nullable,TLP-AGG,tlp_agg_count,p07,nullable,positive,sqlsolver,NEQ,2.056,,
+tlp_agg_count__p07__nullable,TLP-AGG,tlp_agg_count,p07,nullable,positive,qed,UNKNOWN,2.164,,[incomplete] not provable
+tlp_agg_count__p07__nullable,TLP-AGG,tlp_agg_count,p07,nullable,positive,verieql,EQ,2.728,agree,[bounded] bounded k<=5
+tlp_agg_count__p08__nullable,TLP-AGG,tlp_agg_count,p08,nullable,positive,sqlsolver,UNKNOWN,1.561,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_count__p08__nullable,TLP-AGG,tlp_agg_count,p08,nullable,positive,qed,UNKNOWN,2.19,,[incomplete] not provable
+tlp_agg_count__p08__nullable,TLP-AGG,tlp_agg_count,p08,nullable,positive,verieql,UNSUPPORTED,0.415,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_count__p09__nullable,TLP-AGG,tlp_agg_count,p09,nullable,positive,sqlsolver,NEQ,2.413,,
+tlp_agg_count__p09__nullable,TLP-AGG,tlp_agg_count,p09,nullable,positive,qed,UNKNOWN,2.209,,[incomplete] not provable
+tlp_agg_count__p09__nullable,TLP-AGG,tlp_agg_count,p09,nullable,positive,verieql,EQ,2.463,agree,[bounded] bounded k<=5
+tlp_agg_count__p10__nullable,TLP-AGG,tlp_agg_count,p10,nullable,positive,sqlsolver,NEQ,2.139,,
+tlp_agg_count__p10__nullable,TLP-AGG,tlp_agg_count,p10,nullable,positive,qed,UNKNOWN,2.237,,[incomplete] not provable
+tlp_agg_count__p10__nullable,TLP-AGG,tlp_agg_count,p10,nullable,positive,verieql,EQ,2.54,agree,[bounded] bounded k<=5
+tlp_agg_count__p11__nullable,TLP-AGG,tlp_agg_count,p11,nullable,positive,sqlsolver,NEQ,2.102,,
+tlp_agg_count__p11__nullable,TLP-AGG,tlp_agg_count,p11,nullable,positive,qed,UNKNOWN,1.95,,[incomplete] not provable
+tlp_agg_count__p11__nullable,TLP-AGG,tlp_agg_count,p11,nullable,positive,verieql,EQ,2.482,agree,[bounded] bounded k<=5
+tlp_agg_count__p12__nullable,TLP-AGG,tlp_agg_count,p12,nullable,positive,sqlsolver,EQ,1.991,agree,
+tlp_agg_count__p12__nullable,TLP-AGG,tlp_agg_count,p12,nullable,positive,qed,UNKNOWN,2.07,,[incomplete] not provable
+tlp_agg_count__p12__nullable,TLP-AGG,tlp_agg_count,p12,nullable,positive,verieql,UNSUPPORTED,0.468,,[unsupported] []
+tlp_agg_count__p13__nullable,TLP-AGG,tlp_agg_count,p13,nullable,positive,sqlsolver,EQ,1.748,agree,
+tlp_agg_count__p13__nullable,TLP-AGG,tlp_agg_count,p13,nullable,positive,qed,UNKNOWN,2.133,,[incomplete] not provable
+tlp_agg_count__p13__nullable,TLP-AGG,tlp_agg_count,p13,nullable,positive,verieql,UNSUPPORTED,0.43,,[unsupported] Not supported feature: EXISTS
+tlp_agg_count__p14__nullable,TLP-AGG,tlp_agg_count,p14,nullable,positive,sqlsolver,NEQ,47.531,,
+tlp_agg_count__p14__nullable,TLP-AGG,tlp_agg_count,p14,nullable,positive,qed,UNKNOWN,2.608,,[incomplete] not provable
+tlp_agg_count__p14__nullable,TLP-AGG,tlp_agg_count,p14,nullable,positive,verieql,EQ,3.285,agree,[bounded] bounded k<=5
+tlp_agg_count__p15__nullable,TLP-AGG,tlp_agg_count,p15,nullable,positive,sqlsolver,NEQ,2.98,,
+tlp_agg_count__p15__nullable,TLP-AGG,tlp_agg_count,p15,nullable,positive,qed,UNKNOWN,2.478,,[incomplete] not provable
+tlp_agg_count__p15__nullable,TLP-AGG,tlp_agg_count,p15,nullable,positive,verieql,EQ,3.595,agree,[bounded] bounded k<=5
+tlp_agg_count__p01__pk_notnull,TLP-AGG,tlp_agg_count,p01,pk_notnull,positive,sqlsolver,EQ,1.726,agree,
+tlp_agg_count__p01__pk_notnull,TLP-AGG,tlp_agg_count,p01,pk_notnull,positive,qed,UNKNOWN,1.91,,[incomplete] not provable
+tlp_agg_count__p01__pk_notnull,TLP-AGG,tlp_agg_count,p01,pk_notnull,positive,verieql,EQ,2.37,agree,[bounded] bounded k<=5
+tlp_agg_count__p02__pk_notnull,TLP-AGG,tlp_agg_count,p02,pk_notnull,positive,sqlsolver,EQ,2.02,agree,
+tlp_agg_count__p02__pk_notnull,TLP-AGG,tlp_agg_count,p02,pk_notnull,positive,qed,UNKNOWN,1.885,,[incomplete] not provable
+tlp_agg_count__p02__pk_notnull,TLP-AGG,tlp_agg_count,p02,pk_notnull,positive,verieql,EQ,2.407,agree,[bounded] bounded k<=5
+tlp_agg_count__p03__pk_notnull,TLP-AGG,tlp_agg_count,p03,pk_notnull,positive,sqlsolver,EQ,1.975,agree,
+tlp_agg_count__p03__pk_notnull,TLP-AGG,tlp_agg_count,p03,pk_notnull,positive,qed,UNKNOWN,1.673,,[incomplete] not provable
+tlp_agg_count__p03__pk_notnull,TLP-AGG,tlp_agg_count,p03,pk_notnull,positive,verieql,EQ,2.359,agree,[bounded] bounded k<=5
+tlp_agg_count__p04__pk_notnull,TLP-AGG,tlp_agg_count,p04,pk_notnull,positive,sqlsolver,EQ,2.45,agree,
+tlp_agg_count__p04__pk_notnull,TLP-AGG,tlp_agg_count,p04,pk_notnull,positive,qed,UNKNOWN,1.895,,[incomplete] not provable
+tlp_agg_count__p04__pk_notnull,TLP-AGG,tlp_agg_count,p04,pk_notnull,positive,verieql,EQ,2.763,agree,[bounded] bounded k<=5
+tlp_agg_count__p05__pk_notnull,TLP-AGG,tlp_agg_count,p05,pk_notnull,positive,sqlsolver,NEQ,3.457,,
+tlp_agg_count__p05__pk_notnull,TLP-AGG,tlp_agg_count,p05,pk_notnull,positive,qed,UNKNOWN,1.921,,[incomplete] not provable
+tlp_agg_count__p05__pk_notnull,TLP-AGG,tlp_agg_count,p05,pk_notnull,positive,verieql,EQ,2.889,agree,[bounded] bounded k<=5
+tlp_agg_count__p06__pk_notnull,TLP-AGG,tlp_agg_count,p06,pk_notnull,positive,sqlsolver,EQ,2.622,agree,
+tlp_agg_count__p06__pk_notnull,TLP-AGG,tlp_agg_count,p06,pk_notnull,positive,qed,UNKNOWN,1.924,,[incomplete] not provable
+tlp_agg_count__p06__pk_notnull,TLP-AGG,tlp_agg_count,p06,pk_notnull,positive,verieql,EQ,6.285,agree,[bounded] bounded k<=5
+tlp_agg_count__p07__pk_notnull,TLP-AGG,tlp_agg_count,p07,pk_notnull,positive,sqlsolver,EQ,2.887,agree,
+tlp_agg_count__p07__pk_notnull,TLP-AGG,tlp_agg_count,p07,pk_notnull,positive,qed,UNKNOWN,1.861,,[incomplete] not provable
+tlp_agg_count__p07__pk_notnull,TLP-AGG,tlp_agg_count,p07,pk_notnull,positive,verieql,EQ,2.788,agree,[bounded] bounded k<=5
+tlp_agg_count__p08__pk_notnull,TLP-AGG,tlp_agg_count,p08,pk_notnull,positive,sqlsolver,UNKNOWN,2.541,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_count__p08__pk_notnull,TLP-AGG,tlp_agg_count,p08,pk_notnull,positive,qed,UNKNOWN,1.885,,[incomplete] not provable
+tlp_agg_count__p08__pk_notnull,TLP-AGG,tlp_agg_count,p08,pk_notnull,positive,verieql,UNSUPPORTED,0.485,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_count__p09__pk_notnull,TLP-AGG,tlp_agg_count,p09,pk_notnull,positive,sqlsolver,EQ,3.077,agree,
+tlp_agg_count__p09__pk_notnull,TLP-AGG,tlp_agg_count,p09,pk_notnull,positive,qed,UNKNOWN,1.983,,[incomplete] not provable
+tlp_agg_count__p09__pk_notnull,TLP-AGG,tlp_agg_count,p09,pk_notnull,positive,verieql,EQ,2.392,agree,[bounded] bounded k<=5
+tlp_agg_count__p10__pk_notnull,TLP-AGG,tlp_agg_count,p10,pk_notnull,positive,sqlsolver,EQ,3.315,agree,
+tlp_agg_count__p10__pk_notnull,TLP-AGG,tlp_agg_count,p10,pk_notnull,positive,qed,UNKNOWN,1.843,,[incomplete] not provable
+tlp_agg_count__p10__pk_notnull,TLP-AGG,tlp_agg_count,p10,pk_notnull,positive,verieql,EQ,2.424,agree,[bounded] bounded k<=5
+tlp_agg_count__p11__pk_notnull,TLP-AGG,tlp_agg_count,p11,pk_notnull,positive,sqlsolver,NEQ,4.885,,
+tlp_agg_count__p11__pk_notnull,TLP-AGG,tlp_agg_count,p11,pk_notnull,positive,qed,UNKNOWN,1.78,,[incomplete] not provable
+tlp_agg_count__p11__pk_notnull,TLP-AGG,tlp_agg_count,p11,pk_notnull,positive,verieql,EQ,2.507,agree,[bounded] bounded k<=5
+tlp_agg_count__p12__pk_notnull,TLP-AGG,tlp_agg_count,p12,pk_notnull,positive,sqlsolver,EQ,3.652,agree,
+tlp_agg_count__p12__pk_notnull,TLP-AGG,tlp_agg_count,p12,pk_notnull,positive,qed,UNKNOWN,1.86,,[incomplete] not provable
+tlp_agg_count__p12__pk_notnull,TLP-AGG,tlp_agg_count,p12,pk_notnull,positive,verieql,UNSUPPORTED,0.47,,[unsupported] []
+tlp_agg_count__p13__pk_notnull,TLP-AGG,tlp_agg_count,p13,pk_notnull,positive,sqlsolver,EQ,4.475,agree,
+tlp_agg_count__p13__pk_notnull,TLP-AGG,tlp_agg_count,p13,pk_notnull,positive,qed,UNKNOWN,1.966,,[incomplete] not provable
+tlp_agg_count__p13__pk_notnull,TLP-AGG,tlp_agg_count,p13,pk_notnull,positive,verieql,UNSUPPORTED,0.386,,[unsupported] Not supported feature: EXISTS
+tlp_agg_count__p14__pk_notnull,TLP-AGG,tlp_agg_count,p14,pk_notnull,positive,sqlsolver,TIMEOUT,60.268,,[timeout] killed after 60s
+tlp_agg_count__p14__pk_notnull,TLP-AGG,tlp_agg_count,p14,pk_notnull,positive,qed,UNKNOWN,2.306,,[incomplete] not provable
+tlp_agg_count__p14__pk_notnull,TLP-AGG,tlp_agg_count,p14,pk_notnull,positive,verieql,EQ,3.227,agree,[bounded] bounded k<=5
+tlp_agg_count__p15__pk_notnull,TLP-AGG,tlp_agg_count,p15,pk_notnull,positive,sqlsolver,EQ,3.925,agree,
+tlp_agg_count__p15__pk_notnull,TLP-AGG,tlp_agg_count,p15,pk_notnull,positive,qed,UNKNOWN,1.988,,[incomplete] not provable
+tlp_agg_count__p15__pk_notnull,TLP-AGG,tlp_agg_count,p15,pk_notnull,positive,verieql,EQ,3.663,agree,[bounded] bounded k<=5
+tlp_agg_avg_neg__p01__nullable,TLP-AGG,tlp_agg_avg_neg,p01,nullable,negative,sqlsolver,NEQ,8.409,,
+tlp_agg_avg_neg__p01__nullable,TLP-AGG,tlp_agg_avg_neg,p01,nullable,negative,qed,UNKNOWN,2.104,,[incomplete] not provable
+tlp_agg_avg_neg__p01__nullable,TLP-AGG,tlp_agg_avg_neg,p01,nullable,negative,verieql,NEQ,1.568,,
+tlp_agg_avg_neg__p02__nullable,TLP-AGG,tlp_agg_avg_neg,p02,nullable,negative,sqlsolver,NEQ,13.115,,
+tlp_agg_avg_neg__p02__nullable,TLP-AGG,tlp_agg_avg_neg,p02,nullable,negative,qed,UNKNOWN,1.916,,[incomplete] not provable
+tlp_agg_avg_neg__p02__nullable,TLP-AGG,tlp_agg_avg_neg,p02,nullable,negative,verieql,NEQ,1.818,,
+tlp_agg_avg_neg__p03__nullable,TLP-AGG,tlp_agg_avg_neg,p03,nullable,negative,sqlsolver,NEQ,7.226,,
+tlp_agg_avg_neg__p03__nullable,TLP-AGG,tlp_agg_avg_neg,p03,nullable,negative,qed,UNKNOWN,1.717,,[incomplete] not provable
+tlp_agg_avg_neg__p03__nullable,TLP-AGG,tlp_agg_avg_neg,p03,nullable,negative,verieql,EQ,2.527,agree,[bounded] bounded k<=5
+tlp_agg_avg_neg__p04__nullable,TLP-AGG,tlp_agg_avg_neg,p04,nullable,negative,sqlsolver,NEQ,13.278,,
+tlp_agg_avg_neg__p04__nullable,TLP-AGG,tlp_agg_avg_neg,p04,nullable,negative,qed,UNKNOWN,2.108,,[incomplete] not provable
+tlp_agg_avg_neg__p04__nullable,TLP-AGG,tlp_agg_avg_neg,p04,nullable,negative,verieql,NEQ,1.796,,
+tlp_agg_avg_neg__p05__nullable,TLP-AGG,tlp_agg_avg_neg,p05,nullable,negative,sqlsolver,NEQ,10.927,,
+tlp_agg_avg_neg__p05__nullable,TLP-AGG,tlp_agg_avg_neg,p05,nullable,negative,qed,UNKNOWN,2.114,,[incomplete] not provable
+tlp_agg_avg_neg__p05__nullable,TLP-AGG,tlp_agg_avg_neg,p05,nullable,negative,verieql,EQ,60.069,differs,[bounded] bounded k<=1
+tlp_agg_avg_neg__p06__nullable,TLP-AGG,tlp_agg_avg_neg,p06,nullable,negative,sqlsolver,NEQ,9.626,,
+tlp_agg_avg_neg__p06__nullable,TLP-AGG,tlp_agg_avg_neg,p06,nullable,negative,qed,UNKNOWN,1.824,,[incomplete] not provable
+tlp_agg_avg_neg__p06__nullable,TLP-AGG,tlp_agg_avg_neg,p06,nullable,negative,verieql,NEQ,3.163,,
+tlp_agg_avg_neg__p07__nullable,TLP-AGG,tlp_agg_avg_neg,p07,nullable,negative,sqlsolver,NEQ,7.947,,
+tlp_agg_avg_neg__p07__nullable,TLP-AGG,tlp_agg_avg_neg,p07,nullable,negative,qed,UNKNOWN,2.058,,[incomplete] not provable
+tlp_agg_avg_neg__p07__nullable,TLP-AGG,tlp_agg_avg_neg,p07,nullable,negative,verieql,NEQ,1.838,,
+tlp_agg_avg_neg__p08__nullable,TLP-AGG,tlp_agg_avg_neg,p08,nullable,negative,sqlsolver,UNKNOWN,3.54,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_avg_neg__p08__nullable,TLP-AGG,tlp_agg_avg_neg,p08,nullable,negative,qed,UNKNOWN,2.068,,[incomplete] not provable
+tlp_agg_avg_neg__p08__nullable,TLP-AGG,tlp_agg_avg_neg,p08,nullable,negative,verieql,UNSUPPORTED,0.429,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_avg_neg__p09__nullable,TLP-AGG,tlp_agg_avg_neg,p09,nullable,negative,sqlsolver,NEQ,11.577,,
+tlp_agg_avg_neg__p09__nullable,TLP-AGG,tlp_agg_avg_neg,p09,nullable,negative,qed,UNKNOWN,2.124,,[incomplete] not provable
+tlp_agg_avg_neg__p09__nullable,TLP-AGG,tlp_agg_avg_neg,p09,nullable,negative,verieql,NEQ,1.956,,
+tlp_agg_avg_neg__p10__nullable,TLP-AGG,tlp_agg_avg_neg,p10,nullable,negative,sqlsolver,NEQ,9.311,,
+tlp_agg_avg_neg__p10__nullable,TLP-AGG,tlp_agg_avg_neg,p10,nullable,negative,qed,UNKNOWN,2.06,,[incomplete] not provable
+tlp_agg_avg_neg__p10__nullable,TLP-AGG,tlp_agg_avg_neg,p10,nullable,negative,verieql,NEQ,2.1,,
+tlp_agg_avg_neg__p11__nullable,TLP-AGG,tlp_agg_avg_neg,p11,nullable,negative,sqlsolver,NEQ,9.89,,
+tlp_agg_avg_neg__p11__nullable,TLP-AGG,tlp_agg_avg_neg,p11,nullable,negative,qed,UNKNOWN,1.86,,[incomplete] not provable
+tlp_agg_avg_neg__p11__nullable,TLP-AGG,tlp_agg_avg_neg,p11,nullable,negative,verieql,NEQ,1.607,,
+tlp_agg_avg_neg__p12__nullable,TLP-AGG,tlp_agg_avg_neg,p12,nullable,negative,sqlsolver,NEQ,13.901,,
+tlp_agg_avg_neg__p12__nullable,TLP-AGG,tlp_agg_avg_neg,p12,nullable,negative,qed,UNKNOWN,1.914,,[incomplete] not provable
+tlp_agg_avg_neg__p12__nullable,TLP-AGG,tlp_agg_avg_neg,p12,nullable,negative,verieql,UNSUPPORTED,0.481,,[unsupported] []
+tlp_agg_avg_neg__p13__nullable,TLP-AGG,tlp_agg_avg_neg,p13,nullable,negative,sqlsolver,NEQ,11.992,,
+tlp_agg_avg_neg__p13__nullable,TLP-AGG,tlp_agg_avg_neg,p13,nullable,negative,qed,UNKNOWN,2.068,,[incomplete] not provable
+tlp_agg_avg_neg__p13__nullable,TLP-AGG,tlp_agg_avg_neg,p13,nullable,negative,verieql,UNSUPPORTED,0.425,,[unsupported] Not supported feature: EXISTS
+tlp_agg_avg_neg__p14__nullable,TLP-AGG,tlp_agg_avg_neg,p14,nullable,negative,sqlsolver,TIMEOUT,60.1,,[timeout] killed after 60s
+tlp_agg_avg_neg__p14__nullable,TLP-AGG,tlp_agg_avg_neg,p14,nullable,negative,qed,UNKNOWN,2.529,,[incomplete] not provable
+tlp_agg_avg_neg__p14__nullable,TLP-AGG,tlp_agg_avg_neg,p14,nullable,negative,verieql,NEQ,2.082,,
+tlp_agg_avg_neg__p15__nullable,TLP-AGG,tlp_agg_avg_neg,p15,nullable,negative,sqlsolver,NEQ,12.75,,
+tlp_agg_avg_neg__p15__nullable,TLP-AGG,tlp_agg_avg_neg,p15,nullable,negative,qed,UNKNOWN,2.369,,[incomplete] not provable
+tlp_agg_avg_neg__p15__nullable,TLP-AGG,tlp_agg_avg_neg,p15,nullable,negative,verieql,NEQ,1.99,,
+tlp_agg_avg_neg__p01__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p01,pk_notnull,negative,sqlsolver,NEQ,15.018,,
+tlp_agg_avg_neg__p01__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p01,pk_notnull,negative,qed,UNKNOWN,1.815,,[incomplete] not provable
+tlp_agg_avg_neg__p01__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p01,pk_notnull,negative,verieql,NEQ,1.459,,
+tlp_agg_avg_neg__p02__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p02,pk_notnull,negative,sqlsolver,NEQ,12.595,,
+tlp_agg_avg_neg__p02__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p02,pk_notnull,negative,qed,UNKNOWN,1.754,,[incomplete] not provable
+tlp_agg_avg_neg__p02__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p02,pk_notnull,negative,verieql,NEQ,1.523,,
+tlp_agg_avg_neg__p03__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p03,pk_notnull,negative,sqlsolver,NEQ,6.116,,
+tlp_agg_avg_neg__p03__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p03,pk_notnull,negative,qed,UNKNOWN,1.587,,[incomplete] not provable
+tlp_agg_avg_neg__p03__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p03,pk_notnull,negative,verieql,EQ,2.548,agree,[bounded] bounded k<=5
+tlp_agg_avg_neg__p04__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p04,pk_notnull,negative,sqlsolver,NEQ,14.482,,
+tlp_agg_avg_neg__p04__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p04,pk_notnull,negative,qed,UNKNOWN,1.764,,[incomplete] not provable
+tlp_agg_avg_neg__p04__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p04,pk_notnull,negative,verieql,NEQ,1.735,,
+tlp_agg_avg_neg__p05__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p05,pk_notnull,negative,sqlsolver,NEQ,14.107,,
+tlp_agg_avg_neg__p05__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p05,pk_notnull,negative,qed,UNKNOWN,1.836,,[incomplete] not provable
+tlp_agg_avg_neg__p05__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p05,pk_notnull,negative,verieql,NEQ,1.803,,
+tlp_agg_avg_neg__p06__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p06,pk_notnull,negative,sqlsolver,NEQ,11.156,,
+tlp_agg_avg_neg__p06__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p06,pk_notnull,negative,qed,UNKNOWN,1.802,,[incomplete] not provable
+tlp_agg_avg_neg__p06__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p06,pk_notnull,negative,verieql,NEQ,3.259,,
+tlp_agg_avg_neg__p07__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p07,pk_notnull,negative,sqlsolver,NEQ,8.795,,
+tlp_agg_avg_neg__p07__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p07,pk_notnull,negative,qed,UNKNOWN,1.78,,[incomplete] not provable
+tlp_agg_avg_neg__p07__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p07,pk_notnull,negative,verieql,NEQ,1.735,,
+tlp_agg_avg_neg__p08__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p08,pk_notnull,negative,sqlsolver,UNKNOWN,2.55,,[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE
+tlp_agg_avg_neg__p08__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p08,pk_notnull,negative,qed,UNKNOWN,1.877,,[incomplete] not provable
+tlp_agg_avg_neg__p08__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p08,pk_notnull,negative,verieql,UNSUPPORTED,0.481,,"[unsupported] {'like': ['C2', {'literal': 'A%'}]}"
+tlp_agg_avg_neg__p09__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p09,pk_notnull,negative,sqlsolver,NEQ,18.131,,
+tlp_agg_avg_neg__p09__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p09,pk_notnull,negative,qed,UNKNOWN,1.841,,[incomplete] not provable
+tlp_agg_avg_neg__p09__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p09,pk_notnull,negative,verieql,NEQ,1.609,,
+tlp_agg_avg_neg__p10__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p10,pk_notnull,negative,sqlsolver,NEQ,12.546,,
+tlp_agg_avg_neg__p10__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p10,pk_notnull,negative,qed,UNKNOWN,1.741,,[incomplete] not provable
+tlp_agg_avg_neg__p10__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p10,pk_notnull,negative,verieql,NEQ,1.507,,
+tlp_agg_avg_neg__p11__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p11,pk_notnull,negative,sqlsolver,NEQ,11.716,,
+tlp_agg_avg_neg__p11__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p11,pk_notnull,negative,qed,UNKNOWN,1.64,,[incomplete] not provable
+tlp_agg_avg_neg__p11__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p11,pk_notnull,negative,verieql,NEQ,1.573,,
+tlp_agg_avg_neg__p12__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p12,pk_notnull,negative,sqlsolver,NEQ,17.96,,
+tlp_agg_avg_neg__p12__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p12,pk_notnull,negative,qed,UNKNOWN,1.71,,[incomplete] not provable
+tlp_agg_avg_neg__p12__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p12,pk_notnull,negative,verieql,UNSUPPORTED,0.457,,[unsupported] []
+tlp_agg_avg_neg__p13__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p13,pk_notnull,negative,sqlsolver,NEQ,15.754,,
+tlp_agg_avg_neg__p13__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p13,pk_notnull,negative,qed,UNKNOWN,1.803,,[incomplete] not provable
+tlp_agg_avg_neg__p13__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p13,pk_notnull,negative,verieql,UNSUPPORTED,0.489,,[unsupported] Not supported feature: EXISTS
+tlp_agg_avg_neg__p14__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p14,pk_notnull,negative,sqlsolver,TIMEOUT,60.131,,[timeout] killed after 60s
+tlp_agg_avg_neg__p14__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p14,pk_notnull,negative,qed,UNKNOWN,1.948,,[incomplete] not provable
+tlp_agg_avg_neg__p14__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p14,pk_notnull,negative,verieql,NEQ,1.777,,
+tlp_agg_avg_neg__p15__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p15,pk_notnull,negative,sqlsolver,NEQ,13.39,,
+tlp_agg_avg_neg__p15__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p15,pk_notnull,negative,qed,UNKNOWN,1.697,,[incomplete] not provable
+tlp_agg_avg_neg__p15__pk_notnull,TLP-AGG,tlp_agg_avg_neg,p15,pk_notnull,negative,verieql,NEQ,1.838,,

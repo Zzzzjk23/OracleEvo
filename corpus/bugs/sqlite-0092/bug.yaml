@@ -1,0 +1,36 @@
+id: sqlite-0092
+candidate_id: cand-0141
+title: In the query flattener when substituting expression Y in place of expression X, if X is marked
+  has having come from an ON or USING clause of a LEFT JOIN, then be sure that all subexpressions of Y,
+  no…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/af3711536b96e90ab11d8181819f90be371a4689
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=66e4b0e271c47145
+fix:
+  fossil:
+  - 69f9eb7343a416c5ab426c8e1b9f0ae576544b4ccc5d87f5481c8ff884f696e1
+  git_fixed: af3711536b96e90ab11d8181819f90be371a4689
+  git_buggy: 1e6c58dee291617e85fe1ef056d5d36bd5b6a5f2
+  date: '2020-09-30T15:36:03+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:substExpr
+features:
+- aggregate
+- fn:count
+- join
+- join_left
+- view
+split: dev
+notes: test case from regression-test (test/join.test:join-25.1)

@@ -1,0 +1,35 @@
+id: sqlite-0229
+candidate_id: cand-0377
+title: The OP_Affinity opcode with argument E should not try to preserve IntReal but should cast the value
+  to a pure Real. [bugs:/info/7f7431180a3b08d1|Bug 2026-08-13T08:12:13Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7b83f65a33534fcaa98ebdcdf0292235d395c920
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 5a4e6920afce4a5b63f8ad4e183506a5dd738dd191027395b710a2904eb7f296
+  git_fixed: 7b83f65a33534fcaa98ebdcdf0292235d395c920
+  git_buggy: acc18b80efbaadfaa83578f1ce78bb433a278627
+  date: '2026-08-13T16:10:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions: []
+features:
+- fn:if
+- generated_column
+- glob
+- join
+- join_right
+- subquery
+split: heldout
+notes: test case from regression-test (test/intreal.test:6.0)

@@ -1,0 +1,33 @@
+id: sqlite-0019
+candidate_id: cand-0026
+title: Fix the query flattener optimization so that it preserve the "SF_Compound" bit when flattening
+  a compound subquery into a non-compound outer query. Failure to preserve that bit could allow subsequent…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7cd5e856e55c64ed7109595c7dd154d65861ec03
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=c41afac34f15781fe09cd
+fix:
+  fossil:
+  - 523b42371122d9e1b3185425745f1490138bff7f7cc941ee26ee81df7ade5bf4
+  git_fixed: 7cd5e856e55c64ed7109595c7dd154d65861ec03
+  git_buggy: efdb371a1d591f7ba4346804eb4b0f954e6c90ca
+  date: '2019-05-29T17:22:38+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:flattenSubquery
+features:
+- compound
+- limit
+- subquery
+split: dev
+notes: test case from regression-test (test/select6.test:12.100); reduced from 133 to 10 statements

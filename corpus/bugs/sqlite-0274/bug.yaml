@@ -1,0 +1,39 @@
+id: sqlite-0274
+candidate_id: cand-0457
+title: Cap the number of entires in a ZIP archive processed by the zipfile extension at 65535. [bugs:/info/2026-10-21T10:52:39Z|Bug
+  2026-10-21T10:52:39Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5b61b78f1257d942785fe1d96d3934ad42cdc52f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - decd49e6565bd5105e3b5cbe1067c8992582076a7c4e12cb6f3d089f38aba524
+  git_fixed: 5b61b78f1257d942785fe1d96d3934ad42cdc52f
+  git_buggy: 23b355fb6ec3dc2fa2e9e36f6ccd4f93d7c01b6d
+  date: '2026-10-21T11:51:52+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/zipfile.c
+  functions:
+  - ext/misc/zipfile.c:zipfileUpdate
+  - ext/misc/zipfile.c:zipfileCommit
+  - ext/misc/zipfile.c:zipfileStep
+  - ext/misc/zipfile.c:zipfileFinal
+features:
+- aggregate
+- compound
+- cte
+- fn:count
+- subquery
+- virtual_table
+split: heldout
+notes: test case from regression-test (test/zipfile2.test:9.3.1); reduced from 44 to 4 statements

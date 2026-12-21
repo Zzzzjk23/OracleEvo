@@ -1,0 +1,30 @@
+{
+ "columns": [
+  "cohort",
+  "group",
+  "target_id",
+  "function",
+  "binary",
+  "databases",
+  "pool_reach_inputs",
+  "L_R",
+  "L_O",
+  "L_Y",
+  "L_S",
+  "R_R",
+  "R_O",
+  "R_Y",
+  "R_S",
+  "V_R",
+  "V_O",
+  "V_Y",
+  "V_S",
+  "L_minus_R_pp",
+  "L_minus_V_pp"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 78,
+ "scope": "G",
+ "unit": "fractions, differences in pp",
+ "weighting": "arms and repeats equal"
+}

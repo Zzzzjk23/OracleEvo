@@ -1,0 +1,17 @@
+[buggy]
+sha: 5a1da0ae1bac995707f1a4dee41c7935f538a51c
+flags: SQLITE_ENABLE_FTS5
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_FTS5
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.54.2 2026-10-20 17:27:17 07ed30558ee7da460ed0ca2b36cd555aeb5caa91f0971b2cf83adc08524ca9b7 (64-bit)
+status: ok
+
+[fixed]
+sha: 0269dadc3d653052b9801987dc4698feac45ec39
+flags: SQLITE_ENABLE_FTS5
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_FTS5
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.54.2 2026-10-21 15:25:33 5a09fc807377b4cfa37b06d69101530611df143bd64f3384db480797d8795fea (64-bit)
+status: ok

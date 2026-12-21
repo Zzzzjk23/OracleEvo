@@ -1,0 +1,16 @@
+fold,rep,unchanged,supported,same_function,redraws,visible_unchanged,visible_changed_fraction,tier_changed,tier_variable_cells,margins_equal,mechanism_ok
+0,0,0,0,0,0,0,1.0,12,12,True,True
+0,1,0,1,0,0,0,1.0,10,10,True,True
+0,2,0,2,0,0,0,1.0,8,8,True,True
+1,0,0,3,0,0,0,1.0,8,8,True,True
+1,1,0,2,0,0,0,1.0,12,12,True,True
+1,2,0,1,0,0,0,1.0,8,8,True,True
+2,0,0,0,0,0,0,1.0,10,10,True,True
+2,1,0,0,0,0,0,1.0,12,14,True,True
+2,2,0,1,0,0,0,1.0,10,10,True,True
+3,0,0,3,0,0,0,1.0,8,8,True,True
+3,1,0,1,0,0,0,1.0,10,11,True,True
+3,2,0,0,0,0,0,1.0,10,12,True,True
+4,0,0,1,0,0,0,1.0,8,12,True,True
+4,1,0,3,0,1,0,1.0,8,8,True,True
+4,2,0,4,0,0,0,1.0,10,10,True,True

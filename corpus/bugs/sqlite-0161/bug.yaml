@@ -1,0 +1,38 @@
+id: sqlite-0161
+candidate_id: cand-0258
+title: Fix an obscure problem with the join-strength-reduction optimization that could occur when mixing
+  LEFT and RIGHT joins in the same query. [forum:/forumpost/7f74ce0bee|Forum post 7f74ce0bee].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0eed27d38bdd23c596f46d24dd81be9af470dcd6
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/7f74ce0bee
+fix:
+  fossil:
+  - 530d10e93a5f63b71aaa94a2b89102d012a2cda815997066beb0f585fe823536
+  git_fixed: 0eed27d38bdd23c596f46d24dd81be9af470dcd6
+  git_buggy: 9d60c3c256feae4d48d833c4eafcb83d8da0c695
+  date: '2023-11-10T15:03:18+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:sqlite3Select
+features:
+- aggregate
+- between
+- case
+- fn:count
+- join
+- join_left
+- join_right
+- view
+split: dev
+notes: test case from regression-test (test/joinH.test:10.2)

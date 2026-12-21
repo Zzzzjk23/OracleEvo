@@ -1,0 +1,16 @@
+{
+  "protocol": "OracleEvo-3-v1",
+  "seed": "20261216",
+  "pool_seed": {"mutant": 20261212, "rescore": 20261210, "supplement": [20261217, 20261218]},
+  "sampling": {"db_per_mutant": 12, "candidates_per_arm": 8, "folds": 5},
+  "split": {"primary": "function", "secondary": "db", "inner": "leave_one_remaining_fold_out"},
+  "primary": {"31": "archived_gap", "32": "H", "33": "H", "34": "H"},
+  "bootstrap": {"replicates": 2000, "level": 0.95, "minimum_valid_fraction": 0.95},
+  "delta": {"31_coverage": 0.03, "32_hits_per_1000": 1, "33_relative_ll": 0.02, "34_relative_ll": 0.02},
+  "stability": {"positive_folds": 4, "min_clusters": 10, "min_class_clusters": 5},
+  "31": {"k": [1, 2, 3, 5, 10, 20], "primary_k": 5, "cost_budget": 10, "random_orders": 2000},
+  "32": {"pairs_per_action": 1, "prior_mass": 10, "min_mutants": 5, "min_databases": 3},
+  "33": {"exclude_continuation": true, "negative_control_repeats": 30},
+  "34": {"min_train_mutants": 10, "min_train_databases": 5, "min_train_functions": 3, "min_abs_gap": 0.10},
+  "logistic": {"l2": 0.0001, "max_steps": 300, "tolerance": 1e-6, "probability_clip": 1e-12}
+}

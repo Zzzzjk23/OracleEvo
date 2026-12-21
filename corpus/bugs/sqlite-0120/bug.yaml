@@ -1,0 +1,33 @@
+id: sqlite-0120
+candidate_id: cand-0186
+title: Do not allow the right operand of a RIGHT JOIN to be reordered with other FROM clause terms that
+  are even further to the right. Fix for the issue identified by [forum:/forumpost/5cfe08eed6|forum post…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7bfbd2508ca02adb7572a04b96f845a8f1fcef6d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/5cfe08eed6
+fix:
+  fossil:
+  - 4be0c60e38edc5d5bfd72bb35a3c91c55240b4e6313a40614beb60f1ab9d9f4c
+  git_fixed: 7bfbd2508ca02adb7572a04b96f845a8f1fcef6d
+  git_buggy: 361e0ede47fab03b00904b6773e932bc566d10a9
+  date: '2022-05-25T12:49:59+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopAddAll
+features:
+- join
+- join_right
+- view
+split: dev
+notes: test case from regression-test (test/join8.test:join8-14000)

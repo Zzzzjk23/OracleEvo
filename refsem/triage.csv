@@ -1,0 +1,5 @@
+bug_id,evaluator,category,note
+sqlite-0064,R2,sqlite-semantics-not-implemented,结果取决于常量表达式上的唯一索引；R2 按计划忽略索引
+sqlite-0097,R2,fixed-version-questionable,最新版 SQLite 与该修复版结果不同（脚本复核）
+sqlite-0213,R2,evaluator-bug,sqlglot 让 BETWEEN 比 <= 结合得更紧，与 SQLite 相反
+sqlite-0260,R2,evaluator-bug,IN (SELECT … COLLATE NOCASE) 应使用右侧的显式排序规则，R2 用了左列的

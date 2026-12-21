@@ -1,0 +1,31 @@
+id: sqlite-0182
+candidate_id: cand-0285
+title: Avoid 32-bit roundoff error on the second argument to round(). [forum:/forumpost/170aeab92a|Forum
+  post 170aeab92a].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/47bc07d4256b6f2509bd63d998acc6b49dc51659
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/170aeab92a
+fix:
+  fossil:
+  - a9759fc78d6cb0df7c81f20c2c5c358729e571ebee50ee2b1441a15239d0b4b6
+  git_fixed: 47bc07d4256b6f2509bd63d998acc6b49dc51659
+  git_buggy: 0c34eab477b78431615a75319d918200ed59c5fe
+  date: '2024-12-18T18:29:19+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:roundFunc
+features:
+- fn:round
+split: heldout
+notes: test case from regression-test (test/func.test:func-4.40); reduced from 97 to 1 statements

@@ -1,0 +1,2141 @@
+{
+ "sqlite-0001": {
+  "fingerprint": "4bc8f64bc827b08d931e9b47c031b42d3dfa720731fdab232546a1f3accebe01",
+  "rows": {
+   "attempts": 4636,
+   "events": 278154,
+   "mutants": 101,
+   "pairs": 2941,
+   "queries": 61,
+   "texts": 4094
+  },
+  "seconds": 799.059,
+  "sha256": {
+   "attempts.parquet": "8660303b53ecca63a3e5635825403eba0bc0c9b5d4c7284516f38ebb06fcef74",
+   "compat.json": "7dfd12db24aa42764640654c784b0e95118a0924776d3ffb30a424327b90d6c5",
+   "db_meta.json": "6e4d62da4b51611a19283571d1b145b5d5631d016149c81cd86c1da01b4cf387",
+   "events.parquet": "da702daf452475c717baf64903b17cb61f52c24fce322ec74b8d9c7957ee8c41",
+   "mutants.parquet": "a6c64956e7cf4f5415747d9fdf467d53c4b8c17eb1d657ab7f7a1e55228315e8",
+   "pairs.parquet": "8e4669d3b1e1b55c4f7705a2dc99c4eecaaccb277c54fbd539eaa62450f01bc7",
+   "queries.parquet": "792e3d5af3430a404fa180ecb33d80817c674ce8ed3ddffcedb70be69a3ca61b",
+   "texts.parquet": "a84bd54d39297c802072cfbb1e5a76a3578a55792342616f975d32bfbafc7977"
+  },
+  "shard_bytes": 882542
+ },
+ "sqlite-0002": {
+  "fingerprint": "4c6be85bbd70c22e64f7a34aa844bfcf7e8d3333239c8d9e54fc12fc2b4bbf01",
+  "rows": {
+   "attempts": 4636,
+   "events": 194694,
+   "mutants": 74,
+   "pairs": 2825,
+   "queries": 61,
+   "texts": 3935
+  },
+  "seconds": 408.41,
+  "sha256": {
+   "attempts.parquet": "17049c1ad6304c790b6e1fd4a29fb67a429ef867bab45906026d237142325d68",
+   "compat.json": "28ffd83106f3c4f2302a0ea8cc036b4bbb58a0416308d428c025f54324b84596",
+   "db_meta.json": "16c3fb1d770faa0b2631a4cf8568f7b45e4882f31750751213ce2525cbcfd1f0",
+   "events.parquet": "8e8d2f9fa82f2e3a74327c05901669383da2666bba98dfc13658ff0ce7dec049",
+   "mutants.parquet": "075b5b34ceece95521bfd1f843a56fa901f7402dd985ab4f81b087bee7b3b608",
+   "pairs.parquet": "44dbc05278715e15ef6641dad5ae15dac8d5b3475199c5860a7771263f23beff",
+   "queries.parquet": "c76aa6c15c8d91f7b7f83594bbc9e1044dd6651b353e07794977f87e7e3915c3",
+   "texts.parquet": "fa5e441a0f51ae8544d70e739e024b743b2024d056a6285bcc0b630139c83335"
+  },
+  "shard_bytes": 631878
+ },
+ "sqlite-0003": {
+  "fingerprint": "2e1b299e0a2acecfc7e34e30e3a311455e14d2006a854fb7e204a6915714a055",
+  "rows": {
+   "attempts": 4636,
+   "events": 292434,
+   "mutants": 102,
+   "pairs": 3053,
+   "queries": 61,
+   "texts": 4260
+  },
+  "seconds": 432.013,
+  "sha256": {
+   "attempts.parquet": "9ce2a48a582892aeacd8566189eab3a4d13f65912b8b1b255a8e6c05dcf236a0",
+   "compat.json": "ef74f82fb1815f868e5adef6ab792834890f0ef237583b870f49f0991f5daf86",
+   "db_meta.json": "764687ba2e633da38ad4397049818a7feba9668b18802a37fe2eb0c282c14116",
+   "events.parquet": "8476477bbe8ec911017717b8b9b32ea433766824efd6363eaaf054513de0bfb9",
+   "mutants.parquet": "99985ec15266a66fa666d1f3172a5d13b08d35e85b7af86c21a4f4068674d068",
+   "pairs.parquet": "e991d793401ed8ecf415985fd1c3b3d14b248095727a9b863ab4c21d74585031",
+   "queries.parquet": "9c3cff84592c48913651a0794270aaca75fa281baf182c95a16174b4e6db27d0",
+   "texts.parquet": "61fdc2e69433ac85cb9e485dc6405f6beaa29e0b6b3f87222337413f4c87de00"
+  },
+  "shard_bytes": 914115
+ },
+ "sqlite-0004": {
+  "fingerprint": "90ec846fb3ddc042d23aadadd864e1b2d5168645e372e246db4908467a9b744c",
+  "rows": {
+   "attempts": 3496,
+   "events": 120714,
+   "mutants": 59,
+   "pairs": 2248,
+   "queries": 46,
+   "texts": 3150
+  },
+  "seconds": 1507.444,
+  "sha256": {
+   "attempts.parquet": "5fc2c9619f6b2068a85120d462d604c27293b57c9ad9e86d673f2815e6e776a3",
+   "compat.json": "d8bc81bfbe643e7e21f993e7798b1572e8f3b021863646fcd8753753152f9ab1",
+   "db_meta.json": "26c68acb4091bae4543fd4b0dc936a80528335bc3e63daaa903edfcc565de160",
+   "events.parquet": "7b1dbff96328483877e3b9b0e9647fd23912a54eb9acb58295cfb1e8474506d3",
+   "mutants.parquet": "8501ce2ed6c2c7513bc1cc74134f3d4926457c2b83f0bef4366701f0b0862244",
+   "pairs.parquet": "d1c8255126be48eda0491d340b81cdfebab5092bad1a225d0ddbe795856ab6b7",
+   "queries.parquet": "163daa86032d12bdf0669ab46cecc7c20fb516d35b6a594f4c7cd96a7cd36ed4",
+   "texts.parquet": "4551981e48f0717b6e32c79b8965e3427422c79986d62d8e2282409bb3184e50"
+  },
+  "shard_bytes": 399641
+ },
+ "sqlite-0005": {
+  "fingerprint": "89ce5a70deba3bb7597a4d60d9b362ef751911db988430236ad3c4596e8e634d",
+  "rows": {
+   "attempts": 4636,
+   "events": 262808,
+   "mutants": 104,
+   "pairs": 2735,
+   "queries": 61,
+   "texts": 3802
+  },
+  "seconds": 1038.742,
+  "sha256": {
+   "attempts.parquet": "6273533d6df1d598ef622dea6ee284d99a88282e4588d21fa0051daee97a7130",
+   "compat.json": "feb8cce4414dfd084c3a7dbfdafce35edcca2aecf2af336f68f324b5b6ab051a",
+   "db_meta.json": "d0f94d39015609169ba8bf0e9735fe765682ef1307efcd1fae8c19767e7d98a2",
+   "events.parquet": "cfa751c5596c9e3cebc4c30c365f03bd7b7af50c44df4ba0a4f60d7ec16aafc0",
+   "mutants.parquet": "f40aa897ba781d5e375a2c1464d09b91db180dc42c4762b40398a614ccf970ac",
+   "pairs.parquet": "9c63943aa11ac9c38ed81161c1bcd7fa2f9d1589d020244b2899c5b1408238ea",
+   "queries.parquet": "fde47d98b5bd653700aac3ffb01f6c8ffed3c89f9f1657fae513b85a93fbdc2e",
+   "texts.parquet": "4c75629cc607b5ded648d846bdb441d27fdcb45537e3a2b28580349d6c5de42f"
+  },
+  "shard_bytes": 810230
+ },
+ "sqlite-0006": {
+  "fingerprint": "d3886992019b9b6934da90ed51598dda72cbad16e3153d8d7838422f3dac2613",
+  "rows": {
+   "attempts": 4636,
+   "events": 120848,
+   "mutants": 56,
+   "pairs": 3026,
+   "queries": 61,
+   "texts": 4214
+  },
+  "seconds": 3156.051,
+  "sha256": {
+   "attempts.parquet": "273e206d8d32377751278137650488aa9a1bdc875d19559cf3d2cb32a7e3b3e4",
+   "compat.json": "73383b92610a8ec351c9321753770e693133382370b5e9ba175ca2caef1f69a7",
+   "db_meta.json": "a427fcf846bfe98df9151c1aab72be94b90d10c0ae1907fa4c3a419140b2a30e",
+   "events.parquet": "50c32bb67f1dab8c2e7bf296c79459c289b0832197adaf3749694b1c1f1b6a36",
+   "mutants.parquet": "ec38e6e134970a35f43aa390899edfabba13c2fcf2cb1d358b6db0e387106d0a",
+   "pairs.parquet": "e06471667075f2e2213974623c88ac75e731a005a7c16df8fd4b0157e756ff29",
+   "queries.parquet": "d839c43d81d0419a8b13cffa5cb8c9c09ceddd5fcf98145468a869515653c32e",
+   "texts.parquet": "b1a7601ab2987d8e423f3e5410a75ab8176de88cdf6635c984e0c5e9251496e3"
+  },
+  "shard_bytes": 569937
+ },
+ "sqlite-0007": {
+  "fingerprint": "fc6249f4ba86711c1332453522f6538044719581e4148e4827754bcff990dd9b",
+  "rows": {
+   "attempts": 4636,
+   "events": 201055,
+   "mutants": 79,
+   "pairs": 2720,
+   "queries": 61,
+   "texts": 3779
+  },
+  "seconds": 397.888,
+  "sha256": {
+   "attempts.parquet": "d3a521da3c7c5bb52df3da513a2a74217c660a4a63f2efa762702f134b97d402",
+   "compat.json": "380569fd334a13f9e9ae554223e5fa2db558c4fed8c35d33af4b19d9bfc98bb8",
+   "db_meta.json": "0279b9537c75e71dd0463ccca17c4f6006149b2f06af070ffd165bead615865c",
+   "events.parquet": "1e5f8d7f1f1a081173825a9978c3fb5d6a5677ecd3f82552b600c6dde84ee84f",
+   "mutants.parquet": "fead30a07d4c2311c901de7ebb66118673182a652a03ec14eaca4b02b8553e96",
+   "pairs.parquet": "20e5b8c0bdc92d3873ba14bc271adbf825db8f165a1b2a2d1128c982ac5afa4b",
+   "queries.parquet": "bb6e644d6561b8d4f8d8cc021be43cf7c0630e6d683d7888bd00b75e6cbe76e0",
+   "texts.parquet": "ef241c7960e38b1f06cf2c0fe4ff737aae6ce81d035f065c08d810db3461f2f8"
+  },
+  "shard_bytes": 635351
+ },
+ "sqlite-0008": {
+  "fingerprint": "e1d825aadc0e58aac2cdb8863881ff957abf265d25ab69a05ebb9dae15ff7626",
+  "rows": {
+   "attempts": 4636,
+   "events": 143550,
+   "mutants": 55,
+   "pairs": 2844,
+   "queries": 61,
+   "texts": 3988
+  },
+  "seconds": 1778.836,
+  "sha256": {
+   "attempts.parquet": "0c685f51e4363abbfb7252b5a325c81e7eb13f118c5bdd969c63f8fe541774a3",
+   "compat.json": "add0778113879bad886f3a19af972ade7e56437aa090d49873a424ab9e857f34",
+   "db_meta.json": "8a50064aab93b582f9e61376f5e68f62c6d9f34bdf15179864ab93ecb21a462d",
+   "events.parquet": "a12883c439964989727a4dcb8822d475a2412049c6375f7359242a4bdef97649",
+   "mutants.parquet": "1b3bbb31809e2b252e16dfd554dd6af87bd6dbeefdae5744f7805404a4077d34",
+   "pairs.parquet": "5f39fcaf72f8f00b9a6a304f37ae71980537b24134a4282418ba09e5f883c880",
+   "queries.parquet": "9c74a23a5cb97a46d270cd25d9184accc07d4f74637273a3eb3378c411af0765",
+   "texts.parquet": "a70dea43810dd3935dcb6b2b821ee4d76e24f25bc728efe1d6ecaed363d0b162"
+  },
+  "shard_bytes": 530914
+ },
+ "sqlite-0009": {
+  "fingerprint": "a7a98cc7007979a01f98f2b58efa2df42b118e2bcf9286b69f44cee46c41ff20",
+  "rows": {
+   "attempts": 4636,
+   "events": 136680,
+   "mutants": 68,
+   "pairs": 2829,
+   "queries": 61,
+   "texts": 3955
+  },
+  "seconds": 360.457,
+  "sha256": {
+   "attempts.parquet": "e927e2e775bc2affcec3fc857ed63399a01d37c3f89eece0f8f876e57de176aa",
+   "compat.json": "2b8a72e292513b0a52fb3207c40a8b8a0053dc7fbc533172a996fd2719526a44",
+   "db_meta.json": "85cb8e19c7dd1bf20b1ad78be20ab12935040186eeca90f86b104b76135b51c1",
+   "events.parquet": "b0fa4de4f3d2f8fd1e9d4c4b83e3f57b883110e194bb279750e173cf71e515da",
+   "mutants.parquet": "d705c8fceef97cab183517ee4c6ca3dd6ae5365cdf39d4639134004b245e6a37",
+   "pairs.parquet": "dd6e7d53431f2a178e9e205be2322b89fe2c37a90f5e38fe9ae13cb085785241",
+   "queries.parquet": "f60dbacac830c7d167c88250c1d5741774d1c4ac5ed9caea07e1c89bb388d8b4",
+   "texts.parquet": "22100ab7c7d258c4ac778a0d85109ff98b38e1337434a47058841cd0bb0636f0"
+  },
+  "shard_bytes": 551947
+ },
+ "sqlite-0010": {
+  "fingerprint": "2cb5e6ec8ef3d6e8ec9a7adc86fc735d133e61ed6420f83fcf4c922e42212e94",
+  "rows": {
+   "attempts": 4636,
+   "events": 251979,
+   "mutants": 91,
+   "pairs": 2945,
+   "queries": 61,
+   "texts": 4084
+  },
+  "seconds": 5018.823,
+  "sha256": {
+   "attempts.parquet": "851ac83e444c9fc220b42a7c5c3313a944c72f773d16574b10efab77483448af",
+   "compat.json": "46184ac39e95ac72fce8c9cf17a369dd5ce9131a5ab1153aaca8260da146626e",
+   "db_meta.json": "b8c0c1aa5809b0f100649260cc02f144b8a98ffef8b9bce3a33b055300f9a18a",
+   "events.parquet": "6eb98c3a8bd5a9cf400a3db95c9d1c101267ff270180baa9125197d704651b0d",
+   "mutants.parquet": "a050b0795c66a160edc05c026c9f20a874a808b37976271533029e6355b7e327",
+   "pairs.parquet": "990c3dff27030f718444ccd441d173d96a428fdcda92831ec4c3d65d0286b9d6",
+   "queries.parquet": "a996010c5bbae2567e20930513021ef2b1c04a88558b148bf1ebc0b56cc1ac30",
+   "texts.parquet": "6e4a7572f4a990153337ce7d9db8a6c8588766dff8129e69ec447169a3beb3a4"
+  },
+  "shard_bytes": 797165
+ },
+ "sqlite-0011": {
+  "fingerprint": "5677b797cb5834c3c060ced498cc304f25ed66844ce89fd61c903ed300e037ac",
+  "rows": {
+   "attempts": 4636,
+   "events": 181440,
+   "mutants": 70,
+   "pairs": 2747,
+   "queries": 61,
+   "texts": 3814
+  },
+  "seconds": 140.327,
+  "sha256": {
+   "attempts.parquet": "82e0a3bc71f43fbd659b594af8135577ffee81c8faeb7abfeb94a72737df8afb",
+   "compat.json": "44e251a0c076adc0478f6024b33a4efa52de40f90b5cb7bde35a9aa1a7dbedbc",
+   "db_meta.json": "3faa0bc52f42368c907bf2ee7da4b752d1130a5945b391d733dcfc9bbce4dc86",
+   "events.parquet": "f407c4bd87db44832716fd49a9de85c6d593e6aa3a5c655b53f42e4d09dce9a6",
+   "mutants.parquet": "e5d349647762438ad971f4e7a6618a8c031ac2263d646460bda53cdc1b0ba12a",
+   "pairs.parquet": "be3fa6f772376fdbaa8329413cfa46ea2ef6132c8e2fe41b00485be1eac6b1d7",
+   "queries.parquet": "64b58edb1c2b79c6c8afbe070b963093465ff19db65304f84371dd1618209e43",
+   "texts.parquet": "822e5b04c401046d8de145e47db268f8a3ea2c221e8d30593b1dce3e65c0ab3c"
+  },
+  "shard_bytes": 640899
+ },
+ "sqlite-0013": {
+  "fingerprint": "a4dbf83be4db82f64981f2c77c138a7605dc4f81eaf7330b86426e83e1e8c2f4",
+  "rows": {
+   "attempts": 4636,
+   "events": 166810,
+   "mutants": 70,
+   "pairs": 2532,
+   "queries": 61,
+   "texts": 3517
+  },
+  "seconds": 171.103,
+  "sha256": {
+   "attempts.parquet": "1316650d1b98d1153e25f184fbb436929fc049900eb4baa3dac1bc4911fa6de7",
+   "compat.json": "b818147611ac9407d051b947543ad956097bc9117e40890b0282a7033491a4a2",
+   "db_meta.json": "d86ba6354c324c67c8fbc6cd799a6d2f67026e94113390f4c9ff92822ca5cb94",
+   "events.parquet": "424461bb6381f94ad156cbdb077d787968c9e57984ff292ce1d4d305f9cfbfa8",
+   "mutants.parquet": "647d237d33a9927373b4bf0029e8396ce2c15d7415fccc1e59ee06a6469fc165",
+   "pairs.parquet": "37e77259b58ea96819ec01e6a7135e1e3bc8ead2770152ec3e145d2d8c2631ef",
+   "queries.parquet": "6421486813f2733a3627e9ac811f7abf71cf2dd6a85277f158aecbdeb62e2afe",
+   "texts.parquet": "4b5a9ba6a06b2980a5421eb62b4e39a80d8efddf74c5908a0c8701b4b5d3a562"
+  },
+  "shard_bytes": 569505
+ },
+ "sqlite-0014": {
+  "fingerprint": "94e0cec1d11938d79f96f17ace8119ddbeb404405902a072bbe63c70afb8ab90",
+  "rows": {
+   "attempts": 4636,
+   "events": 299641,
+   "mutants": 109,
+   "pairs": 2900,
+   "queries": 61,
+   "texts": 4029
+  },
+  "seconds": 675.752,
+  "sha256": {
+   "attempts.parquet": "b202025d1f6fbc41a206315f9f743abd18939b8ef57b8ddef99ecd24d8cd7904",
+   "compat.json": "dc9415cdc48a2c40acc4d4128da6539145c369dc941d4944f8110a7da699c63b",
+   "db_meta.json": "14e75dd0f061073e990ed5ee269671f3058a0ce4a85491c534d1d9cb038c7219",
+   "events.parquet": "e5641c8325ffffd0a47865581345f37c57476d16f1cfd9631ef25e54c0658ab4",
+   "mutants.parquet": "1adc6da030b8935ff66d4f09eb2afcfe2cfd0588745c3168771bddcdf0d33f45",
+   "pairs.parquet": "e23ccd022b07a9f9d50211f1ed689e5b6df410fa5a0d26cc6e2740c277c0cbea",
+   "queries.parquet": "ed329439039502b7ad3ea3983c642341d7bace4ee6d257177d8bc47777c6518b",
+   "texts.parquet": "a4e9f9f06ffcf39cd0a0b0951cc71e5933f85f8841c003a1677f6f91245ceb31"
+  },
+  "shard_bytes": 886012
+ },
+ "sqlite-0016": {
+  "fingerprint": "67376384d9a54406da8fefa6977c950046b3822d772a24ed0de767a3064f934b",
+  "rows": {
+   "attempts": 4636,
+   "events": 225747,
+   "mutants": 81,
+   "pairs": 2973,
+   "queries": 61,
+   "texts": 4140
+  },
+  "seconds": 1560.65,
+  "sha256": {
+   "attempts.parquet": "bbb9dd2da842adcf3ba9b29cbcfb665c141589fa3d9e5fcfe523adfc4dadc305",
+   "compat.json": "5bd04597fceda70493493733b25a4661b20f10dd37cdebf923d4dced939b4c9f",
+   "db_meta.json": "9b98b37da2accbc8263e432d90ee0fce3e98ff98b1ad3c3f8492ebc9446358e7",
+   "events.parquet": "b615a93f6961d2bc67882f74a67f5327c3886ef61f00bcc9d361d5b7a7d38417",
+   "mutants.parquet": "ea3cfa5ffd7a7f01c43aa57674ac6b7f7aec711c25ad13be081947cd6b90580e",
+   "pairs.parquet": "e80b379a8eff8687a578a4cc7d5a529337bfd9eddc715ad992a979d36cf44888",
+   "queries.parquet": "3ea49a8e72b978204f92060ef5824ac6425b660d3066f94055c265b2102a45b2",
+   "texts.parquet": "b046ad42464ebfd5467a045eafdc1134fef44ef10ceb43be652aef61d41b2a7c"
+  },
+  "shard_bytes": 635751
+ },
+ "sqlite-0017": {
+  "fingerprint": "9d4f3623d201c2be04ac13c6fa3b0cb19836afaf81639effd3915bd555940500",
+  "rows": {
+   "attempts": 4636,
+   "events": 245088,
+   "mutants": 92,
+   "pairs": 2845,
+   "queries": 61,
+   "texts": 3958
+  },
+  "seconds": 231.775,
+  "sha256": {
+   "attempts.parquet": "8cdb8839148961f4ecb742ced276376ba161deeaf92d0f4c91c3893012f9489c",
+   "compat.json": "bf74b4c1c0fa76bcb4c527a2066614fd54e23760c91dc728e9f6f707d7910a91",
+   "db_meta.json": "1783161222f150e30f7bce3d5b893461ffc1c6a78eb74dd3f37ad771f5584890",
+   "events.parquet": "3cc17ce98b054f51e74af76f05e965be4fbe3dc642c5d71598206fceb1a8e14c",
+   "mutants.parquet": "687fdd6a89121cbead447cc8b01711a25745aba955df22bce4927bb34d01123a",
+   "pairs.parquet": "d84e7f7bd1ed59156071cd9f83309658fbe74bfd02b641405661116d479f041a",
+   "queries.parquet": "f9a5de797e2bb8fe4104868a92713f49ca514ff1d793fbba922ca96d632d7ecf",
+   "texts.parquet": "7248122b5a5748d45838b4cfde308e6bbe86276b36954ca84ba209208cb1c027"
+  },
+  "shard_bytes": 723933
+ },
+ "sqlite-0018": {
+  "fingerprint": "7c94d7624f655a118923558db640a287a67ae979c6dfcbdbd0e67091ce96d507",
+  "rows": {
+   "attempts": 4636,
+   "events": 249802,
+   "mutants": 98,
+   "pairs": 2729,
+   "queries": 61,
+   "texts": 3818
+  },
+  "seconds": 1281.238,
+  "sha256": {
+   "attempts.parquet": "0244776eca9541e4fe0feaceb34f391676d432d5955fcbcfe72597c55e508d22",
+   "compat.json": "bcce02e932ead4d576e001f865a8e37c15f6f29a60775e2b26fd9c5b7f215f42",
+   "db_meta.json": "0922479252e8efcfe2069e9a7586f342abf9010cdbc8eb69f61c7bab6cc2d05f",
+   "events.parquet": "913bd405b6f29e09e8b8c000eb7bcf41e1859ec0301b38d73eef39a19c3230bc",
+   "mutants.parquet": "5a1c2aac07e5f8a0751bf1dff1c0b43df809a0fd92e9395943f9e799bd8e1e7f",
+   "pairs.parquet": "9c46dc2a9ab577838d891ecba0722c6a807f47125cefc7ecdbdb83fe4fd985c5",
+   "queries.parquet": "20085635a897a2189bea1f6ea17d742dd0c6c0922e0970d59ae52e617589872d",
+   "texts.parquet": "e058c4e60df706962864a86b3f77649cd178cc21a0742d2a127eac07bb7be9c5"
+  },
+  "shard_bytes": 899785
+ },
+ "sqlite-0019": {
+  "fingerprint": "70642572e19a881e5571763dd45163adde90d2419f2e97086e2800c4227bfbae",
+  "rows": {
+   "attempts": 4636,
+   "events": 273100,
+   "mutants": 100,
+   "pairs": 2916,
+   "queries": 61,
+   "texts": 4070
+  },
+  "seconds": 248.003,
+  "sha256": {
+   "attempts.parquet": "5225b56859d7e5c016506976ba51bcde2329974d94def535b8b2396b75379248",
+   "compat.json": "1af5ff89edeb246eecd670e9a826b08e522312c94f9e7bca52317638387fb5a5",
+   "db_meta.json": "b4ed66159123cae4d8ed70040151a03a12605b32dcf989d3ae00e706701ef4f3",
+   "events.parquet": "25507a11409401e51bbc61873e25e2b35f138608e03586365132057f105e2311",
+   "mutants.parquet": "557b82288392e6a2ed127b64c124ac8ac96151f532df05114dddcf03484d87a8",
+   "pairs.parquet": "e18617793d7276ff907d604e09ff4c45469e6cc340cca84122d76f24b1c27e32",
+   "queries.parquet": "85475c815de48c829242cae92653115187468a11cf4b8e59dda5abe4baf70906",
+   "texts.parquet": "eebf00f79412ed610100d0826b9bbdd45fb46aea4958b78290fbedce0eb7216e"
+  },
+  "shard_bytes": 832851
+ },
+ "sqlite-0021": {
+  "fingerprint": "05368dee056c529b247962c42dc86694b4af1ec10df753750f349721e31aba4d",
+  "rows": {
+   "attempts": 4636,
+   "events": 277472,
+   "mutants": 116,
+   "pairs": 2573,
+   "queries": 61,
+   "texts": 3583
+  },
+  "seconds": 1645.766,
+  "sha256": {
+   "attempts.parquet": "722899e876c0b9371cfa4437631c7f1c374f3a673320a0b3bf3b9be20b3274b1",
+   "compat.json": "a261ef7616a67aa03e766566428a86e1784b640acbec0239f5ad31dd14d9a023",
+   "db_meta.json": "62aea53fa1720e6de6c966808ab51a4fb2d0bc4cae2bdf136a1e368b1e418304",
+   "events.parquet": "8a1d3b11d2fd225f4e1b53714ecf5f7ffda0ba83ba0f71e90f6ed1f5d5809fc9",
+   "mutants.parquet": "0f0aa9af55a178c9439fe310435b21cd2159c771185ac9ee04fc816c18d0d80e",
+   "pairs.parquet": "5d04b4a0bca1547d0a1b7f2370d3e4cd4b2b34ea867601c5387c4a88325a4cc2",
+   "queries.parquet": "e2891753f84527bb76fadd7dd3c90f0a814d211a57eb0485056ef4785f30a7d9",
+   "texts.parquet": "0de08530af8d507b786c7356569674dd22addff1fe202ea5bffb3fba10a507f3"
+  },
+  "shard_bytes": 822485
+ },
+ "sqlite-0024": {
+  "fingerprint": "a06b011d33652e8b904f29d59e99207a49b405fa1832519f82346d148879f40d",
+  "rows": {
+   "attempts": 3496,
+   "events": 158711,
+   "mutants": 79,
+   "pairs": 2248,
+   "queries": 46,
+   "texts": 3182
+  },
+  "seconds": 317.663,
+  "sha256": {
+   "attempts.parquet": "b776106489d434679db3b432bf5a96292d3a50b16dd6b1491f3624d80ed531bb",
+   "compat.json": "9f333b2340bb5111598c519caad9a9323512b4383b2e6a75c3e01ff44866d9a2",
+   "db_meta.json": "2aff3b62bf4d86ffbf7e8330e3b1d068c210dd3f9781ca095dcd4314a5f720c8",
+   "events.parquet": "52de01f2beae3adfda7701e2ba0ee52f95aaa4cf05a55d5083615d1359d7b8d8",
+   "mutants.parquet": "ec2cd1d453eccdf0ebe636e720853dc55317861f2d170436783c56c6684917b6",
+   "pairs.parquet": "1711f0fe76f3a948f166b6475d4ab53af0adc00df225d91bbf57997ea308a6e0",
+   "queries.parquet": "50799ceed4f4e0cc117decb3b1a9feeceb4ef2104be92ed46ac3ba590d193fdc",
+   "texts.parquet": "b221caa93ce5aea7b46143e054bc2976ec4e146408d27e16803192551a2a5984"
+  },
+  "shard_bytes": 520816
+ },
+ "sqlite-0029": {
+  "fingerprint": "2a4b14154ea1293d1b817a2ae7a4137f2ea0acb6815046039e62e27edb9de676",
+  "rows": {
+   "attempts": 4636,
+   "events": 245280,
+   "mutants": 105,
+   "pairs": 2509,
+   "queries": 61,
+   "texts": 3499
+  },
+  "seconds": 3336.31,
+  "sha256": {
+   "attempts.parquet": "476b13c0e48eaa99c5b89e1d6c7cfa6bd806d774e046c8a97ede4ba2e4bee5ab",
+   "compat.json": "7c2213f8187ab1c8f54f21319cbf58efdfc40313d3dfdcea720a64335f84375d",
+   "db_meta.json": "a2f01b8b5bd93cb804f30a13919b9bbde1fba3598ea3009fdb3f2da5cb8edc3c",
+   "events.parquet": "0e221fdd101606a3be602a0757432021a2d26139f777e2db98c143dd221ae998",
+   "mutants.parquet": "8894b37c9c405b36db45a9184b3bd293e95f62a2502e72e6e11aee17c753e2b9",
+   "pairs.parquet": "7b4f89cbefae72a90bc7f75000621257ec07de99689815ed9816b110988d5487",
+   "queries.parquet": "adbf354c5ffff74870a32fec01a310025d77affb45cadaf975111ff7a156a192",
+   "texts.parquet": "58b4080041c342279900c9147aee97f794bf3006678cc48cea1cd12bde834b70"
+  },
+  "shard_bytes": 674861
+ },
+ "sqlite-0030": {
+  "fingerprint": "73674e4a83d37841f931187e0eed232c810ca9940ca6330b9afec830269d7821",
+  "rows": {
+   "attempts": 4636,
+   "events": 341779,
+   "mutants": 131,
+   "pairs": 2805,
+   "queries": 61,
+   "texts": 3906
+  },
+  "seconds": 638.729,
+  "sha256": {
+   "attempts.parquet": "0c2cc4100990e490de40712ea747f493b9d004938e855863e087caaecc080f53",
+   "compat.json": "ca7fe4b7b0f0805288492f43e55a7b398d5bcd09ef34b0718f3ca01bbd00a653",
+   "db_meta.json": "736babb9e4b2a024b5e05ec75e565c90216e397c55a683f0fee8ef34d02e834c",
+   "events.parquet": "8e9b2b9f269afc1647c81441b98589811b3c2cce9bfd2df776dc6b112def3ca2",
+   "mutants.parquet": "bc6bbf1a81eefc52063cb1ef0f308d37c5c9e6fb9de0c5af69530f9b1a34c209",
+   "pairs.parquet": "9c68e0585175336a164d325e837aa610a520719379dd29ed89a9bf93591cc3c5",
+   "queries.parquet": "1f4af7ffe18d6b7434414cba0e9c6b26d93ae80684bfa529fb6a47b40993134f",
+   "texts.parquet": "e8db73fcc847725f796fdec601b404bbb19da4c05c89a0dd67099f68a231c318"
+  },
+  "shard_bytes": 1038038
+ },
+ "sqlite-0037": {
+  "fingerprint": "241dce70a93ac189113285e97ff234eeea50aa0fd139e7f58d790e7ebe68ac40",
+  "rows": {
+   "attempts": 4636,
+   "events": 274890,
+   "mutants": 105,
+   "pairs": 2817,
+   "queries": 61,
+   "texts": 3927
+  },
+  "seconds": 577.776,
+  "sha256": {
+   "attempts.parquet": "84e232773299e26a760ffb03dd7d96436a52ed7dd4a298782099a1c324853b06",
+   "compat.json": "e7fd03edc910c075227cd01547061ec154e4d9345b95393394d18e30a557c250",
+   "db_meta.json": "9d087e3e28f66c79cc34ee6c8c1f4627a3fa2f72fe78a15389f06abc6d705073",
+   "events.parquet": "3b799cd69898384a94985ee7261dec2905ef18cbd898d3c3d067b7cbdce41a5a",
+   "mutants.parquet": "93df09dff90ffec0c14c4bf115c82494401a570f59c80ec487d42b7398f96718",
+   "pairs.parquet": "84caf5895df4619f1f8b015203ef47d75bcc74096428a340f45afd82c5cd6bb0",
+   "queries.parquet": "fbf2c6b2a7b474181c04b6806cef59f99b52264811150613bdac3f9fee73efaa",
+   "texts.parquet": "3ef2f4cf2a68b824d5c9b379de5ec47c1f8a7f482a18e4b22ce1dadc2f9a6d7b"
+  },
+  "shard_bytes": 900653
+ },
+ "sqlite-0038": {
+  "fingerprint": "4e06ce25f9b7d4293888127cbd1d2649302c638b118aa97e6883ed36c389311a",
+  "rows": {
+   "attempts": 4636,
+   "events": 295590,
+   "mutants": 118,
+   "pairs": 2682,
+   "queries": 61,
+   "texts": 3740
+  },
+  "seconds": 356.798,
+  "sha256": {
+   "attempts.parquet": "d05edf335752b919f6652edc40d76353c05b950dffbae364b013740945f4b4f1",
+   "compat.json": "bdcdc96420e71f5f53f5915f353a65e002bc52c10a3016b7241b3e17e368cee0",
+   "db_meta.json": "56659b322ecab7fe7df4735a6a3c9f62ada2cbc077c4d3f8d10a73d3a47f6e5e",
+   "events.parquet": "763a0626497cf75d0453b9af38b7768f8f03a3f1bf549dcc2e9537e30e2d431f",
+   "mutants.parquet": "6e9a1bf03111456ba1065c9437a118ea6b2d9afe8a16a938fb2ae4e6197b7ae6",
+   "pairs.parquet": "2d73accce92c45b35686815b6ad683cfcac15e43471051caf75816176dc24ae2",
+   "queries.parquet": "1d3d91ac91e6b83c9f84b06cecf411e71324c22ceefcdd99d777578c5a7e59ff",
+   "texts.parquet": "4b22e3b8c7571ca55306d09425691b69fecaa1aa88359de75d352e5510a5465b"
+  },
+  "shard_bytes": 823235
+ },
+ "sqlite-0039": {
+  "fingerprint": "3eac1e21b2e411a89195817a12fe2f014d54568c272e922aab6ed4eec0e45890",
+  "rows": {
+   "attempts": 4636,
+   "events": 199092,
+   "mutants": 94,
+   "pairs": 2991,
+   "queries": 61,
+   "texts": 4163
+  },
+  "seconds": 485.327,
+  "sha256": {
+   "attempts.parquet": "2ea8302f600527cec74cb8dd6155a114a8b19ee94e7f0a848fb7f3d7bac89142",
+   "compat.json": "8998355bda8b563d7143b5a12c7b06a5cc9a138c2af5b425440cb05d4ab88d81",
+   "db_meta.json": "6ae6840cd9cf1ddf35d85ceefb06b88ac04cdba3d1af2508d1f366abb5f9902a",
+   "events.parquet": "b7791ec399eb0161adc190a6a4b92d6229dd37e9ef8021513dd335e6db74955f",
+   "mutants.parquet": "ea81ebe15c7252c2bae2ad1410c7711779ecfea4ae98c5000d768f764c3c3491",
+   "pairs.parquet": "521ebc9117af21127def4491da25cdc0f604593c725a7bc387cdd371ab72f36c",
+   "queries.parquet": "6876ac7816bae8d43ddae1921e3ce908f03f0bdba4e90d2eae90d9de02589895",
+   "texts.parquet": "9047d9b3afe778cb28b4cfb852e9c97135c13a0b0db0089f232d5edbdcd15d64"
+  },
+  "shard_bytes": 812668
+ },
+ "sqlite-0041": {
+  "fingerprint": "91ce29face91014ed647f69de8a15fdf26f817d5a8b8df9b13cdb767264a2ef5",
+  "rows": {
+   "attempts": 4636,
+   "events": 230736,
+   "mutants": 92,
+   "pairs": 2711,
+   "queries": 61,
+   "texts": 3778
+  },
+  "seconds": 318.106,
+  "sha256": {
+   "attempts.parquet": "39d0449e774861edfc515bc089d3c3d230f612012df4096c8efb29172d2a3456",
+   "compat.json": "9348366530b65049236b14c94e300faf2e7fd85505304b09204fbda321c2315c",
+   "db_meta.json": "4707b2b310831cce9255ba19ba14213ac56250cb279da258546988293f9f8756",
+   "events.parquet": "37cfe49c2d8826fee6f9e11645e0e497811abb01b8f4db8ab08eb8ac4ca68d8e",
+   "mutants.parquet": "b97174ecee96e2bb920bac4a84236609dd47a384c81d5796139b7a71e268c4dd",
+   "pairs.parquet": "78a7af32c3852a8228a8dcf0c0a0deb7bfdb93f67bea0af5145e2807e4fcfa97",
+   "queries.parquet": "6524195f0583432edb0f623460bc741ae2a6e139e73d35571bf76ef6b07d510a",
+   "texts.parquet": "c91b425eb8d08013ad594ff48f9cbbbff4844efe1e81a47473f8264b339a9cbc"
+  },
+  "shard_bytes": 736453
+ },
+ "sqlite-0042": {
+  "fingerprint": "a44c35024c76f5e1d096bfecf874923470ec3d89c3660a521df1f2407cc64c4b",
+  "rows": {
+   "attempts": 4636,
+   "events": 271784,
+   "mutants": 106,
+   "pairs": 2739,
+   "queries": 61,
+   "texts": 3822
+  },
+  "seconds": 293.782,
+  "sha256": {
+   "attempts.parquet": "d72d07f3d64ac648a6c8a1d2383a64d3d844ced8b429d8693da3f48a0fdc580c",
+   "compat.json": "28a2c05b28b775bb0d4dd54f9aad7c4f9d0ba244cd736f4c2cb5f2e042c95ec1",
+   "db_meta.json": "326bd94409c36dd8e4349655842127bcffbfd58d5793e7d811153696f6efb902",
+   "events.parquet": "166c783346c3e3dc4c2bbc952f81a2fda2722594bc90979441feadc75e8b18c5",
+   "mutants.parquet": "52bc4f5df600b88cbbc20c446f7715140b7452d733ddcb17a1f5cb3af125ac15",
+   "pairs.parquet": "0e03ad261888380eec981c513ceda6f05c73efe8346b74eac5741f7489d45db0",
+   "queries.parquet": "8b1ed64fade1d11a3cd424d8a2e13c05977bb6fae07205104857cd935d9ce91a",
+   "texts.parquet": "1c5ff2047a35566c128e242068262aad652255a135a161ef9c07cdc86e8a8608"
+  },
+  "shard_bytes": 814166
+ },
+ "sqlite-0043": {
+  "fingerprint": "41571e185058c390991f1f9e68976cf36c948eaf0f06cb82aab2dbefa077f798",
+  "rows": {
+   "attempts": 4636,
+   "events": 218400,
+   "mutants": 84,
+   "pairs": 2785,
+   "queries": 61,
+   "texts": 3868
+  },
+  "seconds": 342.377,
+  "sha256": {
+   "attempts.parquet": "cd3c4ab41a243de2ae18ccc46cbf83dd27f0bd9a970f8645f4827e4303f46635",
+   "compat.json": "b2f11126361c8dec5722bdbf94636039bc8973d55ab27d3a7e1a0a0c7a1003da",
+   "db_meta.json": "bb1310d4489cab7de1f0ed6f73fdd168db7e9f048ddfbc6b75a449d389fd02af",
+   "events.parquet": "6549f9273193ada70f5d2cd1896f66b3401f765eb7159fb9ce850c1e9a810435",
+   "mutants.parquet": "42dfa33aa0c2bdc59252f1cb284e6b7079b9de24098a07935bd5af4d2ba8cc47",
+   "pairs.parquet": "e98f4210ede2bc0535271db341dc53add6c9db9257cb9efacbba5d48cd0c8d94",
+   "queries.parquet": "4fc954158a084b3650dc5dbee4f310c9424b8fe77abadb3baf13f35119d6afcd",
+   "texts.parquet": "63d462289bb1bc7a91116714e24dd57b56a6f35d12b93bf84c9cc15ffb15c88b"
+  },
+  "shard_bytes": 664154
+ },
+ "sqlite-0044": {
+  "fingerprint": "b54af065b437067c179c7c86b6c59de8c20f202ac418923aef02c02217aff5d6",
+  "rows": {
+   "attempts": 4636,
+   "events": 283710,
+   "mutants": 105,
+   "pairs": 2907,
+   "queries": 61,
+   "texts": 4047
+  },
+  "seconds": 1677.162,
+  "sha256": {
+   "attempts.parquet": "5a7d031e3cd9cb3603236022c60a6ac715dfb4c11d07124a68a95c3d5039639d",
+   "compat.json": "b94dda27d6f8a175822352d682bb6d2b9a2f9aaab9f86317eab6bb938fe3d773",
+   "db_meta.json": "25c527e1dc756455ea2b9850843bfa0bce61f186b2a336207ff9bc6af96b27e5",
+   "events.parquet": "b1b2d88f97181a99299c6de432824a654d569a65b1c9a17d64999f5d10571a29",
+   "mutants.parquet": "318137af73a06f1d715b6938b5121bee404e3b0e5f70dd9a418ef3c5e6d109cd",
+   "pairs.parquet": "bb2afc3df503408160bbf42c3a325646ae7e70b53b362424457f2e199f3d47c9",
+   "queries.parquet": "3814f5f38d8bf93dec31454681659933dc0ad64b2e02c458a5c55f7a468466bc",
+   "texts.parquet": "bf20e907fb2152494abec8e73213ea1743dc04a3674e608e62c3536fed8c3ba8"
+  },
+  "shard_bytes": 885582
+ },
+ "sqlite-0046": {
+  "fingerprint": "1e41530f8bfe6e5213f8645967e1471d68f93a76c4a5930fa2bab1b05ed90183",
+  "rows": {
+   "attempts": 4636,
+   "events": 210356,
+   "mutants": 86,
+   "pairs": 2629,
+   "queries": 61,
+   "texts": 3667
+  },
+  "seconds": 2611.912,
+  "sha256": {
+   "attempts.parquet": "4d232075a4e7deef3f8ac05eb2046e7d62ace3d5be326586c3b28ae0e5c5b2a6",
+   "compat.json": "d16e7be503bf8fb40a61458ffd6efddfb801e1dbeac0318d80cb64cf3c8a5ab3",
+   "db_meta.json": "19c80caa62048b86600622dd748dfd605209d499c3ec041e310545e98d8e7c07",
+   "events.parquet": "be2b96e9d794be7cda68690725edbc385d1a114c1c297cd0627bff93f8fb202c",
+   "mutants.parquet": "14b7816693c7223d8ac2d98b4ad5dd6a70a998d5fdd487a1112725f9bc6e76ac",
+   "pairs.parquet": "015bf65030ff057c89707a3f7978beab70bca26c20bbe75b7cb7a4fd80afd8a2",
+   "queries.parquet": "0bde290801ec56f1f3645fe7e1e8d3c74ff8b9c72102212f14d0ec27d6d3176b",
+   "texts.parquet": "b00d260cdb31c090ba1e07e4affbd207cf320c5ee70b63a2b03a92845fd3bfb4"
+  },
+  "shard_bytes": 701430
+ },
+ "sqlite-0047": {
+  "fingerprint": "bf85bc08500ceea4acf48d5dd5ae3df2ec195df599bf18ebe3d4dc68912037e8",
+  "rows": {
+   "attempts": 4636,
+   "events": 217666,
+   "mutants": 86,
+   "pairs": 2732,
+   "queries": 61,
+   "texts": 3812
+  },
+  "seconds": 195.06,
+  "sha256": {
+   "attempts.parquet": "0d2b037a2e85c16b5fdf0b7bcb108aa90c789b7adf0292bd1ce12b0d02022444",
+   "compat.json": "fa2c2d32606df533881718c1069aa8162823d93c3450d373f3370fa31ca849bf",
+   "db_meta.json": "4e1ea87851c72f497f8382d1c94660a82672fea3d6ee20bd7edf14c254717e6d",
+   "events.parquet": "1f045714b908fb5591402c6fb42acc31da819d60f0ea64d8729163b2e21e41db",
+   "mutants.parquet": "5959295c2e38e04db34926cf6edcc1af63bfad895aa7f6edad44c9b7309db4a3",
+   "pairs.parquet": "bc479920089b0f62586a9bdd506e066a5a6a3ba7f51b70a088cd6a218086e05f",
+   "queries.parquet": "8f0dfe2f610bb708d221e2eb8f7ffc07987f84031aec65ca8792fdd0134dfac2",
+   "texts.parquet": "39f871201a7fe9df5fef601100cb796e8fa29c0f961f23d7061f2e7668c348fd"
+  },
+  "shard_bytes": 705885
+ },
+ "sqlite-0048": {
+  "fingerprint": "4b8f33fe70350eae4abcca092fe491eed2db7cbe169bb3120954863024def65a",
+  "rows": {
+   "attempts": 4636,
+   "events": 182257,
+   "mutants": 71,
+   "pairs": 2759,
+   "queries": 61,
+   "texts": 3846
+  },
+  "seconds": 177.087,
+  "sha256": {
+   "attempts.parquet": "82d18d3da74c4154a713a7dfd0cc837eada61b3b2ab6c9bdd88b3002602a4aa0",
+   "compat.json": "9662e78573e00e3c0ff9d2100b0d87608fd64d5f38b5d2bb4be44e12af9d29ad",
+   "db_meta.json": "010c0e57a618a4b1ff8f74d35ffccb8bdae4b1158772f78ae22e014273db5927",
+   "events.parquet": "f6fc54bb8b5e95d98b488717e9189f040adefc1b41e622a490aa344959c21ae3",
+   "mutants.parquet": "346b0639d37bc3e1680d562bb1472fc3e6acacfcb197061415fdf0c4b9c304b7",
+   "pairs.parquet": "8d48a17e4c2f1a3237f1d345f06b01795cd3576c546e677f69f5e2d5906e84a5",
+   "queries.parquet": "b8ca051c8f799449795c795ae0d1a92c51187940f70fdff5fc9223e2078a17c7",
+   "texts.parquet": "83ef139f0e698b445f5946da611991c48a5a39eec4250d3a55f59fb5a5977d4f"
+  },
+  "shard_bytes": 654091
+ },
+ "sqlite-0049": {
+  "fingerprint": "a9acc7d3cf3400d99e773ec5742ad1f7d23a13f04fe9235a29aceb6aafc964e6",
+  "rows": {
+   "attempts": 4636,
+   "events": 180864,
+   "mutants": 72,
+   "pairs": 2700,
+   "queries": 61,
+   "texts": 3755
+  },
+  "seconds": 370.146,
+  "sha256": {
+   "attempts.parquet": "78b41ae8abb6f09707169af68c2acc75b57087973cb692c16835d276934d76f1",
+   "compat.json": "fdb800a02afab85e7f036dfc5395b7799afd7c986f8ecc3bc89335fc3f2a86fa",
+   "db_meta.json": "678f4bbff5943c845ca2b576f623328443301af499c18a90cd1697e0416a65cb",
+   "events.parquet": "b5e97708ec278ac10c8b8b14323126e75a20b1939144738d50069492e5da2edf",
+   "mutants.parquet": "7b95e4b948ef5c75885d42c5982574340741c82ee35573d64352212398e77d30",
+   "pairs.parquet": "7cfed215076062201ff0c5758b78b415faa5f70ea13a17b168dacc8aa6b96716",
+   "queries.parquet": "09ecc002fc5bb202896ec89e504c0c9eb13ec778dc24f9ebe3cea9ad3a00ae52",
+   "texts.parquet": "6490c4a98ad61b8a8b8ec3ee4fe8aebce7944b6354de85d5f39a6e60eef8d308"
+  },
+  "shard_bytes": 664938
+ },
+ "sqlite-0050": {
+  "fingerprint": "0558d5ab5db983d5ba543b65a6c496d5c4ad6d9caf1d3a651d2b5253d94e71d2",
+  "rows": {
+   "attempts": 4636,
+   "events": 242112,
+   "mutants": 96,
+   "pairs": 2684,
+   "queries": 61,
+   "texts": 3722
+  },
+  "seconds": 754.881,
+  "sha256": {
+   "attempts.parquet": "7fe0b925b9051b1182be22e43326e8b82b55d75a3888ac366aedee5318c2bb39",
+   "compat.json": "a5bded56fe272a7714b6bc378e1a65b0122f6b9a304dcc7b06401d5bef61ade3",
+   "db_meta.json": "5c0a10eaac3c6b142b40125918c6b8a6e219e5e2e46d30eebd0167c17e29e04a",
+   "events.parquet": "d99edcc70b67aeefe97b10b86964812474dab1ce28aaa44cea1342e25f5c696e",
+   "mutants.parquet": "558b75c1f7421dab3f8b548169cd5cb4185df1020bd6460d50103ac12d268e5c",
+   "pairs.parquet": "276bb084b7ea9d9f4b73a847adb242f2cc7f56b42acea260cde1b15c0aafe3d8",
+   "queries.parquet": "f48b0c424eaacff2035ec468b7274d6ca8c0be1d0bda4d92481d58062e73211f",
+   "texts.parquet": "4258e2784758f2e0704c39ee5436fc861ac065a88e8eb2444fe50b9520c5c052"
+  },
+  "shard_bytes": 713280
+ },
+ "sqlite-0051": {
+  "fingerprint": "f09f64cd27a72794fdff3adbd9f8f4147e646bcc3f8174cce3eb146daba406ae",
+  "rows": {
+   "attempts": 4636,
+   "events": 260667,
+   "mutants": 99,
+   "pairs": 2812,
+   "queries": 61,
+   "texts": 3914
+  },
+  "seconds": 3183.359,
+  "sha256": {
+   "attempts.parquet": "e13c1f21dedcde8cef9328335d9f298acd878ff2acc311d3bca1b9608af4a91a",
+   "compat.json": "cd0ecd3fba8fef6c48aba9bebb6b06063fc2e1d900353cc1f8fd2808b3ca3b8b",
+   "db_meta.json": "41c2d3d304b2bd71922a958fc66e111cff97fe8740198d930d286f7cc5a9c6c1",
+   "events.parquet": "eac10800b54dad90fcbd8ec9c952c624c6d7996474c8faab0bc73fca9984e0ad",
+   "mutants.parquet": "eadc175bcedb4fda3603db654093fd351122bc2aac0c9fc150ad1e3f92d21354",
+   "pairs.parquet": "af327964d5bee3b9531d048deefd20d9118c2647e17b1854eb3a946f56ca6415",
+   "queries.parquet": "f816a395f5ac827af94ac28847b2bd25d90ac8bad74254e12958ead9b67abbe2",
+   "texts.parquet": "55130c525788bb206d8189c251764c79d782451f43ac2a2a77d6ca5a043eecb1"
+  },
+  "shard_bytes": 708779
+ },
+ "sqlite-0052": {
+  "fingerprint": "71196bba86588ea171cd4c5ff41fd96cdf162bc7ba0ac3640034f2fcd5e3cf3e",
+  "rows": {
+   "attempts": 4636,
+   "events": 240100,
+   "mutants": 98,
+   "pairs": 2633,
+   "queries": 61,
+   "texts": 3685
+  },
+  "seconds": 364.974,
+  "sha256": {
+   "attempts.parquet": "178f8638c7b7aac5aab134ee013f4da5b2afda01ff9366cdff038c744494d809",
+   "compat.json": "4cfd09b28545cc2b5ff97846000721657e312ad7e6ec50b5d073709657def016",
+   "db_meta.json": "2f0da0a8f07904a67e74a8e04f9ff152d0d3d84a687cf9aea4d1be60d8c0dcff",
+   "events.parquet": "47a68f1f7628d0e76fa771b06e65950cb87a5a1764a024bb0b14c585b0a135ca",
+   "mutants.parquet": "230596e98defd5ef2d59fe8a1648ef6a843084a70d1ddb929b9a55d92b974fca",
+   "pairs.parquet": "621182a4bc2eec1e09220372ee434d2d3f3fa7cf467e2d88e98ddedbda96d05d",
+   "queries.parquet": "7a7d67fcfc5e98e31e024008483ccc8561c084f6f5ac46dce7e12a88dc970f8c",
+   "texts.parquet": "2ab6322e140637278c7085bac87049d4d0bd1df2e50a8d79c13a3e6ce33294b0"
+  },
+  "shard_bytes": 767842
+ },
+ "sqlite-0053": {
+  "fingerprint": "0ee8c882d475c8e18c8a02a745e63b310ff76b0fec7fb89d0582671da9a728c6",
+  "rows": {
+   "attempts": 4636,
+   "events": 256608,
+   "mutants": 99,
+   "pairs": 2769,
+   "queries": 61,
+   "texts": 3852
+  },
+  "seconds": 5707.856,
+  "sha256": {
+   "attempts.parquet": "1eb37f3596fd7196306ba83fa05c879bd457033f8d6c577d6791dff3b1650521",
+   "compat.json": "30f5ac6e05883ca1c6cb19fe8b648a7d27c5f8f1da6c6c87e28d5a32cc91a357",
+   "db_meta.json": "d3b77af1da2af0f78eb95af44fb618c3e631a468f5d3eb72ac454d43d660b7f6",
+   "events.parquet": "7ac7e0329c64eb998d9c378e479709a5cf8040cfc020820c13306fc568806c45",
+   "mutants.parquet": "806e10a30c3be0762d5a8ee30c35412cdfc632b5649de0302c7e3125dea040ec",
+   "pairs.parquet": "9e5f7cd8ae39ca656ccc2337bd850675463bfec1f040f6a205eb98b1deed5f6d",
+   "queries.parquet": "89ad6d76f4e8579f466d5140f8f6bbb6edda22e64bd0bdfe7de35c6d38567509",
+   "texts.parquet": "bbd8bc7afab8b3ee576d7135f672f6836eed0c1447e36e6e0a1b6db9d722de30"
+  },
+  "shard_bytes": 788057
+ },
+ "sqlite-0054": {
+  "fingerprint": "6d65da7ae74ae8f7c7381ebd1cb29094de42de36c2e6050e6d68503e1c1d7ddf",
+  "rows": {
+   "attempts": 4636,
+   "events": 224191,
+   "mutants": 89,
+   "pairs": 2682,
+   "queries": 61,
+   "texts": 3732
+  },
+  "seconds": 3771.953,
+  "sha256": {
+   "attempts.parquet": "495f9ebf726343d05fbc22c5367fad757cfff985af06ce40cd2e88d24ad6a080",
+   "compat.json": "d2e84d7960b3d5c3771c56395fd3a20639e42aba553146ee93235352f2bc8cf4",
+   "db_meta.json": "787803c9e82fd218dcfa9f501fb82f9bb52cc01485a57c020563b791bcf70e07",
+   "events.parquet": "7d1f1c331b5a007d56c26735c324614e4ccd4a7b1fe2280951b803dd7be38a34",
+   "mutants.parquet": "40b658aa560e7dc8dda64666a25f8ff11afd172604ef10be94a3b6844137fcee",
+   "pairs.parquet": "5f99f5434ae8758421ae606f495d8ec6b1a8c7cc29973f79702a8f93c6f76607",
+   "queries.parquet": "a93d79fc5e516a95e7862329a60b9709cd39a83fd0b4beb876a3d2de1f5315ff",
+   "texts.parquet": "669ba3abca275c5d0336a43e02ee02e5d1cfe074e709e8fd4a86aae1c3328dd3"
+  },
+  "shard_bytes": 700916
+ },
+ "sqlite-0055": {
+  "fingerprint": "84704d4e61aa99032000aaee0c2aaa2435818c2f438bd3ac6121523059ef710a",
+  "rows": {
+   "attempts": 4636,
+   "events": 172080,
+   "mutants": 72,
+   "pairs": 2554,
+   "queries": 61,
+   "texts": 3544
+  },
+  "seconds": 123.593,
+  "sha256": {
+   "attempts.parquet": "af58d0a74809a64ca34ce07856b4d19768b0761e3eedfb80b9c4aa8690ed6556",
+   "compat.json": "3efe11c603ca95d62d8c0c6458717f58ebf12505e41ccfe28e956a781d967930",
+   "db_meta.json": "ee3a66713957199f94049dd36b5eafe2255b9d8d9e672b2cfdccc6173c21093e",
+   "events.parquet": "33e5ed5f3b200dc3825dcec3687b5de5c7d7f397f4da219a4c358964fc15047e",
+   "mutants.parquet": "864e41e61b73498c6550db4feea4c4ab296a8a86b0175303a2f3c9b5fdcc01c0",
+   "pairs.parquet": "951366894c4e6c8cdcf37201077e41b21d2e48611bbec0d8e931de3832ce0f52",
+   "queries.parquet": "02ecea14aee169d1d44426a9adc36801afe37fd74589b920df5b13f902214e06",
+   "texts.parquet": "948602b03be4522b761d0dd801e793db9834a1ecebba7d85ddc032cac790beda"
+  },
+  "shard_bytes": 581766
+ },
+ "sqlite-0056": {
+  "fingerprint": "4cb38e15d0f8f0e34facd4f8987f1ecc126be9427ab77a2bf871a848e89e5dd0",
+  "rows": {
+   "attempts": 4636,
+   "events": 248775,
+   "mutants": 93,
+   "pairs": 2879,
+   "queries": 61,
+   "texts": 4009
+  },
+  "seconds": 346.534,
+  "sha256": {
+   "attempts.parquet": "f0b266a0a589b1821c0f21c960790a1bad30360cba8663d4f592ed75c80f2416",
+   "compat.json": "0033b16769906de67ed7e569898d824e70be10b456bb3fd85e18963509680fe0",
+   "db_meta.json": "6b2324cd0a14b8756759fbf767322e8ad8e3e2c55822f3612aa846e1de659cea",
+   "events.parquet": "8829b9decdbadefb5da3c7931ef647e805077eaaaf5ad810d2c61283ed6c2a75",
+   "mutants.parquet": "91a9da442d2bda3be33f01caf224c23d7f71b695f6a401ed9caafaf0a1db0073",
+   "pairs.parquet": "b3ed29073a652596970a822079099784f1f3840c73f107dd5054345b2ad2a234",
+   "queries.parquet": "41f52d4dfcfca4569abde4de42d7c4cccc9363aea796d42aea727ba66879af9e",
+   "texts.parquet": "65b68bccd8ecfe98917bc37ca8da648fc6c2ec569c3a9ffa0dd65f1fb05389b5"
+  },
+  "shard_bytes": 792296
+ },
+ "sqlite-0058": {
+  "fingerprint": "f60dfafc33275963b6fdfc015921703ab9df85c1b04e73496ec2d97dd9e3f89b",
+  "rows": {
+   "attempts": 4636,
+   "events": 235668,
+   "mutants": 82,
+   "pairs": 3061,
+   "queries": 61,
+   "texts": 4266
+  },
+  "seconds": 362.496,
+  "sha256": {
+   "attempts.parquet": "a6e9a163f063328a6e1e2cc8ff0b0326a41b49c6cb2990b5e425062705ff4f6c",
+   "compat.json": "793fd770f941e93ec08b9b776b750a94ecca273b3c69af1fad495c0911011a0d",
+   "db_meta.json": "9c7a4901498619e1ac5c594e408766f26add9a5b2a1aba1ea7b33a1d374d07de",
+   "events.parquet": "83245d433da70c80508baa7a58a52afc940911bf6158d1d4c1209dc9c74a041f",
+   "mutants.parquet": "bc5191a357b8effd58f0ff2aa14071b24abfb14b5ca5f22db4f975dfc3e36b04",
+   "pairs.parquet": "2fee8b4ebaea32e5316da661a857842fb4f01edd12deaf49993690e5afbbb514",
+   "queries.parquet": "bf969f8ff0cb5afbd5bcac5ad54d50fd64df6b45c998739e9d267ca3bf92534f",
+   "texts.parquet": "d0abe2bae8dc00ac83773a7d6635a2133ed41e97ad8929e1af8c42321f1fcb5f"
+  },
+  "shard_bytes": 737324
+ },
+ "sqlite-0059": {
+  "fingerprint": "d58f24c029a6b99c9266e8288832498ce76bd9658be7d6c3090caef62c286b5f",
+  "rows": {
+   "attempts": 4636,
+   "events": 251465,
+   "mutants": 95,
+   "pairs": 2850,
+   "queries": 61,
+   "texts": 3986
+  },
+  "seconds": 3317.947,
+  "sha256": {
+   "attempts.parquet": "c5564ead670f9fceb67729c549a7f1db20a3cc1ceaebf24101730fb0f22dc51c",
+   "compat.json": "857b1dc2949aad486dffe471d45f0d82a51152f492c9b62eddeb7131a2365924",
+   "db_meta.json": "85a4c8b414e139eee6d4857dc878119a6923306e17592c7e1eb8669ca6144dc2",
+   "events.parquet": "4e7457b67cc3ffc21ea3b05daf8e901d90d0aeae13d18466b92a74d41f96687c",
+   "mutants.parquet": "02ff33349855759840fc209d7481c0fc2351199a0178bca68ee35bd2cc601682",
+   "pairs.parquet": "9f280ec04c64627c3d73dc901a565dcab0dab1433e57142df0bc00122eec1d11",
+   "queries.parquet": "793792c4b1191327f8ebebe470c3b7bf7140acbf6ff91f144ae821944b8ff953",
+   "texts.parquet": "06ed1c8665247f192b73b0ef6b3acc794354109a92cc8e5a135b5e8d9029108c"
+  },
+  "shard_bytes": 879929
+ },
+ "sqlite-0060": {
+  "fingerprint": "e65c9690730298deeab945107948db2c41aa2bd71a24f2945c836b012e5beb27",
+  "rows": {
+   "attempts": 4636,
+   "events": 251565,
+   "mutants": 93,
+   "pairs": 2880,
+   "queries": 61,
+   "texts": 4006
+  },
+  "seconds": 465.156,
+  "sha256": {
+   "attempts.parquet": "c3cf9f2901ee55a2bfddf7f61c3b8db0eac14db76ffbc551e1ec7875022953db",
+   "compat.json": "ec8924c94fdcd3884728826f926803d140b45f955a735f43bf7eacaac33a11e9",
+   "db_meta.json": "bd8915906cbde438449481b535f4da62e6658d9c9fc5253d49a6906e029ce306",
+   "events.parquet": "02dd84a4929c94a912efc318061e64231b1870a278ecaaf42832eaafee7b6fc8",
+   "mutants.parquet": "1c8454a1aed5bf308b85ebe37e1c7feb29f642f72709d1d6af2f0a43c0a107ca",
+   "pairs.parquet": "dafb61bd06c1bef69021e2ed5fc9797abb101b004eff5c2a6515ec0f3472a919",
+   "queries.parquet": "bb271509403ade507e7e793d0648c8f9d444bed35663d60f41248106be23f34b",
+   "texts.parquet": "c472e5490d0353731916a2be78350dec1f8e71492c51ac3cab419a323f164021"
+  },
+  "shard_bytes": 829003
+ },
+ "sqlite-0061": {
+  "fingerprint": "e2a884dcca245e9d02bbfa9e5a5a9d293b64b5060b949fbec7bd35b25012893d",
+  "rows": {
+   "attempts": 4636,
+   "events": 337851,
+   "mutants": 129,
+   "pairs": 2813,
+   "queries": 61,
+   "texts": 3914
+  },
+  "seconds": 717.714,
+  "sha256": {
+   "attempts.parquet": "2af5fd8c35d0a3dd5b10b93f3095aecb05c6f698fe5714d441d894b8b117cb45",
+   "compat.json": "0c9703bec0fe899a6e4ccfeefb47e86fa13d420594f62ae34ec96a79f7816f7d",
+   "db_meta.json": "5cd28b1ad61cd27ec89a37a5fdaf20a15b39882372d5a34475a5aea1119efa02",
+   "events.parquet": "35a67def2b58cb8fc7c9159a1c72161db3466187d1b6ac7b9e86279760a26790",
+   "mutants.parquet": "adb31fa7865f80f6bf70f184416ddb1b0b8c48cdbec3db36df978071962c6078",
+   "pairs.parquet": "067045cb2901d6b1b5267069cd069a4a501986320d02728dcb4348487896fa2f",
+   "queries.parquet": "d81e31c73fe33622ea75cf4cf6598a0fdc7a3e62bbb92275e9237e6039433e32",
+   "texts.parquet": "64655c963c88cd4adffe4398f5f793f64b58a903155b7e9cdf8eef27b0f2aaef"
+  },
+  "shard_bytes": 860105
+ },
+ "sqlite-0062": {
+  "fingerprint": "5f73385a35fb25a3cb875d1ee880d10849658111cefc1bd828221188edb52db3",
+  "rows": {
+   "attempts": 4636,
+   "events": 204346,
+   "mutants": 83,
+   "pairs": 2634,
+   "queries": 61,
+   "texts": 3673
+  },
+  "seconds": 268.538,
+  "sha256": {
+   "attempts.parquet": "2625af349d3cbc3992fa56581226a54050e738af2eaa27df4f368c5da696114e",
+   "compat.json": "b6257154a6d5653404bada3a2580bc880404ee76f9c2220024f2123894f8b75d",
+   "db_meta.json": "8a7f9576f8b55a021f8f5be9b6d1689083855f9f205c9a060e5498b0793d50a3",
+   "events.parquet": "347d42858b342fe9686b32f9b42fd67cfe63c28e17cc3814f634d9a1026deb6e",
+   "mutants.parquet": "aa695c1ee2996523b63b7ec988bc692180b8b6192824ef040243fa10a6214015",
+   "pairs.parquet": "dd7a8dba12f6722977d7f915ab8e74536ab91858299e98f5291eb8bb8cd54f99",
+   "queries.parquet": "c39139f9a0de2c22734d7366b4ca95168b82b24e68f6a06f07c3d9ea4b6d22d9",
+   "texts.parquet": "7a4bed6f1112eb72d639dd6b4644bf276d19ce313f50dea2293c15125fe68db8"
+  },
+  "shard_bytes": 722942
+ },
+ "sqlite-0063": {
+  "fingerprint": "b045057cb06e5ccd9344fac24b51d1276ced22629342036e0bc4996b9c90ab61",
+  "rows": {
+   "attempts": 4636,
+   "events": 220770,
+   "mutants": 90,
+   "pairs": 2631,
+   "queries": 61,
+   "texts": 3656
+  },
+  "seconds": 310.473,
+  "sha256": {
+   "attempts.parquet": "58c2eefd79857f8179654d421b96205a94e6bf208fc1a869c34f57b2eabbc4ba",
+   "compat.json": "9cb3386d6cd8933d4b48bc16558c36beccffe6c588da5e2f4193001c60a729cf",
+   "db_meta.json": "bf81f18f37010e5ce1324a3bd92c611b6e2d804375a8d7ddbc3446299fecbc56",
+   "events.parquet": "28a1c59522bf764640698cb7b304a3831aa05cb57863cb95f9bac247221d3fb3",
+   "mutants.parquet": "12483b335ae232b254d1eda94fbd048ed40b444a83197c7885bca49691c11873",
+   "pairs.parquet": "0207fa0e3f8d52bcf87209a21e76e0f429779f9848d94743f43a51c6e5f4e856",
+   "queries.parquet": "c6191a5661e6871c352a9ef08ede332251ab4f0302c1a3aa4ee8f9972512c1e3",
+   "texts.parquet": "20ba54049709556f27fb6108efe13bc505417a0d8ae3e03c9758a02dcc1be054"
+  },
+  "shard_bytes": 747350
+ },
+ "sqlite-0066": {
+  "fingerprint": "7f5737313ac25ee1b2e78812ae9521ce760cda221668e6b24b4b1a795d6df329",
+  "rows": {
+   "attempts": 4636,
+   "events": 250792,
+   "mutants": 94,
+   "pairs": 2858,
+   "queries": 61,
+   "texts": 3996
+  },
+  "seconds": 1906.23,
+  "sha256": {
+   "attempts.parquet": "2004558606d80adb74136859677b3653b241e0c11439cf7ff632fb9fedf8f465",
+   "compat.json": "6af65f765db50c9ef97d7bbd9822369bb1545f6b3092427f62f6d5e10b12008d",
+   "db_meta.json": "3b82f94fe5b75718e8b31ee5d1189a072b3e0916b2dc45c4b813b9a25646a530",
+   "events.parquet": "5a46807ff71cc22cd45529120f91c1d49c9e4b8838f02d69e3de1d81510c2c70",
+   "mutants.parquet": "2f0bb033d40274bc1281644d2473ad614c22f23a3ad0464757a4b096663d02b3",
+   "pairs.parquet": "4dd077cb2a044de69632233dc4483305a9385eb955457cbd678f0f3aa37dabb6",
+   "queries.parquet": "0cee782fcccb5aa992a6394469f569e3660f90030662ee2882dad8952b6443ec",
+   "texts.parquet": "027c2337b62846189fa53ffb6b4ba69a359b9c66631f21790b9f08e2dd96823c"
+  },
+  "shard_bytes": 759936
+ },
+ "sqlite-0067": {
+  "fingerprint": "f58ba6db5cba8b34d52ee18c09de279c9e25047b4df2e33129f624fa1a8fa1c9",
+  "rows": {
+   "attempts": 4636,
+   "events": 215004,
+   "mutants": 76,
+   "pairs": 3035,
+   "queries": 61,
+   "texts": 4223
+  },
+  "seconds": 265.334,
+  "sha256": {
+   "attempts.parquet": "0ddc65946eacfcb09f2e0e414691c7145dbe349dcc4fb7587ecfd9de58d2f90e",
+   "compat.json": "1cfeabf19274fb1fd803de09c0a3de649c59f8d82ce5bfd6200bc33b7518cc87",
+   "db_meta.json": "f2006ceb98414397c7e6e3856c28624c4535fb2616ae69c9c3dc30b6e308ec6c",
+   "events.parquet": "be390bcb116750802a600bd0a20252665ad7bb9585fd2b993e42a22147c54e55",
+   "mutants.parquet": "ec39781bde0ab81974c7bf2d3b6c63fe2fa40f19c28c12322fb426500e161b4a",
+   "pairs.parquet": "708c1c44b81cdd19efcfa4567e227eaa74c7d1ced599cb5b144ef28da085f40a",
+   "queries.parquet": "4291f3518a4344acb6ee211da8fea3de2b3a5bcd48441ece7a9096f92f8c74a4",
+   "texts.parquet": "8f2b6bfc50aa6df2af1d0ced61974460d9da5534afed4e64009a371fcf0a4f78"
+  },
+  "shard_bytes": 741086
+ },
+ "sqlite-0068": {
+  "fingerprint": "480a8d5974c5f4726a752870a480ed71b38197fa73c8f270f898621be76b2f6d",
+  "rows": {
+   "attempts": 4636,
+   "events": 168756,
+   "mutants": 84,
+   "pairs": 2740,
+   "queries": 61,
+   "texts": 3819
+  },
+  "seconds": 3531.517,
+  "sha256": {
+   "attempts.parquet": "dbfeab2e3ee4fc0a212fd7fc31f5b4395d45d610953ccbd185ee3d5a14cd3658",
+   "compat.json": "73033ebb280d5d25d44624b28f5dd96cc964efe7b3d49a9c367b33bd866764f6",
+   "db_meta.json": "dbb906e6b33d350132ec768028678399bf90047d3a32cad2ef23a1b3cc15ac76",
+   "events.parquet": "1d966d22c46ee343ac8df3a334dd76470b1e98bdf320e91ab76a6520bf4c3975",
+   "mutants.parquet": "dce4719f9c9ea0b288b4dd3fe17622184f765dded818343862eb25b1427219f5",
+   "pairs.parquet": "5161969a178b209a893bc5da3c088cf4d415b1e1c3aa3a611c9ffeb6718c2bfa",
+   "queries.parquet": "60101d4a1d23a4af564d219604a4ceef5ebb46c1bcafa5e8587dd5a7b102d20f",
+   "texts.parquet": "2b14d3f77b8e21595f320d1c00e77e4aeda5998ad8905d11ec7a58cc3f030600"
+  },
+  "shard_bytes": 723610
+ },
+ "sqlite-0071": {
+  "fingerprint": "b48bf51d8567ea16729573379ec7368b4921ca0be8636bede67041a8a619f38c",
+  "rows": {
+   "attempts": 4636,
+   "events": 140970,
+   "mutants": 74,
+   "pairs": 2822,
+   "queries": 61,
+   "texts": 3922
+  },
+  "seconds": 4903.993,
+  "sha256": {
+   "attempts.parquet": "d895d32a5446a70d61084a2077f10ad4648144a6775ed659a4bf21bdd53be98b",
+   "compat.json": "5fe39a4058d4935a96b0baa4dda7b8a2ac10aa99bb81f6f805a042244c6decd7",
+   "db_meta.json": "704d0704010fadda079fd09e752a1cced86cfba282f1475967dc738c9868a1ca",
+   "events.parquet": "a494d88607f74a1fe348d80458dfaeabd3736d73ecbb3b48e64ecc7635fd15ae",
+   "mutants.parquet": "21673a81c34af00a90b651ea5ec0f18a3e430b2b6307eaabbce4d349a3cf18a4",
+   "pairs.parquet": "a6d091a75d8ad780ea9b81ebcaecdb6b1dafbc25a0c6ae6705c0598a7567dda1",
+   "queries.parquet": "30ee557f861f9d21e0cc2826fc3a786bb649313f3302eb325acab2d90d4643f9",
+   "texts.parquet": "96d6eb53279f55ae12542df0e359ec381897f17e79239853ae09c3e1be1582f1"
+  },
+  "shard_bytes": 652908
+ },
+ "sqlite-0074": {
+  "fingerprint": "a1bc55afb5fff5e6c9b1d35409214d755e8743895cc79d0643c964c6967a3622",
+  "rows": {
+   "attempts": 4636,
+   "events": 166617,
+   "mutants": 81,
+   "pairs": 2902,
+   "queries": 61,
+   "texts": 4059
+  },
+  "seconds": 2984.006,
+  "sha256": {
+   "attempts.parquet": "4e7747b998e7796643ac5954b2e8ed717c0ef68c95723cb17330531785003f8c",
+   "compat.json": "439797cdc3af3276ac8ae5344f3eee35af0eadcca92c22ddccecfc73db4b6262",
+   "db_meta.json": "8cdad9b60f1129552007c91bbc77df3a20d0e3e011243d8c953a2139e5ad31e0",
+   "events.parquet": "4284d0700acddf25b89b00d3a3b96cfe8f0098b43f830d06cfff66e645a569a9",
+   "mutants.parquet": "09807babceb123fb24b6a25e0737d7150c51e325af22a3b96c8f0dc2d9925642",
+   "pairs.parquet": "a611a0acc9af084408a2471e5b4afe0c4d2e228596b66c38eef22b9594e2023b",
+   "queries.parquet": "61a172a89ba0c56b1a40676bc3e5859d3c8d4d5837c5fb91794c1c905991c03f",
+   "texts.parquet": "a7299764843c77072a08ddf714712e5ca4493c86a44040d50582cfc879f36d26"
+  },
+  "shard_bytes": 566426
+ },
+ "sqlite-0075": {
+  "fingerprint": "a474ddca04aa446d785f093273bdf747834a35d2ad7b25aeecf2522d6541bbed",
+  "rows": {
+   "attempts": 4636,
+   "events": 199283,
+   "mutants": 83,
+   "pairs": 2600,
+   "queries": 61,
+   "texts": 3630
+  },
+  "seconds": 295.353,
+  "sha256": {
+   "attempts.parquet": "d2e4a5d3fd7b5b31bf493182da239f8b9cbc6b127d3a27e1fc46c00c330ca95d",
+   "compat.json": "6efed530703b6b44bc6ce18311b94aa969cdb81ff08b2b150e5171baa424ecdc",
+   "db_meta.json": "6f2503c34aab6e74d66ac4c77a6ffd1cc87d61931bbf773a741af1b82e29302b",
+   "events.parquet": "2376e9d54b32fef6e5e2051f6bc02e1346e2f320b167dd84c7c93fadf41c1b7d",
+   "mutants.parquet": "437487508670e6836c8fbcb9753311ba2b7d3885dc538bbc096d684553dc9508",
+   "pairs.parquet": "5502218ff2c2af421e39377b31c1af9fabf23efaace20f54e11c3869162f172c",
+   "queries.parquet": "3256dd3e44a7e0f1a689a840a747eb7a699135779c24e351d42d2fb6c112ae12",
+   "texts.parquet": "218da144f799ffdd6ca7ba58e59dbf415dd0441b928cbcd1850ddb756ac4ff70"
+  },
+  "shard_bytes": 755015
+ },
+ "sqlite-0076": {
+  "fingerprint": "04fabf43695eed046cb6a467e185dc928d7390405a5f7a5de8ec38386cc1a3d4",
+  "rows": {
+   "attempts": 4636,
+   "events": 239275,
+   "mutants": 85,
+   "pairs": 3007,
+   "queries": 61,
+   "texts": 4193
+  },
+  "seconds": 249.818,
+  "sha256": {
+   "attempts.parquet": "9f5552489bb911b782fd9e8fe0b432d3064f6088c41e448b31d93beceb6451a6",
+   "compat.json": "785dabe5c8c8d3de11638cdd38d178e6f7a95155c815594ad92173c2379bf27e",
+   "db_meta.json": "c20545f2e5e40ee8502d357e2c3c40749282c843bb4acdd6e743144e92216c84",
+   "events.parquet": "e9afc5d94813f82dc000ccfed743fd4ed4504c5e23b579c176201895a5eed191",
+   "mutants.parquet": "07630c8f79afaa57c083f46e11eeca397a2b4afba657a28e0e42bc1ad8f9e746",
+   "pairs.parquet": "9a8dc45db053dbd8982293dc6a68c83eccefbacaf706d29578d00adf951330c2",
+   "queries.parquet": "ae107e1bdb59b86964364b3bfb9f695142cf3e81875b84f1889dcf0072f65510",
+   "texts.parquet": "f0e2502026c4ad31b81791240e3076ea0150a6f01ef46f2fbaa9bb50716131ff"
+  },
+  "shard_bytes": 765623
+ },
+ "sqlite-0077": {
+  "fingerprint": "a6da5fba2e4848e5c4668ae2cd28b78bfe2973500bda40d2b86b284882981112",
+  "rows": {
+   "attempts": 4636,
+   "events": 240172,
+   "mutants": 97,
+   "pairs": 2672,
+   "queries": 61,
+   "texts": 3735
+  },
+  "seconds": 831.441,
+  "sha256": {
+   "attempts.parquet": "71b49a4e10466162752e33a9e47cdee7c33d08df11e9be7f807309982ebf7986",
+   "compat.json": "65330fd4364ad7ba3f0f6fcbdba53c8e64b754bff4c19ee1a052a5d8338596d2",
+   "db_meta.json": "0cd2c704cf1321a0c7df0e2fd736f7a886ffc0d40a6abacb81c32e3f5b658b17",
+   "events.parquet": "c89dd90fcb99c9c959d435f438e2d5245b280b446b10b673b048666b47fecb1b",
+   "mutants.parquet": "cac23f91d0b38e6026b23160365e6aee5407cda20a2bd9c000e023fccc4f2ca4",
+   "pairs.parquet": "1c7e6031ca4f9f7969eb3cfa647c68df8820b7d309057b2dbac6007680990ad7",
+   "queries.parquet": "d2d0d2e20618de29eecf83bc04f872ee77df835668d21ad684e4551b5f6d2545",
+   "texts.parquet": "5485588bf4100e2d8de3b4cb35876f73c863a706cc76ea9e246389f55cdcdc31"
+  },
+  "shard_bytes": 736458
+ },
+ "sqlite-0080": {
+  "fingerprint": "109741dfbd4ebc8f0a528915ac98650f9c89a4fd302c4fee0b05b46e139d3ba6",
+  "rows": {
+   "attempts": 4636,
+   "events": 187302,
+   "mutants": 93,
+   "pairs": 2861,
+   "queries": 61,
+   "texts": 3981
+  },
+  "seconds": 397.39,
+  "sha256": {
+   "attempts.parquet": "b606e6c056f5f2e1c9a9e56685e68a6a706a8ab300ff33544c1c2b054b676958",
+   "compat.json": "6dcd42bd03c859840c9c05e3fa8c2c6ebebe68fdec4617585ba690b0a8be1ec6",
+   "db_meta.json": "5abf079f8e64b843b6b9a88bc6a81e9327c1a275dd2e5a5f592d571965e72490",
+   "events.parquet": "81e821fcbe4ed961b5d69a98f42a031c739c55b402a21c40cf51d627f91ec7b9",
+   "mutants.parquet": "da1be34af4960bcb58f831af72d8da5b4171c0a91ab5df3abc261f0fb3ece3d4",
+   "pairs.parquet": "006500ee04973d978df729c0468b3d1f4b2f1f536a2bbf9db11ba138f683700e",
+   "queries.parquet": "24050641f738d6a0a63bfddc57e7fcdfdba8a2ad7c3e956b4d74d174ffce34bd",
+   "texts.parquet": "93a6197fc9af97d8097ca5b67c0f939eb70f7a69704e6698327a2802e005c46e"
+  },
+  "shard_bytes": 748852
+ },
+ "sqlite-0082": {
+  "fingerprint": "aa1bbe68468c17bd895eec126c3f4da05c87a6746d34f3a0fc96d5c35ec0f992",
+  "rows": {
+   "attempts": 4636,
+   "events": 286412,
+   "mutants": 106,
+   "pairs": 2907,
+   "queries": 61,
+   "texts": 4045
+  },
+  "seconds": 7296.345,
+  "sha256": {
+   "attempts.parquet": "d8f18e9ac7f971dba0d86ac3dc73f8c130e369e669604ff75491f8cff31d02bd",
+   "compat.json": "5f3f9a2602aea08bf9802e9771516a8993f58216d34e3984a58a2ffe8283f082",
+   "db_meta.json": "4e887005be1588a6fbdb5db4f6fc4157096972a4538c29080b31cee83e69ee60",
+   "events.parquet": "bcb69c1391af5eac3599248a83b627e91678a2ccaa99304004ceaef5b655d324",
+   "mutants.parquet": "3dabd9bb44687e29dc9447158f2769dc325bb6d8720807af751ff35a56fcb8f5",
+   "pairs.parquet": "58c7008678b7905a6e83136f26211bb80cefd527c58f319b81bd209e4949d45b",
+   "queries.parquet": "ce1b0e35c2bec1cfe61286a30f6f9c68c83dc4b4729e910700479f8ec3a922f2",
+   "texts.parquet": "ef38f609797732e1285dc24904f0d7ca9ee8c71df483de13757c0f98c2b33619"
+  },
+  "shard_bytes": 992528
+ },
+ "sqlite-0083": {
+  "fingerprint": "f9603bbc093c24a8005227de3e2270ecd04edc984df1f0c4354fda56efb083c4",
+  "rows": {
+   "attempts": 4636,
+   "events": 281112,
+   "mutants": 102,
+   "pairs": 2997,
+   "queries": 61,
+   "texts": 4191
+  },
+  "seconds": 3352.71,
+  "sha256": {
+   "attempts.parquet": "87602edb9da59282a815a19c33fe2e6624c0783990173fcf0ad3268ac4f15052",
+   "compat.json": "e0e2a706ba8d537c3fb0029726bf23b2816f3dc38f86f559ecd67a7b96a66387",
+   "db_meta.json": "70df166669eaa76b14ac0bdb1061e23b31dd6640595707d464e781c4b3228fcf",
+   "events.parquet": "4699b15e86159ce06108db1542caad771c0f51caa13e9d067d7a433b2f884a56",
+   "mutants.parquet": "fae32eb59a5fc0244421ec22f683d140a553b09411ec2cf5ce858cdf88306019",
+   "pairs.parquet": "d008e503355c16c185939b65593a2cf3c20dc6e0882670e418853acbcd4e9433",
+   "queries.parquet": "458a7322647700abd3913f04812adeab4b9ad14fee29d64b3ad6894dcc807056",
+   "texts.parquet": "a9990c3f1b00846bc48e78b96b8786bb679285207806a538afb3c9e6034e64ba"
+  },
+  "shard_bytes": 906627
+ },
+ "sqlite-0087": {
+  "fingerprint": "92cb129056b8f9d7439b0e6ee18c8d7a2db33978c06766ec59a3bdf0a0f2561c",
+  "rows": {
+   "attempts": 4636,
+   "events": 334750,
+   "mutants": 130,
+   "pairs": 2745,
+   "queries": 61,
+   "texts": 3856
+  },
+  "seconds": 713.675,
+  "sha256": {
+   "attempts.parquet": "e64037bb6b5c8715ccda37e9d2e5e99385cd9cfe666a63687622e0f8910a1ec9",
+   "compat.json": "88d33e72d4780efa0bca445e9f377b646a7e1a34485987a04eb964323051f2d4",
+   "db_meta.json": "3c20c75349f8fbed32f6890bac315bb1dee8cc63f52e0270021e479143299043",
+   "events.parquet": "5cac9c729c8a1bcffb1fc1de03ac4c6935d2cc5e325481814dde08809d51363e",
+   "mutants.parquet": "5547254fd5ee9e49bf73b41a1848a3287d7918ea95e172b50cbb3cdc3bd32c88",
+   "pairs.parquet": "b6c187c49aad062cc11f62d223bfb399eb31338293dad9075e8ce690f846db31",
+   "queries.parquet": "52cb238ac459f5cb72fe7d1592e0bd5a049866ea38920bb3e907d9624c550833",
+   "texts.parquet": "a1d6dc62741b3088351e8fe8a43c5e286e892f2a09285a64c762201f342080eb"
+  },
+  "shard_bytes": 1085147
+ },
+ "sqlite-0088": {
+  "fingerprint": "22d05007e2dbcf0c7d147b2cdecf430d21739eeec42c3a6668cb0b2f47779336",
+  "rows": {
+   "attempts": 4636,
+   "events": 232392,
+   "mutants": 92,
+   "pairs": 2714,
+   "queries": 61,
+   "texts": 3781
+  },
+  "seconds": 290.554,
+  "sha256": {
+   "attempts.parquet": "485ea3b2b91ce04f7d4d014b50c7e4d234bbf0e6c4911f9b120c59e29930550b",
+   "compat.json": "9be54e5c080b7a0a1c773ae2163aa6c29979d94f5e2cb5e6c1bb4f9454f8880a",
+   "db_meta.json": "cca609efb6169b1dafe005a85ab2e96a3b4115cecdd83270bb973944b763e2e7",
+   "events.parquet": "30c0bd5036579c4cde2d9faaf8476c5b8ace8d05705a8e68392b3e8fbafed9de",
+   "mutants.parquet": "e601955bf2a5fb71e3ed393e4f145f87697d5a6843bdf0deb74f44215ce5a0e0",
+   "pairs.parquet": "f5a5420979f2cca2f2bb58d2f18d87e3687c2aed1a0f206100b3d103fecce2ca",
+   "queries.parquet": "b3f0d0fb979ef295b1d1f83d1f17f6247933f336d11c07c16c7d9321c86e2420",
+   "texts.parquet": "46d22989f0e715a6f0b5d6d803e03291699c7dda950a9b1fd225a674c6ad589e"
+  },
+  "shard_bytes": 650480
+ },
+ "sqlite-0089": {
+  "fingerprint": "01a9d2efe4bd78279cd2c3ab734467f15982da056930c56887c2fe97500a9022",
+  "rows": {
+   "attempts": 4636,
+   "events": 285896,
+   "mutants": 104,
+   "pairs": 2941,
+   "queries": 61,
+   "texts": 4111
+  },
+  "seconds": 558.077,
+  "sha256": {
+   "attempts.parquet": "a3c5651bc205cc00db22eaf1a9b36b4df67d336b064b79228d6d3ae831379b89",
+   "compat.json": "fa12171e248ed50388ab06ffeef1c6fbde364175a675c031e86f78e9428f6edb",
+   "db_meta.json": "372d19702002bd3878661414bd8ec9b23c724aac5cd2c2ed0c2737c7d08dfb34",
+   "events.parquet": "bcfaead218493389b6905b26638e7d37bd732dbdbb863db65d67fd09fd546878",
+   "mutants.parquet": "818d0833f5c2aa1742427a85e1f537eb63746ca21830398a0b2b575d2843bd50",
+   "pairs.parquet": "d91d1680b6d4442f1b4762d1e774df9ea30b1c54563ec90c26350a3e47d3166c",
+   "queries.parquet": "e13aa023dabb7362031d8ab0f5d99ebc55224a224ead3a7cdb3d15ca54a20ea0",
+   "texts.parquet": "47e4e979abfb8f254ed0a17da7c815a8c377e0f0396408fabc099fac4ca35752"
+  },
+  "shard_bytes": 884130
+ },
+ "sqlite-0093": {
+  "fingerprint": "98d5021c41373663d6415a156496c5d196492c40fbd8244a78ff96f7d3aa11b4",
+  "rows": {
+   "attempts": 4636,
+   "events": 185400,
+   "mutants": 72,
+   "pairs": 2761,
+   "queries": 61,
+   "texts": 3823
+  },
+  "seconds": 163.237,
+  "sha256": {
+   "attempts.parquet": "d0207a49e49c2b33db6e3598e7a146867d381be31fcfd92f17e2b0e47582d432",
+   "compat.json": "ee74971f8ad6eaad12287069a10d1159e742de678a7975fcdadded2613d55a56",
+   "db_meta.json": "d8d78e2f03798cc155bea670929d2f198c8b37035c4c5d94b8348ba7a54fd5ac",
+   "events.parquet": "9ac173bff757ea11e61a78d84504f02e566e1e7232cdeda21ac4c756f486d941",
+   "mutants.parquet": "deeda25767472f904d48c733279e295a48f11cb008e97fdb3f3e0d970bc01bf9",
+   "pairs.parquet": "dbade797d415be1cf1cf5f08a3d42b6b1218fa8c6239d93ca22c23da6a6bf5de",
+   "queries.parquet": "a81e7eaa4d7e6b383f60b796f866b6e9d5d6e53184c6238d2d8d6e1f8ac964ec",
+   "texts.parquet": "9823582fbf4d36fd2881088f738677a44a81b0f078c13896340bea82e75e8a87"
+  },
+  "shard_bytes": 707202
+ },
+ "sqlite-0096": {
+  "fingerprint": "d51890b3363e37afbafbfb4cd9ae31611f76e7d48fafdbaeb3785be5099287ec",
+  "rows": {
+   "attempts": 4636,
+   "events": 314592,
+   "mutants": 113,
+   "pairs": 3001,
+   "queries": 61,
+   "texts": 4187
+  },
+  "seconds": 3233.525,
+  "sha256": {
+   "attempts.parquet": "c028706e244f410d8d9c2eff791af2b9f5c011b2ac73db9a9766328f9cac28ef",
+   "compat.json": "6468726c4335bcfa5172c1fd182574732f59f044a6b417932a9115d019b9f13e",
+   "db_meta.json": "46d8f389edc1a2db07a53207d429eae2412d2ea1504d7aef9844446f2882bac4",
+   "events.parquet": "1e56dec5f2ac78e8b1006dba624c61e69a3e2959d7c62a87935af3b60c126f9e",
+   "mutants.parquet": "28778009a956eaf2029349041bc70ed0118928985164711f04c07c5a3019441c",
+   "pairs.parquet": "6ee368a641519ddd47c796f78882bc89de4a7c66543d828ad300aefd1d66e42e",
+   "queries.parquet": "798f593c8fe028a74212008bc172215e49975be859b2d78d7a5a4070fceafca5",
+   "texts.parquet": "a8b5b544b88e06c68f7ebb3f5d7f07192750206fc8620be0840105819c99ff1d"
+  },
+  "shard_bytes": 879273
+ },
+ "sqlite-0098": {
+  "fingerprint": "3025526698d51a0507174dc613e494b954fb9a72715fb2e7e51e675e1aed47bc",
+  "rows": {
+   "attempts": 4636,
+   "events": 293760,
+   "mutants": 108,
+   "pairs": 2936,
+   "queries": 61,
+   "texts": 4098
+  },
+  "seconds": 2754.996,
+  "sha256": {
+   "attempts.parquet": "58bf95da6cef027458b6c718cd8b2cc9d319091735d72d1b42ed7a8cdda16c0d",
+   "compat.json": "5de27e7d588638ad95990f7657d0b6f231a342f0621121a267731a1fa6a841d6",
+   "db_meta.json": "08c92d42e98fee4291a857f390b4a7b09282b6c30cde15ab58a29462b034c133",
+   "events.parquet": "097c5a258909c6b99c1d5e59607236d5e33dbf74a0ca74c2b19c683f22738e45",
+   "mutants.parquet": "771aa1558f38863455a32ad36511bca331f5e09cc4a9dfb70b0f185b727ea6c8",
+   "pairs.parquet": "1ccd7859316ab8caaaa605a89556152dd6b53493a6a9c04010f28d73c70c27ac",
+   "queries.parquet": "8e7fe7183f12a5690f982f9e4d1a24f84a507456fe256f5cd56e4cd6da870e47",
+   "texts.parquet": "e19cd7955513fa2068dc5ebcddef2b1e57f9ea2e7b617a2ca0973a47afff198d"
+  },
+  "shard_bytes": 897704
+ },
+ "sqlite-0099": {
+  "fingerprint": "347034da9831726f1d227b04876a1da011bb37cf6755ae3b7aa5e9d489f00ab9",
+  "rows": {
+   "attempts": 4636,
+   "events": 217710,
+   "mutants": 82,
+   "pairs": 2843,
+   "queries": 61,
+   "texts": 3962
+  },
+  "seconds": 518.167,
+  "sha256": {
+   "attempts.parquet": "2df9fa0d123f1b09bed8ccdf6bd605d7cf5bf9e2b0a036440feefb0df268d289",
+   "compat.json": "91af83e91915d84a3ba12dfb119c4a2a20f9acbbfd5d5d06e7de8fde7cc6d3e6",
+   "db_meta.json": "76a058819b8f8d08aaf22d9fa5dcc6118a525693b6123af26feb8fd8795be1f2",
+   "events.parquet": "9d8cc58be0be63fd71dcf61cd8c86045c9ded8166604894e48df7d726532dc73",
+   "mutants.parquet": "c5813c503698821cdfbd7ca486e3a7b939fa929b61c92bf31e6c4fa794a4c3f3",
+   "pairs.parquet": "f3c430525297b0ab1be3490b2880a33f6911caf30afa522bdb908815b8851e40",
+   "queries.parquet": "f9d3e6a4a724915ac7a454b29a5a969cb376ca725a0118761152395e95137ac7",
+   "texts.parquet": "7b7242b0ee0b58dd04d99b2f4723c0ea4acc07acd2bde5a91e67210931b58350"
+  },
+  "shard_bytes": 697338
+ },
+ "sqlite-0100": {
+  "fingerprint": "aed143ab94214b048f95f07ad7c0af1730a88bb5dd530f585bc8d71fdc0bdce4",
+  "rows": {
+   "attempts": 4636,
+   "events": 264516,
+   "mutants": 94,
+   "pairs": 3010,
+   "queries": 61,
+   "texts": 4184
+  },
+  "seconds": 211.97,
+  "sha256": {
+   "attempts.parquet": "1003d7d108e501e5030ed099c6e02d19dfff9c31010cb4070b29ce9bec4b30f7",
+   "compat.json": "a778c1a057b2d99fc896ab4187f6c54547bc7a1a5198aa3befb29666c26a9dcb",
+   "db_meta.json": "ef5b271cfaf75761df09d480e156e32fae8b864fbd16084685321809484511cb",
+   "events.parquet": "5b02f5239e477b775af646eb1a373c96c4556a6d6607524c89b7a80c85136ad4",
+   "mutants.parquet": "1bb0336770d62d674856a85985fa66cdb1566badc57a7c49c830eb7865f8a5eb",
+   "pairs.parquet": "384ee76435058930b4d27b6361663faf596bae632ef8f5d22f64c7e5bafdc9d4",
+   "queries.parquet": "8e34bf4e7a48697363a16e3e2251b0c3978f910837f5f5a2df79c6507232584b",
+   "texts.parquet": "2acbe9c9daadcc94b308109e24f8c99bb46612ad9251dcbba45b870ed24b96f3"
+  },
+  "shard_bytes": 795258
+ },
+ "sqlite-0101": {
+  "fingerprint": "c77c91ec5ec09c1ecd9655571bad93988b086f176f53c6ea84fe7dd346b90b34",
+  "rows": {
+   "attempts": 4636,
+   "events": 258358,
+   "mutants": 101,
+   "pairs": 2747,
+   "queries": 61,
+   "texts": 3856
+  },
+  "seconds": 251.795,
+  "sha256": {
+   "attempts.parquet": "f0fa00fb1fa8a5b15520b1a07fc31212a20b10733ebb0ba0dee47b69c93f336a",
+   "compat.json": "491464450f4ecc4c2525364288b6dfea6983b72e6f7fbdc7e42a912756f9c599",
+   "db_meta.json": "0b2b187743949e7287d8ea1d78bc6c549b42f17e9fd5fc97e523474be15fd66f",
+   "events.parquet": "b2c27692ee6207f3ab3bf0b8ae508a314628a4d2c2223f7356c456f0d21a56ea",
+   "mutants.parquet": "e9e46dff7626ca867eb86918005ed21edd2edad8d17c0e794be507ba279b2680",
+   "pairs.parquet": "a75a58e436fdea00f7f8b0c308ce6a69d6b9171f6fde6c89380ae8872cc70e6e",
+   "queries.parquet": "d3097afc0c96e70ce1a531a4a985f27d0505e22e76473902d63f9327da94a8c6",
+   "texts.parquet": "734ea749fde8b3b5e74717450922b90b33cfba39939d36a150038a69d1aa614b"
+  },
+  "shard_bytes": 857731
+ },
+ "sqlite-0102": {
+  "fingerprint": "e3783b6bddd3fabecb354a93484d509d916170cdcd049963e9d3919fe167ce86",
+  "rows": {
+   "attempts": 4636,
+   "events": 279180,
+   "mutants": 99,
+   "pairs": 3009,
+   "queries": 61,
+   "texts": 4188
+  },
+  "seconds": 350.137,
+  "sha256": {
+   "attempts.parquet": "c4bfa5f01365a38d7745556429c79413dcb9b121fbfc080efa5212faaf324b29",
+   "compat.json": "437d9addb40b2d596da3a1606dd2689b2a06392a8a7bf0c61b40d7616b95c817",
+   "db_meta.json": "69aa969225f5fff54c72ee8eb20e815bba952fc57b8cff8f61f1708fad1c64c5",
+   "events.parquet": "d23452507fea073de39088067fe2f610d82fbdf32f4154836c3fb437d4a33273",
+   "mutants.parquet": "4998c37a6576a1792bca22d28f65bcc9dfb4648745447e3ec3ef60f09efdd095",
+   "pairs.parquet": "0e35165a1954b9ea1d7fe22c549a47c4c47a57dd47b6b20d4b0e19537b4f3ba1",
+   "queries.parquet": "77a7180749cf4441c47030db7604c38f15dbbad997b4ad7e32616eb3a5af40d4",
+   "texts.parquet": "7e0c0c5adaa59af7ed210fe584339552041c023b4db467f12150cb09bfd06d9e"
+  },
+  "shard_bytes": 874922
+ },
+ "sqlite-0106": {
+  "fingerprint": "67397d35eacb0f70443594e8866e95ecbe99fb78c61032d113ed842b660be3fa",
+  "rows": {
+   "attempts": 4636,
+   "events": 235664,
+   "mutants": 88,
+   "pairs": 2881,
+   "queries": 61,
+   "texts": 4005
+  },
+  "seconds": 947.979,
+  "sha256": {
+   "attempts.parquet": "37fa508e7139dfb9d71b214753834c0ef99f3a8a6fd23697c0d518bac985efe4",
+   "compat.json": "f0d05b76e99c6c6e72e11d44807fc466aace56a16e025f25c25a2ab41f8962d4",
+   "db_meta.json": "cd36f529bda1141b52985888cff3ffc256c5a0066480889f81d2dca2d3cbb67b",
+   "events.parquet": "66474bd6535ff4af4b9cf243b24b9a3553e4c0d30ffe66fc66d44431826ffccc",
+   "mutants.parquet": "c55882a32e1e2511a31ff8dc72aa5bab4ef83793ce3656264ef6e8fb4c100559",
+   "pairs.parquet": "a624df4a02baffc8e44decfeeff61304adffabe83cf20a501cb8bdcc3b33dcb7",
+   "queries.parquet": "e1046268e9d5d653cc7a465592cbbcf60a29b6cf75df9275e52d219a5ee771d5",
+   "texts.parquet": "efe59c4b406bfd13be85a8e74a5d0fc1ac882fd98cba880fffadf83929ad65ff"
+  },
+  "shard_bytes": 819420
+ },
+ "sqlite-0107": {
+  "fingerprint": "976bcb44caea08ff87fce24d9701ff6d392da561f28721659b73f2c60dc7f69c",
+  "rows": {
+   "attempts": 4636,
+   "events": 215579,
+   "mutants": 91,
+   "pairs": 2528,
+   "queries": 61,
+   "texts": 3511
+  },
+  "seconds": 322.861,
+  "sha256": {
+   "attempts.parquet": "7be623589d9b61104969de24135f67a3c1e18a4759be9444c8cda8aa11554a9f",
+   "compat.json": "72713346dc51a6bbc1f7c25b477e7f22d03ae0d01bb4069c8b6ced5d4abd4baa",
+   "db_meta.json": "0a4eea77c2d8cf92948ba720798020c0d54acd0ad3b6d169f5fb8aac7e0e65d7",
+   "events.parquet": "c13a64f953719ad06fba5091233b64d9b6d297465e59b40a32290495df9c75dd",
+   "mutants.parquet": "180d7e5517d63bf4375206d5e55ba83eef80dea4ed3858ed6855fe1ca96d1e35",
+   "pairs.parquet": "a7c0bab997b0bee116fa1ff5499e4b938e537a872bea84d75d76f7064f4e710e",
+   "queries.parquet": "07fbc01e044a58a322a528a66e9424c2350a0c086ca652b6d72537388d64034d",
+   "texts.parquet": "aec474308cb089b22710aae497772253bc0dc06ccc904d3586a370a3508d3344"
+  },
+  "shard_bytes": 714665
+ },
+ "sqlite-0109": {
+  "fingerprint": "dfcb10bfb902d5f7d2d649fe1c717c1a2bd749d7c0b19bec0628abf72b73daed",
+  "rows": {
+   "attempts": 4636,
+   "events": 270282,
+   "mutants": 107,
+   "pairs": 2682,
+   "queries": 61,
+   "texts": 3735
+  },
+  "seconds": 400.502,
+  "sha256": {
+   "attempts.parquet": "ee21df172784c83b42c031d14d4c44e4a906b0d50a1abeea6564e1c2b079f3b3",
+   "compat.json": "efcad46cd114330a1597cb9c6028548566b741e064b4d2ec9e823c77ab356473",
+   "db_meta.json": "5f8242ad7772657ca9b2b0331a47140164f0463d5a21530d87a652ad7fa20726",
+   "events.parquet": "b9d13b777f1456c0f443822254c77b1c70973f9625db1a9741cf1d2c00c84029",
+   "mutants.parquet": "4ae123c0e6d76eebff609a91ca7985cc75b8469c8b9d5995d5b352e9afadc281",
+   "pairs.parquet": "db66e89343f692a09f1d63f34f58a45f2b57b452fd657392950edffcadd74ee0",
+   "queries.parquet": "5f47e4f65be8439b9f9b29ab77bf5b55fc9b659ffdf476789fd6bf70f9b1cbf6",
+   "texts.parquet": "ce6928fe2607df7a9a493dc49043e70c6439a99412e87b09103ecc14b22491ec"
+  },
+  "shard_bytes": 763141
+ },
+ "sqlite-0111": {
+  "fingerprint": "7a42741a06dda4850aeaa8135f9eef5591c81ee6c1d5e1473bde476ebf2e3a5f",
+  "rows": {
+   "attempts": 4636,
+   "events": 231507,
+   "mutants": 87,
+   "pairs": 2869,
+   "queries": 61,
+   "texts": 4001
+  },
+  "seconds": 1592.201,
+  "sha256": {
+   "attempts.parquet": "e2111f620f158473d8626a6a11bdbf9c3365a5b89a48cf3b02ef6784030e8904",
+   "compat.json": "3a7f397d15a91af52aed7c9176ef54c66031ab3f03684f5aa1b17ec6907dd1e4",
+   "db_meta.json": "d0963fda9aac5351f172d79a30f53044ec894edf5a636457aea572b6bb24fce3",
+   "events.parquet": "dd95e828a9ca0635a09187102e759b343b03038689f3ad44e029b677a29db011",
+   "mutants.parquet": "f026ac2be47c8d646a860d244b1caf1f7f56b9d24bd56d5d1751191a5905d33e",
+   "pairs.parquet": "52d83bfcd37d6edf7944dd951760ddd206837d382bf5486f732dd0d3722394b1",
+   "queries.parquet": "39368bda1edfae96c5cd280f70d3cd27c521494134f44eb4a9c64aec6bd7592b",
+   "texts.parquet": "4708ebaa5b5b5104d294025d164487e727a8f0af94b029af2c127ec07232a97d"
+  },
+  "shard_bytes": 734288
+ },
+ "sqlite-0112": {
+  "fingerprint": "36fc29365d5a6413a230f06c17b5cca9779362e694910a816b1803f913c0c357",
+  "rows": {
+   "attempts": 4636,
+   "events": 246284,
+   "mutants": 92,
+   "pairs": 2879,
+   "queries": 61,
+   "texts": 4011
+  },
+  "seconds": 395.127,
+  "sha256": {
+   "attempts.parquet": "6b1be8447b29dcd66aab01a7f1fe8f7fcb1b48ef710ee51817a301a52ae8d3be",
+   "compat.json": "94a8cb653d63f730ac415056fa001f0c6dc07ad6134d05fc9d912e57c9f1d8ed",
+   "db_meta.json": "13ce0bd82fac43c7e214c27ec4ed91b3a3de513aed713d0aec2377868ff5a2e1",
+   "events.parquet": "bebf19c25c0128a2b1cbc1fd6fcf6b972b3053e44895014dd6164cc09861d629",
+   "mutants.parquet": "c6a32418d5f5f731d754c62ec8f40ee5edf63cb6e758939e8573a2d48ddf27d1",
+   "pairs.parquet": "9b2c0e5a0a96f6b191d0961570e94346f525ad52ba5a84db8cc62d53660d6ebd",
+   "queries.parquet": "eaa2311b4b1051c44175fe5a1f38632b9744926653da17dcc745e1ace76934c9",
+   "texts.parquet": "a8f6f8730c8ec75b78aabb0748f325159ddcaf22d3f4cbdf2a9a7c504134e026"
+  },
+  "shard_bytes": 786310
+ },
+ "sqlite-0116": {
+  "fingerprint": "b4066ec62668b4de4ab7b6e3cd13f517c028eeee87138bd7065f162fd3bcbffe",
+  "rows": {
+   "attempts": 4636,
+   "events": 263620,
+   "mutants": 98,
+   "pairs": 2894,
+   "queries": 61,
+   "texts": 4047
+  },
+  "seconds": 374.281,
+  "sha256": {
+   "attempts.parquet": "89fcb78e11b5c2a81389004b59ffcf5b7a02ccdae79dff7f7e680e7ba328e640",
+   "compat.json": "77ec0155e4258dd1e1e487c87225ec06f8d7a1dbd5226c26aaf769c1206f64d8",
+   "db_meta.json": "74a40eecc87e0b568b416b9fe4268df42a620ed511e071d884bb8817b36c2bcc",
+   "events.parquet": "a2a02cc05e4f10807f8837ef6f19fff00ee8001aea15f91a32023fbf7b8f5889",
+   "mutants.parquet": "7a9bd9602f9293b9291dd0464738335e5a6931a42d714504c59b601d9c2d8b46",
+   "pairs.parquet": "627d5c546a4b2da059b733356f016e82c0ff566be45ec83b96cb133d0eaf15c2",
+   "queries.parquet": "2275df6ae7e64c929963c0491de427bdd4f6179cd63f4b5c97ab9499870e534e",
+   "texts.parquet": "b8c793476b391f9175ef0d78b44aff88bca1ad0eef056761e4f60f252389cf70"
+  },
+  "shard_bytes": 892135
+ },
+ "sqlite-0119": {
+  "fingerprint": "60120d4491eca5db68bf264ad9648ef60f275911e412e3771cd99032daf898ae",
+  "rows": {
+   "attempts": 4636,
+   "events": 287175,
+   "mutants": 105,
+   "pairs": 3001,
+   "queries": 61,
+   "texts": 4188
+  },
+  "seconds": 252.928,
+  "sha256": {
+   "attempts.parquet": "649390826ff5ae88e99bb771604ea58fe6e8598c898762be2372f4439a743af9",
+   "compat.json": "5ba81023379d796da51575422802a4d57d3bfbd47442bb3b544750d2ca38d1f1",
+   "db_meta.json": "ccf016cfc56af4ed36b46025c35d73ad40d452c712a9653ff430c8bfa1e155d2",
+   "events.parquet": "4d370285c841bc6b8a2f5c4fb6bab8ba2d80ab1168b58bba74886a35c7bd080f",
+   "mutants.parquet": "61edfd2d358f09342a2abefeea4702a98efd55aa685e5d62e97cc8e0ad34d6d3",
+   "pairs.parquet": "028dd722a64a0b21c191e23b858e983efe9ade5d168b409aed2bd8d0e2af5d32",
+   "queries.parquet": "87f04ddb92a877a283ffee3d0f51eff31f05eef6142539bd34714222c03966d5",
+   "texts.parquet": "0884b51c8962c37139132b2fe023199fc51010454659ce9b00d81751101b1e55"
+  },
+  "shard_bytes": 889688
+ },
+ "sqlite-0120": {
+  "fingerprint": "e1f8bd66b901cadccf03502ee2f6750fd30b1f4420dc02f51dac8ee9b818bad1",
+  "rows": {
+   "attempts": 4636,
+   "events": 221310,
+   "mutants": 90,
+   "pairs": 2810,
+   "queries": 61,
+   "texts": 3923
+  },
+  "seconds": 4991.59,
+  "sha256": {
+   "attempts.parquet": "2974d2516024b45c418801dea011dc0e1f03f5dc14541150af71a88d00b0f24d",
+   "compat.json": "bf16b1965003d22ed5a627cd619db08bb24628638c7193e1960b1f8553643f2a",
+   "db_meta.json": "3d245219500495d935bfb97bbed1032f7bd8ee86282fd40d44bf0f876e710642",
+   "events.parquet": "e681256bc9b82deefea3606aeb9c367a05ef3edae792d36fd4954225b03fc5f4",
+   "mutants.parquet": "b7888ec30c4334d88e093e5575a84706186531f3123dfe26ce748c4a6ebf4094",
+   "pairs.parquet": "0343a5ea871259c17027c08af7f9a9c8378caec53c3fba46e6ea95ad03385877",
+   "queries.parquet": "bd7f7aebc23ea2fc33b743bae7c29b4a73fc730d42c3d013f8671d65305ef324",
+   "texts.parquet": "06e67f30b008387ae7d87292dd94764ef7d11992fc047917d6c95a14eb856de6"
+  },
+  "shard_bytes": 725280
+ },
+ "sqlite-0121": {
+  "fingerprint": "f6f4ef031cc13e125f3ceb370fc0bdc1914fa3bc5f7d98d8a8609dc495cefdf0",
+  "rows": {
+   "attempts": 4636,
+   "events": 167896,
+   "mutants": 62,
+   "pairs": 2925,
+   "queries": 61,
+   "texts": 4097
+  },
+  "seconds": 247.755,
+  "sha256": {
+   "attempts.parquet": "33a6483161389bddf53292e29159856e97ed95d2012f6f5f99d6e4f2ea73564a",
+   "compat.json": "6259a1c41bfbc987fe643a2c7562124fd7f6a6898208a020b5c8e51225e6d239",
+   "db_meta.json": "b8d5e831cdbf638e032e7c5c932e5c1b1dd04ef064e41cb6ecdc3427f88830ca",
+   "events.parquet": "7118dd28cb9ede11814796b376131a9bf33ca716bda943fbb35b771c382e482a",
+   "mutants.parquet": "515a20698ab6a203b4db941e4160324b2b2e8c7a66313e5d11055edba2d1ed8c",
+   "pairs.parquet": "25484809bd492f11df61c3ac723e6915d713e54607b680fb582253e75d805d77",
+   "queries.parquet": "6681e79bf5a7e1192e9abbf3319bcaaa24e1c31e1a42a1187bb4e7d3651ab549",
+   "texts.parquet": "584d5d0e70fd40b0fdda33a8a75445c5e0ac7585400ee88da09afedc1148fb75"
+  },
+  "shard_bytes": 641212
+ },
+ "sqlite-0122": {
+  "fingerprint": "d5aa5fca3ae2c92492181f55dd147c78f7cdf250221b322f34904ffe37a7a9f1",
+  "rows": {
+   "attempts": 4636,
+   "events": 213096,
+   "mutants": 78,
+   "pairs": 2954,
+   "queries": 61,
+   "texts": 4120
+  },
+  "seconds": 256.042,
+  "sha256": {
+   "attempts.parquet": "4b51f51e2e258c98bb31c74770137d837248eb0b7a689b4a3084fd2d815f96ca",
+   "compat.json": "dfb15a1d47903eb442840e5ed4362245888e5a61bb706970e1906c4353839230",
+   "db_meta.json": "48c8f5251b4c8e3db84866c166665adb6c9a48b9623c2cc436bba2c123132622",
+   "events.parquet": "bc8da3b475ea7063e6bd97dadfda63fa391825e4d36af78cb3fdc5acb54c27ef",
+   "mutants.parquet": "797a787d5687b891a13461491575fbed54e33c0cf5613ce174cd7ea26514641c",
+   "pairs.parquet": "7be5cdf87bf878f039c5bdef349129705841e9f32b7d870499d0c4958e5df14a",
+   "queries.parquet": "3f7ba354e20b019c0150063b6f8b7ba707ae508b2bc1c1c74dbad16523a94f7b",
+   "texts.parquet": "47f884e4abb62c519f749c487f7b2b8bc526c501703a04a92bf9e3ed1928eecc"
+  },
+  "shard_bytes": 760692
+ },
+ "sqlite-0123": {
+  "fingerprint": "a4c00f80641ca115509e5b4e7f56610cfa65713b05651fe8bfa95f3b37769746",
+  "rows": {
+   "attempts": 4636,
+   "events": 203040,
+   "mutants": 80,
+   "pairs": 2752,
+   "queries": 61,
+   "texts": 3859
+  },
+  "seconds": 4805.241,
+  "sha256": {
+   "attempts.parquet": "2a93708778fff618a37bed44fb33fc9347670f78b451fc8f37fbc7baf4b9cc3f",
+   "compat.json": "1ecebd9c2caff189e99a87c1eaea328f83536b99a377886b7ef3b73c6ac323fc",
+   "db_meta.json": "409d910ba9ac5f5bc5fbb4712982a7bfdfe96945ca1c7c59f61db95d2f73e3f6",
+   "events.parquet": "3ae9f271c6d56a61526f7b9fa502fe721f0b05e1b268e1d0e1f751d1f736e4c7",
+   "mutants.parquet": "3cedc1745b42e7f7d8a2185b60f11eff3dd84c5e4207bfa24c7d55771f98ffdf",
+   "pairs.parquet": "808896138d0942eb2bd78ed9b3f8067612f365442c0102c5825a5bf100c9a4b3",
+   "queries.parquet": "1d99096fdb4643ab06e92e3080defd5f563a26572da9242f50752479e14eec90",
+   "texts.parquet": "faaf2089aae1d42870642ae722d753207a4ba626fac1919ba55cf76fa4ed3819"
+  },
+  "shard_bytes": 680547
+ },
+ "sqlite-0124": {
+  "fingerprint": "1cf794e9162c90feee17200fef4a492dac85bf2daf169169891eeff0217d918c",
+  "rows": {
+   "attempts": 4636,
+   "events": 323040,
+   "mutants": 120,
+   "pairs": 2911,
+   "queries": 61,
+   "texts": 4074
+  },
+  "seconds": 2877.547,
+  "sha256": {
+   "attempts.parquet": "7f845fdbd01525617d87f517349da331418b68c5ec8c5a105818dc6a7b66d4ef",
+   "compat.json": "02e54ecae0bcb704af397b72a70821089978ad4bbf69a4d1d2aafefdce159f35",
+   "db_meta.json": "b6e8bab10c9ae611af4d3bd74872aca9843b3fe3a253e200f7cc2cebf956623d",
+   "events.parquet": "59b99db54a6d0b81f4e61eb41f34280efe2497bfa2f982ec960fb1e5ab9eab06",
+   "mutants.parquet": "16af81368b5c590b08c136ba4bbd68b6efc6fe04b30818b199b5b88976406e90",
+   "pairs.parquet": "31e461cfe6bf94f72d9f42c5b128b6a04860033fc81e651e13d907d11c163e19",
+   "queries.parquet": "bccac532eb3071b62e06c877157715051a507e873b2b8ca94bad7f11d0b6af02",
+   "texts.parquet": "c8473e858752dbce8c853ef273330124be6373f12d9efc8ca2515e20b050f08d"
+  },
+  "shard_bytes": 1089200
+ },
+ "sqlite-0125": {
+  "fingerprint": "39b7690599178dc9bc485976389c15a59e315d4b9eec09d1401d854691a464f6",
+  "rows": {
+   "attempts": 4636,
+   "events": 189720,
+   "mutants": 72,
+   "pairs": 2838,
+   "queries": 61,
+   "texts": 3973
+  },
+  "seconds": 158.615,
+  "sha256": {
+   "attempts.parquet": "bfd52a9ef0b003e77b643553a639a445106f4ceadda058211c872c83ef4527b6",
+   "compat.json": "d95eed6467c4bcba7c22ec6bc7497d7baddf8b52fcd7e8aa2411b16a93e71546",
+   "db_meta.json": "6fd7c83cbe617dde2a4648d48de16cea4b94fb07d887f79108ba7bd1f8724f91",
+   "events.parquet": "4efb8b8ffccf4d26715a13f52767e6dd1522d36cf80e2ccbae18d639f6e5c4e8",
+   "mutants.parquet": "38e5082c38224f1d4b4540cd690ba17ec7f2a488fac4f390a0d6dea4ab08129c",
+   "pairs.parquet": "9cb1efb2a99bb2fb6a91b797d09101760d71074b2b20d4d04b4a524a8361a6a9",
+   "queries.parquet": "5c93170934e443449588e0a40276ef719da61119d4c00282a1d3341259ccb4f1",
+   "texts.parquet": "dbab2e8cbf8ef766dfcd984381266473c6d6e055b816f42095f89076b5808738"
+  },
+  "shard_bytes": 550476
+ },
+ "sqlite-0126": {
+  "fingerprint": "848821d0aec10e0acb66c9935e745b076fcbd342b8502194a071a166a5b51494",
+  "rows": {
+   "attempts": 4636,
+   "events": 199134,
+   "mutants": 74,
+   "pairs": 2904,
+   "queries": 61,
+   "texts": 4051
+  },
+  "seconds": 2690.797,
+  "sha256": {
+   "attempts.parquet": "b5f90392ec3333ca878809dcc81ba6b69fed5ae8472d15fde3677429e0bc72f6",
+   "compat.json": "7affbad29f33b6b4a2935290f4d9f3157889577d7f4d774a0c6e8192a0cd9995",
+   "db_meta.json": "af642379f59ea135e55d3e0327c3acc6c9f0ed58df6e391e365b30bd2a8d6a90",
+   "events.parquet": "3e64ca8aa37ecf0c960834836d96f73685949ffc9873d7ad2636cfa8e85eeda2",
+   "mutants.parquet": "054f7d52c32dc54d543f619a978a196d41931724af258678f2e5b0ba65d4294b",
+   "pairs.parquet": "ebf0995ce0b284d0875a5d554d2ceaea1670aadf4603802eff791e7560c78c49",
+   "queries.parquet": "c66965fa7168faa4b7275576554c49e344bdf9019c861c071743403a59db222e",
+   "texts.parquet": "769d299413c69b45737aea505b1e7d6c0a095bdc801dc7956aa618b58eb41810"
+  },
+  "shard_bytes": 720286
+ },
+ "sqlite-0129": {
+  "fingerprint": "5fadb64bc725aaceb598220631fae2a8e1930805cc0d7dad2f2a564c16622a7e",
+  "rows": {
+   "attempts": 4636,
+   "events": 253728,
+   "mutants": 96,
+   "pairs": 2824,
+   "queries": 61,
+   "texts": 3935
+  },
+  "seconds": 266.76,
+  "sha256": {
+   "attempts.parquet": "60d8f4c76a8a8882b3b85aa8360e055aba1ee881c3a5893916c7ca05e9a42242",
+   "compat.json": "0fca4a1365f7612a8fc760138e876a52c0aa76c8ac24b3a990b377b2401c95b1",
+   "db_meta.json": "b4a98443b788abebc5d4f61ed5f740b1c3de90a672654d24e5b256ed0650aadb",
+   "events.parquet": "8732b78ae3ed764a130fa51114a51190f4d0b9786197dce30559204942776145",
+   "mutants.parquet": "15929cc22e7431f9a3973da552ed28a1a5aa164db7e004ebd81332437e7f188c",
+   "pairs.parquet": "748bf10dcae86470ae3ea8f5308091f9e612bcf02a4d046c77867234a4ee9495",
+   "queries.parquet": "41c6eb2aca38bda58e978da779696e24e980255d705a80a82be634de5dcc2a8c",
+   "texts.parquet": "fff8ffd06381764863008c583afac5260361a51940c9c919966b491359893f0e"
+  },
+  "shard_bytes": 817315
+ },
+ "sqlite-0134": {
+  "fingerprint": "5f89c2c17e371c51a7b8f0a573fcd65f1fbfe7c1a967f40a2152b264c403d62f",
+  "rows": {
+   "attempts": 4636,
+   "events": 124313,
+   "mutants": 49,
+   "pairs": 2732,
+   "queries": 61,
+   "texts": 3795
+  },
+  "seconds": 169.654,
+  "sha256": {
+   "attempts.parquet": "a42423b14dc36b0b964d0de0b06ebd5ab512a8b722b994e23f5d7cf98859d59b",
+   "compat.json": "06e45450c8aecf2f1ded6e30a07f671bb18e79042d04d6fea6a008bb06c049d6",
+   "db_meta.json": "a47da719bb523404fc91bcf9e837943e3d77e5f9af92e87e68d6e5a883f264bd",
+   "events.parquet": "7774e672d8bc30dc43c30394524432c0872b4d980458931bc79943ace3669d9c",
+   "mutants.parquet": "9d13b7082e2c023859c48ec4c6d643b0b0b9e178694425efbf130496af8b124a",
+   "pairs.parquet": "550d8cbe8b7984924ca623e26bcf9bce9aeb0e745da014b22e39b5e29b2affea",
+   "queries.parquet": "a069736aa55ca36255f398ab3472eb1fbd181cfc0f97fd0f8ae89f095b8c4f06",
+   "texts.parquet": "9874abefadda7543d1ccf7ab65f10b6434ac4ba2beff629698faf1f12abdb685"
+  },
+  "shard_bytes": 398519
+ },
+ "sqlite-0135": {
+  "fingerprint": "c0c51f29c0a052f115234a6412afe2039b83971add79f9cfa4406b72db0ab211",
+  "rows": {
+   "attempts": 4636,
+   "events": 248710,
+   "mutants": 95,
+   "pairs": 2814,
+   "queries": 61,
+   "texts": 3922
+  },
+  "seconds": 2057.596,
+  "sha256": {
+   "attempts.parquet": "3277c3808fdf5c6156f68e568d15e3df2e23a2b34f85a011501d5f6087b1d6ec",
+   "compat.json": "0a8c99190b263c7098b29801f101a5ff04b864f304fb743ace6eae51623195e1",
+   "db_meta.json": "1c3f24a3d2d4f10eff49de7b88a3a4a1710cc18d6910b624abba0766212c9026",
+   "events.parquet": "c689f0e465f1b101de0119b135e85d6ea49e744aacdd6d460e824ed58a2b3695",
+   "mutants.parquet": "cdf59550bb3ca394f54ff250c93001e3a01bda13d32b42f6f3f5fcec50bfd1b4",
+   "pairs.parquet": "034af3b3c9a577e7776f7b4fee18af9fb1bbdc261d7fd8c183c51c159c83d316",
+   "queries.parquet": "8ceb1537545bd86e9748378b6d62686886f7de1db722844578d9ef318ef81843",
+   "texts.parquet": "f7cce9f8b01d117202ee3276e2975768e08fbcb6bc6a8a13458be58570418b57"
+  },
+  "shard_bytes": 736182
+ },
+ "sqlite-0137": {
+  "fingerprint": "42a338003c6883a5cfd507def38b716f9e68b0896059950df406d01f9f50f20e",
+  "rows": {
+   "attempts": 4636,
+   "events": 244542,
+   "mutants": 106,
+   "pairs": 2839,
+   "queries": 61,
+   "texts": 3970
+  },
+  "seconds": 988.646,
+  "sha256": {
+   "attempts.parquet": "d4910bfb433150f584f0115bc87c7d9481be070f72fe37be934f9726ce220e47",
+   "compat.json": "904c92c60b3c2c66536f9a18f65de6f687e9ea627fdfe08ca4ba579988a1d37f",
+   "db_meta.json": "e0f5cb52fd6e1ab53cbe0c581837d5341c860b3ca324877286ce3e6f15e7f0d1",
+   "events.parquet": "9f8d9cc365c85afad0fa518d78980e0856116e5c37cf06ae6ee7d144b01afe23",
+   "mutants.parquet": "064a04692b2a70d0587b1a80acd0817ecd2cc11e645e4447970c3bf6bef2cabf",
+   "pairs.parquet": "70f45eb28e701eea2d04ac8c2439ef2462f2b8a11c6545acdcdac236d7076972",
+   "queries.parquet": "f35b8312a5146bd9e42271f073b4423c22f5e481eb8cfdaf8d557a6f8b192172",
+   "texts.parquet": "9b77791a25d1c1cf821f72d7951bd86bb0d8cdf22337b3ee923c170049120ab5"
+  },
+  "shard_bytes": 1053225
+ },
+ "sqlite-0141": {
+  "fingerprint": "044d4d02f7f6fd0ffc66f089f31665bbe7690b6a0bfc5626ab0986b3f1f05c01",
+  "rows": {
+   "attempts": 4636,
+   "events": 345800,
+   "mutants": 130,
+   "pairs": 2849,
+   "queries": 61,
+   "texts": 3982
+  },
+  "seconds": 5137.582,
+  "sha256": {
+   "attempts.parquet": "a6895800e9b8d34a409d8efffa7d8606ba1e75f1201a942467b25636d99e1378",
+   "compat.json": "3cb62c29ca20d0181c9158222c3e65f15bd4c73d3937f2f785a1324224b426e9",
+   "db_meta.json": "ae69df901faaf24e56c0e18295883b60889f18edab1ef4e857b74dd5adb36877",
+   "events.parquet": "694cc4ada432dce17461a847b10d3f621f27be782142187b6e7060f5604079d3",
+   "mutants.parquet": "2f3fffa9ebe6c939af5512a935c7fce212ed7136c41a15e95edeb472144f2b5d",
+   "pairs.parquet": "01163dab9bfe96b06b0d84fe1ca796b6cf100e945c72c5b6d46af077963c2404",
+   "queries.parquet": "9d8b26024a9d518f336f19d11fc2f733a193ccc4dc0b86465ff598574af4470e",
+   "texts.parquet": "aec9fe6e0a53812bab207c5a44c671f421cef5fd8f8b2784ef016a5b32f33973"
+  },
+  "shard_bytes": 1026587
+ },
+ "sqlite-0142": {
+  "fingerprint": "e4def4bd4369aec4296acf8a01047429ce6fe46b2d39775038d95209dc76c9bb",
+  "rows": {
+   "attempts": 4636,
+   "events": 272100,
+   "mutants": 100,
+   "pairs": 2903,
+   "queries": 61,
+   "texts": 4049
+  },
+  "seconds": 2348.777,
+  "sha256": {
+   "attempts.parquet": "db9a694cb99ced07ebd1d56a04e3b61ca40779469dc0c62ab9fcf916d131f3ac",
+   "compat.json": "56eee10cd2d0002e2bbcbc6a75b153d09912db4ca860adadc0582155e235d6b4",
+   "db_meta.json": "542e661c61b73a607f0dc9adf7f72a64191dbed8bdbf2740fb92b31606ffbc0f",
+   "events.parquet": "055f8b18f18bd76040fcd148913f1eaf9f6ca6869e397e436a11d99fc6d60172",
+   "mutants.parquet": "c7e998e24e7e8180bed211a8644a309d7120294be4e2414048d950da71118f6c",
+   "pairs.parquet": "8fce6015d930eb24a4cedec79db3f36b8187c5ff5c6def4b92e22667150d75aa",
+   "queries.parquet": "da9f62bee2d0d8f9924441a2d1ab90413e242f48e2935debcd68f2e9f13b2aaf",
+   "texts.parquet": "56068e37104cae0d5afdb9fafdbfd4a3687c2c859d587a8ad11de94e90a9dbb0"
+  },
+  "shard_bytes": 751624
+ },
+ "sqlite-0143": {
+  "fingerprint": "86225fe18a7b71c1a8f460dec49e8b3fbfa6587361f2582d12c492c8d83bc4fe",
+  "rows": {
+   "attempts": 4636,
+   "events": 256672,
+   "mutants": 104,
+   "pairs": 2673,
+   "queries": 61,
+   "texts": 3746
+  },
+  "seconds": 987.373,
+  "sha256": {
+   "attempts.parquet": "b7b6cd514303e6f65fa42f7106fdb9b5ab0e202a7031ff1238963fc0fdf6a67b",
+   "compat.json": "8a9bc725736c11b932278fc5ab721d5ca3e49a401406c4a1b46863f4d08af5af",
+   "db_meta.json": "3f504ed6202b41bf63725bae6702981df6af815fd0e5e9e4ccd288958c5a63d4",
+   "events.parquet": "466092f8049b4ab35721daf98c694c95702342283512de1e77bf604a208d215a",
+   "mutants.parquet": "6f5e82d1f98a3030d1cc9eca29145b0c7eb08a1e110f8bd63682caa0d79868b2",
+   "pairs.parquet": "d8d32851a21a6ccbc9f9ccfbaa6af5eea3c3ff29f30ba417cefc9b80c532e818",
+   "queries.parquet": "7c7ce0dc5d74bfd533c5d37ecb2f053555a4bd949d6706ef3bd475db320badd3",
+   "texts.parquet": "331b04bfbfe5edfbe02d535c7f84c35c23e30a9cec680846bcaae0a634539f14"
+  },
+  "shard_bytes": 955602
+ },
+ "sqlite-0145": {
+  "fingerprint": "ecc8fdb0c379fdb02f81ea3631c92aee3cc6b68dc89633b095c608a78012450f",
+  "rows": {
+   "attempts": 4636,
+   "events": 325872,
+   "mutants": 124,
+   "pairs": 2870,
+   "queries": 61,
+   "texts": 4017
+  },
+  "seconds": 489.811,
+  "sha256": {
+   "attempts.parquet": "2de8d8e464ca690b185dfeb347edb7814c2ef5696a848ea4889e3081aca6f606",
+   "compat.json": "23d768e15de201cb716480ad6bda0552dbdf5f151c5148233ac50051264026c5",
+   "db_meta.json": "fcf8facc88f428d792affb0567e6df7ae61d8ce8aff920e14cf9682013172e1d",
+   "events.parquet": "e0af5d71715a465ff835c93aa41b7c261a735528ecc943ac35c03ee911fb8cf3",
+   "mutants.parquet": "87d045fe6107269014d91a34963d149b3b28c782771b1a73bd38b357a83b8af6",
+   "pairs.parquet": "69b9299ff06a71afcab936b4715d589c8d99cc76b3f87bcd00c1606577a25bae",
+   "queries.parquet": "75cc73eae8b5d17b1a58628561a7df2f4e298a102f2fb5892db82b313b33abf1",
+   "texts.parquet": "1e763bd07abafe7018f4dbf05c504438e08bb6c30cb351a7d238674751d29e87"
+  },
+  "shard_bytes": 1084544
+ },
+ "sqlite-0146": {
+  "fingerprint": "d6e0c6e1b96f3a5486fceffa6bcd4a2d58010a1ca86185d90a83ebbf48197fd1",
+  "rows": {
+   "attempts": 4636,
+   "events": 282201,
+   "mutants": 109,
+   "pairs": 2780,
+   "queries": 61,
+   "texts": 3870
+  },
+  "seconds": 518.265,
+  "sha256": {
+   "attempts.parquet": "b2e3ed5f938059a00e5c6cc0a1793fc92a183fd0d2f5cafc44688c085d75a543",
+   "compat.json": "af48dff370107e3acf441362586960648f02f5bf2e796c51ed10107046a90c8f",
+   "db_meta.json": "dabf54a1e8f8472f4803cbf8a5abe56f82cb201398ed74512c06a4fc55318cff",
+   "events.parquet": "c3acfa5141df26a012d3c8831a6f45e1ad3e917bd2ab5470fa11c298faed3914",
+   "mutants.parquet": "c0fb83dd8b7f1d1b56d9df906b3d7da302fc7bc8496f4bf8d4f7041c59f39c10",
+   "pairs.parquet": "b3c93dd75874008ebb899ed42c016ed8d6b72b8ee73395ec11e1b6c32cb65253",
+   "queries.parquet": "0853e3be38fffa3e6eb3576693a3f4e29bb8814998ae7800cedce0a7656df5d0",
+   "texts.parquet": "5de104826f731b7523fc4dff70ffb84d3c132ddc2ba0b59769f6e0dcedce5b16"
+  },
+  "shard_bytes": 854309
+ },
+ "sqlite-0147": {
+  "fingerprint": "73bc44be85d49b753bc92a760329645f3d70fc1cb080da67ffa09948569388a6",
+  "rows": {
+   "attempts": 4636,
+   "events": 333450,
+   "mutants": 130,
+   "pairs": 2741,
+   "queries": 61,
+   "texts": 3815
+  },
+  "seconds": 665.87,
+  "sha256": {
+   "attempts.parquet": "2628056c680d867c5ea550c0de9695cf5561db61014da26c63691e025b6242f9",
+   "compat.json": "16b3b2fae59a45b38876fa012d77d58c24de5d3f28d091e2b76f0e00e3b020c0",
+   "db_meta.json": "43b1505db3af50636a2fb86993510302d5779e5f080d08f472bfe9c971b2562b",
+   "events.parquet": "14e7b7c1c743c6d62dbfe3286c83307658c8c586567cb7c2d9691878fa77774e",
+   "mutants.parquet": "2c980463f462c5912a29978eb2d31646a969b038c5d13eb2450f959430022668",
+   "pairs.parquet": "ee615c8b39a1406fe2fcbe39e67bce7bcf71ef11c38af6b34622e6bdca4051f4",
+   "queries.parquet": "ad5215815c665bfc9521d46b58d416ac1d4549b97ae2f41b1a36a40c3310649c",
+   "texts.parquet": "7828d5ea0ac1999ef85909d4b2f4027a957e2a7d9dcca011143a4861d9305fa9"
+  },
+  "shard_bytes": 1002917
+ },
+ "sqlite-0148": {
+  "fingerprint": "c06d4b7843fdd3c81456d39206fd230251fa755081cea7be82ce38849c5a006b",
+  "rows": {
+   "attempts": 4636,
+   "events": 279279,
+   "mutants": 99,
+   "pairs": 2995,
+   "queries": 61,
+   "texts": 4184
+  },
+  "seconds": 2312.624,
+  "sha256": {
+   "attempts.parquet": "5d31c662f13669b867ce936a38f4c89710fc0d8c4202ebbe6414cdfb7df1e5a5",
+   "compat.json": "fee0cbf780eddf5931b0ca27e8598000f98205ff088fab35ba90d7c6f2bba844",
+   "db_meta.json": "da3693ad61c44fd978651ea07e0ba7bec65012dff875c4063cc17ef27819a81e",
+   "events.parquet": "3b1c555786eec8a61e5e62765bf7c29f0adc66ef8f7e24e7ef6e2dac4c4953d0",
+   "mutants.parquet": "aaad578223847eb0e5a5dc6c93752b5cf08c577e746b7aed6c88787fb33d3bb5",
+   "pairs.parquet": "4b5b0ba88dc6b40e4396c742dc543474b242341a2de297c8a17e687cdc9050c6",
+   "queries.parquet": "7277a71912b7c76c64788b1865c7cd2eff6c14089d93458f0330a2eb57cb24e1",
+   "texts.parquet": "9200218c020ef036fbcda57f06945e34f00c86586a7ca5408f53d0fc7195a0be"
+  },
+  "shard_bytes": 980202
+ },
+ "sqlite-0149": {
+  "fingerprint": "69b332038444f0966920ccf7c9e98f52c6b7a858993743c75410e6ff3aa1b7a0",
+  "rows": {
+   "attempts": 4636,
+   "events": 275750,
+   "mutants": 125,
+   "pairs": 2784,
+   "queries": 61,
+   "texts": 3893
+  },
+  "seconds": 704.511,
+  "sha256": {
+   "attempts.parquet": "9fdc2490c552e10cfcf95f618347f956a780bd24a65ac22c1fdfa164c7cf3952",
+   "compat.json": "67202ff3f47b9e57d107006185bea37e2331e36e16d1c7dc4326faf73f722688",
+   "db_meta.json": "801975b2a44e0fee9c00e37e078df73c54903b6aa7b14ebdf24a1cef73b5a950",
+   "events.parquet": "cf26ad37b0c0f5017ad15301dfa8a353fe54b2a425e1397955e87fff91647eb4",
+   "mutants.parquet": "028e9d293bab3a58672598848b3e38f5323ff2e69b300f2b71e193e3a62e8c70",
+   "pairs.parquet": "d24b3a10816279bf86b4580863aa18ff682863663decd9d6f920b014cdc0b1d3",
+   "queries.parquet": "8682e0e88409a39aac765e29832f9a9716d927d2a44233ddc831c1b0a7c9e27c",
+   "texts.parquet": "01b1c32f03438cd7c601c46e99bcfdcd104d3b25605f7bb57707f894e633dbac"
+  },
+  "shard_bytes": 1039719
+ },
+ "sqlite-0153": {
+  "fingerprint": "3465fec3ccac9e261629baa417696c252ff50d082c5d715e3cf43748deeef974",
+  "rows": {
+   "attempts": 4636,
+   "events": 311248,
+   "mutants": 112,
+   "pairs": 2998,
+   "queries": 61,
+   "texts": 4195
+  },
+  "seconds": 409.764,
+  "sha256": {
+   "attempts.parquet": "3d7d717f42bdb20a3256742152daace26a04b775f7bc2bc6f68612ab2710a0a4",
+   "compat.json": "bbca9549b6687fb1bb2d64d858708fbe5bb3d82e102d4351093fdb319f1f6b24",
+   "db_meta.json": "586b23e71ff0877b0c778613f13ec97163076fbb36ac5866d881549ea44c3186",
+   "events.parquet": "591ffda3ac9b041d8c359120c54b8f2c1f733539be01d49c9516d5bd5cb141a4",
+   "mutants.parquet": "fd4a679491a50793941f37e88762e0c276c79a65a3915f4381a5878e2aa9f99f",
+   "pairs.parquet": "798c55ce027dbd278929222f7b3631e35db79c3a55a71cf64010befc4c33c5b4",
+   "queries.parquet": "aec9d75b3457f7cad8759545616479253ac21b84371eea380a075f5839a82e44",
+   "texts.parquet": "c55af59c020c5d0b9f89d26699fe408fb15a542302541e83e1d7457b38d43d8c"
+  },
+  "shard_bytes": 961489
+ }
+}

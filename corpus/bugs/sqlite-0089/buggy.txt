@@ -1,0 +1,19 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+'integer',0
+## statement 5
+0,0
+## statement 6
+0,0
+## statement 7
+0,0
+## statement 8
+0,0
+## statement 9
+## statement 10
+## statement 11
+## statement 12
+## statement 13
+NULL,0

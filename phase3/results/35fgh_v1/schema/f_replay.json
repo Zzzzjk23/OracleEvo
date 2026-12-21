@@ -1,0 +1,32 @@
+{
+ "columns": [
+  "target_id",
+  "in_f4",
+  "relation",
+  "old_hit_keys",
+  "start_is_same_relation",
+  "still_hit_now",
+  "admitted",
+  "hits_full_scope",
+  "reference_alarms",
+  "confirm_tried",
+  "confirmed",
+  "neutral",
+  "neutral_queries_caught",
+  "exit",
+  "strict",
+  "rescued_keys",
+  "archive_confirmed",
+  "archive_neutral",
+  "archive_covers",
+  "alone_keys",
+  "alone_hit_twice",
+  "alone_backward_hit",
+  "confirmed_at_key"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 5,
+ "scope": "F",
+ "unit": "one row per old preselected relation and target",
+ "weighting": "none"
+}

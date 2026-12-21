@@ -1,0 +1,37 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+1,2,'ok'
+2,2,'ok'
+3,3,'ok'
+4,5,'ok'
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+1,22,NULL,NULL
+## statement 9
+## statement 10
+## statement 11
+## statement 12
+## statement 13
+1,22,NULL,NULL
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+## statement 19
+## statement 20
+## statement 21
+QUERY PLAN
+`--SEARCH t2 USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH t1 USING COVERING INDEX t1a (a=? AND id>?)
+## statement 22
+## statement 23
+## statement 24
+## statement 25
+1
+## statement 26
+1

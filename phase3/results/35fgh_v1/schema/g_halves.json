@@ -1,0 +1,21 @@
+{
+ "columns": [
+  "cohort",
+  "target_id",
+  "ranked_by",
+  "ranking_templates",
+  "judged_templates",
+  "guided_reach",
+  "random_reach",
+  "guided_change",
+  "random_change",
+  "guided_change_after_reach",
+  "random_change_after_reach",
+  "note"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 52,
+ "scope": "G",
+ "unit": "fractions of templates x inputs",
+ "weighting": "databases equal"
+}

@@ -1,0 +1,8 @@
+CREATE TABLE t0(c0);
+INSERT INTO t0 VALUES(1),('two'),(NULL);
+SELECT COUNT(*) FROM t0 ORDER BY (t0.c0 IN ());
+SELECT * FROM t0 ORDER BY (t0.c0 IN ());
+SELECT * FROM t0 ORDER BY (t0.c0 NOT IN ());
+SELECT typeof(0 IN ());
+SELECT '' IS 0;
+SELECT '' IS (0 IN ());

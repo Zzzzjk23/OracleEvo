@@ -1,0 +1,28 @@
+# 各组小规模演练。模型回答取自一次真实试运行的录像，不发新请求。
+# 录像的第 k 份回答给第 k 次请求，所以各组的模型回答与各自的题目不对应：本配置只验证各组能按同一输入清单跑完，
+# 不能用来判断哪一组更好。正式比较要为每组单独调用模型，需要先定预算。
+# 运行：python -m oracleevo compare --config configs/oracleevo/compare.yaml --run-id v1_compare --split dev
+mode: compare
+schedule: barrier
+rounds: 3
+seed: 20261220
+data: {max_targets: 24, regression_bugs: 6}
+fast: {new_inputs_per_round: 150, batch_size: 50, final_new_inputs: 50}
+slow: {jobs: 6, shadow_inputs: 64}
+budget: {wall_seconds: 1800, reserve_seconds: 300}
+provider:
+  kind: recorded
+  recorded: configs/oracleevo/recordings/v1_pilot.json
+  by_order: true
+compare:
+  repeats: 1
+  arms: [B0, B1, B2, B3, B4, B5, B6]
+  eval_inputs_per_target: 60
+  definitions:
+    B0: {switches: {pool_updates: false, reuse: false, llm: none, expand_cases: false, feedback: false}}
+    B1: {switches: {reuse: bulk, llm: none, expand_cases: false, feedback: false}}
+    B2: {switches: {reuse: false, llm: static, expand_cases: false, feedback: false}}
+    B3: {switches: {feedback: false}}
+    B4: {switches: {history: false}}
+    B5: {}
+    B6: {switches: {expand_cases: false}}

@@ -1,0 +1,33 @@
+{
+ "columns": [
+  "view",
+  "target_id",
+  "function",
+  "binary",
+  "fold",
+  "in_f4",
+  "keys",
+  "databases",
+  "best",
+  "keys_rescued",
+  "keys_undecided",
+  "keys_start_unstable",
+  "keys_confirm_failed_here",
+  "keys_neutral",
+  "keys_not_confirmed",
+  "keys_ref_veto",
+  "keys_other_input_only",
+  "keys_other_input_raw_only",
+  "keys_compared_no_hit",
+  "keys_no_comparable",
+  "relations",
+  "fixed_side_keys",
+  "fixed_side_relations",
+  "cross_database_pairs"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 53,
+ "scope": "F",
+ "unit": "keys by best status",
+ "weighting": "each key once"
+}

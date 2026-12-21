@@ -1,0 +1,35 @@
+id: sqlite-0091
+candidate_id: cand-0140
+title: DISTINCT may not be ignored inside a UNION ALL common table expression. Fix for ticket [c51489c3b8f919c5]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/f1ea42556073c45dc07c31631f4cd12938761889
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=c51489c3b8f919c5
+fix:
+  fossil:
+  - 7d2b590d3abd66a7e6ae9046198eb669e0fd2f223f7691281e9ad795a12b8903
+  git_fixed: f1ea42556073c45dc07c31631f4cd12938761889
+  git_buggy: d96e3821e4a14a0b41c32667d1642fcd7228c9fa
+  date: '2020-09-17T00:46:09+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  - src/sqliteInt.h
+  functions:
+  - src/select.c:sqlite3Select
+features:
+- compound
+- cte
+- distinct
+- order_by
+- subquery
+split: dev
+notes: test case from regression-test (test/with1.test:26.1)

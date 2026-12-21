@@ -1,0 +1,40 @@
+id: sqlite-0101
+candidate_id: cand-0154
+title: Replace [0f0959c6f95046e8] with a new and better solution that also fixes the CTE name resolution
+  problem described in [forum:/forumpost/8590e3f6dc|forum post 8590e3f6dc]. Test cases for both problem…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/cd1499f47b1de7c6ca9eb9e68e169218a203c5df
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/8590e3f6dc
+fix:
+  fossil:
+  - 5614279daff5007d6e047c5c1b3cc82ba80a5c91c529525b0fe68b79ee82dd2c
+  git_fixed: cd1499f47b1de7c6ca9eb9e68e169218a203c5df
+  git_buggy: 5da5b71435fcb7d4cd8e43a3ce386b5c852e4e2e
+  date: '2021-05-20T00:44:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/attach.c
+  - src/build.c
+  - src/select.c
+  - src/sqliteInt.h
+  - src/update.c
+  functions:
+  - src/attach.c:fixSelectCb
+  - src/build.c:sqlite3LocateTableItem
+  - src/select.c:resolveFromTermToCte
+  - src/update.c:updateFromSelect
+features:
+- fn:log
+- order_by
+- trigger
+split: dev
+notes: test case from regression-test (test/with1.test:27.1)

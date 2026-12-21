@@ -1,0 +1,31 @@
+id: sqlite-0200
+candidate_id: cand-0308
+title: In the ieee754 extension, render -0.0 as 'ieee754(-1,-3071)' instead of 'ieee754(1,-3071)' as that
+  makes the sign clearer. Both strings still convert back to -0.0. Note that negative zero and positiv…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/611ffbc981abb4305aad0601b00c4778f5dd5e29
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/1eab7e4a08
+fix:
+  fossil:
+  - 136188c161a8a2d5166798fcbd341bd1d3f81da7291011f806d6b2153544832c
+  git_fixed: 611ffbc981abb4305aad0601b00c4778f5dd5e29
+  git_buggy: 12f17d41f92e98630c10589e123bc4f667b66431
+  date: '2025-09-23T16:01:45+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/ieee754.c
+  functions:
+  - ext/misc/ieee754.c:ieee754func
+features:
+- fn:hex
+split: heldout
+notes: test case from regression-test (test/ieee754.test:ieee754-201)

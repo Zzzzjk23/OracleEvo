@@ -1,0 +1,30 @@
+id: sqlite-0104
+candidate_id: cand-0159
+title: Fix more cases in the regexp extension where the 0x00 terminator at the end of the input string
+  is being pattern matched. [forum/forumpost/9104f0d9e7|Forum post 9104f0d9e7].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9718bca77fd2526d3261af9a454b2c259f0fdc95
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/9104f0d9e7
+fix:
+  fossil:
+  - 569e00d4acd426667990d675ca5da48a1859ac84af2412464ecd29c7c5da828c
+  git_fixed: 9718bca77fd2526d3261af9a454b2c259f0fdc95
+  git_buggy: 19e4eefbca892a68a74407cfe40fb8d0f8435a6d
+  date: '2021-06-04T15:56:43+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_match
+features: []
+split: dev
+notes: test case from regression-test (test/regexp2.test:4.1); reduced from 34 to 1 statements

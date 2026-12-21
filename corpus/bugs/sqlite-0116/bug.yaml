@@ -1,0 +1,41 @@
+id: sqlite-0116
+candidate_id: cand-0181
+title: Fix a problem with automatic indexes introduced by check-in [664b461bb5063d980] and reported by
+  [forum:/forumpost/0d3200f4f3bcd3a3|forum post 0d3200f4f3bcd3a3].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a9cdb90421423503bdfb6c7b8a85754dd495ea7f
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0d3200f4f3bcd3a3
+fix:
+  fossil:
+  - 7ca3456c00998a429418ff29cf251b381586b330b88344c94a40c5df0b71da85
+  git_fixed: a9cdb90421423503bdfb6c7b8a85754dd495ea7f
+  git_buggy: 95fe38f2fc7468be6165552f8ef6bc85bcf1f358
+  date: '2022-04-25T19:40:33+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/select.c
+  - src/sqliteInt.h
+  - src/where.c
+  functions:
+  - src/expr.c:sqlite3ExprIsTableConstant
+  - src/select.c:pushDownWhereTerms
+  - src/select.c:sqlite3Select
+  - src/sqliteInt.h:sqlite3ExprIsTableConstant
+  - src/where.c:constructAutomaticIndex
+  - src/where.c:sqlite3ConstructBloomFilter
+features:
+- join
+- join_cross
+- join_left
+split: dev
+notes: test case from regression-test (test/autoindex1.test:autoindex-1110)

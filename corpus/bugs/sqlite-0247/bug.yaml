@@ -1,0 +1,39 @@
+id: sqlite-0247
+candidate_id: cand-0409
+title: Correctly rollback "OR REPLACE" changes following a "datatype mismatch" error. [bugs:/info/2026-10-05T07:15:40Z|Bug
+  2026-10-05T07:15:40Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8532bf12f45ba35d156fcbfc1afa0d808435e63b
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 028f3f96a0af9fc71f1c191bbd44e0b7c3884d0571931b2808e4cdd1bb2f5081
+  git_fixed: 8532bf12f45ba35d156fcbfc1afa0d808435e63b
+  git_buggy: eff50a067c55f972909e7780e506e91382d08de2
+  date: '2026-10-05T13:27:07+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  - src/select.c
+  - src/update.c
+  - src/vdbeaux.c
+  functions:
+  - src/insert.c:sqlite3Insert
+  - src/select.c:computeLimitRegisters
+  - src/update.c:sqlite3Update
+  - src/vdbeaux.c:sqlite3VdbeAssertMayAbort
+features:
+- aggregate
+- fn:count
+- order_by
+split: heldout
+notes: test case from regression-test (test/conflict.test:conflict-17.3)

@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__substExpr__7",
+ "condition": "free",
+ "card": null,
+ "fn": "substExpr",
+ "k": 7,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `substExpr` (current SQLite)\n```c\n/*\n** Scan through the expression pExpr.  Replace every reference to\n** a column in table number iTable with a copy of the iColumn-th\n** entry in pEList.  (But leave references to the ROWID column\n** unchanged.)\n**\n** This routine is part of the flattening procedure.  A subquery\n** whose result set is defined by pEList appears as entry in the\n** FROM clause of a SELECT such that the VDBE cursor assigned to that\n** FORM clause entry is iTable.  This routine makes the necessary\n** changes to pExpr so that it refers directly to the source table\n** of the subquery rather the result set of the subquery.\n*/\nstatic Expr *substExpr(\n  SubstContext *pSubst,  /* Description of the substitution */\n  Expr *pExpr            /* Expr in which substitution occurs */\n){\n  if( pExpr==0 ) return 0;\n  if( ExprHasProperty(pExpr, EP_OuterON|EP_InnerON)\n   && pExpr->w.iJoin==pSubst->iTable\n  ){\n    testcase( ExprHasProperty(pExpr, EP_InnerON) );\n    pExpr->w.iJoin = pSubst->iNewTable;\n  }\n  if( pExpr->op==TK_COLUMN\n   && pExpr->iTable==pSubst->iTable\n   && pSubst->pEList!=0\n   && !ExprHasProperty(pExpr, EP_FixedCol)\n  ){\n#ifdef SQLITE_ALLOW_ROWID_IN_VIEW\n    if( pExpr->iColumn<0 ){\n      pExpr->op = TK_NULL;\n    }else\n#endif\n    {\n      Expr *pNew;\n      int iColumn;\n      Expr *pCopy;\n      Expr ifNullRow;\n      iColumn = pExpr->iColumn;\n      assert( iColumn>=0 );\n      assert( pSubst->pEList!=0 && iColumn<pSubst->pEList->nExpr );\n      assert( pExpr->pRight==0 );\n      pCopy = pSubst->pEList->a[iColumn].pExpr;\n      if( sqlite3ExprIsVector(pCopy) ){\n        sqlite3VectorErrorMsg(pSubst->pParse, pCopy);\n      }else{\n        sqlite3 *db = pSubst->pParse->db;\n        if( pSubst->isOuterJoin\n         && (pCopy->op!=TK_COLUMN || pCopy->iTable!=pSubst->iNewTable)\n        ){\n          memset(&ifNullRow, 0, sizeof(ifNullRow));\n          ifNullRow.op = TK_IF_NULL_ROW;\n          ifNullRow.pLeft = pCopy;\n          ifNullRow.iTable = pSubst->iNewTable;\n          ifNullRow.iColumn = -99;\n          ifNullRow.flags = EP_IfNullRow;\n          pCopy = &ifNullRow;\n        }\n        testcase( ExprHasProperty(pCopy, EP_Subquery) );\n        pNew = sqlite3ExprDup(db, pCopy, 0);\n        if( db->mallocFailed ){\n          sqlite3ExprDelete(db, pNew);\n          return pExpr;\n        }\n        if( pSubst->isOuterJoin ){\n          ExprSetProperty(pNew, EP_CanBeNull);\n        }\n        if( pNew->op==TK_TRUEFALSE ){\n          pNew->u.iValue = sqlite3ExprTruthValue(pNew);\n          pNew->op = TK_INTEGER;\n          ExprSetProperty(pNew, EP_IntValue);\n        }\n\n        /* Ensure that the expression now has an implicit collation sequence,\n        ** just as it did when it was a column of a view or sub-query. */\n        {\n          CollSeq *pNat = sqlite3ExprCollSeq(pSubst->pParse, pNew);\n          CollSeq *pColl = sqlite3ExprCollSeq(pSubst->pParse,\n                pSubst->pCList->a[iColumn].pExpr\n          );\n          if( pNat!=pColl || (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){\n            pNew = sqlite3ExprAddCollateString(pSubst->pParse, pNew,\n                (pColl ? pColl->zName : \"BINARY\")\n            );\n          }\n        }\n        ExprClearProperty(pNew, EP_Collate);\n        if( ExprHasProperty(pExpr,EP_OuterON|EP_InnerON) ){\n          sqlite3SetJoinExpr(pNew, pExpr->w.iJoin,\n                             pExpr->flags & (EP_OuterON|EP_InnerON));\n        }\n        sqlite3ExprDelete(db, pExpr);\n        pExpr = pNew;\n      }\n    }\n  }else{\n    if( pExpr->op==TK_IF_NULL_ROW && pExpr->iTable==pSubst->iTable ){\n      if( pSubst->pEList==0 ){\n        /* Unwrap mode.  See unwrapIfNullRow(). */\n        Expr *pInner = pExpr->pLeft;\n        pExpr->pLeft = 0;\n        sqlite3ExprDelete(pSubst->pParse->db, pExpr);\n        return substExpr(pSubst, pInner);\n      }\n      pExpr->iTable = pSubst->iNewTable;\n    }\n    if( pExpr->op==TK_AGG_FUNCTION\n     && pSubst->pEList!=0\n     && pExpr->op2>=pSubst->nSelDepth\n    ){\n      pExpr->op2--;\n    }\n    pExpr->pLeft = substExpr(pSubst, pExpr->pLeft);\n    pExpr->pRight = substExpr(pSubst, pExpr->pRight);\n    if( ExprUseXSelect(pExpr) ){\n      substSelect(pSubst, pExpr->x.pSelect, 1);\n    }else{\n      substExprList(pSubst, pExpr->x.pList);\n    }\n#ifndef SQLITE_OMIT_WINDOWFUNC\n    if( ExprHasProperty(pExpr, EP_WinFunc) ){\n      Window *pWin = pExpr->y.pWin;\n      pWin->pFilter = substExpr(pSubst, pWin->pFilter);\n      substExprList(pSubst, pWin->pPartition);\n      substExprList(pSubst, pWin->pOrderBy);\n    }\n#endif\n  }\n  return pExpr;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030814017685dd688fda9066453388d2a04a134ef127841",
+  "object": "chat.completion",
+  "created": 1797030815,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"          if( pNat!=pColl || (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){\",\n  \"new\": \"          if( pNat!=pColl && (pNew->op!=TK_COLUMN && pNew->op!=TK_COLLATE) ){\",\n  \"explanation\": \"Changing the collation condition from || to && means the explicit collation of the subquery/view column is only re-applied when both the natural collations differ AND the new expression is not a column/collate; in cases where the natural collation matches but the expression isn't a column, the implicit collation is dropped, causing comparisons to use the wrong collation and return wrong rows.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1694,
+   "completion_tokens": 168,
+   "total_tokens": 1862,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

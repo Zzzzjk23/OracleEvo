@@ -1,0 +1,159 @@
+{
+ "sqlite3ExprCodeTarget#001": [
+  "CountWrap",
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#009": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#010": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#012": [],
+ "sqlite3ExprCodeTarget#015": [],
+ "sqlite3ExprCodeTarget#016": [],
+ "sqlite3ExprCodeTarget#017": [],
+ "sqlite3ExprCodeTarget#022": [],
+ "sqlite3ExprCodeTarget#024": [],
+ "sqlite3ExprCodeTarget#025": [],
+ "sqlite3ExprCodeTarget#039": [],
+ "sqlite3ExprCodeTarget#040": [],
+ "sqlite3ExprCodeTarget#043": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#054": [],
+ "generateSortTail#012": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#013": [
+  "DistinctUnion",
+  "TLP"
+ ],
+ "generateSortTail#014": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#015": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#016": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#017": [],
+ "generateSortTail#028": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#034": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#035": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#036": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#037": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#046": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#047": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#049": [
+  "DistinctUnion",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#057": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "whereLoopAddAll#007": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereLoopAddAll#008": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereLoopAddAll#009": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereLoopAddAll#013": [
+  "NoREC",
+  "TLP"
+ ],
+ "disableUnusedSubqueryResultColumns#026": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "disableUnusedSubqueryResultColumns#027": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "disableUnusedSubqueryResultColumns#028": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ]
+}

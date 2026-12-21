@@ -1,0 +1,39 @@
+id: sqlite-0151
+candidate_id: cand-0242
+title: Incorrect results caused by complex JOIN tables
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 4
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/88a99437b96b5dde81c45bd311d4127966b97339
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/a7d4be7fb6
+fix:
+  fossil:
+  - da3fba18742b6e0bd5290bee9d86a2d5cb1ff2de25d737ef93060d7c1143273f
+  git_fixed: 88a99437b96b5dde81c45bd311d4127966b97339
+  git_buggy: 5fbb2adf7d54594e167d46477cad08b2d21c227a
+  date: '2023-05-10T00:33:21+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:pushDownWindowCheck
+  - src/select.c:pushDownWhereTerms
+  - src/select.c:sqlite3Select
+features:
+- join
+- join_cross
+- join_right
+- view
+split: dev
+notes: test case from regression-test (test/pushdown.test:4.1)

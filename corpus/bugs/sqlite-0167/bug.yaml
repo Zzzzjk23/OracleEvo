@@ -1,0 +1,32 @@
+id: sqlite-0167
+candidate_id: cand-0266
+title: Fix the subtype on the value column from json_each/json_tree for cases when the value is an array
+  or object. Fix for the bug reported by [forum:/forumpost/ecb94cd210|forum post ecb94cd210].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4dd59fd997fbee21fc83384b3bd3f7635523739d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/ecb94cd210
+fix:
+  fossil:
+  - 1c33c5db2e05019d1a375109f79ad8588a3c17f81e4f4b8d66c880c3c860e87e
+  git_fixed: 4dd59fd997fbee21fc83384b3bd3f7635523739d
+  git_buggy: fd2500f98b3c385953a3de83545aa6ddcfcadce0
+  date: '2024-02-16T21:30:08+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonEachColumn
+features:
+- fn:json_insert
+- fn:json_tree
+split: heldout
+notes: test case from regression-test (test/json101.test:json101-5.10); reduced from 64 to 1 statements

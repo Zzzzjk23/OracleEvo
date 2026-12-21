@@ -1,0 +1,17 @@
+[buggy]
+sha: 2c3f46500fb8f1cb8dbd2d325719ebc77c02e0e5
+flags: (none)
+configure: ./configure
+make: sqlite3
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.29.0 2019-06-11 16:43:58 d4755aca4b435eed62b54af84013f7f176d3fa5b7b1c243555d59de5749fcde5
+status: ok
+
+[fixed]
+sha: 42be2ad30bad38f15a4c33956d6fe2b9c4b00989
+flags: (none)
+configure: ./configure
+make: sqlite3
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.29.0 2019-06-11 18:07:53 0f748fe58bbbb7ce3f30303da25ec811b2bbce249549aa9c7927979ac5b38013
+status: ok

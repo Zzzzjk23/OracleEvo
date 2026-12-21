@@ -1,0 +1,36 @@
+id: sqlite-0307
+candidate_id: cand-0527
+title: Avoid factoring out constant expressions when replacing a column from the RHS of a LEFT JOIN with
+  a value from a partial index WHERE clause, as the value may sometimes be NULL. Report [bugs:/info/202…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b5ee55d91dcbbd85a1e11e6932899889461485c3
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 668fd8745424959000b5a436956de5ac73f49265c382777da1fbbf2852647f4c
+  git_fixed: b5ee55d91dcbbd85a1e11e6932899889461485c3
+  git_buggy: 5753ef1cb769ae3088ec3a5c22b4fdbe7e6eba8d
+  date: '2026-11-07T19:20:49+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:exprPartidxExprLookup
+features:
+- expression_index
+- fn:abs
+- index
+- join
+- join_left
+- partial_index
+split: heldout
+notes: test case from regression-test (test/indexA.test:10.2)

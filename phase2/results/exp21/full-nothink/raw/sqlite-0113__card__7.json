@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0113",
+ "condition": "card",
+ "k": 7,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nWhen the result of a subquery is to be stored in a register and that subquery has an ORDER BY clause and an OFFSET, NULL out the destination register before starting the ORDER BY so that the register…\n\n## Where\nChanged functions: src/select.c:generateSortTail\n\n## Mechanism (message of the fixing commit)\nWhen the result of a subquery is to be stored in a register and that\nsubquery has an ORDER BY clause and an OFFSET, NULL out the destination\nregister before starting the ORDER BY so that the register will be set\ncorrectly even if the OFFSET is larger than the number of output rows.\nFix for the problem reported in\n[forum:/forumpost/0ec80f12d02acb3f|forum post 0ec80f12d02acb3f].\n\n## Fix\n```diff\ndiff --git a/src/select.c b/src/select.c\nindex c33903f107..2d1b54b3ae 100644\n--- a/src/select.c\n+++ b/src/select.c\n@@ -1575,6 +1575,9 @@ static void generateSortTail(\n \n   iTab = pSort->iECursor;\n   if( eDest==SRT_Output || eDest==SRT_Coroutine || eDest==SRT_Mem ){\n+    if( eDest==SRT_Mem && p->iOffset ){\n+      sqlite3VdbeAddOp2(v, OP_Null, 0, pDest->iSdst);\n+    }\n     regRowid = 0;\n     regRow = pDest->iSdst;\n   }else{\n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nCREATE TABLE t1(x);\nINSERT INTO t1 VALUES(1),(1),(1);\nSELECT (SELECT DISTINCT x FROM t1 ORDER BY +x LIMIT 1 OFFSET 100) FROM t1;\n```\n\n## Error shape\nthe buggy build returns the right number of rows with wrong values. Correct result: ['NULL', 'NULL', 'NULL']. Buggy result: ['1', '1', '1'].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: no_divergence\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "4ac512f3-731e-4bc1-884b-96ce8d185c46",
+  "object": "chat.completion",
+  "created": 1796874566,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: empty_subquery_offset_null_preserve\npairs:\n  - lhs: \"SELECT {cols} FROM {from} WHERE (SELECT 1 FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT 1 OFFSET 999999999)) IS NULL\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 1\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT 1 OFFSET 999999999)) = 0\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 1\"\n  - lhs: \"SELECT (SELECT group_concat(v) FROM (SELECT {cols} AS v FROM {from} ORDER BY 1 LIMIT 1 OFFSET 999999999)) FROM {from}\"\n    rhs: \"SELECT NULL FROM {from}\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1028,
+   "completion_tokens": 201,
+   "total_tokens": 1229,
+   "prompt_tokens_details": {
+    "cached_tokens": 894
+   },
+   "prompt_cache_hit_tokens": 894,
+   "prompt_cache_miss_tokens": 134
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

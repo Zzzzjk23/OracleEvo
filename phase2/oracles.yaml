@@ -1,0 +1,26 @@
+# 现有 oracle 写成统一的模板格式。实验 2.1 里 LLM 提的候选也用这个格式。
+# 槽位 {cols} {from} {p} 从被测查询里切出来（phase2/query_parts.py）。
+# 关系固定为：两条查询的结果多重集相同。
+#
+# 出处：TLP（Rigger & Su, OOPSLA 2020）；NoREC（Rigger & Su, ESEC/FSE 2020）；
+# EET 类表达式变换（Jiang & Su, OSDI 2024）。这里的 EET 只是它的几种简单变换，不是完整实现。
+oracles:
+  - name: TLP
+    pairs:
+      - lhs: "SELECT {cols} FROM {from}"
+        rhs: >-
+          SELECT {cols} FROM {from} WHERE {p}
+          UNION ALL SELECT {cols} FROM {from} WHERE NOT ({p})
+          UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL
+  - name: NoREC
+    pairs:
+      - lhs: "SELECT count(*) FROM {from} WHERE {p}"
+        rhs: "SELECT COALESCE(SUM(CASE WHEN {p} THEN 1 ELSE 0 END), 0) FROM {from}"
+  - name: EET
+    pairs:
+      - lhs: "SELECT {cols} FROM {from} WHERE {p}"
+        rhs: "SELECT {cols} FROM {from} WHERE NOT (NOT ({p}))"
+      - lhs: "SELECT {cols} FROM {from} WHERE {p}"
+        rhs: "SELECT {cols} FROM {from} WHERE CASE WHEN 1 THEN ({p}) END"
+      - lhs: "SELECT {cols} FROM {from} WHERE {p}"
+        rhs: "SELECT {cols} FROM {from} WHERE ({p}) AND 1"

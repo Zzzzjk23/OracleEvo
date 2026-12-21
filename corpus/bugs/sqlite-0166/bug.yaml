@@ -1,0 +1,34 @@
+id: sqlite-0166
+candidate_id: cand-0265
+title: Fix a bug in PRAGMA integrity_check introduced by enhancement (8a) in [https://sqlite.org/releaselog/3_42_0.html|release
+  3.42.0] and first reported by [forum:/forumpost/ee4f6fa5ab|forum post ee4f6fa5…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/95b5295f52a5db0d09b1ace8a6854f7d53fc0cfa
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/ee4f6fa5ab
+fix:
+  fossil:
+  - 460353dfff8f2fb03f9c8666d0c367ec7be4cfa96dfcb0cea10f144d043223bb
+  git_fixed: 95b5295f52a5db0d09b1ace8a6854f7d53fc0cfa
+  git_buggy: 54eb54c7de06e050023d97dc521e77308bf3df64
+  date: '2024-02-13T18:41:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 19
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/pragma.c
+  functions:
+  - src/pragma.c:sqlite3Pragma
+features:
+- alter_table
+- dml_update
+- index
+- pragma
+split: heldout
+notes: test case from regression-test (test/pragma.test:pragma-3.24)

@@ -1,0 +1,361 @@
+card: sqlite-0036
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0022__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0022
+  - sqlite-0036
+  - sqlite-0105
+  - sqlite-0150
+  function: whereLoopAddAll
+  line_in_amalgamation: 178945
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+    new: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0\n    ){"
+  explanation: The prerequisite mask is no longer applied for ordinary outer joins, so the planner can
+    reorder tables across a LEFT JOIN and some SELECT statements can return incorrect rows.
+  observable_in:
+    databases: 67
+    queries: 129
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup:
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0036__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  - sqlite-0108
+  function: generateSortTail
+  line_in_amalgamation: 154775
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;'
+    new: '    if( aOutEx[i].u.x.iOrderByCol!=0 ) iCol++;'
+  explanation: The sorter read index is now advanced for ORDER BY columns instead of ordinary result columns,
+    so sorted SELECTs can read values from the wrong sorter column and return incorrect column values.
+  observable_in:
+    databases: 11
+    queries: 14
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - NoREC
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0001
+    setup:
+    - DROP TABLE IF EXISTS t1;
+    - CREATE TABLE t1(a,b,c);
+    - CREATE INDEX t1bbc ON t1(b, b+c);
+    - INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);
+    query: SELECT * FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - 1,x'0000000000000000',3
+    mutant:
+    - NULL,NULL,1
+  - database_of: sqlite-0102
+    setup:
+    - CREATE TABLE v0 (v2 INT, v1 INT);
+    - INSERT INTO v0 VALUES (10, 10);
+    - CREATE INDEX v4 ON v0 (v1) WHERE v2>NULL;
+    query: SELECT * FROM (SELECT * FROM "v0" ORDER BY 1) AS qa WHERE (+qa."v2" = 1.5) OR (qa."v1")
+    baseline:
+    - 10,10
+    mutant:
+    - NULL,10
+  - database_of: sqlite-0059
+    setup:
+    - CREATE TABLE t0(c0);
+    - CREATE TABLE t1(c1);
+    - INSERT INTO t0(c0) VALUES(0);
+    - CREATE VIEW v0(c0) AS SELECT t1.c1 FROM t0 LEFT JOIN t1;
+    query: SELECT CAST(qa."c0" AS TEXT) FROM (SELECT * FROM "t0" ORDER BY 1) AS qa
+    baseline:
+    - '''0'''
+    mutant:
+    - '0'
+- id: patch__sqlite-0036__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  function: whereLoopAddAll
+  line_in_amalgamation: 178968
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;'
+    new: '      bFirstPastRJ = (pItem->fg.jointype & JT_LEFT)!=0;'
+  explanation: The planner now records the post-RIGHT-JOIN boundary using JT_LEFT instead of JT_RIGHT,
+    so RIGHT JOIN boundaries are not protected from reordering. Later FROM terms can be swapped across
+    a RIGHT JOIN,
+  observable_in:
+    databases: 1
+    queries: 6
+  caught_by_existing_oracles:
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0120
+    setup: &id001
+    - CREATE TABLE t0(a TEXT, b TEXT, c TEXT);
+    - CREATE TABLE t1(a TEXT);
+    - INSERT INTO t1 VALUES('1');
+    - CREATE VIEW v0 AS SELECT 'xyz' AS d;
+    - SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';
+    query: SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - NULL,'1',NULL,NULL,NULL
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT "d" IS NULL FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL
+    baseline: []
+    mutant:
+    - '1'
+  - database_of: sqlite-0120
+    setup: *id001
+    query: SELECT CAST("c" AS TEXT) FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE
+      b ISNULL
+    baseline: []
+    mutant:
+    - 'NULL'
+- id: r2__patch__sqlite-0036__disableUnusedSubqueryResultColumns__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  function: disableUnusedSubqueryResultColumns
+  line_in_amalgamation: 158608
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    for(pX=pSub; pX; pX=pX->pPrior) {\n      Expr *pY = pX->pEList->a[j].pExpr;"
+    new: "    for(pX=pSub; pX; pX=pX->pPrior) {\n      Expr *pY = pX->pEList->a[0].pExpr;"
+  explanation: The loop now reuses the first result-column expression for every unused column index. When
+    a later column is unused, a used first column can be replaced by NULL, so SELECTs can return wrong
+    values.
+  observable_in:
+    databases: 4
+    queries: 9
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - SubqueryBarrier
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0096
+    setup:
+    - CREATE TABLE t1(x PRIMARY KEY, y);
+    - INSERT INTO t1 VALUES('AAA', 'BBB');
+    - CREATE TABLE t2(z);
+    - INSERT INTO t2 VALUES('t2');
+    - CREATE TABLE t3(x PRIMARY KEY, y);
+    - INSERT INTO t3 VALUES('AAA', 'AAA');
+    query: SELECT coalesce(qa."x", qa."x") FROM (SELECT * FROM "t3" ORDER BY 1) AS qa WHERE qa."x" IS
+      qa."x"
+    baseline:
+    - '''AAA'''
+    mutant:
+    - 'NULL'
+  - database_of: sqlite-0153
+    setup: &id002
+    - CREATE TABLE t1(a INT);
+    - INSERT INTO t1 VALUES(1);
+    - CREATE TABLE t2(b INT);
+    - INSERT INTO t2 VALUES(2);
+    - CREATE TABLE t3(c INT);
+    - INSERT INTO t3 VALUES(3);
+    - CREATE TABLE t4(d INT);
+    - INSERT INTO t4 VALUES(4);
+    - CREATE TABLE t5(e INT);
+    - INSERT INTO t5 VALUES(5);
+    query: SELECT * FROM t1 JOIN t2 ON null RIGHT JOIN t3 ON true           LEFT JOIN (t4 JOIN t5 ON d+1=e)
+      ON d=4
+    baseline:
+    - NULL,NULL,3,4,5
+    mutant:
+    - NULL,NULL,3,NULL,NULL
+  - database_of: sqlite-0153
+    setup: *id002
+    query: SELECT * FROM t1 JOIN t2 ON null RIGHT JOIN t3 ON true           LEFT JOIN (t4 JOIN t5 ON d+1=e)
+      ON d=4 WHERE (e>0) IS NULL
+    baseline: []
+    mutant:
+    - NULL,NULL,3,NULL,NULL
+- id: r2__patch__sqlite-0036__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  function: generateSortTail
+  line_in_amalgamation: 154821
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);'
+    new: "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      sqlite3VdbeAddOp1(v,\
+      \ OP_RealAffinity, regRow+i);"
+  explanation: The output loop now forcibly applies REAL affinity to every sorter column after reading
+    it. Integer results from expressions with no affinity are converted to floating point, so SELECT ...
+    ORDER BY ca
+  observable_in:
+    databases: 12
+    queries: 17
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0038
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES (0);
+    - CREATE INDEX i0 ON t0(NULL > c0) WHERE (NULL NOT NULL);
+    query: SELECT * FROM (SELECT * FROM "t0" ORDER BY 1) AS qa
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'
+  - database_of: sqlite-0080
+    setup: &id003
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0 VALUES('0');
+    - CREATE VIEW v0(c0) AS SELECT CAST(0 AS INT) FROM t0;
+    query: SELECT qa."c0" IS NULL FROM (SELECT * FROM "v0" ORDER BY 1) AS qa
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'
+  - database_of: sqlite-0080
+    setup: *id003
+    query: SELECT * FROM (SELECT * FROM "v0" ORDER BY 1) AS qa WHERE qa."c0" = qa."c0"
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'
+- id: r2__patch__sqlite-0036__resolveExprStep__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  function: resolveExprStep
+  line_in_amalgamation: 114059
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      /* FIX ME:  Compute pExpr->affinity based on the expected return\n      ** type of the\
+      \ function\n      */\n      return WRC_Prune;"
+    new: "      /* FIX ME:  Compute pExpr->affinity based on the expected return\n      ** type of the\
+      \ function\n      */\n      pExpr->affExpr = SQLITE_AFF_TEXT;\n      return WRC_Prune;"
+  explanation: Every function expression is now given TEXT affinity even though most functions have no
+    affinity. Comparisons such as length(x) = '3' can therefore coerce the integer function result to
+    text and retur
+  observable_in:
+    databases: 2
+    queries: 10
+  caught_by_existing_oracles:
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0043
+    setup: &id004
+    - CREATE TABLE t0 (c0);
+    - INSERT INTO t0(c0) VALUES ('a');
+    query: SELECT * FROM t0 WHERE LIKELY(t0.rowid) <= '0'
+    baseline:
+    - '''a'''
+    mutant: []
+  - database_of: sqlite-0043
+    setup: *id004
+    query: SELECT * FROM t0 WHERE NOT (LIKELY(t0.rowid) <= '0')
+    baseline: []
+    mutant:
+    - '''a'''
+  - database_of: sqlite-0043
+    setup: *id004
+    query: SELECT * FROM t0 WHERE (LIKELY(t0.rowid) <= '0') OR ("c0" < NULL)
+    baseline:
+    - '''a'''
+    mutant: []
+- id: r2__patch__sqlite-0036__sqlite3ExprAnd__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  - sqlite-0105
+  function: sqlite3ExprAnd
+  line_in_amalgamation: 116271
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n\
+      \    ){"
+    new: "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))!=0\n     && !IN_RENAME_OBJECT\n  \
+      \  ){"
+  explanation: The mask now treats any nonzero flag as if it were exactly EP_IsFalse, so an AND involving
+    a function or ON-clause flag is folded to constant false even when it is not known false. For example,
+    a WHER
+  observable_in:
+    databases: 88
+    queries: 407
+  caught_by_existing_oracles:
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0004
+    setup: &id005
+    - CREATE TABLE sqlite1234 (id integer);
+    - ALTER TABLE sqlite1234 RENAME TO User;
+    query: SELECT * FROM sqlite_master
+    baseline:
+    - '''table'',''User'',''User'',2,''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''table'',''sqlite1234'',''sqlite1234'',2,''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0004
+    setup: *id005
+    query: SELECT name, sql FROM sqlite_master
+    baseline:
+    - '''User'',''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''sqlite1234'',''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0055
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0 VALUES (-1);
+    query: SELECT * FROM t0 WHERE (t0.c0 GLOB '-*') AND ("c0" IS NOT NULL)
+    baseline:
+    - '-1'
+    mutant: []

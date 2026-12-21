@@ -1,0 +1,17 @@
+[buggy]
+sha: b838a229be26ffb08bf2c221e040103438724074
+flags: SQLITE_ENABLE_RTREE
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_RTREE
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.43.0 2023-05-22 11:02:15 4891dbd938f4bfd345eaef01f2addea9512eaa98f860844c73abb907b6a8e0e8
+status: ok
+
+[fixed]
+sha: 0503cd6d11211a6b549194f248b1f9fb76e080d8
+flags: SQLITE_ENABLE_RTREE
+configure: ./configure
+make: sqlite3 OPTS=-DSQLITE_ENABLE_RTREE
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+version: 3.43.0 2023-05-22 16:35:21 bfd8d9100015f3e3fb011698963d670bd89b64ec8a8ab931e0c6c3076b029377
+status: ok

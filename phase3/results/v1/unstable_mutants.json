@@ -1,0 +1,339 @@
+{
+ "causes": {
+  "nondeterministic": 6,
+  "unexplained": 4,
+  "uniq_only": 16
+ },
+ "command": "python phase3/unstable.py",
+ "diff_rows": 218,
+ "exclude": [
+  "free__generateSortTail__2",
+  "generateSortTail#012",
+  "generateSortTail#014",
+  "generateSortTail#015",
+  "generateSortTail#016",
+  "generateSortTail#046",
+  "generateSortTail#047",
+  "mech2:sqlite3AtoF#001",
+  "mech2:sqlite3AtoF#004",
+  "mech2:sqlite3AtoF#018",
+  "mech2:sqlite3AtoF#030",
+  "mech2:sqlite3AtoF#031",
+  "mech2:sqlite3AtoF#044",
+  "mech2:sqlite3GenerateConstraintChecks#028",
+  "mech2:sqlite3GenerateIndexKey#012",
+  "mech2:sqlite3GenerateIndexKey#014",
+  "mech2:sqlite3GenerateIndexKey#025",
+  "mech2:substExpr#006",
+  "mech2:substExpr#008",
+  "mech2:substExpr#026",
+  "mech2:substExpr#027",
+  "mech2:substExpr#033",
+  "patch__sqlite-0022__generateSortTail__1",
+  "r2__free__generateSortTail__2",
+  "r3__free__generateSortTail__3",
+  "sqlite3ExprCodeTarget#001"
+ ],
+ "mutants": {
+  "free__generateSortTail__2": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 5
+  },
+  "generateSortTail#012": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 11
+  },
+  "generateSortTail#014": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 7
+  },
+  "generateSortTail#015": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 9
+  },
+  "generateSortTail#016": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 6
+  },
+  "generateSortTail#046": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 4
+  },
+  "generateSortTail#047": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 6
+  },
+  "mech2:sqlite3AtoF#001": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 4
+  },
+  "mech2:sqlite3AtoF#004": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0003",
+    "sqlite-0080",
+    "sqlite-0102"
+   ],
+   "diff_keys": 15,
+   "mutant_flips": 2,
+   "reference_flips": 0,
+   "rerun_pairs": 1472,
+   "uniq_diff_keys": 10
+  },
+  "mech2:sqlite3AtoF#018": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0001",
+    "sqlite-0009",
+    "sqlite-0010",
+    "sqlite-0011",
+    "sqlite-0016",
+    "sqlite-0017",
+    "sqlite-0018",
+    "sqlite-0029",
+    "sqlite-0030",
+    "sqlite-0041",
+    "sqlite-0043",
+    "sqlite-0050",
+    "sqlite-0054",
+    "sqlite-0061",
+    "sqlite-0062",
+    "sqlite-0063",
+    "sqlite-0075",
+    "sqlite-0076",
+    "sqlite-0083",
+    "sqlite-0096",
+    "sqlite-0102",
+    "sqlite-0107",
+    "sqlite-0109",
+    "sqlite-0111",
+    "sqlite-0116",
+    "sqlite-0119",
+    "sqlite-0122",
+    "sqlite-0126",
+    "sqlite-0129",
+    "sqlite-0135",
+    "sqlite-0141",
+    "sqlite-0142",
+    "sqlite-0145",
+    "sqlite-0153"
+   ],
+   "diff_keys": 162,
+   "mutant_flips": 324,
+   "reference_flips": 0,
+   "rerun_pairs": 11526,
+   "uniq_diff_keys": 80
+  },
+  "mech2:sqlite3AtoF#030": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 6
+  },
+  "mech2:sqlite3AtoF#031": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0021"
+   ],
+   "diff_keys": 1,
+   "mutant_flips": 1,
+   "reference_flips": 0,
+   "rerun_pairs": 80,
+   "uniq_diff_keys": 3
+  },
+  "mech2:sqlite3AtoF#044": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0021",
+    "sqlite-0153"
+   ],
+   "diff_keys": 15,
+   "mutant_flips": 1,
+   "reference_flips": 0,
+   "rerun_pairs": 1380,
+   "uniq_diff_keys": 3
+  },
+  "mech2:sqlite3GenerateConstraintChecks#028": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0021",
+    "sqlite-0029",
+    "sqlite-0096"
+   ],
+   "diff_keys": 12,
+   "mutant_flips": 45,
+   "reference_flips": 0,
+   "rerun_pairs": 954,
+   "uniq_diff_keys": 3
+  },
+  "mech2:sqlite3GenerateIndexKey#012": {
+   "cause": "unexplained",
+   "databases": [
+    "sqlite-0053",
+    "sqlite-0071",
+    "sqlite-0137"
+   ],
+   "diff_keys": 3,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 174,
+   "uniq_diff_keys": 12
+  },
+  "mech2:sqlite3GenerateIndexKey#014": {
+   "cause": "unexplained",
+   "databases": [
+    "sqlite-0053"
+   ],
+   "diff_keys": 1,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 41,
+   "uniq_diff_keys": 5
+  },
+  "mech2:sqlite3GenerateIndexKey#025": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 7
+  },
+  "mech2:substExpr#006": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 1
+  },
+  "mech2:substExpr#008": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 1
+  },
+  "mech2:substExpr#026": {
+   "cause": "unexplained",
+   "databases": [
+    "sqlite-0068"
+   ],
+   "diff_keys": 1,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 41,
+   "uniq_diff_keys": 3
+  },
+  "mech2:substExpr#027": {
+   "cause": "unexplained",
+   "databases": [
+    "sqlite-0120"
+   ],
+   "diff_keys": 1,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 43,
+   "uniq_diff_keys": 3
+  },
+  "mech2:substExpr#033": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 2
+  },
+  "patch__sqlite-0022__generateSortTail__1": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 11
+  },
+  "r2__free__generateSortTail__2": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 4
+  },
+  "r3__free__generateSortTail__3": {
+   "cause": "uniq_only",
+   "databases": [],
+   "diff_keys": 0,
+   "mutant_flips": 0,
+   "reference_flips": 0,
+   "rerun_pairs": 0,
+   "uniq_diff_keys": 4
+  },
+  "sqlite3ExprCodeTarget#001": {
+   "cause": "nondeterministic",
+   "databases": [
+    "sqlite-0001",
+    "sqlite-0051",
+    "sqlite-0053"
+   ],
+   "diff_keys": 7,
+   "mutant_flips": 47,
+   "reference_flips": 0,
+   "rerun_pairs": 356,
+   "uniq_diff_keys": 9
+  }
+ },
+ "source": [
+  "phase3/results/v1/replay_diff.csv",
+  "builds/_phase3/v1/retries/*.jsonl"
+ ]
+}

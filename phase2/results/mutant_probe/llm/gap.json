@@ -1,0 +1,286 @@
+{
+ "free__disableUnusedSubqueryResultColumns__1": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "free__disableUnusedSubqueryResultColumns__2": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "free__generateSortTail__0": [
+  "DistinctUnion",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "free__generateSortTail__1": [
+  "DistinctUnion",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "free__generateSortTail__2": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "free__sqlite3ExprCodeTarget__0": [],
+ "free__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "free__whereLoopAddAll__3": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0022__generateSortTail__1": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "patch__sqlite-0022__sqlite3ExprCodeTarget__1": [],
+ "patch__sqlite-0022__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0031__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0031__whereLoopAddAll__1": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0036__generateSortTail__0": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "patch__sqlite-0036__whereLoopAddAll__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0105__sqlite3ExprCodeTarget__1": [
+  "TLP"
+ ],
+ "patch__sqlite-0113__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0113__whereLoopAddAll__1": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0138__generateSortTail__0": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "patch__sqlite-0138__whereLoopAddAll__1": [
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0150__generateSortTail__0": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "patch__sqlite-0151__sqlite3ExprCodeTarget__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "patch__sqlite-0151__whereLoopAddAll__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r2__free__disableUnusedSubqueryResultColumns__2": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "r2__free__generateSortTail__2": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "r2__free__resolveExprStep__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r2__free__sqlite3ExprAnd__1": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__free__sqlite3ExprCodeTarget__1": [],
+ "r2__free__sqlite3ExprCodeTarget__2": [
+  "EET",
+  "TLP"
+ ],
+ "r2__free__sqlite3ExprCodeTarget__3": [
+  "EET",
+  "TLP"
+ ],
+ "r2__free__sqlite3ExprCompare__2": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__free__sqlite3GenerateIndexKey__0": [
+  "DistinctUnion",
+  "EET",
+  "TLP"
+ ],
+ "r2__free__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0022__disableUnusedSubqueryResultColumns__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0022__generateSortTail__0": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "r2__patch__sqlite-0022__resolveExprStep__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0022__sqlite3ExprAnd__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0036__disableUnusedSubqueryResultColumns__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0036__generateSortTail__0": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "r2__patch__sqlite-0036__resolveExprStep__0": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0036__sqlite3ExprAnd__0": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0105__generateSortTail__0": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "r2__patch__sqlite-0108__generateSortTail__0": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "r2__patch__sqlite-0108__whereLoopAddAll__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0113__disableUnusedSubqueryResultColumns__0": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0128__resolveExprStep__0": [
+  "NoREC"
+ ],
+ "r2__patch__sqlite-0128__sqlite3ExprAnd__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0138__sqlite3ExprAnd__0": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r2__patch__sqlite-0151__disableUnusedSubqueryResultColumns__0": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "r2__patch__sqlite-0151__sqlite3ExprAnd__0": [
+  "NoREC",
+  "TLP"
+ ],
+ "r3__free__exprImpliesNotNull__5": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r3__free__generateSortTail__3": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "r3__free__generateSortTail__4": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "r3__free__selectInnerLoop__2": [],
+ "r3__free__sqlite3AtoF__1": [],
+ "r3__free__sqlite3AtoF__2": [],
+ "r3__free__sqlite3AtoF__3": [],
+ "r3__free__sqlite3CodeSubselect__2": [],
+ "r3__free__sqlite3ExprCodeIN__2": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "r3__free__sqlite3ExprCodeIN__7": [],
+ "r3__free__sqlite3ExprCodeTarget__2": [
+  "EET",
+  "TLP"
+ ],
+ "r3__free__sqlite3ExprCodeTarget__3": [],
+ "r3__free__sqlite3ExprCollSeq__0": [],
+ "r3__free__sqlite3ExprCollSeq__2": [],
+ "r3__free__sqlite3ExprCollSeq__3": [],
+ "r3__free__sqlite3ExprCollSeq__4": [],
+ "r3__free__substExpr__1": [],
+ "r3__free__substExpr__5": [],
+ "r3__free__substExpr__7": [
+  "NoREC",
+  "TLP"
+ ]
+}

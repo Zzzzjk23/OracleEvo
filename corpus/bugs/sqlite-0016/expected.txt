@@ -1,0 +1,10 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+8366271098608253952.2
+## statement 6
+'a',8366271098608253952.2
+## statement 7
+'a',8366271098608253952.2

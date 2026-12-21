@@ -1,0 +1,41 @@
+id: sqlite-0267
+candidate_id: cand-0446
+title: Fix errors in the decimal_cmp() comparison routine of the decimal extension, and the corresponding
+  "decimal" collating sequence, as reported by [bugs:/info/2026-10-19T06:35:26Z|Bug 2026-10-19T06:35:2…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a315fb49a257cb372612da7f01838770e5adf406
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - bf74b51f7e40dd4fbc7bbeba1539a38a0e19252c60ad87d514a09895b47bb506
+  git_fixed: a315fb49a257cb372612da7f01838770e5adf406
+  git_buggy: ea1e2759a1e41b8e195c8f17deae7f0091dbabc3
+  date: '2026-10-19T23:22:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/decimal.c
+  functions:
+  - ext/misc/decimal.c:decimal_cmp
+features:
+- aggregate
+- collate
+- compound
+- cte
+- fn:count
+- fn:printf
+- fn:quote
+- fn:randomblob
+- order_by
+- pragma
+- subquery
+split: heldout
+notes: test case from regression-test (test/decimal.test:8300)

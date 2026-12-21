@@ -1,0 +1,34 @@
+id: sqlite-0172
+candidate_id: cand-0272
+title: The NOT NULL strength reduction optimization from [de9c86c9e4cdb34f] should be applied to the WHERE
+  clause only. Otherwise, the operand of the IS NULL or IS NOT NULL operator might be a reference to …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/61b77a6fe14d271c89b0c392898b83dc05c658e5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/440f2a2f17
+fix:
+  fossil:
+  - 51704feae224eff601db5607f8651da11b3c2ed8a58ffe5b6ee8260cab50695b
+  git_fixed: 61b77a6fe14d271c89b0c392898b83dc05c658e5
+  git_buggy: 96f5ae6bd74a43f0ada92bdc40d3b23257116291
+  date: '2024-03-08T21:37:18+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 2
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/resolve.c
+  - src/sqliteInt.h
+  functions:
+  - src/resolve.c:resolveExprStep
+  - src/resolve.c:resolveSelectStep
+features:
+- aggregate
+- fn:count
+split: heldout
+notes: test case from regression-test (test/notnull2.test:5.0)

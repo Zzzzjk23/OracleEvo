@@ -1,0 +1,38 @@
+id: sqlite-0174
+candidate_id: cand-0276
+title: If a RETURNING clause contains a subquery that references the table that is being updated in the
+  statement that includes the RETURNING clause, then mark the subquery as correlated sot hat it is recom…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0868d58e2caa16f19e843602bf2ca58653653162
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/2c83569ce8945d39
+fix:
+  fossil:
+  - 9ea6bcc8fdf6aadb756ec5bcaaa7af314167f8973bdd32fd23f83bd964f0c21e
+  git_fixed: 0868d58e2caa16f19e843602bf2ca58653653162
+  git_buggy: dfa628915328180a3cbb96d4407c11212258db94
+  date: '2024-04-24T16:36:37+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/trigger.c
+  functions:
+  - src/trigger.c:sqlite3ExpandReturning
+  - src/trigger.c:codeReturningTrigger
+features:
+- aggregate
+- dml_delete
+- fn:avg
+- fn:max
+- fn:min
+- fn:round
+- returning
+split: heldout
+notes: test case from regression-test (test/returning1.test:20.1)

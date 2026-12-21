@@ -1,0 +1,32 @@
+id: sqlite-0187
+candidate_id: cand-0290
+title: Fix the generate_series() enhancement from check-in [d50b784807333c54] so that it works even if
+  the number that "value" is being compared against is a non-integer floating point number. Bug reported
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/75484481c7764e90b9b7133579fcfb832e641f39
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0d5d63257e3ff4f6
+fix:
+  fossil:
+  - c113e31b818d16770bec1edc980f6833dfb27c4d74178e66a778fbb5671c3a13
+  git_fixed: 75484481c7764e90b9b7133579fcfb832e641f39
+  git_buggy: 3f911b12e6df9f79468d07c739ceeafa4c837d83
+  date: '2025-03-22T22:55:33+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/series.c
+  functions:
+  - ext/misc/series.c:seriesFilter
+features:
+- fn:generate_series
+split: heldout
+notes: test case from regression-test (test/tabfunc01.test:tabfunc01-6.1); reduced from 41 to 1 statements

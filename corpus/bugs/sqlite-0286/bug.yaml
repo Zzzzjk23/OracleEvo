@@ -1,0 +1,33 @@
+id: sqlite-0286
+candidate_id: cand-0484
+title: Fix a problem with vector NOT IN expressions that use an index with the leftmost column declared
+  DESC. Report [bugs:/info/2026-10-26T12:54:00Z | 2026-10-26T12:54:00Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9b4db00944d51574a610061428ac94be1aa6f980
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - e1b09510df4860d3cd1fa4f996919ed68611a671446c24d821e89da8485cca17
+  git_fixed: 9b4db00944d51574a610061428ac94be1aa6f980
+  git_buggy: 495eef2d14b1d12af567003c7a4a1bf54c3dc368
+  date: '2026-10-27T15:19:57+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- in
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/in7.test:8.3)

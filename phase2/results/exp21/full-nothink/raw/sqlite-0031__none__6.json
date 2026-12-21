@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0031",
+ "condition": "none",
+ "k": 6,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle."
+  }
+ ],
+ "response": {
+  "id": "44038d67-0998-414f-b50b-1e241660422a",
+  "object": "chat.completion",
+  "created": 1796874557,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: group_concat_order_reversal\npairs:\n  - lhs: \"SELECT {cols}, group_concat(x, '|') FROM (SELECT {cols} FROM {from} ORDER BY 1) AS x\"\n    rhs: \"SELECT {cols}, group_concat(x, '|') FROM (SELECT {cols} FROM {from} ORDER BY 1 DESC) AS x\"\n```\nWait — that violates the constraint: the group_concat columns must match row-for-row, but ORDER BY within subquery is not guaranteed to affect aggregation order and the aggregated string side will differ. Let me reconsider: the pair must return identical multisets. group_concat order dependence breaks that.\n\nLet me propose TLP-style but different: use `union all` with a marker and group by, or use `total`/aggregate equivalence. A safer oracle:\n\n- Aggregate over a partition: `SELECT {cols}, count(*) OVER () FROM {from}` vs joining to a `SELECT count(*) ...`. But needs {p} handling.\n\nA clean one: **UNION ALL with negation marker** — compare `{cols}` from `{from}` against the same wrapped so duplicates preserved.\n\nSimplest defensible oracle: wrap both sides so row multiplicities are compared via grouping.\n\n```yaml\nname: distinct_count_equivalence\npairs:\n  - lhs: \"SELECT DISTINCT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from} GROUP BY {cols}\"\n```\n\nProblem: `{cols}` may include non-deterministic or aggregate-ish expressions, and GROUP BY over aliased/star selects breaks. Also `SELECT DISTINCT *` is fine but `{cols}` like `b+1` works in GROUP BY too. But `{cols}` could be `*` — GROUP BY * is invalid. Rejected.\n\nAnother idea: **LIMIT/OFFSET complement**: `SELECT {cols} FROM {from} LIMIT k OFFSET m` unioned with offset 0/k should equal full. Requires deterministic ordering — bad on ties.\n\nA robust oracle: **UNION ALL split by CASE on a boolean, then re-union**, plus count check. But CASE on predicate is like TLP.\n\nConsider **join-to-self on rowid**: not portable to views/aggregates.\n\nSolid oracle: **`SELECT {cols} FROM {from}` vs `SELECT * FROM ({cols-subselect})`** — but need same project.\n\nTry: **`SELECT {cols} FROM {from} EXCEPT` ... ** no, EXCEPT dedups.\n\nGood candidate respecting both-contain-{from}, both-contain-{cols} or {p}, multiset preservation: **UNION ALL of query with itself checked against a doubled aggregation**. That's convoluted.\n\nBest: **GROUP BY all projected columns equivalence to DISTINCT**, but guard: require `{cols}` not be `*`. The rules say templates filled from query; if `*` appears, relation still must hold — but `GROUP BY *` is a syntax error, so the pair is \"skipped\"? Rules don't allow skip except for {p} when no WHERE. So avoid.\n\nFinal safe choice: **aggregate-count match across a correlated wrapper**:\n\n```yaml\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from} WHERE rowid IN (SELECT rowid FROM {from})\"\n```\nNot valid when {from} has joins (ambiguous rowid) or no rowid.\n\nGiven the difficulty, propose the **DISTINCT vs GROUP BY on {cols}** oracle but only valid when cols isn't `*` — however rules require holding for all. I'll go with a **UNION ALL cardinality** oracle that is universally valid:\n\n```yaml\nname: union_all_self_equivalence\npairs:\n  - lhs: \"SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from}\"\n```\nThis is trivially true and doesn't stress the engine differently. Not good.\n\nI'll settle on TLP-variant not already used: **partition by `{p}` using UNION ALL of true/false/null branches recombined**, versus original — distinct from TLP because it recombines into one side rather than comparing partitions:\n\n```yaml\nname: predicate_partition_union\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT {cols} FROM {from} WHERE NOT ({p}) UNION ALL SELECT {cols} FROM {from} WHERE ({p}) IS NULL\"\n```\nThis must return same multiset as lhs (each row falls in exactly one branch), and forces different code paths. Requires {p}; skipped when no WHERE. This is essentially TLP recombined, likely considered \"already in use\". The prompt says TLP (partitioning by p / NOT p / p IS NULL) is in use — so this is too close.\n\nNew direction: **aggregate identity** — `count(*)` computed two ways combined with rows via window function:\n\n```yaml\nname: windowed_count_matches_subquery_count\npairs:\n  - lhs: \"SELECT {cols}, (SELECT count(*) FROM {from}) FROM {from}\"\n    rhs: \"SELECT {cols}, count(*) OVER () FROM {from}\"\n```\nBoth contain {from} and {cols}. Empty {from}: both return zero rows — fine. Multiset equal since all rows share same count. Different code paths (scalar subquery vs window). Valid with joins and NULLs. Duplicate rows preserved. This works.\n\n```yaml\nname: windowed_count_matches_scalar_subquery_count\npairs:\n  - lhs: \"SELECT {cols}, (SELECT count(*) FROM {from}) FROM {from}\"\n    rhs: \"SELECT {cols}, count(*) OVER () FROM {from}\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 434,
+   "completion_tokens": 1263,
+   "total_tokens": 1697,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "prompt_cache_hit_tokens": 256,
+   "prompt_cache_miss_tokens": 178
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

@@ -1,0 +1,33 @@
+id: sqlite-0319
+candidate_id: cand-0568
+title: The OP_TypeCheck opcode should convert an integer into a true REAL, not an IntReal, when computing
+  the value of a VIRTUAL column of a STRICT table, so that the value does not become an integer when i…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/efc2ea3684a8072a8d975d05514080151fc97b9c
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/57e7ab664a
+fix:
+  fossil:
+  - bfff7ff37ae6e01c138a2a98cfc91efea78954adaa18cc34614a614f6e23c910
+  git_fixed: efc2ea3684a8072a8d975d05514080151fc97b9c
+  git_buggy: b73de4d96bdeb28c4f91b685e17422efa893ddcf
+  date: '2026-12-05T00:23:32+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions: []
+features:
+- fn:typeof
+- generated_column
+- order_by
+- strict_table
+split: heldout
+notes: test case from regression-test (test/intreal.test:10.0)

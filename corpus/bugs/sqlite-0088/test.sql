@@ -1,0 +1,19 @@
+CREATE TABLE t0(
+    c0 INT AS(2) UNIQUE,
+    c1 TEXT UNIQUE,
+    FOREIGN KEY(c0) REFERENCES t0(c1)
+  );
+INSERT INTO t0(c1) VALUES(0.16334143182538696), (0);
+CREATE TEMPORARY TABLE tab (
+    prim DATE PRIMARY KEY,
+    a INTEGER,
+    comp INTEGER AS (a),
+    b INTEGER,
+    x INTEGER
+  );
+INSERT INTO tab (prim, a, b) VALUES ('2001-01-01', 0, 0);
+SELECT * FROM tab;
+INSERT INTO tab (prim, b)
+  VALUES ('2001-01-01',5)
+      ON CONFLICT(prim) DO UPDATE SET  b=excluded.b;
+SELECT * FROM tab;

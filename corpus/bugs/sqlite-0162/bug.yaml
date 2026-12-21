@@ -1,0 +1,37 @@
+id: sqlite-0162
+candidate_id: cand-0259
+title: Incorrect results caused by nested JOIN and BETWEEN
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 8
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/fb28a93f75af10d3cf305e1a8c1cb6656d781bdd
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/befdab472d
+fix:
+  fossil:
+  - f1eae192315335d7e385b0a801a17700a9718d245bda6628518c5df9a1e9d3d6
+  git_fixed: fb28a93f75af10d3cf305e1a8c1cb6656d781bdd
+  git_buggy: 88dcfe56dab431ef7c1bad9b3f55cfcefc28e022
+  date: '2023-11-10T20:55:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:sqlite3Select
+features:
+- between
+- join
+- join_left
+- join_right
+split: heldout
+notes: test case from regression-test (test/joinH.test:12.2)

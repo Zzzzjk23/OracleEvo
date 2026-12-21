@@ -1,0 +1,31 @@
+id: sqlite-0078
+candidate_id: cand-0114
+title: DBSTAT query computes incorrect result for aggregate column
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 254
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=727074e2ae
+fix:
+  fossil:
+  - 74ef6f2b6d9f50ff1d455e2263ba77707c1e8394b25b3f8a3a2a7b6e7f2c481e
+  git_fixed: 6fe63b4ee75bab5f61f3d02565ee69dc3aa2f752
+  git_buggy: e5cf3e990a3810d9097b2e6ccc16e81eb824a60d
+  date: '2020-01-04T14:00:56Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 2
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/dbstat.c
+  functions:
+  - src/dbstat.c:statBestIndex
+features:
+- virtual_table
+split: dev
+notes: test case from sqlancer-bugs (entry 254)

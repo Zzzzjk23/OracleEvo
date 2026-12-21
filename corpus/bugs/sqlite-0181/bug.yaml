@@ -1,0 +1,35 @@
+id: sqlite-0181
+candidate_id: cand-0284
+title: Fix an obscure problem with multiple outer joins, ON clauses and query flattening. Forum [forum:5c8a069d23|thread
+  5c8a069d23].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4f5ae3fc4ec70b440d11154d5072961977264765
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/5c8a069d23
+fix:
+  fossil:
+  - 289daf6cee39625e8f068179cd58efcc1d28242f46064e58ec4175a019cf48ad
+  git_fixed: 4f5ae3fc4ec70b440d11154d5072961977264765
+  git_buggy: 1a4b2117f11fba43ca892936df22681a7c496d46
+  date: '2024-12-09T11:12:12+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:flattenSubquery
+features:
+- join
+- join_cross
+- join_left
+- join_right
+- subquery
+split: heldout
+notes: test case from regression-test (test/select6.test:13.120)

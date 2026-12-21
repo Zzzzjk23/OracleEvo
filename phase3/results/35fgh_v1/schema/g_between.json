@@ -1,0 +1,18 @@
+{
+ "columns": [
+  "cohort",
+  "left",
+  "right",
+  "strategy",
+  "metric",
+  "difference",
+  "n_targets",
+  "n_nonzero_targets",
+  "function_equal"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 144,
+ "scope": "G",
+ "unit": "per 100 and pp",
+ "weighting": "arms, repeats, then targets equal"
+}

@@ -1,0 +1,37 @@
+id: sqlite-0226
+candidate_id: cand-0369
+title: Always take a copy of a value used to drive an index as part of a RIGHT JOIN loop. Otherwise, the
+  RIGHT JOIN loop and the body of the loop it jumps back into may interfere with each other. Possible
+  f…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7932ea0f9a8818a15e0d1ee74072cde61a2d6f41
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d7ad2d0a91b7b837b09b04f78e617fe80eb5ae48f178446c942c2a84e0e0201a
+  git_fixed: 7932ea0f9a8818a15e0d1ee74072cde61a2d6f41
+  git_buggy: 3bc026df6eef2397ea0968404037e1b15d34955d
+  date: '2026-07-29T15:49:38+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:codeAllEqualityTerms
+features:
+- aggregate
+- fn:count
+- index
+- join
+- join_right
+- subquery
+split: heldout
+notes: test case from regression-test (test/joinH.test:17.2)

@@ -1,0 +1,141 @@
+{
+  "candidates": 577,
+  "status": {
+    "excluded": 68,
+    "reproduced": 321,
+    "needs_human": 11,
+    "not_reproduced": 177
+  },
+  "reproduced": 321,
+  "reproduced_non_sqlancer": 251,
+  "expected_from": {
+    "regression-test": 253,
+    "source": 63,
+    "oracle-recheck": 5
+  },
+  "by_source": {
+    "git-log": {
+      "excluded": 68,
+      "reproduced": 234,
+      "not_reproduced": 167,
+      "needs_human": 5
+    },
+    "sqlancer-bugs": {
+      "needs_human": 6,
+      "reproduced": 70,
+      "not_reproduced": 6
+    },
+    "paper": {
+      "reproduced": 17,
+      "not_reproduced": 4
+    }
+  },
+  "by_found_by": {
+    "unknown": {
+      "excluded": 68,
+      "reproduced": 236,
+      "not_reproduced": 167,
+      "needs_human": 5
+    },
+    "PQS": {
+      "needs_human": 4,
+      "reproduced": 37,
+      "not_reproduced": 1
+    },
+    "NoREC": {
+      "reproduced": 35,
+      "not_reproduced": 9,
+      "needs_human": 1
+    },
+    "TLP": {
+      "needs_human": 1,
+      "reproduced": 3
+    },
+    "EET": {
+      "reproduced": 8
+    },
+    "CODDTest": {
+      "reproduced": 2
+    }
+  },
+  "by_fix_year": {
+    "2019": {
+      "excluded": 13,
+      "reproduced": 77,
+      "needs_human": 5,
+      "not_reproduced": 18
+    },
+    "2020": {
+      "reproduced": 16,
+      "not_reproduced": 8,
+      "needs_human": 1,
+      "excluded": 4
+    },
+    "2021": {
+      "reproduced": 19,
+      "not_reproduced": 9
+    },
+    "2022": {
+      "reproduced": 25,
+      "excluded": 5,
+      "not_reproduced": 9
+    },
+    "2023": {
+      "not_reproduced": 12,
+      "excluded": 12,
+      "reproduced": 26,
+      "needs_human": 2
+    },
+    "2024": {
+      "reproduced": 19,
+      "not_reproduced": 5
+    },
+    "2025": {
+      "reproduced": 21,
+      "excluded": 2,
+      "needs_human": 1,
+      "not_reproduced": 4
+    },
+    "2026": {
+      "reproduced": 118,
+      "excluded": 32,
+      "not_reproduced": 112,
+      "needs_human": 2
+    }
+  },
+  "reasons": {
+    "excluded": {
+      "only the buggy version raises an error": 46,
+      "buggy version crashes or times out": 19,
+      "only the fixed version raises an error": 3
+    },
+    "needs_human": {
+      "source gives no machine-checkable expected result": 6,
+      "versions differ only outside the statements the source gives a result for": 4,
+      "cannot evaluate the regression test's expected result": 1
+    },
+    "not_reproduced": {
+      "both versions give the same output": 117,
+      "query fails in both versions": 51,
+      "no executable test case could be extracted": 4,
+      "output differs between 3 runs of the same version": 3,
+      "fixed version fails on the regression query": 1,
+      "fixed output does not match the regression test's expected result": 1
+    }
+  },
+  "needs_human": [
+    "cand-0008",
+    "cand-0024",
+    "cand-0053",
+    "cand-0055",
+    "cand-0095",
+    "cand-0127",
+    "cand-0231",
+    "cand-0239",
+    "cand-0296",
+    "cand-0361",
+    "cand-0364"
+  ],
+  "human_limit": 35,
+  "command": "make reproduce"
+}

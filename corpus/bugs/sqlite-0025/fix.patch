@@ -1,0 +1,14 @@
+diff --git a/src/expr.c b/src/expr.c
+index 4e8251bd89..f69b2a6217 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -44,8 +44,8 @@ char sqlite3TableColumnAffinity(Table *pTab, int iCol){
+ */
+ char sqlite3ExprAffinity(Expr *pExpr){
+   int op;
+-  pExpr = sqlite3ExprSkipCollate(pExpr);
+   if( pExpr->flags & EP_Generic ) return 0;
++  pExpr = sqlite3ExprSkipCollate(pExpr);
+   op = pExpr->op;
+   if( op==TK_SELECT ){
+     assert( pExpr->flags&EP_xIsSelect );

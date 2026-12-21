@@ -1,0 +1,12 @@
+diff --git a/ext/fts5/fts5_main.c b/ext/fts5/fts5_main.c
+index 8faae3c93c..22e1e5929a 100644
+--- a/ext/fts5/fts5_main.c
++++ b/ext/fts5/fts5_main.c
+@@ -687,7 +687,6 @@ static int fts5BestIndexMethod(sqlite3_vtab *pVTab, sqlite3_index_info *pInfo){
+         idxStr[iIdxStr++] = '=';
+         bSeenEq = 1;
+         pInfo->aConstraintUsage[i].argvIndex = ++iCons;
+-        pInfo->aConstraintUsage[i].omit = 1;
+       }
+     }
+   }

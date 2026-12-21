@@ -1,0 +1,17 @@
+{
+ "archive_outcome_equal": 240,
+ "archive_tier_equal": 240,
+ "different_by_mutant": {
+  "mech2:sqlite3ExprCodeTarget#046": 14
+ },
+ "failure_labels": {
+  "F1": 97,
+  "F2": 23
+ },
+ "labels": 240,
+ "remeasured_different": 14,
+ "remeasured_equal": 226,
+ "reversed_orientation": 127,
+ "success_labels": 120,
+ "success_remeasured_equal": 108
+}

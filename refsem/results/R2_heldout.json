@@ -1,0 +1,135 @@
+{
+  "evaluator": "R2",
+  "split": "heldout",
+  "bugs": 160,
+  "covered": 53,
+  "unsupported": 105,
+  "wrong": 2,
+  "coverage": 0.3312,
+  "unsupported_reasons": [
+    [
+      "virtual table",
+      19
+    ],
+    [
+      "row value IN",
+      11
+    ],
+    [
+      "table-valued function",
+      7
+    ],
+    [
+      "trigger",
+      5
+    ],
+    [
+      "expression JSONRemove",
+      3
+    ],
+    [
+      "PRAGMA encoding",
+      3
+    ],
+    [
+      "expression JSONObjectAgg",
+      3
+    ],
+    [
+      "function ieee754()",
+      3
+    ],
+    [
+      "PRAGMA integrity_check",
+      2
+    ],
+    [
+      "window function",
+      2
+    ],
+    [
+      "TypeError: … object is not iterable",
+      2
+    ],
+    [
+      "expression Concat",
+      2
+    ],
+    [
+      "function decimal()",
+      2
+    ],
+    [
+      "row value against a non-row",
+      2
+    ],
+    [
+      "error: no such column: $string",
+      2
+    ],
+    [
+      "function json_array()",
+      2
+    ],
+    [
+      "expression Ceil",
+      2
+    ],
+    [
+      "recursive CTE too large",
+      2
+    ],
+    [
+      "function json_valid()",
+      1
+    ],
+    [
+      "expression Format",
+      1
+    ],
+    [
+      "cannot parse: Invalid expression / Unexpected token. Line 3, Col: 6.",
+      1
+    ],
+    [
+      "column constraint Reference",
+      1
+    ],
+    [
+      "Delete with returning",
+      1
+    ],
+    [
+      "Select with windows",
+      1
+    ],
+    [
+      "error: no such table: generate_series",
+      1
+    ],
+    [
+      "system table sqlite_master",
+      1
+    ],
+    [
+      "function printf()",
+      1
+    ],
+    [
+      "table constraint Constraint",
+      1
+    ],
+    [
+      "expression JSONArrayAgg",
+      1
+    ],
+    [
+      "function decimal_exp()",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0213",
+    "sqlite-0260"
+  ]
+}

@@ -1,0 +1,35 @@
+## statement 1
+error: parse error in "detail=%DETAIL%"
+## statement 2
+error: no such table: t1
+## statement 3
+error: no such table: t1
+## statement 4
+error: no such table: t1
+## statement 5
+error: no such table: t1
+## statement 6
+error: no such table: t1
+## statement 7
+error: no such table: t1
+## statement 8
+error: no such table: t1
+## statement 9
+error: no such table: t1
+## statement 10
+error: no such function: fts5_expr
+## statement 11
+error: no such function: fts5_expr
+## statement 12
+error: no such function: fts5_expr
+## statement 13
+## statement 14
+## statement 15
+## statement 16
+2
+## statement 17
+2
+## statement 18
+## statement 19
+## statement 20
+## statement 21

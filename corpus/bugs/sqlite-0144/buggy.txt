@@ -1,0 +1,319 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+1,2,1,16,12
+2,2,1,26,22
+3,1,1,6,6
+## statement 5
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     66    0                    0   Start at 66
+1     SorterOpen     1     3     0     k(1,B)         0   
+10      IdxGT          2     18    7     1              0   key=r[7]
+11      DeferredSeek   2     0     0                    0   Move 0 to 2.rowid if needed
+12      Column         2     1     15                   0   r[15]= cursor 2 column 1
+13      Column         2     2     16                   0   r[16]=t1x expr-column 2
+14      Column         2     3     17                   0   r[17]= cursor 2 column 3
+15      MakeRecord     15    3     18                   0   r[18]=mkrec(r[15..17])
+16      SorterInsert   1     18    0                    0   key=r[18]
+17    Next           2     10    0                    0   
+18    OpenPseudo     3     18    3                    0   3 columns in r[18]
+19    SorterSort     1     65    0                    0   GROUP BY sort
+2     Integer        0     2     0                    0   r[2]=0; clear abort flag
+20      SorterData     1     18    3                    0   r[18]=data
+21      Column         3     0     6                    0   r[6]= cursor 3 column 0
+22      Compare        5     6     1     k(1,B)         0   r[5] <-> r[6]
+23      Jump           24    28    24                   0   
+24      Move           6     5     1                    0   r[5]=r[6]
+25      Gosub          3     52    0                    0   output one row
+26      IfPos          2     65    0                    0   if r[2]>0 then r[2]-=0, goto 65; check abort flag
+27      Gosub          4     62    0                    0   reset accumulator
+28      Integer        1     19    0                    0   r[19]=1
+29      AggStep        0     19    11    sum(1)         1   accum=r[11] step(r[19])
+3     Null           0     5     5                    0   r[5..5]=NULL
+30      Column         3     1     20                   0   r[20]= cursor 3 column 1
+31      Ne             21    34    20                   80  if r[20]!=r[21] goto 34
+32      Integer        1     19    0                    0   r[19]=1
+33      Goto           0     35    0                    0   
+34      Null           0     19    0                    0   r[19]=NULL
+35      AggStep        0     19    12    sum(1)         1   accum=r[12] step(r[19])
+36      Column         3     2     19                   0   r[19]=t1.c
+37      AggStep        0     19    13    sum(1)         1   accum=r[13] step(r[19])
+38      Column         3     1     20                   0   r[20]= cursor 3 column 1
+39      Ne             21    42    20                   80  if r[20]!=r[21] goto 42
+4     Gosub          4     62    0                    0   
+40      Column         3     2     19                   0   r[19]=t1.c
+41      Goto           0     43    0                    0   
+42      Null           0     19    0                    0   r[19]=NULL
+43      AggStep        0     19    14    sum(1)         1   accum=r[14] step(r[19])
+44      If             1     46    0                    0   
+45      Column         3     0     8                    0   r[8]=t1.a
+46      Integer        1     1     0                    0   r[1]=1; indicate data in accumulator
+47    SorterNext     1     20    0                    0   
+48    Gosub          3     52    0                    0   output final row
+49    Goto           0     65    0                    0   
+5     OpenRead       0     2     0     4              0   root=2 iDb=0; t1
+50    Integer        1     2     0                    0   r[2]=1; set abort flag
+51    Return         3     0     0                    0   
+52    IfPos          1     54    0                    0   if r[1]>0 then r[1]-=0, goto 54; Groupby result generator entry point
+53    Return         3     0     0                    0   
+54    AggFinal       11    1     0     sum(1)         0   accum=r[11] N=1
+55    AggFinal       12    1     0     sum(1)         0   accum=r[12] N=1
+56    AggFinal       13    1     0     sum(1)         0   accum=r[13] N=1
+57    AggFinal       14    1     0     sum(1)         0   accum=r[14] N=1
+58    Copy           8     22    0                    0   r[22]=r[8]
+59    Copy           11    23    3                    0   r[23..26]=r[11..14]
+6     OpenRead       2     3     0     k(5,,,,,)      0   root=3 iDb=0; t1x
+60    ResultRow      22    5     0                    0   output=r[22..26]
+61    Return         3     0     0                    0   end groupby result generator
+62    Null           0     8     14                   0   r[8..14]=NULL
+63    Integer        0     1     0                    0   r[1]=0; indicate accumulator empty
+64    Return         4     0     0                    0   
+65    Halt           0     0     0                    0   
+66    Transaction    0     0     2     0              1   usesStmtJournal=0
+67    Integer        1     21    0                    0   r[21]=1
+68    Goto           0     1     0                    0   
+7     Integer        0     7     0                    0   r[7]=0
+8     SeekGE         2     18    7     1              0   key=r[7]
+9     Integer        10    7     0                    0   r[7]=10
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 6
+1,2,1,16,12
+2,2,1,26,22
+3,1,1,6,6
+## statement 7
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     67    0                    0   Start at 67
+1     SorterOpen     1     4     0     k(1,B)         0   
+10      IdxGT          2     19    7     1              0   key=r[7]
+11      DeferredSeek   2     0     0                    0   Move 0 to 2.rowid if needed
+12      Column         2     1     15                   0   r[15]= cursor 2 column 1
+13      Column         2     1     16                   0   r[16]= cursor 2 column 1
+14      Column         2     2     17                   0   r[17]=t1x expr-column 2
+15      Column         2     3     18                   0   r[18]= cursor 2 column 3
+16      MakeRecord     15    4     19                   0   r[19]=mkrec(r[15..18])
+17      SorterInsert   1     19    0                    0   key=r[19]
+18    Next           2     10    0                    0   
+19    OpenPseudo     3     19    4                    0   4 columns in r[19]
+2     Integer        0     2     0                    0   r[2]=0; clear abort flag
+20    SorterSort     1     66    0                    0   GROUP BY sort
+21      SorterData     1     19    3                    0   r[19]=data
+22      Column         3     0     6                    0   r[6]= cursor 3 column 0
+23      Compare        5     6     1     k(1,B)         0   r[5] <-> r[6]
+24      Jump           25    29    25                   0   
+25      Move           6     5     1                    0   r[5]=r[6]
+26      Gosub          3     53    0                    0   output one row
+27      IfPos          2     66    0                    0   if r[2]>0 then r[2]-=0, goto 66; check abort flag
+28      Gosub          4     63    0                    0   reset accumulator
+29      Integer        1     20    0                    0   r[20]=1
+3     Null           0     5     5                    0   r[5..5]=NULL
+30      AggStep        0     20    11    sum(1)         1   accum=r[11] step(r[20])
+31      Column         3     2     21                   0   r[21]= cursor 3 column 2
+32      Ne             22    35    21                   80  if r[21]!=r[22] goto 35
+33      Integer        1     20    0                    0   r[20]=1
+34      Goto           0     36    0                    0   
+35      Null           0     20    0                    0   r[20]=NULL
+36      AggStep        0     20    12    sum(1)         1   accum=r[12] step(r[20])
+37      Column         3     3     20                   0   r[20]=t1.c
+38      AggStep        0     20    13    sum(1)         1   accum=r[13] step(r[20])
+39      Column         3     2     21                   0   r[21]= cursor 3 column 2
+4     Gosub          4     63    0                    0   
+40      Ne             22    43    21                   80  if r[21]!=r[22] goto 43
+41      Column         3     3     20                   0   r[20]=t1.c
+42      Goto           0     44    0                    0   
+43      Null           0     20    0                    0   r[20]=NULL
+44      AggStep        0     20    14    sum(1)         1   accum=r[14] step(r[20])
+45      If             1     47    0                    0   
+46      Column         3     1     8                    0   r[8]=t1.a
+47      Integer        1     1     0                    0   r[1]=1; indicate data in accumulator
+48    SorterNext     1     21    0                    0   
+49    Gosub          3     53    0                    0   output final row
+5     OpenRead       0     2     0     4              0   root=2 iDb=0; t1
+50    Goto           0     66    0                    0   
+51    Integer        1     2     0                    0   r[2]=1; set abort flag
+52    Return         3     0     0                    0   
+53    IfPos          1     55    0                    0   if r[1]>0 then r[1]-=0, goto 55; Groupby result generator entry point
+54    Return         3     0     0                    0   
+55    AggFinal       11    1     0     sum(1)         0   accum=r[11] N=1
+56    AggFinal       12    1     0     sum(1)         0   accum=r[12] N=1
+57    AggFinal       13    1     0     sum(1)         0   accum=r[13] N=1
+58    AggFinal       14    1     0     sum(1)         0   accum=r[14] N=1
+59    Copy           8     23    0                    0   r[23]=r[8]
+6     OpenRead       2     3     0     k(5,,,,,)      0   root=3 iDb=0; t1x
+60    Copy           11    24    3                    0   r[24..27]=r[11..14]
+61    ResultRow      23    5     0                    0   output=r[23..27]
+62    Return         3     0     0                    0   end groupby result generator
+63    Null           0     8     14                   0   r[8..14]=NULL
+64    Integer        0     1     0                    0   r[1]=0; indicate accumulator empty
+65    Return         4     0     0                    0   
+66    Halt           0     0     0                    0   
+67    Transaction    0     0     2     0              1   usesStmtJournal=0
+68    Integer        1     22    0                    0   r[22]=1
+69    Goto           0     1     0                    0   
+7     Integer        0     7     0                    0   r[7]=0
+8     SeekGE         2     19    7     1              0   key=r[7]
+9     Integer        10    7     0                    0   r[7]=10
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 8
+## statement 9
+## statement 10
+1,2,1,16,12
+2,2,1,26,22
+3,1,1,6,6
+## statement 11
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     57    0                    0   Start at 57
+1     Noop           1     3     0                    0   
+10      Lt             9     38    7     BINARY-8       84  if r[7]<r[9] goto 38
+11      Gt             10    38    7     BINARY-8       84  if r[7]>r[10] goto 38
+12      Column         2     0     6                    0   r[6]= cursor 2 column 0
+13      Compare        5     6     1     k(1,B)         0   r[5] <-> r[6]
+14      Jump           15    19    15                   0   
+15      Move           6     5     1                    0   r[5]=r[6]
+16      Gosub          3     43    0                    0   output one row
+17      IfPos          2     56    0                    0   if r[2]>0 then r[2]-=0, goto 56; check abort flag
+18      Gosub          4     53    0                    0   reset accumulator
+19      Integer        1     7     0                    0   r[7]=1
+2     Integer        0     2     0                    0   r[2]=0; clear abort flag
+20      AggStep        0     7     14    sum(1)         1   accum=r[14] step(r[7])
+21      Column         2     2     8                    0   r[8]= cursor 2 column 2
+22      Ne             18    25    8                    80  if r[8]!=r[18] goto 25
+23      Integer        1     7     0                    0   r[7]=1
+24      Goto           0     26    0                    0   
+25      Null           0     7     0                    0   r[7]=NULL
+26      AggStep        0     7     15    sum(1)         1   accum=r[15] step(r[7])
+27      Column         2     3     7                    0   r[7]= cursor 2 column 3
+28      AggStep        0     7     16    sum(1)         1   accum=r[16] step(r[7])
+29      Column         2     2     8                    0   r[8]= cursor 2 column 2
+3     Null           0     5     5                    0   r[5..5]=NULL
+30      Ne             18    33    8                    80  if r[8]!=r[18] goto 33
+31      Column         2     3     7                    0   r[7]= cursor 2 column 3
+32      Goto           0     34    0                    0   
+33      Null           0     7     0                    0   r[7]=NULL
+34      AggStep        0     7     17    sum(1)         1   accum=r[17] step(r[7])
+35      If             1     37    0                    0   
+36      Column         2     0     11                   0   r[11]= cursor 2 column 0
+37      Integer        1     1     0                    0   r[1]=1; indicate data in accumulator
+38    Next           2     8     0                    1   
+39    Gosub          3     43    0                    0   output final row
+4     Gosub          4     53    0                    0   
+40    Goto           0     56    0                    0   
+41    Integer        1     2     0                    0   r[2]=1; set abort flag
+42    Return         3     0     0                    0   
+43    IfPos          1     45    0                    0   if r[1]>0 then r[1]-=0, goto 45; Groupby result generator entry point
+44    Return         3     0     0                    0   
+45    AggFinal       14    1     0     sum(1)         0   accum=r[14] N=1
+46    AggFinal       15    1     0     sum(1)         0   accum=r[15] N=1
+47    AggFinal       16    1     0     sum(1)         0   accum=r[16] N=1
+48    AggFinal       17    1     0     sum(1)         0   accum=r[17] N=1
+49    Copy           11    19    0                    0   r[19]=r[11]
+5     OpenRead       0     2     0     4              0   root=2 iDb=0; t1
+50    Copy           14    20    3                    0   r[20..23]=r[14..17]
+51    ResultRow      19    5     0                    0   output=r[19..23]
+52    Return         3     0     0                    0   end groupby result generator
+53    Null           0     11    17                   0   r[11..17]=NULL
+54    Integer        0     1     0                    0   r[1]=0; indicate accumulator empty
+55    Return         4     0     0                    0   
+56    Halt           0     0     0                    0   
+57    Transaction    0     0     4     0              1   usesStmtJournal=0
+58    Integer        0     9     0                    0   r[9]=0
+59    Integer        10    10    0                    0   r[10]=10
+6     OpenRead       2     3     0     k(5,,,,,)      0   root=3 iDb=0; t1x
+60    Integer        1     18    0                    0   r[18]=1
+61    Goto           0     1     0                    0   
+7     Rewind         2     39    7     0              0   
+8       DeferredSeek   2     0     0                    0   Move 0 to 2.rowid if needed
+9       Column         2     1     7                    0   r[7]= cursor 2 column 1
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 12
+1,2,1,16,12
+2,2,1,26,22
+3,1,1,6,6
+## statement 13
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     57    0                    0   Start at 57
+1     Noop           1     3     0                    0   
+10      Lt             9     38    7     BINARY-8       84  if r[7]<r[9] goto 38
+11      Gt             10    38    7     BINARY-8       84  if r[7]>r[10] goto 38
+12      Column         2     0     6                    0   r[6]= cursor 2 column 0
+13      Compare        5     6     1     k(1,B)         0   r[5] <-> r[6]
+14      Jump           15    19    15                   0   
+15      Move           6     5     1                    0   r[5]=r[6]
+16      Gosub          3     43    0                    0   output one row
+17      IfPos          2     56    0                    0   if r[2]>0 then r[2]-=0, goto 56; check abort flag
+18      Gosub          4     53    0                    0   reset accumulator
+19      Integer        1     7     0                    0   r[7]=1
+2     Integer        0     2     0                    0   r[2]=0; clear abort flag
+20      AggStep        0     7     14    sum(1)         1   accum=r[14] step(r[7])
+21      Column         2     2     8                    0   r[8]= cursor 2 column 2
+22      Ne             18    25    8                    80  if r[8]!=r[18] goto 25
+23      Integer        1     7     0                    0   r[7]=1
+24      Goto           0     26    0                    0   
+25      Null           0     7     0                    0   r[7]=NULL
+26      AggStep        0     7     15    sum(1)         1   accum=r[15] step(r[7])
+27      Column         2     3     7                    0   r[7]= cursor 2 column 3
+28      AggStep        0     7     16    sum(1)         1   accum=r[16] step(r[7])
+29      Column         2     2     8                    0   r[8]= cursor 2 column 2
+3     Null           0     5     5                    0   r[5..5]=NULL
+30      Ne             18    33    8                    80  if r[8]!=r[18] goto 33
+31      Column         2     3     7                    0   r[7]= cursor 2 column 3
+32      Goto           0     34    0                    0   
+33      Null           0     7     0                    0   r[7]=NULL
+34      AggStep        0     7     17    sum(1)         1   accum=r[17] step(r[7])
+35      If             1     37    0                    0   
+36      Column         2     0     11                   0   r[11]= cursor 2 column 0
+37      Integer        1     1     0                    0   r[1]=1; indicate data in accumulator
+38    Next           2     8     0                    1   
+39    Gosub          3     43    0                    0   output final row
+4     Gosub          4     53    0                    0   
+40    Goto           0     56    0                    0   
+41    Integer        1     2     0                    0   r[2]=1; set abort flag
+42    Return         3     0     0                    0   
+43    IfPos          1     45    0                    0   if r[1]>0 then r[1]-=0, goto 45; Groupby result generator entry point
+44    Return         3     0     0                    0   
+45    AggFinal       14    1     0     sum(1)         0   accum=r[14] N=1
+46    AggFinal       15    1     0     sum(1)         0   accum=r[15] N=1
+47    AggFinal       16    1     0     sum(1)         0   accum=r[16] N=1
+48    AggFinal       17    1     0     sum(1)         0   accum=r[17] N=1
+49    Copy           11    19    0                    0   r[19]=r[11]
+5     OpenRead       0     2     0     4              0   root=2 iDb=0; t1
+50    Copy           14    20    3                    0   r[20..23]=r[14..17]
+51    ResultRow      19    5     0                    0   output=r[19..23]
+52    Return         3     0     0                    0   end groupby result generator
+53    Null           0     11    17                   0   r[11..17]=NULL
+54    Integer        0     1     0                    0   r[1]=0; indicate accumulator empty
+55    Return         4     0     0                    0   
+56    Halt           0     0     0                    0   
+57    Transaction    0     0     4     0              1   usesStmtJournal=0
+58    Integer        0     9     0                    0   r[9]=0
+59    Integer        10    10    0                    0   r[10]=10
+6     OpenRead       2     3     0     k(5,,,,,)      0   root=3 iDb=0; t1x
+60    Integer        1     18    0                    0   r[18]=1
+61    Goto           0     1     0                    0   
+7     Rewind         2     39    7     0              0   
+8       DeferredSeek   2     0     0                    0   Move 0 to 2.rowid if needed
+9       Column         2     1     7                    0   r[7]= cursor 2 column 1
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+1
+2
+## statement 19
+## statement 20
+1
+2
+## statement 21
+## statement 22
+## statement 23
+## statement 24
+## statement 25
+## statement 26
+## statement 27
+## statement 28
+## statement 29
+0
+## statement 30
+1

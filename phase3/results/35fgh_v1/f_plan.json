@@ -1,0 +1,32 @@
+{
+ "anchor_events": 4038,
+ "clean_keys": 429,
+ "clean_targets": 18,
+ "control_levels": {
+  "no_match": 76,
+  "same_database": 8,
+  "same_g_and_predicate": 623,
+  "same_predicate": 225
+ },
+ "expand_cells": 951173,
+ "expand_pairs": 1460,
+ "expand_shared_keys": 125,
+ "expand_targets": 17,
+ "f59_shared_keys": 832,
+ "f59_shared_targets": 21,
+ "f5b_events": 917,
+ "f5b_keys": 752,
+ "f5b_pairs": 13,
+ "keys": 932,
+ "old_hit_exact": [
+  "dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde"
+ ],
+ "old_hit_keys": 714,
+ "old_hit_keys_f4": 558,
+ "old_hit_targets": 5,
+ "old_multi_mapped": 0,
+ "old_recheck": 50,
+ "pairs": 666,
+ "start_templates": 108,
+ "targets": 24
+}

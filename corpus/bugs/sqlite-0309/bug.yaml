@@ -1,0 +1,32 @@
+id: sqlite-0309
+candidate_id: cand-0530
+title: Avoid truncating declared column types that end in "always". Report [bugs:/info/2026-11-04T00:47:45Z
+  | 2026-11-04T00:47:45Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2c15ec606bae5d0da2c655d4943a2d73b6211ebe
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - ab6f3665f960aa1270f1f780548159da7aae7920443ac680f552ce85b5f479ee
+  git_fixed: 2c15ec606bae5d0da2c655d4943a2d73b6211ebe
+  git_buggy: 5909e4f54d42746463186e702fdf63395056844c
+  date: '2026-11-09T20:49:52+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  functions:
+  - src/build.c:sqlite3AddColumn
+features:
+- fn:printf
+- generated_column
+split: heldout
+notes: test case from regression-test (test/gencol1.test:21.1)

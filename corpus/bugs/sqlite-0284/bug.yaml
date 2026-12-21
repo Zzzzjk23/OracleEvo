@@ -1,0 +1,33 @@
+id: sqlite-0284
+candidate_id: cand-0478
+title: Fix an fts5 problem causing auxiliary functions to see an incorrect list of matches in some cases
+  when the query contains a NEAR expression. Report [bugs:/info/2026-10-22T16:41:04Z | 2026-10-22T16:41…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/6de9972df6d8bca1e642feadb438b066375ef072
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - fcddc5ab9ab46852de1500430e16e04739341266651703a868138d666ca45cd6
+  git_fixed: 6de9972df6d8bca1e642feadb438b066375ef072
+  git_buggy: 01f9950f87c274e8af16d55d08f7c06d759dcf26
+  date: '2026-10-24T19:50:13+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_expr.c
+  functions:
+  - ext/fts5/fts5_expr.c:fts5ExprNearTest
+features:
+- fn:highlight
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5near.test:3.1)

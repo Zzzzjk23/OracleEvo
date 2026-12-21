@@ -1,0 +1,38 @@
+id: sqlite-0273
+candidate_id: cand-0456
+title: Be sure to use the correct collating sequence when doing a balanced merge of a four-way or larger
+  compound select. Error goes back to version 3.38.0 (2021). [bugs:/info/2026-10-18T23:46:25Z|Bug 2026-…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bd27afc005f7dc3dd8c1c4ce88cc621a72df347d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 7ee2a48bb3765bfe8cef4ae400eacf77c660f9d5dbaa289ab5f17474fca98cae
+  git_fixed: bd27afc005f7dc3dd8c1c4ce88cc621a72df347d
+  git_buggy: 03c38c992ae0f01fd88957a1b55c254bc0d0f9bc
+  date: '2026-10-20T18:25:01+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:multiSelectByMerge
+features:
+- collate
+- collate_rtrim
+- compound
+- cte
+- fn:generate_series
+- fn:quote
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/merge1.test:200)

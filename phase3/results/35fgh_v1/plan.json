@@ -1,0 +1,57 @@
+{
+ "binaries": 112,
+ "f24": 24,
+ "f24_binaries": 23,
+ "functions": 21,
+ "g_groups": {
+  "G14": {
+   "binaries": 13,
+   "functions": {
+    "computeNumericType": 3,
+    "optimizeAggregateUseOfIndexedExpr": 1,
+    "sqlite3AtoF": 6,
+    "sqlite3ExprCodeTarget": 4
+   },
+   "targets": 14
+  },
+  "G5V": {
+   "binaries": 4,
+   "functions": {
+    "allocateIndexInfo": 5
+   },
+   "targets": 5
+  },
+  "G7T": {
+   "binaries": 7,
+   "functions": {
+    "resolveExprStep": 4,
+    "sqlite3ExprCodeTarget": 2,
+    "substExpr": 1
+   },
+   "targets": 7
+  }
+ },
+ "not_applicable": 18,
+ "pilot_cells": {
+  "F1": 526,
+  "F2": 40,
+  "Hit": 40,
+  "missing_slot": 149,
+  "ref_alarm": 40,
+  "ref_unknown": 161,
+  "target_unknown": 44
+ },
+ "pilot_tiers": {
+  "C": 125,
+  "N": 125,
+  "P": 125,
+  "S": 125
+ },
+ "stages": {
+  "F1": 87,
+  "F2": 19,
+  "raw_hit_rejected": 9,
+  "strict": 7
+ },
+ "targets": 122
+}

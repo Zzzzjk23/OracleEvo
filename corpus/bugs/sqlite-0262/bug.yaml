@@ -1,0 +1,34 @@
+id: sqlite-0262
+candidate_id: cand-0434
+title: Fix DEFAULT so that BLOB values cast to text use the database encoding. [bugs:/info/2026-10-14T17:33:12Z|Bug
+  2026-10-14T17:33:12Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ef3e33c3df1cebefb98f3eb1b9e83112121c1c3a
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 178677e14188117aada456fb068f6c9c6acf577ff6ebb211303e9227dd874e8f
+  git_fixed: ef3e33c3df1cebefb98f3eb1b9e83112121c1c3a
+  git_buggy: 4132f00833c5b7596167ef62bc15ca4b40bcb330
+  date: '2026-10-15T17:36:23+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbemem.c
+  functions:
+  - src/vdbemem.c:valueFromExpr
+features:
+- alter_table
+- cast
+- join
+- pragma
+split: heldout
+notes: test case from regression-test (test/enc.test:enc-15.0)

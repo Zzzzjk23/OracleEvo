@@ -1,0 +1,38 @@
+id: sqlite-0068
+candidate_id: cand-0097
+title: LEFT JOIN malfunctions with partial ISNULL index
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 196
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ca7a26b5a16dfa0c1b4fdfcadb67397428a2e90a
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=7f39060a24
+fix:
+  fossil:
+  - 4066a34da7bcdcece6c438c27f3a11bc49b8c8373b7e1603f30f6225e2bc800a
+  git_fixed: ca7a26b5a16dfa0c1b4fdfcadb67397428a2e90a
+  git_buggy: 61cb4ed7f10f9363572a73c1d087bdb10410835b
+  date: '2019-11-30T19:29:19+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:indexMightHelpWithOrderBy
+  - src/where.c:whereUsablePartialIndex
+  - src/where.c:whereLoopAddBtree
+features:
+- index
+- join
+- join_left
+- partial_index
+split: dev
+notes: test case from sqlancer-bugs (entry 196)

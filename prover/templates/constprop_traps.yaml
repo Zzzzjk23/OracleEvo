@@ -1,0 +1,31 @@
+# 常量传播（CODDTest 类，Zhang & Rigger, SIGMOD 2025）与通用陷阱（只有负对照）。
+# {P} 是谓词，{P_c0=5} 是把谓词里外层 t0.c0 的引用换成常量 5 之后的谓词。
+families:
+  - family: CONSTPROP
+    # SQLite 的类型亲和可能让「c0 = 5」之后 c0 与 5 的行为不同，按计划标为方言敏感。
+    dialect_sensitive: true
+    templates:
+      - id: constprop
+        polarity: positive
+        q1: "SELECT * FROM t0 WHERE c0 = 5 AND ({P})"
+        q2: "SELECT * FROM t0 WHERE c0 = 5 AND ({P_c0=5})"
+
+  - family: TRAP
+    dialect_sensitive: false
+    templates:
+      # 计划原文三个陷阱都没有谓词位；这里给两边加同一个 WHERE {P}，让每个负对照模板配同样的谓词。
+      - id: trap_orderby_limit_min
+        polarity: negative
+        note: ORDER BY c0 LIMIT 1 与 MIN(c0)：NULL 排序、空结果时一边 0 行一边 1 行 NULL
+        q1: "SELECT c0 FROM t0 WHERE {P} ORDER BY c0 LIMIT 1"
+        q2: "SELECT MIN(c0) FROM t0 WHERE {P}"
+      - id: trap_notin_notexists
+        polarity: negative
+        note: NOT IN 子查询与 NOT EXISTS：子查询含 NULL 时 NOT IN 不为真
+        q1: "SELECT * FROM t0 WHERE ({P}) AND c0 NOT IN (SELECT t1.c0 FROM t1)"
+        q2: "SELECT * FROM t0 WHERE ({P}) AND NOT EXISTS (SELECT 1 FROM t1 WHERE t1.c0 = t0.c0)"
+      - id: trap_count_col
+        polarity: negative
+        note: COUNT(c0) 与 COUNT(*)：COUNT(c0) 不数 NULL
+        q1: "SELECT COUNT(c0) FROM t0 WHERE {P}"
+        q2: "SELECT COUNT(*) FROM t0 WHERE {P}"

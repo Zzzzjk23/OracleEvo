@@ -1,0 +1,186 @@
+card: sqlite-0105
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0022__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0022
+  - sqlite-0036
+  - sqlite-0105
+  - sqlite-0150
+  function: whereLoopAddAll
+  line_in_amalgamation: 178945
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+    new: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0\n    ){"
+  explanation: The prerequisite mask is no longer applied for ordinary outer joins, so the planner can
+    reorder tables across a LEFT JOIN and some SELECT statements can return incorrect rows.
+  observable_in:
+    databases: 67
+    queries: 129
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup:
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0105__sqlite3ExprCodeTarget__1
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0105
+  function: sqlite3ExprCodeTarget
+  line_in_amalgamation: 120576
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '          if( pCol->affinity==SQLITE_AFF_REAL ){'
+    new: '          if( pCol->affinity==SQLITE_AFF_REAL && iCol>0 ){'
+  explanation: The REAL-affinity conversion is skipped for the first column in this self-table/index-expression
+    path, so an INTEGER storage representation of a REAL value escapes without OP_RealAffinity. Queries
+    tha
+  observable_in:
+    databases: 1
+    queries: 1
+  caught_by_existing_oracles:
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0051
+    setup:
+    - CREATE TABLE t0(c0 REAL, c1 TEXT);
+    - CREATE INDEX i0 ON t0(+c0, c0);
+    - INSERT INTO t0(c0) VALUES(0);
+    query: SELECT CAST(+ t0.c0 AS BLOB) LIKE 0 FROM t0
+    baseline:
+    - '0'
+    mutant:
+    - '1'
+- id: r2__patch__sqlite-0036__sqlite3ExprAnd__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  - sqlite-0105
+  function: sqlite3ExprAnd
+  line_in_amalgamation: 116271
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))==EP_IsFalse\n     && !IN_RENAME_OBJECT\n\
+      \    ){"
+    new: "    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse|EP_HasFunc))!=0\n     && !IN_RENAME_OBJECT\n  \
+      \  ){"
+  explanation: The mask now treats any nonzero flag as if it were exactly EP_IsFalse, so an AND involving
+    a function or ON-clause flag is folded to constant false even when it is not known false. For example,
+    a WHER
+  observable_in:
+    databases: 88
+    queries: 407
+  caught_by_existing_oracles:
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0004
+    setup: &id001
+    - CREATE TABLE sqlite1234 (id integer);
+    - ALTER TABLE sqlite1234 RENAME TO User;
+    query: SELECT * FROM sqlite_master
+    baseline:
+    - '''table'',''User'',''User'',2,''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''table'',''sqlite1234'',''sqlite1234'',2,''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0004
+    setup: *id001
+    query: SELECT name, sql FROM sqlite_master
+    baseline:
+    - '''User'',''CREATE TABLE "User" (id integer)'''
+    mutant:
+    - '''sqlite1234'',''CREATE TABLE sqlite1234 (id integer)'''
+  - database_of: sqlite-0055
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0 VALUES (-1);
+    query: SELECT * FROM t0 WHERE (t0.c0 GLOB '-*') AND ("c0" IS NOT NULL)
+    baseline:
+    - '-1'
+    mutant: []
+- id: r2__patch__sqlite-0105__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0105
+  function: generateSortTail
+  line_in_amalgamation: 154821
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      VdbeComment((v, \"\
+      %s\", aOutEx[i].zEName));"
+    new: "      sqlite3VdbeAddOp3(v, OP_Column, iSortTab, iRead, regRow+i);\n      sqlite3VdbeAddOp1(v,\
+      \ OP_RealAffinity, regRow+i);\n      VdbeComment((v, \"%s\", aOutEx[i].zEName));"
+  explanation: The output loop now forces every value read from the sorter to REAL affinity. Integer-valued
+    result columns in ORDER BY queries are changed to floating-point values, so some SELECT statements
+    return w
+  observable_in:
+    databases: 12
+    queries: 17
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0038
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES (0);
+    - CREATE INDEX i0 ON t0(NULL > c0) WHERE (NULL NOT NULL);
+    query: SELECT * FROM (SELECT * FROM "t0" ORDER BY 1) AS qa
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'
+  - database_of: sqlite-0080
+    setup: &id002
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0 VALUES('0');
+    - CREATE VIEW v0(c0) AS SELECT CAST(0 AS INT) FROM t0;
+    query: SELECT qa."c0" IS NULL FROM (SELECT * FROM "v0" ORDER BY 1) AS qa
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'
+  - database_of: sqlite-0080
+    setup: *id002
+    query: SELECT * FROM (SELECT * FROM "v0" ORDER BY 1) AS qa WHERE qa."c0" = qa."c0"
+    baseline:
+    - '0'
+    mutant:
+    - '0.0'

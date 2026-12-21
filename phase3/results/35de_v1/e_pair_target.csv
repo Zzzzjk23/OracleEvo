@@ -1,0 +1,11 @@
+cohort,level,pairs,targets,pairs_with_alarm,targets_also_F1,targets_also_F2,targets_also_alarm,targets_also_unknown,after_dropping_alarm_pairs_no_defined,after_dropping_alarm_pairs_F1_only,after_dropping_alarm_pairs_F2_no_hit,after_dropping_alarm_pairs_raw_rejected,after_dropping_alarm_pairs_strict,after_dropping_alarm_pairs_no_candidate_left
+G122,no_defined,171,0,2,0,0,0,0,0,0,0,0,0,0
+G122,F1_only,6146,87,386,87,0,87,87,0,87,0,0,0,0
+G122,F2_no_hit,875,19,31,19,19,19,19,0,0,19,0,0,0
+G122,raw_rejected,20,9,17,9,7,9,9,0,2,7,0,0,0
+G122,strict,11,7,0,7,7,7,7,0,0,0,0,7,0
+D25,no_defined,544,0,7,0,0,0,0,0,0,0,0,0,0
+D25,F1_only,1329,0,93,0,0,0,0,0,0,0,0,0,0
+D25,F2_no_hit,3988,15,95,15,15,13,15,0,0,15,0,0,0
+D25,raw_rejected,7,0,7,0,0,0,0,0,0,0,0,0,0
+D25,strict,82,10,0,10,10,9,10,0,0,0,0,10,0

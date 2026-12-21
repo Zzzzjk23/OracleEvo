@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="592" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,&quot;Noto Sans SC&quot;,sans-serif" viewBox="0 0 760 592" role="img" aria-label="oracle 种群夹在两股压力之间：bug 种群逼它更灵敏，证伪器逼它不冤枉" font-size="13">
+ <rect width="760" height="592" fill="#ffffff"/>
+ <defs>
+  <marker id="co-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+   <path d="M0 0L10 5L0 10z" fill="#8a8a85"/>
+  </marker>
+ </defs>
+ <text x="24" y="30" font-size="15" font-weight="600" fill="#1a1a19">oracle 种群夹在两股压力之间：bug 种群逼它更灵敏，证伪器逼它不冤枉</text>
+ <text x="24" y="52" font-size="11.5" fill="#5c5c57">真实 bug 不参与进化，只做模具和最终裁判</text>
+ <g fill="none" stroke="#8a8a85" stroke-width="1.25">
+  <path d="M120 184V288" marker-end="url(#co-arrow)"/>
+  <path d="M330 288V184" marker-end="url(#co-arrow)"/>
+  <path d="M120 480V376" marker-end="url(#co-arrow)"/>
+  <path d="M330 376V480" marker-end="url(#co-arrow)"/>
+  <path d="M500 140H404" marker-end="url(#co-arrow)"/>
+  <path d="M618 184V332H404" marker-end="url(#co-arrow)"/>
+ </g>
+ <g>
+  <rect x="24" y="96" width="380" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="120" font-weight="600" fill="#1a1a19">bug 种群 · 出题人</text>
+  <text x="36" y="136" font-size="11.5" fill="#5c5c57">以真实 bug 为模具出题，专挑池子抓不到的</text>
+  <text x="36" y="152" font-size="11.5" fill="#5c5c57">适应度 = 池子抓不到 × 可解 × 像真 bug</text>
+  <text x="36" y="168" font-size="11.5" fill="#5c5c57">被抓到的题退出种群，进名人堂作回归</text>
+ </g>
+ <g>
+  <rect x="24" y="288" width="380" height="88" rx="8" fill="#2a6fdb" fill-opacity="0.12" stroke="#2a6fdb" stroke-width="2"/>
+  <text x="36" y="312" font-weight="600" fill="#1a1a19">oracle 种群 · 合成器提出，证伪器把关</text>
+  <text x="36" y="328" font-size="11.5" fill="#1a1a19">上面逼它更灵敏，下面逼它不冤枉</text>
+  <text x="36" y="344" font-size="11.5" fill="#1a1a19">适应度 = 新补上的缺口 − 误报 − 成本</text>
+  <text x="36" y="360" font-size="11.5" fill="#1a1a19">得分按留出考题计；晋升者进池</text>
+ </g>
+ <g>
+  <rect x="24" y="480" width="380" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="504" font-weight="600" fill="#1a1a19">证伪器 · 反例与攻击策略</text>
+  <text x="36" y="520" font-size="11.5" fill="#5c5c57">攻击策略按找到的有效反例数进化</text>
+  <text x="36" y="536" font-size="11.5" fill="#5c5c57">学会新攻击后，对全池回归攻击</text>
+  <text x="36" y="552" font-size="11.5" fill="#5c5c57">误杀与放水都扣分</text>
+ </g>
+ <g>
+  <rect x="500" y="96" width="236" height="88" rx="8" fill="#f0efe9" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="512" y="120" font-weight="600" fill="#1a1a19">真实 bug · 锚</text>
+  <text x="512" y="136" font-size="11.5" fill="#5c5c57">历史 bug 与修复补丁</text>
+  <text x="512" y="152" font-size="11.5" fill="#5c5c57">最新版本上的新 bug</text>
+  <text x="512" y="168" font-size="11.5" fill="#5c5c57">不参与进化，只做模具与裁判</text>
+ </g>
+ <text x="128" y="240" font-size="11.5" fill="#5c5c57">出池子抓不到的题，形成新缺口</text>
+ <text x="338" y="240" font-size="11.5" fill="#5c5c57">抓到的题适应度下降</text>
+ <text x="128" y="432" font-size="11.5" fill="#5c5c57">反例：冤枉了正确的 DBMS</text>
+ <text x="338" y="432" font-size="11.5" fill="#5c5c57">新候选与已晋升者，供攻击</text>
+ <text x="452" y="128" text-anchor="middle" font-size="11.5" fill="#5c5c57">模具与校准</text>
+ <text x="626" y="252" font-size="11.5" fill="#5c5c57">最终裁判</text>
+ <text x="626" y="268" font-size="11.5" fill="#5c5c57">按时间留出</text>
+</svg>

@@ -1,0 +1,164 @@
+card: sqlite-0113
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0113__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0113
+  function: whereLoopAddAll
+  line_in_amalgamation: 178967
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;"
+    new: '      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;'
+  explanation: The prior tables are no longer added as prerequisites when crossing an outer/cross join
+    boundary, so the planner may reorder the right side of a LEFT/CROSS JOIN ahead of its left side. That
+    can violat
+  observable_in:
+    databases: 67
+    queries: 135
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup: &id001
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup: &id002
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup: &id003
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0113__whereLoopAddAll__1
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0113
+  function: whereLoopAddAll
+  line_in_amalgamation: 179000
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    mPrior |= pNew->maskSelf;'
+    new: ''
+  explanation: mPrior is never updated to include tables already processed, so later outer/cross joins
+    do not get the prerequisite masks that keep their FROM terms on the correct side. This can let the
+    planner reord
+  observable_in:
+    databases: 67
+    queries: 135
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup: *id001
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup: *id002
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup: *id003
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: r2__patch__sqlite-0113__disableUnusedSubqueryResultColumns__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0113
+  function: disableUnusedSubqueryResultColumns
+  line_in_amalgamation: 158609
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: Expr *pY = pX->pEList->a[j].pExpr;
+    new: Expr *pY = pX->pEList->a[0].pExpr;
+  explanation: When nulling an unused result column j, the code now always targets the first expression
+    in each compound SELECT. If column 0 is used by the outer query, it is incorrectly overwritten with
+    NULL, causi
+  observable_in:
+    databases: 4
+    queries: 9
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - SubqueryBarrier
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0096
+    setup:
+    - CREATE TABLE t1(x PRIMARY KEY, y);
+    - INSERT INTO t1 VALUES('AAA', 'BBB');
+    - CREATE TABLE t2(z);
+    - INSERT INTO t2 VALUES('t2');
+    - CREATE TABLE t3(x PRIMARY KEY, y);
+    - INSERT INTO t3 VALUES('AAA', 'AAA');
+    query: SELECT coalesce(qa."x", qa."x") FROM (SELECT * FROM "t3" ORDER BY 1) AS qa WHERE qa."x" IS
+      qa."x"
+    baseline:
+    - '''AAA'''
+    mutant:
+    - 'NULL'
+  - database_of: sqlite-0153
+    setup: &id004
+    - CREATE TABLE t1(a INT);
+    - INSERT INTO t1 VALUES(1);
+    - CREATE TABLE t2(b INT);
+    - INSERT INTO t2 VALUES(2);
+    - CREATE TABLE t3(c INT);
+    - INSERT INTO t3 VALUES(3);
+    - CREATE TABLE t4(d INT);
+    - INSERT INTO t4 VALUES(4);
+    - CREATE TABLE t5(e INT);
+    - INSERT INTO t5 VALUES(5);
+    query: SELECT * FROM t1 JOIN t2 ON null RIGHT JOIN t3 ON true           LEFT JOIN (t4 JOIN t5 ON d+1=e)
+      ON d=4
+    baseline:
+    - NULL,NULL,3,4,5
+    mutant:
+    - NULL,NULL,3,NULL,NULL
+  - database_of: sqlite-0153
+    setup: *id004
+    query: SELECT * FROM t1 JOIN t2 ON null RIGHT JOIN t3 ON true           LEFT JOIN (t4 JOIN t5 ON d+1=e)
+      ON d=4 WHERE (e>0) IS NULL
+    baseline: []
+    mutant:
+    - NULL,NULL,3,NULL,NULL

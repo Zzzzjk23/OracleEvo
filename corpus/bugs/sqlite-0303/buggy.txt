@@ -1,0 +1,49 @@
+## statement 1
+## statement 2
+error: no such function: addone
+## statement 3
+error: no such function: addone
+## statement 4
+error: no such function: addone
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+'[[1,2]]'
+## statement 9
+'[[1,2]]'
+## statement 10
+'[[1,2]]'
+## statement 11
+## statement 12
+'[[1,2]]'
+## statement 13
+'[[1,2]]'
+## statement 14
+'[[1,2]]'
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+99,0,'xyzzy',1
+## statement 19
+## statement 20
+## statement 21
+99,0,'xyzzy',1
+## statement 22
+99,0,'xyzzy',1
+## statement 23
+## statement 24
+## statement 25
+## statement 26
+## statement 27
+## statement 28
+1,'b'
+2,'zz'
+3,'zz'
+4,'zz'
+## statement 29
+1,'b'
+2,NULL
+3,'zz'
+4,NULL

@@ -1,0 +1,33 @@
+id: sqlite-0320
+candidate_id: cand-0571
+title: The XFER optimization must compare all columns of an index, not just the key columns. [bugs:/info/2026-12-05T03:04:28Z|Bug
+  2026-12-05T03:04:28Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/fd27955b729b753bb0a59cca5569120db76d09fd
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - cf0cbecd06e5220125dae9e73ecddd8a0265c716a6f20cdbe5211cb60c23bc63
+  git_fixed: fd27955b729b753bb0a59cca5569120db76d09fd
+  git_buggy: bb144c77ba6af174b41eff9bce8c804f9dda9aa3
+  date: '2026-12-05T14:25:28+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  functions:
+  - src/insert.c:xferCompatibleIndex
+features:
+- order_by
+- pragma
+- without_rowid
+split: heldout
+notes: test case from regression-test (test/insert4.test:13.2)

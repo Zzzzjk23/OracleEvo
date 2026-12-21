@@ -1,0 +1,47 @@
+{
+ "stem": "r3__free__sqlite3AtoF__6",
+ "condition": "free",
+ "card": null,
+ "fn": "sqlite3AtoF",
+ "k": 6,
+ "round": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `sqlite3AtoF` (current SQLite)\n```c\n/*\n** The string z[] is an text representation of a real number.\n** Convert this string to a double and write it into *pResult.\n**\n** z[] must be UTF-8 and zero-terminated.\n**\n** Return positive if the result is a valid real number (or integer) and\n** zero or negative if the string is empty or contains extraneous text.\n** Lower bits of the return value contain addition information about the\n** parse:\n**\n**   bit 0       =>   Set if any prefix of the input is valid.  Clear if\n**                    there is no prefix of the input that can be seen as\n**                    a valid floating point number.\n**   bit 1       =>   Set if the input contains a decimal point or eNNN\n**                    clause or other text that disqualifies it as an\n**                    integer value.  Zero if the input is an integer.\n**   bit 2       =>   The input is exactly 0.0, not an underflow from\n**                    some value near zero.\n**   bit 3       =>   Set if there are more than about 19 significant\n**                    digits in the input.\n**   bit 4       =>   The input is a special value like \"Inf\" or \"NaN\"\n**\n** If the input contains a syntax error but begins with text that might\n** be a valid number of some kind, then the result is negative.  The\n** result is only zero if no prefix of the input could be interpreted as\n** a number.\n**\n** Leading and trailing whitespace is ignored.  Valid numbers are in\n** one of the formats below:\n**\n**    [+-]digits[E[+-]digits]\n**    [+-]digits.[digits][E[+-]digits]\n**    [+-].digits[E[+-]digits]\n**\n** Algorithm sketch:  Compute an unsigned 64-bit integer s and a base-10\n** exponent d such that the value encoding by the input is s*pow(10,d).\n** Then invoke sqlite3Fp10Convert2() to calculated the closest possible\n** IEEE754 double.  The sign is added back afterwards, if the input string\n** starts with a \"-\".  The use of an unsigned 64-bit s mantissa means that\n** only about the first 19 significant digits of the input can contribute\n** to the result.  This can result in suboptimal rounding decisions when\n** correct rounding requires more than 19 input digits.  For example,\n** this routine renders \"3500000000000000.2500001\" as\n** 3500000000000000.0 instead of 3500000000000000.5 because the decision\n** to round up instead of using banker's rounding to round down is determined\n** by the 23rd significant digit, which this routine ignores. It is not\n** possible to do better without some kind of BigNum.\n*/\nSQLITE_PRIVATE int sqlite3AtoF(const char *zIn, double *pResult){\n#ifndef SQLITE_OMIT_FLOATING_POINT\n  const unsigned char *z = (const unsigned char*)zIn;\n  int neg = 0;       /* True for a negative value */\n  u64 s = 0;         /* mantissa */\n  i64 d = 0;         /* Value is s * pow(10,d) */\n  int mState = 0;    /* 1: digit seen 2: fp 4: hard-zero */\n  unsigned v;        /* Value of a single digit */\n\n  start_of_text:\n  if( (v = (unsigned)z[0] - '0')<10 ){\n    parse_integer_part:\n    mState = 1;\n    s = v;\n    z++;\n    while( (v = (unsigned)z[0] - '0')<10 ){\n      s = s*10 + v;\n      z++;\n      if( s>=(LARGEST_UINT64-9)/10 ){\n        mState = 9;\n        while( sqlite3Isdigit(z[0]) ){ z++; d++; }\n        break;\n      }\n    }\n  }else if( z[0]=='-' ){\n    neg = 1;\n    z++;\n    if( (v = (unsigned)z[0] - '0')<10 ) goto parse_integer_part;\n  }else if( z[0]=='+' ){\n    z++;\n    if( (v = (unsigned)z[0] - '0')<10 ) goto parse_integer_part;\n  }else if( sqlite3Isspace(z[0]) ){\n    do{ z++; }while( sqlite3Isspace(z[0]) );\n    goto start_of_text;\n  }else{\n    s = 0;\n  }\n\n  /* if decimal point is present */\n  if( *z=='.' ){\n    z++;\n    if( sqlite3Isdigit(z[0]) ){\n      mState |= 1;\n      do{\n        if( s<(LARGEST_UINT64-9)/10 ){\n          s = s*10 + z[0] - '0';\n          d--;\n        }else{\n          mState = 11;\n        }\n      }while( sqlite3Isdigit(*++z) );\n    }else if( mState==0 ){\n      *pResult = 0.0;\n      return 0;\n    }\n    mState |= 2;\n  }else if( mState==0 ){\n    if( sqlite3StrICmp((const char*)z,\"Inf\")==0 ){\n      *pResult = neg ? -INFINITY : INFINITY;\n      return 0x13;\n    }else{\n      *pResult = 0.0;\n      return 0;\n    }\n  }\n\n  /* if exponent is present */\n  if( *z=='e' || *z=='E' ){\n    int esign;\n    z++;\n\n    /* get sign of exponent */\n    if( *z=='-' ){\n      esign = -1;\n      z++;\n    }else{\n      esign = +1;\n      if( *z=='+' ){\n        z++;\n      }\n    }\n    /* copy digits to exponent */\n    if( (v = (unsigned)z[0] - '0')<10 ){\n      u64 exp = v;\n      z++;\n      mState |= 2;\n      while( (v = (unsigned)z[0] - '0')<10 ){\n        exp = exp*10 + v + (exp & (0xffULL<<32));\n        z++;\n      }\n      d += esign*(exp & ((1ULL<<48)-1));\n    }else{\n      z--;  /* Leave z[0] at 'e' or '+' or '-',\n            ** so that the return is 0 or -1 */\n    }\n  }\n\n  /* Convert s*pow(10,d) into real */\n  if( s==0 ){\n    *pResult = 0.0;\n    mState |= 4;\n  }else{\n    *pResult = sqlite3Fp10Convert2(s,d);\n  }\n  if( neg ) *pResult = -*pResult;\n  assert( !sqlite3IsNaN(*pResult) );\n\n  /* return true if number and no extra non-whitespace characters after */\n  if( z[0]==0 ){\n    return mState;\n  }\n  if( sqlite3Isspace(z[0]) ){\n    do{ z++; }while( sqlite3Isspace(*z) );\n    if( z[0]==0 ){\n      return mState;\n    }\n  }\n  return 0xfffffff0 | mState;\n#else\n  return sqlite3Atoi64(zIn, pResult, strlen(zIn), SQLITE_UTF8)==0;\n#endif /* SQLITE_OMIT_FLOATING_POINT */\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake. Prefer a bug in how a VALUE is computed or converted (type conversion, affinity, collation, NULL handling, comparison, column selection, result ordering) over a bug in which tables are joined or which index is chosen.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797030804034685dd688fda9066453388d2a04a134ef6db63e",
+  "object": "chat.completion",
+  "created": 1797030805,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"      while( (v = (unsigned)z[0] - '0')<10 ){\\n        exp = exp*10 + v + (exp & (0xffULL<<32));\\n        z++;\\n      }\\n      d += esign*(exp & ((1ULL<<48)-1));\",\n  \"new\": \"      while( (v = (unsigned)z[0] - '0')<10 ){\\n        exp = exp*10 + v + (exp & (0xffULL<<32));\\n        z++;\\n      }\\n      d += (exp & ((1ULL<<48)-1)) / esign;\",\n  \"explanation\": \"The exponent is applied by dividing by the sign instead of multiplying by it, so negative exponents are applied with the wrong sign (and multiply/divide by +1 for positive exponents just multiplies by 1 instead of adding the exponent), producing wrong float values for inputs with an exponent.\"\n}\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1952,
+   "completion_tokens": 217,
+   "total_tokens": 2169,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

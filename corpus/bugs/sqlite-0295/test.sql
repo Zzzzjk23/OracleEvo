@@ -1,0 +1,6 @@
+CREATE TABLE main.t(a, b, c);
+INSERT INTO t VALUES(1, 2, 3);
+CREATE TRIGGER main.tr AFTER UPDATE ON t BEGIN SELECT new.c; END;
+CREATE TEMP TABLE t(a, b, c);
+ALTER TABLE main.t RENAME COLUMN c TO cc;
+SELECT sql FROM main.sqlite_schema ORDER BY name;

@@ -1,0 +1,36 @@
+id: sqlite-0292
+candidate_id: cand-0494
+title: Fix ALTER TABLE so that it works when a trigger contains an UPSERT with more than one ON CONFLICT
+  clause. Report [bugs:/info/2026-10-27T19:46:34Z | 2026-10-27T19:46:34Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9306117df843c2630d2ac5083574d5a8cbd4c40c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 3c038169f7db16829c0f50f1808719de0e4d93ba971b49ffc0760eabba40cfd9
+  git_fixed: 9306117df843c2630d2ac5083574d5a8cbd4c40c
+  git_buggy: fb4a53852df0661272b504e2671bf564e713fdf0
+  date: '2026-10-30T20:32:13+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/alter.c
+  functions:
+  - src/alter.c:renameResolveTrigger
+  - src/alter.c:renameWalkTrigger
+  - src/alter.c:renameColumnFunc
+features:
+- alter_table
+- dml_update
+- trigger
+- upsert
+split: heldout
+notes: test case from regression-test (test/altercol.test:25.1)

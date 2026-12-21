@@ -1,0 +1,43 @@
+id: sqlite-0180
+candidate_id: cand-0283
+title: On x64 hardware, round-trip uint64_t&rarr;double&rarr;uint64_t conversions fail for values greater
+  than UINT64_MAX-2047. This caused the SQLite text-to-float converter routine to give incorrect resul…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1a4b2117f11fba43ca892936df22681a7c496d46
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/569a7209179a7f5e
+fix:
+  fossil:
+  - 81342fa6dd03fffbe7d4d699ff049dcef4d30344578bb6f91cb58a4e5a4f6036
+  git_fixed: 1a4b2117f11fba43ca892936df22681a7c496d46
+  git_buggy: ef636cc3cd72b2a7f5803777b95419b279baacab
+  date: '2024-12-07T14:48:55+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/util.c
+  functions:
+  - src/util.c:sqlite3AtoF
+features:
+- aggregate
+- cast
+- compound
+- cte
+- fn:count
+- fn:format
+- fn:randomblob
+- fn:substr
+- glob
+- index
+- order_by
+- pragma
+- subquery
+split: heldout
+notes: test case from regression-test (test/atof1.test:atof-3.1)

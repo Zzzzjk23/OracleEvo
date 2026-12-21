@@ -1,0 +1,33 @@
+id: sqlite-0298
+candidate_id: cand-0511
+title: A large integer that has no exact floating point representation ought not be converted to floating
+  point when comparing aainst a REAL value. [bugs:/info/2026-11-03T02:13:29Z|Bug 2026-11-03T02:13:29Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/dbad999ef5a9364f8d64aacd784684b81d2e6124
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d0770f6f5622dcd1ae45f05a6885385490b7871c5ed676404872e0c92ebbd407
+  git_fixed: dbad999ef5a9364f8d64aacd784684b81d2e6124
+  git_buggy: 38b4005a745fcefa66fb6e746a1a86a3bbaaecb9
+  date: '2026-11-04T10:59:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3FindInIndex
+  - src/expr.c:exprINAffinity
+features:
+- in
+- subquery
+split: heldout
+notes: test case from regression-test (test/intreal.test:8.0)

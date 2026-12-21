@@ -1,0 +1,23 @@
+SELECT (SELECT 'ABC' COLLATE nocase) = 'abc'
+;
+SELECT ('ABC' COLLATE nocase) = 'abc'
+;
+SELECT ( (SELECT 'ABC' COLLATE nocase), 555 ) = ('abc', 555)
+;
+SELECT ( SELECT 'ABC' COLLATE nocase, 555 ) = ('abc', 555)
+;
+SELECT ( ('ABC' COLLATE nocase), 555) = ('abc', 555)
+;
+SELECT CASE (SELECT 'ABC' COLLATE nocase) WHEN 'abc' THEN 1 ELSE 0 END
+;
+SELECT CASE ('ABC' COLLATE nocase) WHEN 'abc' THEN 1 ELSE 0 END
+;
+SELECT 
+  CASE ((SELECT 'ABC' COLLATE nocase), 555) WHEN ('abc', 555) THEN 1 ELSE 0 END
+;
+SELECT 
+  CASE (('ABC' COLLATE nocase), 555) WHEN ('abc', 555) THEN 1 ELSE 0 END
+;
+SELECT 
+  CASE (SELECT 'ABC' COLLATE nocase, 555) WHEN ('abc', 555) THEN 1 ELSE 0 END
+;

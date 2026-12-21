@@ -1,0 +1,131 @@
+{
+ "archive": {
+  "digest_equal": true,
+  "old_files": 1124,
+  "old_files_changed": [],
+  "preflight": "OK"
+ },
+ "checks": {
+  "archive": true,
+  "lock": true,
+  "matrices": true,
+  "recomputed": true,
+  "reports": true,
+  "retier": true,
+  "separate": true
+ },
+ "lock": {
+  "code_added_after_lock": [
+   "label_probe.py",
+   "report.py",
+   "report_d1.py",
+   "report_d2.py",
+   "report_e.py",
+   "retier.py",
+   "verify.py"
+  ],
+  "code_changed_after_lock": [
+   "__main__.py",
+   "analyze.py",
+   "d1.py",
+   "trace.py"
+  ],
+  "config_equal": true,
+  "private_changed": [],
+  "trace_sample_equal": true,
+  "trace_strata_equal": true
+ },
+ "matrices": {
+  "bridge": true,
+  "g122": true,
+  "old32": true
+ },
+ "recomputed": {
+  "analyze": {
+   "different": [],
+   "files": 11
+  },
+  "d1": {
+   "different": [],
+   "files": 10
+  },
+  "d2": {
+   "different": [],
+   "files": 9
+  },
+  "outcomes": {
+   "different": [],
+   "files": 5
+  }
+ },
+ "reports": {
+  "3.5D1_generalization.md": true,
+  "3.5D2_input_oracle.md": true,
+  "3.5DE_summary.md": true,
+  "3.5E_failure_stages.md": true
+ },
+ "retier": {
+  "by_tier": {
+   "C": 92,
+   "N": 1662,
+   "P": 96,
+   "S": 150
+  },
+  "different": 0,
+  "examples": [],
+  "same_tier_file": true,
+  "tiers_sha256": "3c488ee1781ad0b9c1ab1dc8324824756f006d1f6cb30e329dabd6e2fcf9546f",
+  "units": 2000
+ },
+ "separate_d1": {
+  "equal": true,
+  "max_abs_error": 4.606381054372832e-09,
+  "values": {
+   "B1|raw": [
+    23.577777778,
+    23.577777778,
+    137,
+    56
+   ],
+   "B1|strict": [
+    14.388888889,
+    14.388888889,
+    98,
+    51
+   ],
+   "B2|raw": [
+    13.063171397,
+    14.452060285,
+    92,
+    24
+   ],
+   "B2|strict": [
+    6.026936027,
+    5.900673401,
+    34,
+    21
+   ]
+  }
+ },
+ "separate_d2": {
+  "equal": true,
+  "max_abs_error": 4.936495656693296e-11,
+  "values": [
+   1.209680577,
+   0.867267442,
+   3272747
+  ]
+ },
+ "separate_trace": {
+  "equal": true,
+  "max_abs_error": 4.651209972728054e-11,
+  "values": {
+   "C": 0.014700783775838909,
+   "N": 0.7894196128534879,
+   "P": 0.02834125557385656,
+   "S": 0.02860839970741384,
+   "U": 0.1389299480894028
+  }
+ },
+ "status": "OK"
+}

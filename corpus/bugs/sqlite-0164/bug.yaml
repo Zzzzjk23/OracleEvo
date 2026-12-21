@@ -1,0 +1,32 @@
+id: sqlite-0164
+candidate_id: cand-0262
+title: Ensure that the replace() SQL function always returns a TEXT value even when its first argument
+  is numeric and its second argument is an empty string. Fix for the issue reported by [forum:/forumpost/…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8dca1905edbfb064b8bd99d3ffb07deeb370f8f8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/3776b48e71
+fix:
+  fossil:
+  - 01868ebcd25fadb2034da234c0636e82d07c5abc902ef66493cadfc988e74d7b
+  git_fixed: 8dca1905edbfb064b8bd99d3ffb07deeb370f8f8
+  git_buggy: 777a08893bd08bfed6fc09e498912fb63d974d83
+  date: '2024-01-20T13:18:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:replaceFunc
+features:
+- fn:replace
+- fn:typeof
+split: heldout
+notes: test case from regression-test (test/func.test:func-21.9); reduced from 222 to 1 statements

@@ -1,0 +1,42 @@
+id: sqlite-0321
+candidate_id: cand-0572
+title: Correctly process an "x is NULL" expression in the first row of a multi-row VALUES clause. [bugs:/info/2026-12-05T05:44:49Z|Bug
+  2026-12-05T05:44:49Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/64c6b831313adf0888ebc7af2e66fd1d8df60b1f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 482228772c63c48f2d25531b4f8d631916aef8220d5ded9136a28f9f48aedcdd
+  git_fixed: 64c6b831313adf0888ebc7af2e66fd1d8df60b1f
+  git_buggy: fd27955b729b753bb0a59cca5569120db76d09fd
+  date: '2026-12-05T14:43:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/insert.c
+  - src/sqliteInt.h
+  functions:
+  - src/expr.c:exprNodeIsConstantFunction
+  - src/expr.c:sqlite3ExprIsConstant
+  - src/expr.c:sqlite3ExprListIsConstant
+  - src/insert.c:sqlite3MultiValuesEnd
+  - src/insert.c:exprListIsNoAffinity
+  - src/insert.c:sqlite3MultiValues
+  - src/sqliteInt.h:sqlite3ExprIsSingleTableConstraint
+features:
+- aggregate
+- fn:count
+- in
+- row_value
+split: heldout
+notes: test case from regression-test (test/values.test:22.2)

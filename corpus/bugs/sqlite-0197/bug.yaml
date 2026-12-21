@@ -1,0 +1,33 @@
+id: sqlite-0197
+candidate_id: cand-0304
+title: Do not apply the [/info/e33da6d5dc964db8|EXISTS-to-JOIN optimization] if the subquery contains
+  a LIMIT clause. [forum:/forumpost/2025-07-23T10:59:14z|forum post 2025-07-23T10:59:14z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/6d7be8293e648100c5cbd1c8907ac12028f2c8fc
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 314c493f273a34dff7b9f954e7553bc540bbcf5b913f779ef9ce0b9ba11acf7a
+  git_fixed: 6d7be8293e648100c5cbd1c8907ac12028f2c8fc
+  git_buggy: 5a6f6513970a87781dcc0910a26839c69da7cdc6
+  date: '2025-07-23T12:48:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:existsToJoin
+features:
+- exists
+- limit
+- subquery
+split: heldout
+notes: test case from regression-test (test/existsexpr.test:8.0)

@@ -1,0 +1,37 @@
+id: sqlite-0150
+candidate_id: cand-0240
+title: 'Listing 8: A bug found in SQLite related to JOIN'
+source:
+- kind: paper
+  paper: CODDTest
+  url: https://arxiv.org/pdf/2501.11252
+  entry: 10
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/908dec740443f3253ca74a325c17d8fc36c8a046
+found_by: CODDTest
+report_url: https://sqlite.org/forum/forumpost/96cd4a7e9e
+fix:
+  fossil:
+  - d095da0e7a24e3bcab6495d964f76a86d7a5910d2d6edddc6e8092bfa6084fe6
+  git_fixed: 908dec740443f3253ca74a325c17d8fc36c8a046
+  git_buggy: e01e3b5b9491759108c205d2fe6c1b1c1be60120
+  date: '2023-05-01T11:24:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprListToValues
+  - src/expr.c:sqlite3ExprAnd
+features:
+- join
+- join_full
+- view
+split: dev
+notes: test case from regression-test (test/join.test:join-29.1)

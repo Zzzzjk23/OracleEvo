@@ -1,0 +1,32 @@
+id: sqlite-0023
+candidate_id: cand-0030
+title: CAST('.' AS NUMERIC) computes 0.0 rather than 0
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 37
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/378a7d356b954de44ea5274422d0ba5dfaf11501
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=412bba9b22
+fix:
+  fossil:
+  - 57050162294efec90caa5cc3c2f8c1a85215526adcf57b284ce2d2e799286b78
+  git_fixed: 378a7d356b954de44ea5274422d0ba5dfaf11501
+  git_buggy: e4a9e4d0e57be6228936dc06936a7aa09e551d46
+  date: '2019-06-10T23:45:10+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/util.c
+  functions:
+  - src/util.c:sqlite3AtoF
+features: []
+split: dev
+notes: test case from sqlancer-bugs (entry 37)

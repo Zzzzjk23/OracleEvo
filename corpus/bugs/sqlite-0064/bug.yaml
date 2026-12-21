@@ -1,0 +1,37 @@
+id: sqlite-0064
+candidate_id: cand-0089
+title: Incorrect result for GLOB operator
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 170
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/39b30a7d6bfcf46cd24688006b1106c6ea313da2
+found_by: NoREC
+report_url: https://sqlite.org/src/tktview?name=a9efb42811
+fix:
+  fossil:
+  - 17e9f65814264de9c35bc5ba94e0a66fbbf1200c00d33ab9a19a0b6f92bc685a
+  git_fixed: 39b30a7d6bfcf46cd24688006b1106c6ea313da2
+  git_buggy: 978256f3d8dc66152825fe4d4175994750b0fd68
+  date: '2019-11-02T13:32:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/delete.c
+  functions:
+  - src/delete.c:sqlite3GenerateIndexKey
+features:
+- aggregate
+- fn:count
+- glob
+- index
+- partial_index
+split: dev
+notes: test case from sqlancer-bugs (entry 170)

@@ -1,0 +1,35 @@
+id: sqlite-0282
+candidate_id: cand-0470
+title: Fix query planner error in the case of a multi-index OR on a WITHOUT ROWID table where the OR-term
+  uses the seek-scan optimization. [bugs:/info/2026-10-23T03:09:01Z|Bug 2026-10-23T03:09:01Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0ccc01d3d94f49a37e9575f639ea0a6ea46eb8fc
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - b33ff35e6246a9dc62205db244511eead28fae90cea686e205effae5e6cc5b49
+  git_fixed: 0ccc01d3d94f49a37e9575f639ea0a6ea46eb8fc
+  git_buggy: a9940a8503aa0739f55984dd3f909cbc0bdf488b
+  date: '2026-10-23T12:14:17+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 15
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- analyze
+- dml_update
+- in
+- index
+- without_rowid
+split: heldout
+notes: test case from regression-test (test/seekscan1.test:4.1)

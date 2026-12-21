@@ -1,0 +1,21 @@
+{
+ "columns": [
+  "cohort",
+  "group",
+  "draw",
+  "R_R",
+  "R_O",
+  "R_Y",
+  "R_S",
+  "L_minus_R_pp",
+  "both",
+  "only_L",
+  "only_R",
+  "neither"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 180,
+ "scope": "G",
+ "unit": "per 100 and pp",
+ "weighting": "targets equal, one row per draw"
+}

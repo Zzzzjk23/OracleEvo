@@ -1,0 +1,40 @@
+id: sqlite-0221
+candidate_id: cand-0345
+title: Fix rounding behavior in the decimal extension when all leading digits are 9 and there is not fractional
+  component. [bugs:/info/2026-06-15T03:49:42Z|Bug 2026-06-15T03:49:42Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/9c2ac0b6e328a073c89828dd8a61a8a861296391
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - c6a3b18ee9eb4b8dda57fab94aea9c61aed5e1ffe600f0bcf2c90ca752f2512b
+  git_fixed: 9c2ac0b6e328a073c89828dd8a61a8a861296391
+  git_buggy: a5e51162288fb3f4059d7527ff9317d77e4d050d
+  date: '2026-06-15T10:13:31+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 17
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/decimal.c
+  functions:
+  - ext/misc/decimal.c:decimal_result
+  - ext/misc/decimal.c:decimal_round
+features:
+- aggregate
+- collate
+- compound
+- cte
+- fn:count
+- join
+- join_cross
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/decimal.test:7000); reduced from 46 to 17 statements

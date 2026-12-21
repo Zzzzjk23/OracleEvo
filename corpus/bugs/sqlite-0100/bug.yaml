@@ -1,0 +1,35 @@
+id: sqlite-0100
+candidate_id: cand-0153
+title: unordered WITHOUT ROWID table
+source:
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 17
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/756748ea865afeaa5477cf185785636e9dc54d38
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6c8960f545
+fix:
+  fossil:
+  - c21bc5a2353e660f2acf5ed916921a4ee416910d0b3f2deb512a05c54138d1c0
+  git_fixed: 756748ea865afeaa5477cf185785636e9dc54d38
+  git_buggy: 7ffb16b495197e484ad631da8a90fc29591c1a67
+  date: '2021-05-13T13:43:40+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: oracle-recheck
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- alter_table
+- without_rowid
+split: dev
+notes: test case from paper:SQLRight (entry 17)

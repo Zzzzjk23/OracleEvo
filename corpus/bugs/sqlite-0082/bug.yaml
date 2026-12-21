@@ -1,0 +1,31 @@
+id: sqlite-0082
+candidate_id: cand-0120
+title: Do not allow the "PRAGMA encoding" statement to change the database encoding if TEMP content exists,
+  or content in any other attached database. Formerly, encoding changes were allowed if just the mai…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b5f0e4057895bf48f78f5f1a43b561621fea76cf
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=a08879a4a476eea9
+fix:
+  fossil:
+  - 03b003c988d27f3aa1b1e44972ee5a3c7e44ad667ec7f2b8a31d0411c66583d3
+  git_fixed: b5f0e4057895bf48f78f5f1a43b561621fea76cf
+  git_buggy: be22a85406137a112851006c3cf329f190a41597
+  date: '2020-01-15T16:20:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/pragma.c
+  functions:
+  - src/pragma.c:sqlite3Pragma
+features:
+- pragma
+split: dev
+notes: test case from regression-test (test/enc2.test:enc2-11.10)

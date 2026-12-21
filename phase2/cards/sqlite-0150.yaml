@@ -1,0 +1,56 @@
+id: sqlite-0150
+title: 'Listing 8: A bug found in SQLite related to JOIN'
+location:
+  functions:
+  - src/expr.c:sqlite3ExprAnd
+  hottest_function: src/expr.c:sqlite3ExprAnd
+  patch: corpus/bugs/sqlite-0150/fix.patch
+mechanism:
+  from: 修复提交信息原文，908dec740443f3253ca74a325c17d8fc36c8a046
+  text: 'Do not apply the "AND false" optimization if either operand comes from the
+
+    ON clause of a join.  Fix for the problem identified by
+
+    [forum:/forumpost/96cd4a7e9e|forum post 96cd4a7e9e].'
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - NULL,NULL,1
+  buggy: []
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: no_divergence
+build:
+  git_buggy: e01e3b5b9491759108c205d2fe6c1b1c1be60120
+  git_fixed: 908dec740443f3253ca74a325c17d8fc36c8a046
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t0(a INT);
+  - INSERT INTO t0(a) VALUES (1);
+  - CREATE TABLE t1(b INT);
+  - CREATE VIEW v2(c) AS SELECT 3 FROM t1;
+  query: SELECT * FROM t1 JOIN v2 ON 0     FULL OUTER JOIN t0 ON true;
+heldout:
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM t1 JOIN v2 ON 0     FULL OUTER JOIN t0 ON true;
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t0(a INT);
+  - INSERT INTO t0 DEFAULT VALUES;
+  - INSERT INTO t0(a) VALUES (1);
+  - CREATE TABLE t1(b INT);
+  - CREATE VIEW v2(c) AS SELECT 3 FROM t1;
+  query: SELECT * FROM t1 JOIN v2 ON 0     FULL OUTER JOIN t0 ON true;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t0(a INT);
+  - INSERT INTO t0(a) VALUES (1);
+  - INSERT INTO t0(a) VALUES (1);
+  - CREATE TABLE t1(b INT);
+  - CREATE VIEW v2(c) AS SELECT 3 FROM t1;
+  query: SELECT * FROM t1 JOIN v2 ON 0     FULL OUTER JOIN t0 ON true;

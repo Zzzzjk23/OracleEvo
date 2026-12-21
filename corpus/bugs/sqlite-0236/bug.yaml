@@ -1,0 +1,34 @@
+id: sqlite-0236
+candidate_id: cand-0386
+title: The optimization of disabling an ORDER BY term if it is constrained by an equality comparison with
+  a column from an outer query does not work if there is an affinity mismatch between the two columns.…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/85e7fd94d953efcf0fb307eaf1c161bd74307b5e
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 383e42bc1096d6fe6a2a0a147da90a1bb0bfb37c78a3288bbacaaf9bf7ac17c4
+  git_fixed: 85e7fd94d953efcf0fb307eaf1c161bd74307b5e
+  git_buggy: 4efa7a477eb89ea9d6e3edb87198215b1c598461
+  date: '2026-08-24T00:08:45+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:wherePathSatisfiesOrderBy
+features:
+- join
+- join_cross
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/orderby5.test:5.3)

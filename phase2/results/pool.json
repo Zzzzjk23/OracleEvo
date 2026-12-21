@@ -1,0 +1,974 @@
+[
+ {
+  "id": "sqlite-0001",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0002",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0003",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0005",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0006",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0007",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0010",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0011",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0013",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0014",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0017",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "no_divergence",
+   "EET": "no_divergence",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0018",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 0
+ },
+ {
+  "id": "sqlite-0019",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0021",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0022",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0029",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0030",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "no_divergence",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 1
+ },
+ {
+  "id": "sqlite-0031",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "no_divergence",
+   "EET": "no_divergence",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0036",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "no_divergence",
+   "EET": "no_divergence",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0037",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0038",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0039",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "no_divergence",
+   "EET": "no_divergence",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0042",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0043",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0044",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0046",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0047",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0048",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0049",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0050",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0051",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0052",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 1
+ },
+ {
+  "id": "sqlite-0053",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0054",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0055",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0058",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0059",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0061",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0062",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0063",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0066",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0067",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0068",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0074",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0075",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0076",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0080",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0083",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0087",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0089",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0093",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0096",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0098",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0099",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0100",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0102",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0105",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "not_applicable"
+  },
+  "shape": "values",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0107",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0108",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0111",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "caught",
+   "EET": "no_divergence",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0113",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0116",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0120",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "no_divergence",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0121",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "no_divergence"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0122",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0123",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0125",
+  "usable": true,
+  "oracles": {
+   "TLP": "no_divergence",
+   "NoREC": "caught",
+   "EET": "no_divergence",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0126",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "extra",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0128",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 5
+ },
+ {
+  "id": "sqlite-0135",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0138",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0142",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0143",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0145",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 2
+ },
+ {
+  "id": "sqlite-0146",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 0
+ },
+ {
+  "id": "sqlite-0147",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "values",
+  "variants": 1
+ },
+ {
+  "id": "sqlite-0148",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "no_divergence",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 4
+ },
+ {
+  "id": "sqlite-0149",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "values",
+  "variants": 6
+ },
+ {
+  "id": "sqlite-0150",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "no_divergence"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0151",
+  "usable": true,
+  "oracles": {
+   "TLP": "not_applicable",
+   "NoREC": "not_applicable",
+   "EET": "not_applicable",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 3
+ },
+ {
+  "id": "sqlite-0153",
+  "usable": true,
+  "oracles": {
+   "TLP": "caught",
+   "NoREC": "caught",
+   "EET": "caught",
+   "OptOff": "caught"
+  },
+  "shape": "missing",
+  "variants": 6
+ }
+]

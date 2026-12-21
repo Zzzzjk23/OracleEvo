@@ -1,0 +1,35 @@
+id: sqlite-0053
+candidate_id: cand-0070
+title: IS NULL unexpectedly evaluates to TRUE
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 129
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=29f635e0af
+fix:
+  fossil:
+  - 6e7b4527d32cc1be0294614b9d7363d4b59cf654a954b86515b3f6888975ce73
+  git_fixed: 4fc836546e035fc18a4bf66c3bb895dc5af10fa0
+  git_buggy: 229ae1ae72d3693e675703be2b986f62fb536cb1
+  date: '2019-09-02T22:13:06Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- dml_update
+- expression_index
+- in
+- index
+- upsert
+split: dev
+notes: test case from sqlancer-bugs (entry 129)

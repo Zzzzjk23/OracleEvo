@@ -1,0 +1,34 @@
+# 两套表结构（计划：全部列可空；带 PRIMARY KEY 和 NOT NULL）。
+# 两张表结构相同：t0 是被查询的表，t1 只出现在子查询谓词和 NOT IN / NOT EXISTS 陷阱里。
+# DDL 由 instantiate.py 按这里的列定义生成；SQLite 实测的随机数据也按这里的约束生成。
+schemas:
+  nullable:
+    description: 全部列可空，没有键
+    tables:
+      t0:
+        columns:
+          - {name: c0, type: INT, not_null: false}
+          - {name: c1, type: INT, not_null: false}
+          - {name: c2, type: VARCHAR(20), not_null: false}
+        primary_key: []
+      t1:
+        columns:
+          - {name: c0, type: INT, not_null: false}
+          - {name: c1, type: INT, not_null: false}
+          - {name: c2, type: VARCHAR(20), not_null: false}
+        primary_key: []
+  pk_notnull:
+    description: c0 是主键，全部列 NOT NULL
+    tables:
+      t0:
+        columns:
+          - {name: c0, type: INT, not_null: true}
+          - {name: c1, type: INT, not_null: true}
+          - {name: c2, type: VARCHAR(20), not_null: true}
+        primary_key: [c0]
+      t1:
+        columns:
+          - {name: c0, type: INT, not_null: true}
+          - {name: c1, type: INT, not_null: true}
+          - {name: c2, type: VARCHAR(20), not_null: true}
+        primary_key: [c0]

@@ -1,0 +1,40 @@
+# NoREC（Rigger & Su, ESEC/FSE 2020）与 EET 类表达式变换（Jiang & Su, OSDI 2024）。
+# {P} 是谓词位；没有 {P} 的模板只按表结构实例化（predicate_id 记为 "-"）。
+families:
+  - family: NoREC
+    dialect_sensitive: false
+    templates:
+      - id: norec
+        polarity: positive
+        q1: "SELECT COUNT(*) FROM t0 WHERE {P}"
+        q2: "SELECT COALESCE(SUM(CASE WHEN {P} THEN 1 ELSE 0 END), 0) FROM t0"
+      - id: norec_neg
+        polarity: negative
+        note: 去掉 COALESCE：空表时一边是 0、一边是 NULL
+        q1: "SELECT COUNT(*) FROM t0 WHERE {P}"
+        q2: "SELECT SUM(CASE WHEN {P} THEN 1 ELSE 0 END) FROM t0"
+
+  - family: EET
+    dialect_sensitive: false
+    templates:
+      # 表达式 e 取输出列 c1。
+      - id: eet_case_true
+        polarity: positive
+        note: e 与 CASE WHEN TRUE THEN e END（e = c1，查询带 WHERE {P}）
+        q1: "SELECT c1 AS r FROM t0 WHERE {P}"
+        q2: "SELECT CASE WHEN TRUE THEN c1 END AS r FROM t0 WHERE {P}"
+      - id: eet_case_same
+        polarity: positive
+        note: e 与 CASE WHEN {P} THEN e ELSE e END（e = c1）
+        q1: "SELECT c1 AS r FROM t0"
+        q2: "SELECT CASE WHEN {P} THEN c1 ELSE c1 END AS r FROM t0"
+      - id: eet_double_not
+        polarity: positive
+        note: WHERE {P} 与 WHERE NOT (NOT ({P}))
+        q1: "SELECT * FROM t0 WHERE {P}"
+        q2: "SELECT * FROM t0 WHERE NOT (NOT ({P}))"
+      - id: eet_neg
+        polarity: negative
+        note: WHERE c0 = c0 与不带 WHERE：c0 为 NULL 的行被过滤（计划原文不含谓词位）
+        q1: "SELECT * FROM t0 WHERE c0 = c0"
+        q2: "SELECT * FROM t0"

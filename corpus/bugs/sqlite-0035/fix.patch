@@ -1,0 +1,48 @@
+diff --git a/src/where.c b/src/where.c
+index 799bf3ea4d..29f6eca102 100644
+--- a/src/where.c
++++ b/src/where.c
+@@ -3862,6 +3862,9 @@ static i8 wherePathSatisfiesOrderBy(
+             distinctColumns = 1;
+           }
+           obSat |= MASKBIT(i);
++          if( (wctrlFlags & WHERE_ORDERBY_MIN) && j==pLoop->u.btree.nEq ){
++            pLoop->wsFlags |= WHERE_MIN_ORDERED;
++          }
+         }else{
+           /* No match found */
+           if( j==0 || j<nKeyCol ){
+diff --git a/src/whereInt.h b/src/whereInt.h
+index 9936b5c281..9c90f62a1b 100644
+--- a/src/whereInt.h
++++ b/src/whereInt.h
+@@ -586,5 +586,6 @@ void sqlite3WhereTabFuncArgs(Parse*, struct SrcList_item*, WhereClause*);
+ #define WHERE_UNQ_WANTED   0x00010000  /* WHERE_ONEROW would have been helpful*/
+ #define WHERE_PARTIALIDX   0x00020000  /* The automatic index is partial */
+ #define WHERE_IN_EARLYOUT  0x00040000  /* Perhaps quit IN loops early */
++#define WHERE_MIN_ORDERED  0x00080000  /* Column nEq of index is min() expr */
+ 
+ #endif /* !defined(SQLITE_WHEREINT_H) */
+diff --git a/src/wherecode.c b/src/wherecode.c
+index 6152f7c359..a644a0ad1a 100644
+--- a/src/wherecode.c
++++ b/src/wherecode.c
+@@ -1562,13 +1562,12 @@ Bitmask sqlite3WhereCodeOneLoopStart(
+     ** the first one after the nEq equality constraints in the index,
+     ** this requires some special handling.
+     */
+-    assert( pWInfo->pOrderBy==0
+-         || pWInfo->pOrderBy->nExpr==1
++    assert( (pWInfo->pOrderBy!=0 && pWInfo->pOrderBy->nExpr==1)
+          || (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN)==0 );
+-    if( (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN)!=0
+-     && pWInfo->nOBSat>0
+-     && (pIdx->nKeyCol>nEq)
+-    ){
++    if( pLoop->wsFlags & WHERE_MIN_ORDERED ){
++      assert( (pWInfo->wctrlFlags&WHERE_ORDERBY_MIN) );
++      assert( pWInfo->nOBSat );
++      assert( pIdx->nColumn>nEq );
+       assert( pLoop->nSkip==0 );
+       bSeekPastNull = 1;
+       nExtraReg = 1;

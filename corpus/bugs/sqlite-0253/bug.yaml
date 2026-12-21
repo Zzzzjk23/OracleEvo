@@ -1,0 +1,39 @@
+id: sqlite-0253
+candidate_id: cand-0419
+title: Do not use an index expression to evaluate a constant expression, as that uses unnecessary disk
+  access and might actually give incorrect results if the expression was moved outside of the indexed
+  loo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e326d6eff02a0459f6fcee58c924860e520a348f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - fee60d93e9fb37234d9cad50c65fb6d62dfe21a7fde21a16ce39025290375ad8
+  git_fixed: e326d6eff02a0459f6fcee58c924860e520a348f
+  git_buggy: d67fe4cc4521459cfdaa58f51fe2eab888148ed8
+  date: '2026-10-12T10:24:09+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 18
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3IndexedExprLookup
+features:
+- distinct
+- expression_index
+- fn:json_array
+- fn:json_extract
+- index
+- join
+- join_cross
+- subquery
+split: heldout
+notes: test case from regression-test (test/indexexpr1.test:indexexpr1-2600)

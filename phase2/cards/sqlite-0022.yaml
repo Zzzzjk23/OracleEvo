@@ -1,0 +1,50 @@
+id: sqlite-0022
+title: CAST to NUMERIC no longer converts to INTEGER
+location:
+  functions:
+  - src/vdbe.c:alsoAnInt
+  - src/vdbemem.c:sqlite3RealSameAsInt
+  - src/vdbemem.c:sqlite3VdbeMemNumerify
+  hottest_function: src/vdbemem.c:sqlite3RealSameAsInt
+  patch: corpus/bugs/sqlite-0022/fix.patch
+mechanism:
+  from: 修复提交信息原文，c285ded26c1a8b368777691cf40ad7385f27919b
+  text: 'Make sure a CAST to "NUMERIC" results in an integer if the value can be
+
+    losslessly expressed as an integer, as the documentation requires.
+
+    Ticket [dd6bffbfb6e61db9].'
+error_shape:
+  kind: values
+  meaning: 行数对但值错
+  correct:
+  - '1'
+  buggy:
+  - '1.0'
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: no_divergence
+build:
+  git_buggy: e20a894a34894eeb4eca0252d4ff25f99ac311e8
+  git_fixed: c285ded26c1a8b368777691cf40ad7385f27919b
+  flags: []
+visible:
+- setup:
+  - CREATE TABLE t0 (c0 TEXT);
+  - INSERT INTO t0(c0) VALUES ('1.0');
+  query: SELECT CAST(c0 AS NUMERIC) FROM t0;
+heldout:
+- mutation: data-default-row
+  setup:
+  - CREATE TABLE t0 (c0 TEXT);
+  - INSERT INTO t0 DEFAULT VALUES;
+  - INSERT INTO t0(c0) VALUES ('1.0');
+  query: SELECT CAST(c0 AS NUMERIC) FROM t0;
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t0 (c0 TEXT);
+  - INSERT INTO t0(c0) VALUES ('1.0');
+  - INSERT INTO t0(c0) VALUES ('1.0');
+  query: SELECT CAST(c0 AS NUMERIC) FROM t0;

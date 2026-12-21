@@ -1,0 +1,12 @@
+diff --git a/src/parse.y b/src/parse.y
+index f5a6bed14b..04b94205bc 100644
+--- a/src/parse.y
++++ b/src/parse.y
+@@ -1476,6 +1476,7 @@ expr(A) ::= expr(A) between_op(N) expr(X) AND expr(Y). [BETWEEN] {
+   A = sqlite3PExpr(pParse, TK_BETWEEN, A, 0);
+   if( A ){
+     A->x.pList = pList;
++    sqlite3ExprSetHeightAndFlags(pParse, A);
+   }else{
+     sqlite3ExprListDelete(pParse->db, pList);
+   } 

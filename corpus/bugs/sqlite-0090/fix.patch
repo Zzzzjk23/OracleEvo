@@ -1,0 +1,13 @@
+diff --git a/src/resolve.c b/src/resolve.c
+index fcb6f15224..d53428c63e 100644
+--- a/src/resolve.c
++++ b/src/resolve.c
+@@ -1075,7 +1075,7 @@ static int resolveExprStep(Walker *pWalker, Expr *pExpr){
+       assert( !ExprHasProperty(pExpr, EP_Reduced) );
+       /* Handle special cases of "x IS TRUE", "x IS FALSE", "x IS NOT TRUE",
+       ** and "x IS NOT FALSE". */
+-      if( pRight && pRight->op==TK_ID ){
++      if( pRight && (pRight->op==TK_ID || pRight->op==TK_TRUEFALSE) ){
+         int rc = resolveExprStep(pWalker, pRight);
+         if( rc==WRC_Abort ) return WRC_Abort;
+         if( pRight->op==TK_TRUEFALSE ){

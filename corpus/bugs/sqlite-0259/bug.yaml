@@ -1,0 +1,38 @@
+id: sqlite-0259
+candidate_id: cand-0430
+title: Fix json_tree() when it is given a root that ends with an array index so that it returns the correct
+  "key" for the first root. This was broken by check-in [858b76a00e8ff552] and in version 3.45.0. Pr…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2023a2b37593073de0e789455b6a362ceeecd1d1
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - eaf646e376a5a3e10a874ed1c07ca1382f0ccb7cdf1cc963697638a54b98c779
+  git_fixed: 2023a2b37593073de0e789455b6a362ceeecd1d1
+  git_buggy: 3098b95515fb49a95b72616e4f15f445329e887c
+  date: '2026-10-14T17:52:44+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonEachPathLength
+features:
+- cte
+- fn:json
+- fn:json_tree
+- fn:typeof
+- join
+- join_cross
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/json501.test:15.0); reduced from 65 to 1 statements

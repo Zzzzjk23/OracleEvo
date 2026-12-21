@@ -1,0 +1,8 @@
+CREATE TABLE t0(c0);
+CREATE INDEX i0 ON t0('1' IN ());
+ALTER TABLE t0 RENAME TO t1;
+SELECT sql FROM sqlite_master;
+CREATE TABLE t2 (c0);
+CREATE INDEX i2 ON t2((LIKELIHOOD(c0, 1.0) IN ()));
+ALTER TABLE t2 RENAME COLUMN c0 TO c1;
+SELECT sql FROM sqlite_master WHERE tbl_name = 't2';

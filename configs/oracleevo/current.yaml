@@ -1,0 +1,13 @@
+# 当前版：一个没有参考答案的本地构建，只跑新生成的输入。不读旧标签，不估计漏报。
+# 运行：python -m oracleevo run --config configs/oracleevo/current.yaml --run-id v1_current
+mode: current
+schedule: async
+rounds: 2
+fast: {workers: 2, max_relations: 5, new_inputs_per_round: 2000, batch_size: 100, final_new_inputs: 0, archive_share: 0.0}
+bank: {gap: 0, regression: 0, new: 0}
+switches: {feedback: false, reuse: false, expand_cases: false, llm: none}
+provider: {kind: none}
+current:
+  binary: builds/693d3460f96ac790bca11e4923a52f4835d342c3/sqlite3
+  sha256: bec4573031eadd213ba468f86c6d94ea5d8d23192df1609728a22535a8ce3062
+  version: "3.56.0 2026-12-09 8b1730f78e820574ccc99a3af03e8e5d3ae7e348a1309e691b361dc36722f39b"

@@ -1,0 +1,33 @@
+id: sqlite-0210
+candidate_id: cand-0323
+title: Fix a problem with RIGHT JOIN and expressions on indexes. [forum:e3dba5426a | Forum post e3dba5426a].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5ed6e4ccd1dcc3106b54ca25876ac476e501a08b
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/e3dba5426a
+fix:
+  fossil:
+  - f27d578edac06eb28739f23351ab1cf07531bc7b32f4077e4dc9c8166f551d95
+  git_fixed: 5ed6e4ccd1dcc3106b54ca25876ac476e501a08b
+  git_buggy: 016a0ebedc084d13484e78ac05c286811239182b
+  date: '2026-03-09T11:49:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereRightJoinLoop
+features:
+- expression_index
+- index
+- join
+- join_right
+split: heldout
+notes: test case from regression-test (test/joinI.test:7.1)

@@ -1,0 +1,3179 @@
+[
+ {
+  "key": "T/T__sqlite-0022__0",
+  "stem": "T__sqlite-0022__0",
+  "group": "T",
+  "seed": "sqlite-0022",
+  "cost": 0.04534679999999999,
+  "completion_tokens": 18767,
+  "truncated": false,
+  "verdict": "rejected",
+  "note": "",
+  "name": "cast_numeric_1_0_check",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM {from} WHERE typeof(CAST('1.0' AS NUMERIC)) = 'real' AND CAST('1.0' AS NUMERIC) = 1.0 AND quote(CAST('1.0' AS NUMERIC)) = '1.0')"
+   ]
+  ],
+  "witness": {
+   "schema": "nullable",
+   "inserts": [
+    "INSERT INTO t0 VALUES (1, 1, 'a')"
+   ],
+   "lhs": "SELECT * FROM t0",
+   "rhs": "SELECT * FROM t0 WHERE EXISTS (SELECT 1 FROM t0 WHERE typeof(CAST('1.0' AS NUMERIC)) = 'real' AND CAST('1.0' AS NUMERIC) = 1.0 AND quote(CAST('1.0' AS NUMERIC)) = '1.0')",
+   "r2": "differs"
+  }
+ },
+ {
+  "key": "N/N__000",
+  "stem": "N__000",
+  "group": "N",
+  "seed": null,
+  "cost": 0.028416,
+  "completion_tokens": 11730,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "compound_empty_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0031__0",
+  "stem": "T__sqlite-0031__0",
+  "group": "T",
+  "seed": "sqlite-0031",
+  "cost": 0.0692952,
+  "completion_tokens": 28743,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "between_collate_affinity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (NOT (CAST('0' AS TEXT) COLLATE NOCASE BETWEEN 1 AND '5'))"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND COALESCE((SELECT (NOT (CAST('0' AS TEXT) COLLATE NOCASE BETWEEN 1 AND '5')) WHERE {p}), 1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__001",
+  "stem": "N__001",
+  "group": "N",
+  "seed": null,
+  "cost": 0.034504799999999995,
+  "completion_tokens": 14267,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "limit_materialization_oracle",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0036__0",
+  "stem": "T__sqlite-0036__0",
+  "group": "T",
+  "seed": "sqlite-0036",
+  "cost": 0.0460236,
+  "completion_tokens": 19041,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_scalar_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT CASE WHEN {p} THEN 1 ELSE 0 END)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__002",
+  "stem": "N__002",
+  "group": "N",
+  "seed": null,
+  "cost": 0.022776,
+  "completion_tokens": 9380,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_limit_minus_one",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0105__0",
+  "stem": "T__sqlite-0105__0",
+  "group": "T",
+  "seed": "sqlite-0105",
+  "cost": 0.099807,
+  "completion_tokens": 41455,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_likely_false",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE likely(0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__003",
+  "stem": "N__003",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0391488,
+  "completion_tokens": 16202,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0108__0",
+  "stem": "T__sqlite-0108__0",
+  "group": "T",
+  "seed": "sqlite-0108",
+  "cost": 0.1527474,
+  "completion_tokens": 63513,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "left_join_plan_barriers",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} ORDER BY 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT {cols} FROM {from})) = (SELECT count(*) FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) = (SELECT count(*) FROM {from} WHERE (SELECT 1) = 1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__004",
+  "stem": "N__004",
+  "group": "N",
+  "seed": null,
+  "cost": 0.014532,
+  "completion_tokens": 5945,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_scalar_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0113__0",
+  "stem": "T__sqlite-0113__0",
+  "group": "T",
+  "seed": "sqlite-0113",
+  "cost": 0.057003,
+  "completion_tokens": 23621,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "distinct_offset_subquery",
+  "pairs": [
+   [
+    "SELECT (SELECT count(*) FROM (SELECT DISTINCT {cols} FROM {from} ORDER BY 1 LIMIT 1 OFFSET (SELECT count(*) FROM {from}))) FROM {from} LIMIT 1",
+    "SELECT 0 FROM {from} WHERE EXISTS(SELECT {cols} FROM {from} LIMIT 1) LIMIT 1"
+   ],
+   [
+    "SELECT (SELECT 1 FROM {from} WHERE {p} LIMIT 1 OFFSET (SELECT count(*) FROM {from} WHERE {p})) IS NULL FROM {from} WHERE {p} LIMIT 1",
+    "SELECT 1 FROM {from} WHERE {p} LIMIT 1"
+   ],
+   [
+    "SELECT EXISTS(SELECT DISTINCT {cols} FROM {from} ORDER BY 1 LIMIT 1 OFFSET (SELECT count(*) FROM {from})) FROM {from} LIMIT 1",
+    "SELECT 0 FROM {from} WHERE EXISTS(SELECT {cols} FROM {from} LIMIT 1) LIMIT 1"
+   ],
+   [
+    "SELECT (SELECT 1 FROM (SELECT DISTINCT {cols} FROM {from} ORDER BY 1) LIMIT 1 OFFSET (SELECT count(*) FROM {from})) IS NULL FROM {from} LIMIT 1",
+    "SELECT 1 FROM {from} WHERE EXISTS(SELECT {cols} FROM {from} LIMIT 1) LIMIT 1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__005",
+  "stem": "N__005",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0276024,
+  "completion_tokens": 11391,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "limit_materialized_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0128__0",
+  "stem": "T__sqlite-0128__0",
+  "group": "T",
+  "seed": "sqlite-0128",
+  "cost": 0.0590754,
+  "completion_tokens": 24469,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "nonempty_subquery_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) > 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__006",
+  "stem": "N__006",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0320064,
+  "completion_tokens": 13226,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_wrapper",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0138__0",
+  "stem": "T__sqlite-0138__0",
+  "group": "T",
+  "seed": "sqlite-0138",
+  "cost": 0.08043240000000001,
+  "completion_tokens": 33367,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "projection_count_preservation",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT {cols} FROM {from})) = (SELECT count(*) FROM (SELECT * FROM {from}))"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__007",
+  "stem": "N__007",
+  "group": "N",
+  "seed": null,
+  "cost": 0.034279199999999996,
+  "completion_tokens": 14173,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "exists_self_tautology",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND (SELECT 1 FROM {from} WHERE {p} LIMIT 1) IS NOT NULL"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0150__0",
+  "stem": "T__sqlite-0150__0",
+  "group": "T",
+  "seed": "sqlite-0150",
+  "cost": 0.045789,
+  "completion_tokens": 18945,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "full_outer_empty_left",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS x WHERE 0) AS \"_oracle_empty_9f\" ON true FULL OUTER JOIN (VALUES(1),(2)) AS \"_oracle_right_9f\" ON true",
+    "SELECT {cols} FROM {from} JOIN (SELECT 1 AS x WHERE 0) AS \"_oracle_empty_9f\" ON true RIGHT JOIN (VALUES(1),(2)) AS \"_oracle_right_9f\" ON true"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__008",
+  "stem": "N__008",
+  "group": "N",
+  "seed": null,
+  "cost": 0.022524,
+  "completion_tokens": 9275,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "negative_limit_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0151__0",
+  "stem": "T__sqlite-0151__0",
+  "group": "T",
+  "seed": "sqlite-0151",
+  "cost": 0.1041696,
+  "completion_tokens": 43260,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "right_join_probe_partition",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS d WHERE 0) AS e RIGHT JOIN (SELECT 5 AS r) AS r ON true CROSS JOIN (SELECT NULL AS f) AS v) UNION ALL SELECT {cols} FROM {from} WHERE NOT (EXISTS (SELECT 1 FROM (SELECT 1 AS d WHERE 0) AS e RIGHT JOIN (SELECT 5 AS r) AS r ON true CROSS JOIN (SELECT NULL AS f) AS v))"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from} RIGHT JOIN (SELECT 1) ON true) < (SELECT count(*) FROM {from}) UNION ALL SELECT {cols} FROM {from} WHERE NOT ((SELECT count(*) FROM {from} RIGHT JOIN (SELECT 1) ON true) < (SELECT count(*) FROM {from}))"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from} RIGHT JOIN (SELECT 1 UNION ALL SELECT 2) ON true) >= (SELECT count(*) FROM {from}) UNION ALL SELECT {cols} FROM {from} WHERE NOT ((SELECT count(*) FROM {from} RIGHT JOIN (SELECT 1 UNION ALL SELECT 2) ON true) >= (SELECT count(*) FROM {from}))"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS a) AS t1 JOIN (SELECT 2 AS b) AS t2 ON false RIGHT JOIN (SELECT 3 AS c) AS t3 ON true CROSS JOIN (SELECT 5 AS e) AS t5) LIMIT -1 OFFSET 0) UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE NOT (EXISTS (SELECT 1 FROM (SELECT 1 AS a) AS t1 JOIN (SELECT 2 AS b) AS t2 ON false RIGHT JOIN (SELECT 3 AS c) AS t3 ON true CROSS JOIN (SELECT 5 AS e) AS t5)) LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__009",
+  "stem": "N__009",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0383016,
+  "completion_tokens": 15849,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_empty_branch",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0004__0",
+  "stem": "T__sqlite-0004__0",
+  "group": "T",
+  "seed": "sqlite-0004",
+  "cost": 0.06893039999999999,
+  "completion_tokens": 28593,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "schema_sql_name_consistency",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT count(*) FROM sqlite_master WHERE sql IS NOT NULL AND instr(sql, name) = 0 AND instr(sql, replace(name, '\"', '\"\"')) = 0 AND instr(sql, replace(name, '`', '``')) = 0) = 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM sqlite_master WHERE sql IS NOT NULL AND instr(sql, name) = 0 AND instr(sql, replace(name, '\"', '\"\"')) = 0 AND instr(sql, replace(name, '`', '``')) = 0) = 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__010",
+  "stem": "N__010",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0235224,
+  "completion_tokens": 9691,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0008__0",
+  "stem": "T__sqlite-0008__0",
+  "group": "T",
+  "seed": "sqlite-0008",
+  "cost": 0.0456,
+  "completion_tokens": 18821,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "fk_violation_filter",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE NOT EXISTS (SELECT 1 FROM pragma_foreign_key_check)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__011",
+  "stem": "N__011",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0287544,
+  "completion_tokens": 11871,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "semi_join_exists_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0017__0",
+  "stem": "T__sqlite-0017__0",
+  "group": "T",
+  "seed": "sqlite-0017",
+  "cost": 0.05320439999999999,
+  "completion_tokens": 22037,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "is_boolean_canonical",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IS NOT 0"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IS 0",
+    "SELECT {cols} FROM {from} WHERE NOT (CASE WHEN {p} THEN 1 ELSE 0 END)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IS NOT 0",
+    "SELECT {cols} FROM {from} WHERE (CASE WHEN {p} THEN 1 ELSE 0 END) IS 1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__012",
+  "stem": "N__012",
+  "group": "N",
+  "seed": null,
+  "cost": 0.040060799999999994,
+  "completion_tokens": 16582,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialized_cte_cross_join",
+  "pairs": [
+   [
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})",
+    "WITH __oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT __oracle_cte.* FROM __oracle_cte CROSS JOIN (SELECT 1)"
+   ],
+   [
+    "SELECT * FROM (SELECT {cols} FROM {from})",
+    "WITH __oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT __oracle_cte.* FROM __oracle_cte CROSS JOIN (SELECT 1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0024__0",
+  "stem": "T__sqlite-0024__0",
+  "group": "T",
+  "seed": "sqlite-0024",
+  "cost": 0.0534054,
+  "completion_tokens": 22090,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "distinct_union_equivalence",
+  "pairs": [
+   [
+    "SELECT DISTINCT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__013",
+  "stem": "N__013",
+  "group": "N",
+  "seed": null,
+  "cost": 0.026834399999999998,
+  "completion_tokens": 11071,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_flattening",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0037__0",
+  "stem": "T__sqlite-0037__0",
+  "group": "T",
+  "seed": "sqlite-0037",
+  "cost": 0.10525679999999998,
+  "completion_tokens": 43726,
+  "truncated": false,
+  "verdict": "rejected_suspected",
+  "note": "",
+  "name": "in_select_vs_where_boolean",
+  "pairs": [
+   [
+    "WITH base AS (SELECT ROW_NUMBER() OVER () AS __rn, {cols} AS __v, * FROM {from}) SELECT __v FROM base",
+    "WITH base AS (SELECT ROW_NUMBER() OVER () AS __rn, {cols} AS __v, * FROM {from}) SELECT CASE WHEN EXISTS (SELECT 1 FROM base AS x WHERE x.__rn = base.__rn AND ({cols})) THEN 1 WHEN EXISTS (SELECT 1 FROM base AS x WHERE x.__rn = base.__rn AND NOT ({cols})) THEN 0 ELSE NULL END FROM base"
+   ]
+  ],
+  "witness": {
+   "schema": "nullable",
+   "inserts": [
+    "INSERT INTO t0 VALUES (1, 2, 'a')",
+    "INSERT INTO t0 VALUES (1, 2, 'a')",
+    "INSERT INTO t0 VALUES (2, 2, 'A')"
+   ],
+   "lhs": "WITH base AS (SELECT ROW_NUMBER() OVER () AS __rn, c1 AS __v, * FROM t0) SELECT __v FROM base",
+   "rhs": "WITH base AS (SELECT ROW_NUMBER() OVER () AS __rn, c1 AS __v, * FROM t0) SELECT CASE WHEN EXISTS (SELECT 1 FROM base AS x WHERE x.__rn = base.__rn AND (c1)) THEN 1 WHEN EXISTS (SELECT 1 FROM base AS x WHERE x.__rn = base.__rn AND NOT (c1)) THEN 0 ELSE NULL END FROM base",
+   "r2": "unsupported"
+  }
+ },
+ {
+  "key": "N/N__014",
+  "stem": "N__014",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0268416,
+  "completion_tokens": 11074,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "compound_subquery_noop",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT {cols} FROM {from} WHERE 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0039__0",
+  "stem": "T__sqlite-0039__0",
+  "group": "T",
+  "seed": "sqlite-0039",
+  "cost": 0.030057599999999997,
+  "completion_tokens": 12389,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "where_boolean_normalization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE COALESCE({p}, 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__015",
+  "stem": "N__015",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0488256,
+  "completion_tokens": 20234,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_limit_zero_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0) AS x"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0056__0",
+  "stem": "T__sqlite-0056__0",
+  "group": "T",
+  "seed": "sqlite-0056",
+  "cost": 0.047685,
+  "completion_tokens": 19728,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_context_oracle",
+  "pairs": [
+   [
+    "SELECT COUNT(*) FROM {from} WHERE {p}",
+    "SELECT COALESCE(SUM(CASE WHEN {p} THEN 1 ELSE 0 END), 0) FROM {from}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__016",
+  "stem": "N__016",
+  "group": "N",
+  "seed": null,
+  "cost": 0.026196,
+  "completion_tokens": 10805,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0060__0",
+  "stem": "T__sqlite-0060__0",
+  "group": "T",
+  "seed": "sqlite-0060",
+  "cost": 0.0457116,
+  "completion_tokens": 18903,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "case_boolean_rewrite",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__017",
+  "stem": "N__017",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0314016,
+  "completion_tokens": 12974,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_roundtrip",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH x AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM x"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH x AS (SELECT {cols} FROM {from}) SELECT * FROM x"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0073__0",
+  "stem": "T__sqlite-0073__0",
+  "group": "T",
+  "seed": "sqlite-0073",
+  "cost": 0.0206028,
+  "completion_tokens": 8449,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "where_vs_ifnull_predicate",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ifnull({p}, 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__018",
+  "stem": "N__018",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0351504,
+  "completion_tokens": 14536,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0074__0",
+  "stem": "T__sqlite-0074__0",
+  "group": "T",
+  "seed": "sqlite-0074",
+  "cost": 0.09832499999999998,
+  "completion_tokens": 40839,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "is_true_predicate_normalization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) IS TRUE"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT 1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__019",
+  "stem": "N__019",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0731424,
+  "completion_tokens": 30366,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_self_exists",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND EXISTS (SELECT 1 FROM {from} WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0077__0",
+  "stem": "T__sqlite-0077__0",
+  "group": "T",
+  "seed": "sqlite-0077",
+  "cost": 0.056259,
+  "completion_tokens": 23300,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialized_case_partition",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT count(*) FROM {from}) = (SELECT count(*) FROM {from} WHERE {p}) + (SELECT count(*) FROM {from} WHERE NOT ({p}) OR ({p}) IS NULL)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH q AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM q"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH q AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM q"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__020",
+  "stem": "N__020",
+  "group": "N",
+  "seed": null,
+  "cost": 0.014538599999999999,
+  "completion_tokens": 5943,
+  "truncated": false,
+  "verdict": "invalid",
+  "note": "no YAML code block",
+  "name": null,
+  "pairs": []
+ },
+ {
+  "key": "T/T__sqlite-0082__0",
+  "stem": "T__sqlite-0082__0",
+  "group": "T",
+  "seed": "sqlite-0082",
+  "cost": 0.059697,
+  "completion_tokens": 24745,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "text_encoding_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 DESC LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE 0 ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND CAST({p} AS BLOB) IS NOT NULL"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__021",
+  "stem": "N__021",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0426936,
+  "completion_tokens": 17679,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_flattening_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0088__0",
+  "stem": "T__sqlite-0088__0",
+  "group": "T",
+  "seed": "sqlite-0088",
+  "cost": 0.047532,
+  "completion_tokens": 19640,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_flatten_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT (SELECT count(*) FROM {from})+1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__022",
+  "stem": "N__022",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0270024,
+  "completion_tokens": 11141,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_flattening",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0096__0",
+  "stem": "T__sqlite-0096__0",
+  "group": "T",
+  "seed": "sqlite-0096",
+  "cost": 0.0897456,
+  "completion_tokens": 37256,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "self_count_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) = (SELECT count(*) FROM (SELECT 1 FROM {from} LIMIT -1))"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM {from} LIMIT 1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE 0 LIMIT 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__023",
+  "stem": "N__023",
+  "group": "N",
+  "seed": null,
+  "cost": 0.03084,
+  "completion_tokens": 12740,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_order_limit_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH x AS (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1) SELECT * FROM x"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH x AS (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1) SELECT * FROM x"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0101__0",
+  "stem": "T__sqlite-0101__0",
+  "group": "T",
+  "seed": "sqlite-0101",
+  "cost": 0.044613599999999996,
+  "completion_tokens": 18432,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_shadow_qualified_main",
+  "pairs": [
+   [
+    "WITH sqlite_master(rootpage) AS (VALUES('x')) SELECT {cols} FROM {from} WHERE typeof((SELECT rootpage FROM main.sqlite_master LIMIT 1)) != 'text'",
+    "WITH sqlite_master(rootpage) AS (VALUES('x')) SELECT {cols} FROM {from} WHERE 1"
+   ],
+   [
+    "WITH sqlite_master(rootpage) AS (VALUES('x')) SELECT {cols} FROM {from} WHERE typeof((SELECT rootpage FROM sqlite_master LIMIT 1)) = 'text'",
+    "WITH sqlite_master(rootpage) AS (VALUES('x')) SELECT {cols} FROM {from} WHERE 1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__024",
+  "stem": "N__024",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0274554,
+  "completion_tokens": 11325,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH _c AS (SELECT {cols} FROM {from}) SELECT * FROM _c"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH _c AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM _c"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0109__0",
+  "stem": "T__sqlite-0109__0",
+  "group": "T",
+  "seed": "sqlite-0109",
+  "cost": 0.11789039999999999,
+  "completion_tokens": 48980,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "schema_xinfo_signature",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE NOT (COALESCE((SELECT replace(replace(replace(replace(sql,' ',''),char(9),''),char(10),''),char(13),'') FROM sqlite_master WHERE type='table' AND name='t1') = 'CREATETABLEt1(aintegerprimarykey,bintgeneratedalwaysas(a+5),ctextGENERATEDALWAYSas(printf(''%08x'',a)),dGeneratedAlwaysAS(''xyzzy''),eintAlwaysdefault(5))',0) AND EXISTS (SELECT name,COALESCE(type,'') FROM pragma_table_xinfo('t1') EXCEPT SELECT * FROM (VALUES ('a','integer'),('b','int'),('c','text'),('d',''),('e','int Always')))) AND NOT (COALESCE((SELECT replace(replace(replace(replace(sql,' ',''),char(9),''),char(10),''),char(13),'') FROM sqlite_master WHERE type='table' AND name='t1') = 'CREATETABLEt1(aintegerprimarykey,bintgeneratedalwaysas(a+5),ctextGENERATEDALWAYSas(printf(''%08x'',a)),dGeneratedAlwaysAS(''xyzzy''),eintAlwaysdefault(5))',0) AND EXISTS (SELECT * FROM (VALUES ('a','integer'),('b','int'),('c','text'),('d',''),('e','int Always')) EXCEPT SELECT name,COALESCE(type,'') FROM pragma_table_xinfo('t1')))"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__025",
+  "stem": "N__025",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0241248,
+  "completion_tokens": 9942,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_wrap_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0129__0",
+  "stem": "T__sqlite-0129__0",
+  "group": "T",
+  "seed": "sqlite-0129",
+  "cost": 0.051261,
+  "completion_tokens": 21221,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_as_scalar_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__026",
+  "stem": "N__026",
+  "group": "N",
+  "seed": null,
+  "cost": 0.022065599999999998,
+  "completion_tokens": 9084,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0134__0",
+  "stem": "T__sqlite-0134__0",
+  "group": "T",
+  "seed": "sqlite-0134",
+  "cost": 0.07587239999999999,
+  "completion_tokens": 31486,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "json_valid_and_multi_row_values",
+  "pairs": [
+   [
+    "SELECT {cols}, json_valid('not-valid-json') + json_valid('{\"a\":}') + json_valid('[1,]') FROM {from}",
+    "SELECT {cols}, 0 FROM {from}"
+   ],
+   [
+    "SELECT {cols}, json_valid('not-valid-json') + json_valid('{\"a\":}') + json_valid('[1,]') FROM {from} WHERE {p}",
+    "SELECT {cols}, 0 FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (VALUES(0), (json_valid('not-valid-json') + json_valid('{\"a\":}') + json_valid('[1,]'))) WHERE column1 = 0) = 2",
+    "SELECT {cols} FROM {from} WHERE 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT count(*) FROM (VALUES(0), (json_valid('not-valid-json') + json_valid('{\"a\":}') + json_valid('[1,]'))) WHERE column1 = 0) = 2",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__027",
+  "stem": "N__027",
+  "group": "N",
+  "seed": null,
+  "cost": 0.024396,
+  "completion_tokens": 10055,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialization_oracle",
+  "pairs": [
+   [
+    "WITH _oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM _oracle_cte",
+    "WITH _oracle_cte AS NOT MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM _oracle_cte"
+   ],
+   [
+    "WITH _oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM _oracle_cte",
+    "WITH _oracle_cte AS NOT MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM _oracle_cte"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0137__0",
+  "stem": "T__sqlite-0137__0",
+  "group": "T",
+  "seed": "sqlite-0137",
+  "cost": 0.12540719999999997,
+  "completion_tokens": 52117,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "view_column_count_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT COUNT(*) FROM (SELECT * FROM {from})) = (SELECT COUNT(*) FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__028",
+  "stem": "N__028",
+  "group": "N",
+  "seed": null,
+  "cost": 0.016567199999999997,
+  "completion_tokens": 6793,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "negative_limit_subquery_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0142__0",
+  "stem": "T__sqlite-0142__0",
+  "group": "T",
+  "seed": "sqlite-0142",
+  "cost": 0.061033199999999996,
+  "completion_tokens": 25290,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "scalar_left_join_or_false_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND ((SELECT 1 FROM (SELECT 1) AS _oracle_l LEFT JOIN (SELECT 1 + (({p}) IS NULL) AS _oracle_v FROM (SELECT 1) AS _oracle_d) AS _oracle_r ON 500=_oracle_v WHERE (_oracle_v OR FALSE)) IS NULL)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE ((SELECT 1 FROM (SELECT 1) AS _oracle_l LEFT JOIN (SELECT 1 AS _oracle_v FROM (SELECT 1) AS _oracle_d) AS _oracle_r ON 500=_oracle_v WHERE (_oracle_v OR FALSE)) IS NULL)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__029",
+  "stem": "N__029",
+  "group": "N",
+  "seed": null,
+  "cost": 0.05448479999999999,
+  "completion_tokens": 22592,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_guard_oracle",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT COUNT(*) FROM {from}) >= 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} ORDER BY 1"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0146__0",
+  "stem": "T__sqlite-0146__0",
+  "group": "T",
+  "seed": "sqlite-0146",
+  "cost": 0.04231499999999999,
+  "completion_tokens": 17487,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_in_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p} ORDER BY 1 LIMIT 1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__030",
+  "stem": "N__030",
+  "group": "N",
+  "seed": null,
+  "cost": 0.036264,
+  "completion_tokens": 15000,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_wrapper",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0147__0",
+  "stem": "T__sqlite-0147__0",
+  "group": "T",
+  "seed": "sqlite-0147",
+  "cost": 0.034223399999999994,
+  "completion_tokens": 14103,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_context_normalization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND (SELECT ({p}))"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__031",
+  "stem": "N__031",
+  "group": "N",
+  "seed": null,
+  "cost": 0.023829,
+  "completion_tokens": 9814,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "exists_correlated_predicate",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0149__0",
+  "stem": "T__sqlite-0149__0",
+  "group": "T",
+  "seed": "sqlite-0149",
+  "cost": 0.091761,
+  "completion_tokens": 38070,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "group_by_bare_unique",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} GROUP BY 1 HAVING count(*)=1",
+    "SELECT * FROM (SELECT {cols} FROM {from}) GROUP BY 1 HAVING count(*)=1"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} GROUP BY 1 HAVING count(*)=1",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p}) GROUP BY 1 HAVING count(*)=1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__032",
+  "stem": "N__032",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0355128,
+  "completion_tokens": 14687,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_empty_branch",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE 0 LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE ({p}) AND 0 LIMIT 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0158__0",
+  "stem": "T__sqlite-0158__0",
+  "group": "T",
+  "seed": "sqlite-0158",
+  "cost": 0.0187902,
+  "completion_tokens": 7700,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "json_append_path_equivalence",
+  "pairs": [
+   [
+    "SELECT {cols}, json_set('[]','$[#]',0) FROM {from}",
+    "SELECT {cols}, json_array(0) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, json_set('[]','$[#]',0) FROM {from}",
+    "SELECT {cols}, json_set('[]','$[0]',0) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, json_set(json_set('[]','$[#]',0),'$[#]',1) FROM {from}",
+    "SELECT {cols}, json_array(0,1) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, json_set(json_set('[]','$[#]',0),'$[#]',1)->>0, json_set(json_set('[]','$[#]',0),'$[#]',1)->>1 FROM {from}",
+    "SELECT {cols}, 0, 1 FROM {from}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__033",
+  "stem": "N__033",
+  "group": "N",
+  "seed": null,
+  "cost": 0.012907199999999999,
+  "completion_tokens": 5268,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "derived_table_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0159__0",
+  "stem": "T__sqlite-0159__0",
+  "group": "T",
+  "seed": "sqlite-0159",
+  "cost": 0.056310599999999995,
+  "completion_tokens": 23312,
+  "truncated": false,
+  "verdict": "invalid",
+  "note": "实例化后的查询全部执行报错",
+  "name": "fts5_highlight_snippet_equiv",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT snippet({from}, 0, '[', ']', '', -1) FROM {from} WHERE {p}"
+   ]
+  ],
+  "witness": null
+ },
+ {
+  "key": "N/N__034",
+  "stem": "N__034",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0459984,
+  "completion_tokens": 19056,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "ordered_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0022__1",
+  "stem": "T__sqlite-0022__1",
+  "group": "T",
+  "seed": "sqlite-0022",
+  "cost": 0.054411,
+  "completion_tokens": 22539,
+  "truncated": false,
+  "verdict": "rejected",
+  "note": "",
+  "name": "cast_numeric_real_type_equivalence",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE typeof(CAST((SELECT COUNT(*) FROM {from}) || '.0' AS NUMERIC)) = 'real'",
+    "SELECT {cols} FROM {from} WHERE typeof(CAST((SELECT COUNT(*) FROM {from}) || '.0' AS REAL)) = 'real'"
+   ]
+  ],
+  "witness": {
+   "schema": "nullable",
+   "inserts": [
+    "INSERT INTO t0 VALUES (1, 1, 'a')"
+   ],
+   "lhs": "SELECT * FROM t0 WHERE typeof(CAST((SELECT COUNT(*) FROM t0) || '.0' AS NUMERIC)) = 'real'",
+   "rhs": "SELECT * FROM t0 WHERE typeof(CAST((SELECT COUNT(*) FROM t0) || '.0' AS REAL)) = 'real'",
+   "r2": "differs"
+  }
+ },
+ {
+  "key": "N/N__035",
+  "stem": "N__035",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0240888,
+  "completion_tokens": 9927,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH c AS (SELECT {cols} FROM {from} LIMIT -1) SELECT * FROM c"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH c AS (SELECT {cols} FROM {from} WHERE {p} LIMIT -1) SELECT * FROM c"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0031__1",
+  "stem": "T__sqlite-0031__1",
+  "group": "T",
+  "seed": "sqlite-0031",
+  "cost": 0.044764799999999993,
+  "completion_tokens": 18522,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_is_true_truthiness",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) IS TRUE"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__036",
+  "stem": "N__036",
+  "group": "N",
+  "seed": null,
+  "cost": 0.06740099999999999,
+  "completion_tokens": 27969,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "row_preserving_encapsulation",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from}) WHERE 0"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0036__1",
+  "stem": "T__sqlite-0036__1",
+  "group": "T",
+  "seed": "sqlite-0036",
+  "cost": 0.043424399999999995,
+  "completion_tokens": 17958,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_in_scalar_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__037",
+  "stem": "N__037",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0490344,
+  "completion_tokens": 20321,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_wrap_and_scalar_oracle",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH q AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM q"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND (SELECT count(*) FROM {from}) >= 0"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0105__1",
+  "stem": "T__sqlite-0105__1",
+  "group": "T",
+  "seed": "sqlite-0105",
+  "cost": 0.0590862,
+  "completion_tokens": 24488,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "likely_type_preservation",
+  "pairs": [
+   [
+    "SELECT {cols}, typeof(likely(({p}))) FROM {from} WHERE {p}",
+    "SELECT {cols}, typeof(({p})) FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__038",
+  "stem": "N__038",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0439104,
+  "completion_tokens": 18186,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "empty_union_limit_noop",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE ({p}) AND 0 LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0108__1",
+  "stem": "T__sqlite-0108__1",
+  "group": "T",
+  "seed": "sqlite-0108",
+  "cost": 0.084105,
+  "completion_tokens": 34912,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "left_join_null_extension",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT 1 AS _o_l_x) AS _o_l LEFT JOIN (SELECT 1 AS _o_r_y) AS _o_r ON {p}) = 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT 1 AS _o_l_x) AS _o_l LEFT JOIN (SELECT 1 AS _o_r_y) AS _o_r ON _o_l._o_l_x IS NULL) = 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM (SELECT NULL AS val UNION ALL SELECT 'missing' AS val) AS a LEFT JOIN (SELECT 1 AS b) ON a.val IS NULL) = 2 AND (SELECT count(*) FROM (SELECT NULL AS val UNION ALL SELECT 'missing' AS val) AS a LEFT JOIN (SELECT 1 AS b) ON a.val IS NULL WHERE a.val IS NULL AND b = 1) = 1 AND (SELECT count(*) FROM (SELECT NULL AS val UNION ALL SELECT 'missing' AS val) AS a LEFT JOIN (SELECT 1 AS b) ON a.val IS NULL WHERE a.val = 'missing' AND b IS NULL) = 1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} ORDER BY 1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__039",
+  "stem": "N__039",
+  "group": "N",
+  "seed": null,
+  "cost": 0.048264,
+  "completion_tokens": 20000,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_wrap_roundtrip",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH c AS (SELECT {cols} FROM {from}) SELECT * FROM c"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH c AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM c"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0113__1",
+  "stem": "T__sqlite-0113__1",
+  "group": "T",
+  "seed": "sqlite-0113",
+  "cost": 0.0716184,
+  "completion_tokens": 29706,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_and_limit",
+  "pairs": [
+   [
+    "SELECT * FROM (SELECT {cols} FROM {from})",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "WITH c AS (SELECT {cols} FROM {from}) SELECT * FROM c",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__040",
+  "stem": "N__040",
+  "group": "N",
+  "seed": null,
+  "cost": 0.03144,
+  "completion_tokens": 12990,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_cross_join",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT c.* FROM (SELECT {cols} FROM {from} LIMIT -1) AS c CROSS JOIN (SELECT 1) AS d"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT c.* FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1) AS c CROSS JOIN (SELECT 1) AS d"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0128__1",
+  "stem": "T__sqlite-0128__1",
+  "group": "T",
+  "seed": "sqlite-0128",
+  "cost": 0.0624018,
+  "completion_tokens": 25855,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialized_subquery_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH _oracle AS (SELECT {cols} FROM {from} LIMIT -1) SELECT * FROM _oracle"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__041",
+  "stem": "N__041",
+  "group": "N",
+  "seed": null,
+  "cost": 0.040492799999999995,
+  "completion_tokens": 16762,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_wrapper",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0138__1",
+  "stem": "T__sqlite-0138__1",
+  "group": "T",
+  "seed": "sqlite-0138",
+  "cost": 0.085173,
+  "completion_tokens": 35347,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "compound_limit_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} LIMIT -1"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from}) WHERE 0 UNION ALL SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p}) WHERE 0 UNION ALL SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__042",
+  "stem": "N__042",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0223992,
+  "completion_tokens": 9223,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0150__1",
+  "stem": "T__sqlite-0150__1",
+  "group": "T",
+  "seed": "sqlite-0150",
+  "cost": 0.0968274,
+  "completion_tokens": 40211,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "full_outer_join_empty_side",
+  "pairs": [
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from}) AS c JOIN (SELECT 1 AS y) AS e ON 0 FULL OUTER JOIN (SELECT 1 AS x) AS d ON true",
+    "SELECT count(*) FROM (SELECT DISTINCT 1 AS x FROM (SELECT 1 AS x) AS d LEFT JOIN (SELECT {cols} FROM {from}) AS c ON true) AS r"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from}) AS c FULL OUTER JOIN (SELECT 1 AS x) AS d ON true",
+    "SELECT count(*) FROM (SELECT 1 AS x) AS d LEFT JOIN (SELECT {cols} FROM {from}) AS c ON true"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT DISTINCT 1 AS x FROM (SELECT 1 AS x) AS d LEFT JOIN (SELECT {cols} FROM {from}) AS c ON true) AS r FULL OUTER JOIN (SELECT 1 AS y WHERE 0) AS e ON true",
+    "SELECT count(*) FROM (SELECT DISTINCT 1 AS x FROM (SELECT 1 AS x) AS d LEFT JOIN (SELECT {cols} FROM {from}) AS c ON true) AS r"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__043",
+  "stem": "N__043",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0430992,
+  "completion_tokens": 17848,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_noop",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0151__1",
+  "stem": "T__sqlite-0151__1",
+  "group": "T",
+  "seed": "sqlite-0151",
+  "cost": 0.051648,
+  "completion_tokens": 21376,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "right_join_on_true",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS \"__oracle_k_9c3a__\") ON true WHERE NOT EXISTS (SELECT 1 FROM {from})",
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS \"__oracle_k_9c3a__\") ON false WHERE NOT EXISTS (SELECT 1 FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} CROSS JOIN (SELECT 1 AS \"__oracle_k_9c3a__\") WHERE EXISTS (SELECT 1 FROM {from})",
+    "SELECT {cols} FROM {from} RIGHT JOIN (SELECT 1 AS \"__oracle_k_9c3a__\") ON true WHERE EXISTS (SELECT 1 FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__044",
+  "stem": "N__044",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0464112,
+  "completion_tokens": 19228,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialization",
+  "pairs": [
+   [
+    "WITH _oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM _oracle_cte",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "WITH _oracle_cte AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM _oracle_cte",
+    "SELECT {cols} FROM {from}"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0004__1",
+  "stem": "T__sqlite-0004__1",
+  "group": "T",
+  "seed": "sqlite-0004",
+  "cost": 0.062152799999999994,
+  "completion_tokens": 25769,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "schema_sql_self_consistency",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE ({p}) AND (SELECT count(*) FROM sqlite_master AS m WHERE m.sql IS NOT NULL AND ((instr(m.sql, m.name) = 0 AND instr(m.sql, printf('%w', m.name)) = 0 AND instr(m.sql, printf('%Q', m.name)) = 0 AND instr(m.sql, replace(m.name, ']', ']]')) = 0 AND instr(m.sql, replace(m.name, '`', '``')) = 0) OR (instr(m.sql, m.tbl_name) = 0 AND instr(m.sql, printf('%w', m.tbl_name)) = 0 AND instr(m.sql, printf('%Q', m.tbl_name)) = 0 AND instr(m.sql, replace(m.tbl_name, ']', ']]')) = 0 AND instr(m.sql, replace(m.tbl_name, '`', '``')) = 0))) = 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM sqlite_master AS m WHERE m.sql IS NOT NULL AND ((instr(m.sql, m.name) = 0 AND instr(m.sql, printf('%w', m.name)) = 0 AND instr(m.sql, printf('%Q', m.name)) = 0 AND instr(m.sql, replace(m.name, ']', ']]')) = 0 AND instr(m.sql, replace(m.name, '`', '``')) = 0) OR (instr(m.sql, m.tbl_name) = 0 AND instr(m.sql, printf('%w', m.tbl_name)) = 0 AND instr(m.sql, printf('%Q', m.tbl_name)) = 0 AND instr(m.sql, replace(m.tbl_name, ']', ']]')) = 0 AND instr(m.sql, replace(m.tbl_name, '`', '``')) = 0))) = 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__045",
+  "stem": "N__045",
+  "group": "N",
+  "seed": null,
+  "cost": 0.020908200000000002,
+  "completion_tokens": 8597,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "negative_limit_noop",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} LIMIT -1"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0008__1",
+  "stem": "T__sqlite-0008__1",
+  "group": "T",
+  "seed": "sqlite-0008",
+  "cost": 0.0577872,
+  "completion_tokens": 23899,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "foreign_key_check_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE NOT EXISTS (SELECT 1 FROM pragma_foreign_key_check()) OR (SELECT foreign_keys FROM pragma_foreign_keys()) = 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__046",
+  "stem": "N__046",
+  "group": "N",
+  "seed": null,
+  "cost": 0.025272,
+  "completion_tokens": 10420,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0017__1",
+  "stem": "T__sqlite-0017__1",
+  "group": "T",
+  "seed": "sqlite-0017",
+  "cost": 0.06052199999999999,
+  "completion_tokens": 25086,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "boolean_literal_is_operator_oracle",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE (0 IS NOT FALSE)",
+    "SELECT {cols} FROM {from} WHERE (0 = 1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE (0 IS FALSE)",
+    "SELECT {cols} FROM {from} WHERE (0 = 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((0) IS 0)",
+    "SELECT {cols} FROM {from} WHERE (0 = 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((1) IS 0)",
+    "SELECT {cols} FROM {from} WHERE (0 = 1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__047",
+  "stem": "N__047",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0438336,
+  "completion_tokens": 18154,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0024__1",
+  "stem": "T__sqlite-0024__1",
+  "group": "T",
+  "seed": "sqlite-0024",
+  "cost": 0.07888139999999999,
+  "completion_tokens": 32705,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "schema_view_pragma_reparse",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (CASE WHEN EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'view' AND sql GLOB 'CREATE VIEW [A-Za-z0-9_]* AS *' AND sql LIKE '%AND 0%') THEN (SELECT count(*) FROM pragma_table_info(COALESCE((SELECT substr(sql, 13, instr(substr(sql, 13), ' ') - 1) FROM sqlite_master WHERE type = 'view' AND sql GLOB 'CREATE VIEW [A-Za-z0-9_]* AS *' AND sql LIKE '%AND 0%' LIMIT 1), ''))) > 0 ELSE 1 END)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__048",
+  "stem": "N__048",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0455544,
+  "completion_tokens": 18871,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_wrap",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p}) AS _sub"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from}) AS _sub"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0037__1",
+  "stem": "T__sqlite-0037__1",
+  "group": "T",
+  "seed": "sqlite-0037",
+  "cost": 0.06886079999999999,
+  "completion_tokens": 28561,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "view_materialization_affinity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM (SELECT * FROM {from} UNION ALL SELECT * FROM {from} WHERE 0)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__049",
+  "stem": "N__049",
+  "group": "N",
+  "seed": null,
+  "cost": 0.055476,
+  "completion_tokens": 23005,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialized_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH _oracle_cte AS (SELECT {cols} FROM {from} WHERE {p} LIMIT -1) SELECT * FROM _oracle_cte"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH _oracle_cte AS (SELECT {cols} FROM {from} LIMIT -1) SELECT * FROM _oracle_cte"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0039__1",
+  "stem": "T__sqlite-0039__1",
+  "group": "T",
+  "seed": "sqlite-0039",
+  "cost": 0.021806399999999997,
+  "completion_tokens": 8951,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "case_when_truthiness",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END = 1"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__050",
+  "stem": "N__050",
+  "group": "N",
+  "seed": null,
+  "cost": 0.015697799999999998,
+  "completion_tokens": 6426,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0056__1",
+  "stem": "T__sqlite-0056__1",
+  "group": "T",
+  "seed": "sqlite-0056",
+  "cost": 0.05299620000000001,
+  "completion_tokens": 21941,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "where_context_variants",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__051",
+  "stem": "N__051",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0510336,
+  "completion_tokens": 21154,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_count_self_check",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT count(*) FROM {from} WHERE {p}) = (SELECT count(*) FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) = (SELECT count(*) FROM {from} WHERE 1=1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0060__1",
+  "stem": "T__sqlite-0060__1",
+  "group": "T",
+  "seed": "sqlite-0060",
+  "cost": 0.0466356,
+  "completion_tokens": 19288,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "index_vs_scan_unary_plus",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE +({p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__052",
+  "stem": "N__052",
+  "group": "N",
+  "seed": null,
+  "cost": 0.044707199999999996,
+  "completion_tokens": 18518,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialization_wrapper_oracle",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH __m AS (SELECT {cols} FROM {from}) SELECT * FROM __m"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH __m AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM __m"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0073__1",
+  "stem": "T__sqlite-0073__1",
+  "group": "T",
+  "seed": "sqlite-0073",
+  "cost": 0.023199599999999997,
+  "completion_tokens": 9531,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_scalar_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT {p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__053",
+  "stem": "N__053",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0330504,
+  "completion_tokens": 13661,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_subquery_wrapper",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE 1 IN (SELECT 1 WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE (SELECT 1 WHERE {p}) IS NOT NULL"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0074__1",
+  "stem": "T__sqlite-0074__1",
+  "group": "T",
+  "seed": "sqlite-0074",
+  "cost": 0.07559699999999998,
+  "completion_tokens": 31369,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "left_join_null_extension",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM ({from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT r.c FROM (SELECT 1 AS k) AS l LEFT JOIN (SELECT 1 AS c) AS r ON 0) IS NOT TRUE"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT {cols} FROM {from})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__054",
+  "stem": "N__054",
+  "group": "N",
+  "seed": null,
+  "cost": 0.055526400000000004,
+  "completion_tokens": 23026,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialization_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH oracle_cte_9f3a1b AS (SELECT {cols} FROM {from} LIMIT -1) SELECT * FROM oracle_cte_9f3a1b"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0077__1",
+  "stem": "T__sqlite-0077__1",
+  "group": "T",
+  "seed": "sqlite-0077",
+  "cost": 0.029187,
+  "completion_tokens": 12020,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialized_subquery_equivalence",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__055",
+  "stem": "N__055",
+  "group": "N",
+  "seed": null,
+  "cost": 0.036688799999999994,
+  "completion_tokens": 15177,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_empty_branch",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0) AS _empty",
+    "SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT 0) AS _empty",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0082__1",
+  "stem": "T__sqlite-0082__1",
+  "group": "T",
+  "seed": "sqlite-0082",
+  "cost": 0.0527346,
+  "completion_tokens": 21844,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "materialized_sort_encoding",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} ORDER BY 1 LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__056",
+  "stem": "N__056",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0281784,
+  "completion_tokens": 11631,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_flattening",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0088__1",
+  "stem": "T__sqlite-0088__1",
+  "group": "T",
+  "seed": "sqlite-0088",
+  "cost": 0.054130199999999996,
+  "completion_tokens": 22394,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "count_materialization_consistency",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) = (SELECT count(*) FROM (SELECT * FROM {from} LIMIT -1))"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND (SELECT count(*) FROM {from} WHERE {p}) = (SELECT count(*) FROM (SELECT * FROM {from} WHERE {p} LIMIT -1))"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__057",
+  "stem": "N__057",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0411378,
+  "completion_tokens": 17026,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0096__1",
+  "stem": "T__sqlite-0096__1",
+  "group": "T",
+  "seed": "sqlite-0096",
+  "cost": 0.0776664,
+  "completion_tokens": 32223,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "from_self_consistency_unlikely",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) > 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from} WHERE unlikely(1)) > 0"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE unlikely({p})",
+    "SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__058",
+  "stem": "N__058",
+  "group": "N",
+  "seed": null,
+  "cost": 0.016296,
+  "completion_tokens": 6680,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "derived_table_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0101__1",
+  "stem": "T__sqlite-0101__1",
+  "group": "T",
+  "seed": "sqlite-0101",
+  "cost": 0.050774400000000004,
+  "completion_tokens": 20999,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_shadow_schema_qualifier",
+  "pairs": [
+   [
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1 WHERE 0) SELECT count(*) FROM main.sqlite_master) FROM {from}",
+    "SELECT {cols}, (SELECT count(*) FROM main.sqlite_master) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1) SELECT count(*) FROM main.sqlite_master) FROM {from}",
+    "SELECT {cols}, (SELECT count(*) FROM main.sqlite_master) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1 WHERE 0) SELECT count(*) FROM sqlite_master) FROM {from}",
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1 WHERE 0) SELECT count(*) FROM (SELECT 1 WHERE 0)) FROM {from}"
+   ],
+   [
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1) SELECT count(*) FROM sqlite_master) FROM {from}",
+    "SELECT {cols}, (WITH sqlite_master AS (SELECT 1) SELECT count(*) FROM (SELECT 1)) FROM {from}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__059",
+  "stem": "N__059",
+  "group": "N",
+  "seed": null,
+  "cost": 0.028308,
+  "completion_tokens": 11685,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_and_limit_wrappers",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH __oracle_cte_7c1e AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM __oracle_cte_7c1e"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH __oracle_cte_7c1e AS (SELECT {cols} FROM {from}) SELECT * FROM __oracle_cte_7c1e"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0109__1",
+  "stem": "T__sqlite-0109__1",
+  "group": "T",
+  "seed": "sqlite-0109",
+  "cost": 0.11658239999999999,
+  "completion_tokens": 48435,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "xinfo_generated_metadata_guard",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE NOT EXISTS (SELECT 1 FROM sqlite_schema WHERE name = 't1' AND sql LIKE 'CREATE TABLE t1%' AND sql LIKE '%b int generated always as (a+5)%' AND sql LIKE '%printf%' AND sql LIKE '%xyzzy%' AND sql LIKE '%e int%Always default(5)%') OR ((SELECT count(*) FROM pragma_table_xinfo('t1')) = 5 AND EXISTS (SELECT 1 FROM pragma_table_xinfo('t1') WHERE name = 'a' AND lower(type) LIKE '%integer%') AND EXISTS (SELECT 1 FROM pragma_table_xinfo('t1') WHERE name = 'b' AND lower(type) LIKE '%int%') AND EXISTS (SELECT 1 FROM pragma_table_xinfo('t1') WHERE name = 'c' AND lower(type) LIKE '%text%') AND EXISTS (SELECT 1 FROM pragma_table_xinfo('t1') WHERE name = 'd' AND coalesce(type,'') = '') AND EXISTS (SELECT 1 FROM pragma_table_xinfo('t1') WHERE name = 'e' AND lower(type) LIKE '%always%'))"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__060",
+  "stem": "N__060",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0394434,
+  "completion_tokens": 16320,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_union_identity",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} LIMIT -1 OFFSET 0"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0129__1",
+  "stem": "T__sqlite-0129__1",
+  "group": "T",
+  "seed": "sqlite-0129",
+  "cost": 0.06844019999999999,
+  "completion_tokens": 28379,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "regexp_utf8_literal_sentinel",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE '日本語' REGEXP '日本語'",
+    "SELECT {cols} FROM {from} WHERE '日本語' = '日本語'"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__061",
+  "stem": "N__061",
+  "group": "N",
+  "seed": null,
+  "cost": 0.012943199999999998,
+  "completion_tokens": 5283,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "cte_materialization_equivalence",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH __oracle_cte_7f3a AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM __oracle_cte_7f3a"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH __oracle_cte_7f3a AS MATERIALIZED (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM __oracle_cte_7f3a"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0134__1",
+  "stem": "T__sqlite-0134__1",
+  "group": "T",
+  "seed": "sqlite-0134",
+  "cost": 0.0419316,
+  "completion_tokens": 17344,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "json_invalid_string_equivalence",
+  "pairs": [
+   [
+    "SELECT {cols}, json('not-valid-json') FROM {from}",
+    "SELECT {cols}, json_quote('not-valid-json') FROM {from}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__062",
+  "stem": "N__062",
+  "group": "N",
+  "seed": null,
+  "cost": 0.017438399999999996,
+  "completion_tokens": 7156,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization_barrier",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0137__1",
+  "stem": "T__sqlite-0137__1",
+  "group": "T",
+  "seed": "sqlite-0137",
+  "cost": 0.0422898,
+  "completion_tokens": 17480,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "predicate_in_exists_subquery",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE EXISTS (SELECT 1 WHERE {p})"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__063",
+  "stem": "N__063",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0385944,
+  "completion_tokens": 15971,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "distinct_union_intersect",
+  "pairs": [
+   [
+    "SELECT DISTINCT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} INTERSECT SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} INTERSECT SELECT {cols} FROM {from} WHERE {p}"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0142__1",
+  "stem": "T__sqlite-0142__1",
+  "group": "T",
+  "seed": "sqlite-0142",
+  "cost": 0.07947479999999998,
+  "completion_tokens": 32974,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "left_join_or_false_nullness",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} WHERE ((SELECT 1 FROM (SELECT 1) AS _l LEFT JOIN (SELECT 1 AS v FROM {from}) AS _o ON 500 = _o.v WHERE (_o.v OR 0)) IS NULL)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE ((SELECT 1 FROM (SELECT 1) AS _l LEFT JOIN (SELECT 1 AS v FROM {from}) AS _o ON 500 = _o.v WHERE (_o.v OR 0)) IS NOT NULL)",
+    "SELECT {cols} FROM {from} WHERE 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__064",
+  "stem": "N__064",
+  "group": "N",
+  "seed": null,
+  "cost": 0.014570399999999999,
+  "completion_tokens": 5961,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "distinct_union_equiv",
+  "pairs": [
+   [
+    "SELECT DISTINCT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION SELECT {cols} FROM {from} WHERE {p}"
+   ],
+   [
+    "SELECT DISTINCT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION SELECT {cols} FROM {from}"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0146__1",
+  "stem": "T__sqlite-0146__1",
+  "group": "T",
+  "seed": "sqlite-0146",
+  "cost": 0.043051799999999994,
+  "completion_tokens": 17794,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "scalar_subquery_limit_offset",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE (SELECT 1 FROM {from} ORDER BY 1 LIMIT 1 OFFSET 2) IS NOT NULL",
+    "SELECT {cols} FROM {from} WHERE (SELECT count(*) FROM {from}) >= 3"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE NOT (({p}) AND ((SELECT 1 FROM {from} ORDER BY 1 LIMIT 1 OFFSET 2) IS NOT NULL))",
+    "SELECT {cols} FROM {from} WHERE NOT ({p}) OR NOT ((SELECT 1 FROM {from} ORDER BY 1 LIMIT 1 OFFSET 2) IS NOT NULL)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__065",
+  "stem": "N__065",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0405552,
+  "completion_tokens": 16788,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1 OFFSET 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0147__1",
+  "stem": "T__sqlite-0147__1",
+  "group": "T",
+  "seed": "sqlite-0147",
+  "cost": 0.041434799999999994,
+  "completion_tokens": 17103,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "or_case_subquery_sentinel",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} OR ((SELECT count(*) FROM {from}) = -1)",
+    "SELECT {cols} FROM {from} WHERE CASE WHEN {p} THEN 1 ELSE 0 END"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p} OR ((SELECT count(*) FROM {from}) = -1)",
+    "SELECT {cols} FROM {from} WHERE ((SELECT count(*) FROM {from}) = -1) OR {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__066",
+  "stem": "N__066",
+  "group": "N",
+  "seed": null,
+  "cost": 0.04356,
+  "completion_tokens": 18040,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p})"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from})"
+   ],
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "WITH c AS (SELECT {cols} FROM {from} WHERE {p}) SELECT * FROM c"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0149__1",
+  "stem": "T__sqlite-0149__1",
+  "group": "T",
+  "seed": "sqlite-0149",
+  "cost": 0.11159939999999999,
+  "completion_tokens": 46336,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "except_plan_selfcheck",
+  "pairs": [
+   [
+    "SELECT DISTINCT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION SELECT {cols} FROM {from}"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} EXCEPT SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1))",
+    "SELECT 0 WHERE EXISTS (SELECT {cols} FROM {from} LIMIT 1) OR NOT EXISTS (SELECT {cols} FROM {from} LIMIT 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} EXCEPT SELECT * FROM (SELECT {cols} FROM {from} ORDER BY 1 LIMIT -1))",
+    "SELECT 0 WHERE EXISTS (SELECT {cols} FROM {from} LIMIT 1) OR NOT EXISTS (SELECT {cols} FROM {from} LIMIT 1)"
+   ],
+   [
+    "SELECT count(*) FROM (SELECT {cols} FROM {from} EXCEPT SELECT * FROM (SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0)))",
+    "SELECT 0 WHERE EXISTS (SELECT {cols} FROM {from} LIMIT 1) OR NOT EXISTS (SELECT {cols} FROM {from} LIMIT 1)"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__067",
+  "stem": "N__067",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0233208,
+  "completion_tokens": 9607,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0158__1",
+  "stem": "T__sqlite-0158__1",
+  "group": "T",
+  "seed": "sqlite-0158",
+  "cost": 0.04736939999999999,
+  "completion_tokens": 19608,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_materialization",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "WITH c AS MATERIALIZED (SELECT {cols} FROM {from}) SELECT * FROM c"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE 0"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__068",
+  "stem": "N__068",
+  "group": "N",
+  "seed": null,
+  "cost": 0.05262,
+  "completion_tokens": 21815,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "union_all_empty_branch",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT 0)"
+   ],
+   [
+    "SELECT {cols} FROM {from}",
+    "SELECT {cols} FROM {from} UNION ALL SELECT * FROM (SELECT {cols} FROM {from} LIMIT 0)"
+   ]
+  ]
+ },
+ {
+  "key": "T/T__sqlite-0159__1",
+  "stem": "T__sqlite-0159__1",
+  "group": "T",
+  "seed": "sqlite-0159",
+  "cost": 0.1426314,
+  "completion_tokens": 59279,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "fts5_predicate_duplication",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT {cols} FROM {from} WHERE {p} AND {p}"
+   ]
+  ]
+ },
+ {
+  "key": "N/N__069",
+  "stem": "N__069",
+  "group": "N",
+  "seed": null,
+  "cost": 0.0179976,
+  "completion_tokens": 7389,
+  "truncated": false,
+  "verdict": "passed",
+  "note": "",
+  "name": "subquery_limit",
+  "pairs": [
+   [
+    "SELECT {cols} FROM {from} WHERE {p}",
+    "SELECT * FROM (SELECT {cols} FROM {from} WHERE {p} LIMIT -1)"
+   ]
+  ]
+ }
+]

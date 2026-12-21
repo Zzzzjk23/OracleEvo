@@ -1,0 +1,42 @@
+id: sqlite-0206
+candidate_id: cand-0317
+title: The optimization at [8bdda827a3d26800] is incorrect for the case where one of the two expressions
+  has been commuted such that the collating sequence has changed. This check-in fixes the problem. Prob…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4dd1a202deb6bb6411eb13a0623f4c9d0f3e0d1a
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 9d8fb7a9e23d5ef76d05824401976247debe51be6f658f132609257a068a73de
+  git_fixed: 4dd1a202deb6bb6411eb13a0623f4c9d0f3e0d1a
+  git_buggy: cd8aee7946dbc9f20991ff4e7d32371db5434505
+  date: '2026-01-16T15:53:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 21
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:whereCombineDisjuncts
+features:
+- aggregate
+- between
+- collate
+- collate_nocase
+- compound
+- cte
+- fn:count
+- in
+- index
+- join
+- join_cross
+- order_by
+split: heldout
+notes: test case from regression-test (test/whereK.test:2.1)

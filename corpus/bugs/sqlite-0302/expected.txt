@@ -1,0 +1,68 @@
+## statement 1
+## statement 2
+## statement 3
+2,'2',2,'2'
+## statement 4
+error: no such table: t1
+## statement 5
+error: no such table: t1
+## statement 6
+error: no such table: t1
+## statement 7
+## statement 8
+## statement 9
+## statement 10
+'''xyz'''
+'1'
+'2'
+'3.5'
+'NULL'
+## statement 11
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     11    0                    0   Start at 11
+1     OpenRead       0     5     0     1              0   root=5 iDb=0; t1
+10    Halt           0     0     0                    0   
+11    Transaction    0     0     3     0              1   usesStmtJournal=0
+12    Goto           0     1     0                    0   
+2     OpenRead       1     6     0     k(2,,)         0   root=6 iDb=0; x2
+3     Rewind         1     10    1     0              0   
+4       DeferredSeek   1     0     0                    0   Move 0 to 1.rowid if needed
+5       IfNullRow      1     8     1                    0   if 1.nullRow then r[1]=NULL, goto 8
+6       Column         1     0     1                    0   r[1]=x2 expr-column 0
+7       Affinity       1     1     0     D              0   affinity(r[1])
+8       ResultRow      1     1     0                    0   output=r[1]
+9     Next           1     4     0                    1   
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 12
+----  -------------  ----  ----  ----  -------------  --  -------------
+0     Init           0     10    0                    0   Start at 10
+1     OpenRead       0     5     0     1              0   root=5 iDb=0; t1
+10    Transaction    0     0     3     0              1   usesStmtJournal=0
+11    Goto           0     1     0                    0   
+2     OpenRead       1     6     0     k(2,,)         0   root=6 iDb=0; x2
+3     Rewind         1     9     1     0              0   
+4       DeferredSeek   1     0     0                    0   Move 0 to 1.rowid if needed
+5       IfNullRow      1     7     1                    0   if 1.nullRow then r[1]=NULL, goto 7
+6       Column         0     0     1                    0   r[1]= cursor 0 column 0
+7       ResultRow      1     1     0                    0   output=r[1]
+8     Next           1     4     0                    1   
+9     Halt           0     0     0                    0   
+addr  opcode         p1    p2    p3    p4             p5  comment      
+## statement 13
+error: RAISE() may only be used within a trigger-program
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+1.0,'real'
+## statement 18
+1.0,'real'
+## statement 19
+1.0,'real'
+## statement 20
+## statement 21
+## statement 22
+## statement 23
+1,10,9,'integer,integer'
+## statement 24
+1,10,9,'integer,integer'

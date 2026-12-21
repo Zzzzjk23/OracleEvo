@@ -1,0 +1,10 @@
+## statement 1
+## statement 2
+## statement 3
+'日本語','E697A5E69CACE8AA9E',3
+## statement 4
+1,'日本語'
+## statement 5
+1,'日本語'
+## statement 6
+1,'日本語'

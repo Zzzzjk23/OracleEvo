@@ -1,0 +1,32 @@
+id: sqlite-0136
+candidate_id: cand-0207
+title: Fix corner cases in UTF8 handling in the REGEXP extension. [forum:/forumpost/3ffe058b04|Forum post
+  3ffe058b04].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d8e48fffdff1ebfbf5e0b2ded9e12ce00b1ba427
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/3ffe058b04
+fix:
+  fossil:
+  - abb18f61c5cec0f524acc41453b4c06b61c5af51ff46417588837fc0c3967288
+  git_fixed: d8e48fffdff1ebfbf5e0b2ded9e12ce00b1ba427
+  git_buggy: 3c1572ddb43ba7f4cbae57ee4b019a2cd45ee015
+  date: '2022-11-17T19:24:39+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/regexp.c
+  functions:
+  - ext/misc/regexp.c:re_next_char
+  - ext/misc/regexp.c:re_compile
+features:
+- fn:char
+split: dev
+notes: test case from regression-test (test/regexp1.test:regexp1-7.2); reduced from 35 to 1 statements

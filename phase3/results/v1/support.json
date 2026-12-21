@@ -1,0 +1,37 @@
+{
+ "checks": {
+  "3.2_databases": {
+   "count": 92,
+   "met": true,
+   "threshold": 20
+  },
+  "3.2_functions": {
+   "count": 34,
+   "met": true,
+   "threshold": 10
+  },
+  "3.3_hit_functions": {
+   "count": 28,
+   "met": true,
+   "threshold": 10
+  },
+  "3.4_f2_functions": {
+   "count": 31,
+   "met": true,
+   "threshold": 10
+  }
+ },
+ "diagnostics": {
+  "no_predicate": {
+   "count": 1567,
+   "rate": 0.2807237549265496,
+   "total": 5582
+  },
+  "no_slot": {
+   "count": 144756,
+   "rate": 0.13997690839362487,
+   "total": 1034142
+  }
+ },
+ "trigger_q": false
+}

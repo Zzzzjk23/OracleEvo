@@ -1,0 +1,35 @@
+id: sqlite-0258
+candidate_id: cand-0425
+title: Enhancements to the partial-index constraint reuse logic of check-in [8d4160910d651246] to take
+  into account column affinity and STRICT tables. [bugs:/info/2026-10-11T20:18:09Z|Bug 2026-10-11T20:18:0…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/39315a4d35ade6bdf7ca3d7e05383d54e939d25a
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - cb7816d72cd340def63987c014726f088e06198174bd1f20f402c1aacac17fe2
+  git_fixed: 39315a4d35ade6bdf7ca3d7e05383d54e939d25a
+  git_buggy: 5bab74a91ba9d755d8102484e871821e796df77a
+  date: '2026-10-13T14:00:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:wherePartIdxExpr
+features:
+- cast
+- expression_index
+- fn:typeof
+- index
+- partial_index
+split: heldout
+notes: test case from regression-test (test/indexA.test:9.0)

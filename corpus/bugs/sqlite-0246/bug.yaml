@@ -1,0 +1,34 @@
+id: sqlite-0246
+candidate_id: cand-0406
+title: Reset the nullRow flag on the pseudo-cursor on each iteration of the loop when the RHS of a LEFT
+  JOIN is a multi-row VALUES clause. Fix for [bugs:/info/2026-09-29T00:41:09Z|Bug 2026-09-29T00:41:09Z].…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/34615b9c1f2fa513e02911bed20fe0579a9c51cb
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 8e59d3c0a428ff12ea852c7a9f15b6b7b4ca0da55708f3d303b2e88818a17476
+  git_fixed: 34615b9c1f2fa513e02911bed20fe0579a9c51cb
+  git_buggy: 1059bc8eace8e82db4cdafade29907f7fccebe83
+  date: '2026-09-29T11:52:00+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- join
+- join_left
+- subquery
+split: heldout
+notes: test case from regression-test (test/values.test:21.1)

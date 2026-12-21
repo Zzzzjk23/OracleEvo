@@ -1,0 +1,23 @@
+{
+ "columns": [
+  "group",
+  "variant",
+  "valid_slots",
+  "empty_sets_pct",
+  "O_per_1000",
+  "Y_per_1000",
+  "strict_pct",
+  "O_kept",
+  "Y_kept",
+  "strict_kept",
+  "minus_copy5_pp",
+  "ci_low",
+  "ci_high",
+  "n_nonzero_functions"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 32,
+ "scope": "H",
+ "unit": "see columns",
+ "weighting": "as h_stage_rates"
+}

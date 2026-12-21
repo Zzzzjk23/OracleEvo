@@ -1,0 +1,32 @@
+id: sqlite-0158
+candidate_id: cand-0254
+title: Fix a JSON bug introduced by the optimization of [df099ad713011b67] and first appearing in 3.43.0.
+  The problem occurs when doing a JSON_EXTRACT() on an array element that was added by JSON_SET() with…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/52d934e3164f5a0666b2f5f00b9ab4aee9ef9618
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/fc0e3f1e2a
+fix:
+  fossil:
+  - e5099c549a1d8959d4015516f090b8e6438e517a64b20651175bf5413d94fb58
+  git_fixed: 52d934e3164f5a0666b2f5f00b9ab4aee9ef9618
+  git_buggy: 5e0b11bda77dc6d48932601ffded969faec75aad
+  date: '2023-10-17T13:41:41+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonLookupStep
+features:
+- fn:json_set
+- subquery
+split: dev
+notes: test case from regression-test (test/json101.test:json101-23.1); reduced from 254 to 1 statements

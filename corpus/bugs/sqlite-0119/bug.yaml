@@ -1,0 +1,32 @@
+id: sqlite-0119
+candidate_id: cand-0185
+title: When an ON clause on an INNER JOIN references a table to the right of of the join, just convert
+  the ON clause to an ordinary WHERE clause term, in order to be compatible with older versions of SQLite…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/6af03b469efdaf57480a4fad0ab35ae19ee8bec5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/687b0bf563a1d4f1
+fix:
+  fossil:
+  - 2b6ebba26d936ae7b9acf7d4bd15e82cbfabda22e1044b3dd838c7b07095100e
+  git_fixed: 6af03b469efdaf57480a4fad0ab35ae19ee8bec5
+  git_buggy: 73c6ad19203a5dc384a683169a5556bb56cd3547
+  date: '2022-05-24T16:05:41+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprAnalyze
+features:
+- join
+- join_left
+split: dev
+notes: test case from regression-test (test/join8.test:join8-13000)

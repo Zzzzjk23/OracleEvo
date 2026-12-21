@@ -1,0 +1,40 @@
+id: sqlite-0044
+candidate_id: cand-0059
+title: Unexpected affinity conversion is performed for the IN operator
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 121
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=dbaf8a6820
+fix:
+  fossil:
+  - 7f5168a76a400fc2e1e40c6950470b1bfb38a0be54fc5518c17c29fdae7d8f1f
+  git_fixed: 790b37a2403eb479fcb9e33e0d7622b78524c579
+  git_buggy: 6397a78b2ba93729678ef0ea68d0765e046a360e
+  date: '2019-08-27T17:01:07Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/parse.y
+  - src/select.c
+  - src/sqliteInt.h
+  - src/vdbe.c
+  - src/where.c
+  functions:
+  - src/expr.c:sqlite3ExprAffinity
+  - src/expr.c:sqlite3ExprCollSeq
+  - src/parse.y:expr
+  - src/select.c:substExpr
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- in
+split: dev
+notes: test case from sqlancer-bugs (entry 121)

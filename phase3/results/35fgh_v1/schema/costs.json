@@ -1,0 +1,20 @@
+{
+ "columns": [
+  "step",
+  "logical_cells",
+  "reference_texts",
+  "target_texts",
+  "worker_seconds",
+  "peak_rss_mib",
+  "retried",
+  "reused_texts",
+  "note",
+  "new_runs",
+  "yes"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 17,
+ "scope": "COSTS.CSV",
+ "unit": "executions",
+ "weighting": "none"
+}

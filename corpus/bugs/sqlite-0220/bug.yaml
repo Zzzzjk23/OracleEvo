@@ -1,0 +1,35 @@
+id: sqlite-0220
+candidate_id: cand-0339
+title: A join constraint is not an equivalence unless both operands have the same collation. [bugs:/info/2026-05-21T03:39:28Z|Bug
+  2026-05-21T03:39:28Z]. Error goes back to version 3.7.17, 13 years ago.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ecd9748590b2ebb2941a62c5d8e2b3d87d599474
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 20c2f8ce9242c3dbb8054f01c6c7338763c830b7c1491a99c8e1de98ce8f0a5b
+  git_fixed: ecd9748590b2ebb2941a62c5d8e2b3d87d599474
+  git_buggy: 6ae99493992cd05bcbae9734d6974d2405070593
+  date: '2026-05-21T13:03:18+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprAnalyzeOrTerm
+  - src/whereexpr.c:termIsEquivalence
+features:
+- collate
+- collate_nocase
+- join
+- join_cross
+split: heldout
+notes: test case from regression-test (test/transitive1.test:transitive1-900)

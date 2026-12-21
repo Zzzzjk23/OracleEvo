@@ -1,0 +1,35 @@
+id: sqlite-0310
+candidate_id: cand-0531
+title: Ensure that expressions like "x IS (y IN ())" are equivalent to "x IS 0", not "x IS FALSE". Reports
+  [bugs:/info/2026-11-10T13:17:50Z | 2026-11-10T13:17:50Z] and [bugs:/info/2026-11-05T22:18:29Z | 202…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/444f34c91345724bf36328e9612668aca6c31a9d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 3b28941b4715cee13db1c0b300b0129ca47f2f4383f769b289cfbb856c3b517c
+  git_fixed: 444f34c91345724bf36328e9612668aca6c31a9d
+  git_buggy: ca074217cc1e67013c095a67926b61d4040045f4
+  date: '2026-11-10T15:54:39+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 8
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/parse.y
+  functions:
+  - src/parse.y:expr
+features:
+- aggregate
+- fn:count
+- fn:typeof
+- in
+- order_by
+split: heldout
+notes: test case from regression-test (test/in.test:in-21.6)

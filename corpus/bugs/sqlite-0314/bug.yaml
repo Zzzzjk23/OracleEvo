@@ -1,0 +1,41 @@
+id: sqlite-0314
+candidate_id: cand-0552
+title: Ensure that persistent fts5 options 'rank', 'secure-delete' and 'insttoken' are all correctly reverted
+  by ROLLBACK and ROLLBACK TO commands. Report [bugs:/info/2026-11-27T12:48:51Z | 2026-11-27T12:48…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/3546c3916c04352ee44d1288bdc1cc7c6940e19f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 4ffa3b89e513c8683fc854393e1e80305e2de0c93332f121574b3238e0b7d1b9
+  git_fixed: 3546c3916c04352ee44d1288bdc1cc7c6940e19f
+  git_buggy: e8c2bcc58e66aa20172915992a47590f313414f3
+  date: '2026-11-28T15:22:10+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5Int.h
+  - ext/fts5/fts5_config.c
+  - ext/fts5/fts5_index.c
+  - ext/fts5/fts5_main.c
+  functions:
+  - ext/fts5/fts5_config.c:sqlite3Fts5ConfigSetValue
+  - ext/fts5/fts5_config.c:sqlite3Fts5ConfigLoad
+  - ext/fts5/fts5_index.c:fts5SetupPrefixIter
+  - ext/fts5/fts5_main.c:fts5FilterMethod
+features:
+- aggregate
+- dml_delete
+- fn:count
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5config.test:15.2)

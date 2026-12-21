@@ -1,0 +1,34 @@
+id: sqlite-0225
+candidate_id: cand-0368
+title: Avoid apply an affinity to a register that might be the result of a TK_AGG_COLUMN expression, as
+  it might be reused. Possible fix for bug [bugs:/info/2026-07-29T05:51:06Z | 2026-07-29T05:51:06Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/98c319e259923b5488d4a7038cc9153277ead8f3
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - e5cce8a0026e71985f3afd07aba4b3f550871a1079d18234efa19438eed15d2d
+  git_fixed: 98c319e259923b5488d4a7038cc9153277ead8f3
+  git_buggy: 67cfb59334293d2db3daae9342998ca09d558e5b
+  date: '2026-07-29T14:23:30+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- group_by
+- in
+- subquery
+- view
+split: heldout
+notes: test case from regression-test (test/in7.test:5.3)

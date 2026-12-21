@@ -1,0 +1,35 @@
+id: sqlite-0260
+candidate_id: cand-0432
+title: Ensure the correct collation sequence is used for expressions like "a IN (SELECT b COLLATE ...)"
+  when using an index on "a". Bug [bugs:/info/2026-10-14T18:00:55Z | 2026-10-14T18:00:55Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/90687aa700d1d0a7af8fe95f8a4c841df6fa15ba
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - bbdd13370de9303561bf501f88bf62d2ba363c6e5d950d8d7416e59874768ee0
+  git_fixed: 90687aa700d1d0a7af8fe95f8a4c841df6fa15ba
+  git_buggy: fb0878ac38d23ebf699109e2c472e0469dd67be3
+  date: '2026-10-14T20:07:19+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:indexInAffinityOk
+features:
+- collate
+- collate_nocase
+- in
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/collate4.test:collate4-7.3)

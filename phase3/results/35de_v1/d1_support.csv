@@ -1,0 +1,5 @@
+level,batch_targets,targets,binaries,functions,targets_by_function,min_inputs,C_results,C_reused_by_batches_max,C_reused_by_batches_mean,identical_portfolio_share,shared_candidate_share
+B1,74,11,10,6,impliesNotNullRow=2;selectInnerLoop=1;sqlite3CodeSubselect=1;sqlite3ExprCollSeq=5;sqlite3ExprImpliesNonNullRow=1;whereUsablePartialIndex=1,122,27,4,2.740740741,0.02195945946,0.04125998225
+B2,331,30,27,3,impliesNotNullRow=2;sqlite3ExprCodeTarget=22;sqlite3ExprCollSeq=6,122,89,4,3.719101124,0.02114803625,0.06685236769
+B2_never_card_binary,276,23,21,2,sqlite3ExprCodeTarget=22;sqlite3ExprCollSeq=1,244,69,4,4,0.02114803625,0.06685236769
+alias,3,2,1,1,sqlite3ExprCollSeq=2,305,3,1,1,NA,NA

@@ -1,0 +1,97 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+## statement 5
+QUERY PLAN
+`--USE TEMP B-TREE FOR ORDER BY
+|--SEARCH t1 USING INDEX t1bc (b>?)
+## statement 6
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+## statement 7
+QUERY PLAN
+`--USE TEMP B-TREE FOR ORDER BY
+|--SEARCH t1 USING INDEX t1bc (b>?)
+## statement 8
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+## statement 9
+QUERY PLAN
+`--USE TEMP B-TREE FOR ORDER BY
+|--SEARCH t1 USING INDEX t1bc (b>?)
+## statement 10
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+## statement 11
+QUERY PLAN
+`--USE TEMP B-TREE FOR ORDER BY
+|--SEARCH t1 USING INDEX t1bc (b>?)
+## statement 12
+88
+89
+90
+91
+92
+93
+97
+98
+99
+## statement 13
+QUERY PLAN
+`--USE TEMP B-TREE FOR ORDER BY
+|     `--SEARCH t1 USING INDEX t1bc (b>?)
+|  `--INDEX 2
+|  |  `--SEARCH t1 USING INDEX t1bc (b=? AND c>?)
+|  |--INDEX 1
+|--MULTI-INDEX OR
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+## statement 19
+## statement 20
+1
+## statement 21
+1

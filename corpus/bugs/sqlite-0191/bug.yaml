@@ -1,0 +1,34 @@
+id: sqlite-0191
+candidate_id: cand-0295
+title: When synthesizing an ON constraint from a USING or NATURAL, if the left-hand side is coming from
+  a RIGHT JOIN, be sure to set the EP_CanBeNull flag so that the optimizer knows to check for NULL even
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/dd16539e71e375abbe2affa3b142f2454a3d9edc
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/4fc70203b61c7e12
+fix:
+  fossil:
+  - 60adc78a22956429d34ccc4e2c193c5994c11c3b3cff7901d47fad7d92dba935
+  git_fixed: dd16539e71e375abbe2affa3b142f2454a3d9edc
+  git_buggy: f42ceb9075c6dc64e36c17a1836ea3a0a2b4e8f6
+  date: '2025-05-30T19:55:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:sqlite3ProcessJoin
+features:
+- join
+- join_left
+- join_right
+split: heldout
+notes: test case from regression-test (test/join.test:join-31.2)

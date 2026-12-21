@@ -1,0 +1,35 @@
+id: sqlite-0243
+candidate_id: cand-0399
+title: Adjustments to the substr() function so that it can accommodate ridiculous values for the second
+  argument. [bugs:/info/2026-09-20T18:42:27Z|Bug 2026-09-20T18:42:27Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/93d6a90fe9837e34ca74328c8ce9ffec7969323c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - aadf42e021fc55d457836c7cda68f3d22dcaae72a7bbc105c3c727b3eb5c4657
+  git_fixed: 93d6a90fe9837e34ca74328c8ce9ffec7969323c
+  git_buggy: 30fbf300af101e53c034001877d9d5cbf7c6eb42
+  date: '2026-09-20T20:17:58+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 17
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/func.c
+  functions:
+  - src/func.c:substrFunc
+features:
+- dml_delete
+- fn:hex
+- fn:ifnull
+- fn:substr
+- fn:substring
+split: heldout
+notes: test case from regression-test (test/substr.test:substr-6.1)

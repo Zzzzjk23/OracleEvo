@@ -1,0 +1,11 @@
+check,n,same_verdict,cells,cells_different,targets,f2,f1
+archived_strict_pairs,11,11,6879,31,7,NA,NA
+archived_ref_veto_pairs,17,17,10431,0,9,NA,NA
+archived_neutral_pairs,3,3,1968,0,2,NA,NA
+f2_against_f1_raw,856,NA,NA,NA,24,664,0
+f2_against_f1_strict,856,NA,NA,NA,24,0,0
+f2_against_f1_label_stable,856,NA,NA,NA,24,856,856
+f2_against_f1_discordant_strict,856,NA,NA,NA,24,0,0
+f2_without_f1_match,76,NA,NA,NA,NA,NA,NA
+start_cells_f2_twice,4955,4955,NA,NA,NA,NA,NA
+start_cells_f2_backward,4955,4955,NA,NA,NA,NA,NA

@@ -1,0 +1,33 @@
+id: sqlite-0046
+candidate_id: cand-0062
+title: Avoid assuming that for "~ (? OR TRUE)" to be true, "?" must not be NULL, just as we do for "NOT
+  (? OR TRUE)". Fix for ticket [c0390363].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1cd382e3500588126a91692377254bb807276d83
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=c0390363
+fix:
+  fossil:
+  - 84ae41fd2f50cb7c0c3f6522d0f94817e1bbf96eae5316279e3e32cee4e46e91
+  git_fixed: 1cd382e3500588126a91692377254bb807276d83
+  git_buggy: 50b3ea2daf855d61d3a56562d3e2bfc843e06823
+  date: '2019-08-29T15:06:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:exprImpliesNotNull
+features:
+- between
+- index
+- partial_index
+split: dev
+notes: test case from regression-test (test/indexexpr2.test:8.1)

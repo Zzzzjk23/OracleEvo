@@ -1,0 +1,34 @@
+id: sqlite-0067
+candidate_id: cand-0092
+title: NULL WHERE condition unexpectedly results in row being fetched
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 176
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4fb24c82cd6bedf39e8c536eb3d1563eca11544a
+found_by: NoREC
+report_url: https://sqlite.org/src/tktview?name=ce22a07731
+fix:
+  fossil:
+  - 36c11ad51fe9ab1bde0b98d0ea9b8588e07d168cd8027486749372894941ad93
+  git_fixed: 4fb24c82cd6bedf39e8c536eb3d1563eca11544a
+  git_buggy: b1129c423f0cda7c76a3664dd91e84701f431cc5
+  date: '2019-11-06T17:31:18+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:codeDeferredSeek
+features:
+- between
+- generated_column
+split: dev
+notes: test case from sqlancer-bugs (entry 176)

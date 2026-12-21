@@ -1,0 +1,37 @@
+id: sqlite-0034
+candidate_id: cand-0044
+title: MIN() malfunctions for UNIQUE column
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 105
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 28
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=41866dc373
+fix:
+  fossil:
+  - faaaae4940b5f4f70e4988ad5b45582410b381ace0031e6abcde0b9217c06796
+  git_fixed: 0bf6549cd184c58dc4b8867405c40bfda5ba75b1
+  git_buggy: d744ee0b50e64348a0ba605eb8270cd2363e8dd3
+  date: '2019-08-02T19:40:01Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- aggregate
+- fn:min
+split: dev
+notes: first fix 0bf6549cd1 is a merge commit; buggy = its first parent; test case from sqlancer-bugs
+  (entry 105)

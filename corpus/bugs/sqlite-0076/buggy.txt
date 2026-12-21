@@ -1,0 +1,13 @@
+## statement 1
+## statement 2
+## statement 3
+'1.0',''''''
+## statement 4
+1.0,'',0
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+'DEF'
+## statement 9
+## statement 10

@@ -1,0 +1,41 @@
+{
+ "code": {
+  "phase2/falsifier.py": "c22be3d645c397d956d9e2181905d08e4f0a1e0ddebc4419df234f549acb64a0",
+  "phase2/oracle.py": "96759048b769230b49f53774f452f09198b846cee775daba66fd885d1d13f1f4",
+  "phase2/query_parts.py": "6609aa2da432d03213db2f27c24165a00ad61de7f25784b09738ed11fa9d5da7",
+  "phase2/query_pool.py": "84e735c1df1ea3e02100fd1f6009ef365912387b5fa1018d998880347f997594",
+  "phase2/rescore.py": "0823a4102f4b59978e0906c5602d9fc2569ab40559da3b2418bc054e4564c0b7",
+  "phase3/common.py": "2cd6632306449427d472cbc44de18c8b60c18ae2f5416aa02c278dfb68f8f5c8",
+  "phase3/exp35/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "phase3/exp35/__main__.py": "e66e43cf086245bc9f29223b4727eff109fef1652a996c15babe17384ba75f5f",
+  "phase3/exp35/analyze.py": "36df27e956cae2edb8f03995d9bd0b81e2825b07e3e1b90257cb463ad3705db1",
+  "phase3/exp35/common.py": "9c309ea2dc4be3a29c1a7e7137b62fc73f91ba524398fc14b3101fff366c9c99",
+  "phase3/exp35/generate.py": "23b4806cd25810b6f808bca2af32f48dc94e45a41442b53f481370bdc55e416f",
+  "phase3/exp35/prepare.py": "f61fb47afd3b713fe3f04744199bfe8843160050613f97918965d942120db01c",
+  "phase3/exp35/prompt_template.txt": "bd3519bf00e716b550ada1d58ed1e84db8e0b660e674ffdc7f38233d5d230875",
+  "phase3/exp35/render.py": "9dffe4f9cb41d952f9d5b305ba90bfda6a481849496653973ee057c58f961fe5",
+  "phase3/exp35/report.py": "8153b4ece4f884cf46d17807e2caf438b44e2f387a3e8d61e50eb63ecc9be0e9",
+  "phase3/exp35/score.py": "a4ba326eba1fe067983b7b506881ec254724a60e3e5c7c585eb87bdfcfc55e02",
+  "phase3/exp35/structid.py": "11053f52800af23e02144729bb066dda73ebcfa8c85e5247e6433f1b992c772a",
+  "phase3/exp35/validate.py": "323daa30e9ad141d0d7ff5626bad6a73e7d3d2a3053c2a4929edbedd5c6a9bcb",
+  "phase3/phase35_preflight.py": "f565656c6aff576fe30163b3cc5eae2dddb75546cd78fe393cba614ccdbaaa44",
+  "phase3/phase3_preflight.py": "fa6f6ec1e85dd8cd06a5a04681379eacc133c6d42094d4db7ea19efeaee8d5c9",
+  "phase3/replay.py": "e2c82e31bd6a2bb20abccb2c74e25fb1838b859e06d60896d9afae79eaf3ec49",
+  "phase3/replay_capped.py": "fc286ec2e7ca31d1d27be67acdec941870cca30c721f34485cc0929572c9ac1e",
+  "refsem/run_coverage.py": "68edfc162b175f5947f62ba1f6a68a729553dca0f643dee42792cafdcb6bb5de",
+  "tools/canon.py": "5bc379fd24a0983dabe20039581c213ae6c5a416ba10e3870d983c04717e12d9",
+  "tools/run_sql.py": "0366222a175491f754c15741843d08d871e6a04b433c79f3f408cd0b5e741ffb"
+ },
+ "files": {
+  "candidates.jsonl": "1efd0eca0c062034c65db1b859d688db704b941fbb9769e27e922a33ead7261a",
+  "freeze1.json": "bb75c9530193a3403234d12927d99a0f8d51f99099d20c12cf3e0d0b6de7c5e3",
+  "known_pairs.jsonl": "8cc660efdf6f6e18bcb0cadbf1b5e04b7c610841dca540882bf5488ed79d9723",
+  "portfolios.jsonl": "b59617a9263a656aa6f8df32d2b7d251e035ecac386ded6e5052656cf921fe04",
+  "slots.jsonl": "211b5102154bc6977b2ec9eba099c93aa745e9b3faaf7f5ba659420b0d9d8f8d",
+  "validation.parquet": "74aefad9a56792d3b8cfb4054649ec3b83b93fa66bff23d854868064786a1f2e"
+ },
+ "latest_sha256": "bec4573031eadd213ba468f86c6d94ea5d8d23192df1609728a22535a8ce3062",
+ "protocol": "OracleEvo-3.5-v1",
+ "sqlglot_version": "30.39.0",
+ "validation_cache_sha256": "cf56a30ec387c16b32a64b48e5a20320b59d6d24b3ade5e13737f9394fe6b0bc"
+}

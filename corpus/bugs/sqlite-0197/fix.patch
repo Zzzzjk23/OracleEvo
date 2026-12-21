@@ -1,0 +1,12 @@
+diff --git a/src/select.c b/src/select.c
+index 665c309331..db41cb493f 100644
+--- a/src/select.c
++++ b/src/select.c
+@@ -7462,6 +7462,7 @@ static SQLITE_NOINLINE void existsToJoin(
+       if( pSub->pSrc->nSrc==1
+        && (pSub->selFlags & SF_Aggregate)==0
+        && !pSub->pSrc->a[0].fg.isSubquery
++       && pSub->pLimit==0
+       ){
+         memset(pWhere, 0, sizeof(*pWhere));
+         pWhere->op = TK_INTEGER;

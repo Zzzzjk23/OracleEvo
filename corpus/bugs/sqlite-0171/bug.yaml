@@ -1,0 +1,39 @@
+id: sqlite-0171
+candidate_id: cand-0271
+title: Silently ignore redundant ON CONFLICT clauses in an UPSERT. Only the first ON CONFLICT for each
+  index is active. Do not issue an error, since that might break legacy queries. But ignore the redundant…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/926fb60b05be799ff6e9f0013d2a0f393cfd380c
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/919c6579c8
+fix:
+  fossil:
+  - d0ea6b6ba64dba9d68c2b391ccf1171ea96fcdd7409dafdb2b697accb00246b8
+  git_fixed: 926fb60b05be799ff6e9f0013d2a0f393cfd380c
+  git_buggy: b89aa10cd0d980563df54b5ad0fb2214f06c7c80
+  date: '2024-03-08T14:01:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  - src/sqliteInt.h
+  - src/upsert.c
+  functions:
+  - src/insert.c:sqlite3Insert
+  - src/sqliteInt.h:sqlite3JournalModename
+  - src/upsert.c:sqlite3UpsertAnalyzeTarget
+  - src/upsert.c:sqlite3UpsertNextIsIPK
+features:
+- dml_update
+- index
+- pragma
+- upsert
+split: heldout
+notes: test case from regression-test (test/upsert5.test:3.2)

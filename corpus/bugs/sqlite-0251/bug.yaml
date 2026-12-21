@@ -1,0 +1,34 @@
+id: sqlite-0251
+candidate_id: cand-0415
+title: Ensure the join flags on the parent are set correctly when flattening UNION ALL sub-queries that
+  include branches with RIGHT joins. Report [bugs:/info/2026-10-08T15:27:33Z | 2026-10-08T15:27:33Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bfb858c596f617c7ae74fd74672fae0d101a1588
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - cfa69ea48a7aa379ee0c30ae81d2802da862d610f829c933e5eb358c23fc2b9d
+  git_fixed: bfb858c596f617c7ae74fd74672fae0d101a1588
+  git_buggy: d0fe192fa13a59a5fa6365c8e03d8f3b3d944851
+  date: '2026-10-08T19:34:24+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:flattenSubquery
+features:
+- compound
+- join
+- join_right
+- subquery
+split: heldout
+notes: test case from regression-test (test/unionall2.test:3.2)

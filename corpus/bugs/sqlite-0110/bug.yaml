@@ -1,0 +1,35 @@
+id: sqlite-0110
+candidate_id: cand-0167
+title: Do not apply the push-down optimization to CTE subqueries that will be reused in other contexts
+  in where the same optimization is unlikely to be valid. Fix for the bug reported by [forum:/forumpost/d…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/df67ec08ff22f07b1705819781286674d448a3f8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/d496c3d29bc93736
+fix:
+  fossil:
+  - a7ce29a6ef2e0362bbc9b23719d936dce07209b2651153c774682f599bbd888e
+  git_fixed: df67ec08ff22f07b1705819781286674d448a3f8
+  git_buggy: 834c688171b56931fedd03504561695d2db07a01
+  date: '2021-08-11T13:48:56+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:sqlite3Select
+features:
+- compound
+- cte
+- join
+- join_cross
+- subquery
+split: dev
+notes: test case from regression-test (test/with2.test:13.1)

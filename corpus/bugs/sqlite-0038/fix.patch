@@ -1,0 +1,15 @@
+diff --git a/src/expr.c b/src/expr.c
+index 376da57cf8..e00b319ed2 100644
+--- a/src/expr.c
++++ b/src/expr.c
+@@ -4938,7 +4938,9 @@ static int exprImpliesNotNull(
+ ){
+   assert( p );
+   assert( pNN );
+-  if( sqlite3ExprCompare(pParse, p, pNN, iTab)==0 ) return 1;
++  if( sqlite3ExprCompare(pParse, p, pNN, iTab)==0 ){
++    return pNN->op!=TK_NULL;
++  }
+   switch( p->op ){
+     case TK_IN: {
+       if( seenNot && ExprHasProperty(p, EP_xIsSelect) ) return 0;

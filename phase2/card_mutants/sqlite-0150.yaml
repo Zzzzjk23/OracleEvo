@@ -1,0 +1,160 @@
+card: sqlite-0150
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0022__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0022
+  - sqlite-0036
+  - sqlite-0105
+  - sqlite-0150
+  function: whereLoopAddAll
+  line_in_amalgamation: 178945
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+    new: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0\n    ){"
+  explanation: The prerequisite mask is no longer applied for ordinary outer joins, so the planner can
+    reorder tables across a LEFT JOIN and some SELECT statements can return incorrect rows.
+  observable_in:
+    databases: 67
+    queries: 129
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup: &id001
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup: &id002
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup: &id003
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0031__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0031
+  - sqlite-0150
+  function: whereLoopAddAll
+  line_in_amalgamation: 178946
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0
+    new: (pItem->fg.jointype & (JT_CROSS|JT_LTORJ))!=0
+  explanation: The JT_OUTER flag is no longer considered when adding join-order prerequisites, so outer-join
+    operands can be reordered and a LEFT or RIGHT JOIN can return incorrect rows.
+  observable_in:
+    databases: 67
+    queries: 129
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup: *id001
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup: *id002
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup: *id003
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''
+- id: patch__sqlite-0150__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0150
+  - sqlite-0151
+  function: generateSortTail
+  line_in_amalgamation: 154819
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '        iRead = iCol--;'
+    new: '        iRead = iCol;'
+  explanation: The code no longer decrements iCol after reading a non-ORDER-BY sorter column, so SELECTs
+    with multiple result columns not supplied by ORDER BY keys reuse the same sorter column and return
+    wrong value
+  observable_in:
+    databases: 4
+    queries: 5
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0001
+    setup:
+    - DROP TABLE IF EXISTS t1;
+    - CREATE TABLE t1(a,b,c);
+    - CREATE INDEX t1bbc ON t1(b, b+c);
+    - INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);
+    query: SELECT * FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - 1,x'0000000000000000',3
+    mutant:
+    - 3,3,3
+  - database_of: sqlite-0149
+    setup: &id004
+    - CREATE TABLE t1(id INTEGER PRIMARY KEY, tag INT);
+    - INSERT INTO t1 VALUES (0, 7), (1, 8);
+    - CREATE TABLE t2(type INT, t1_id  INT, value  INT);
+    - INSERT INTO t2 VALUES (0, 0, 100), (0, 1, 101);
+    - CREATE INDEX t1x ON t1(-tag);
+    query: SELECT * FROM (SELECT * FROM "t2" ORDER BY 1) AS qa
+    baseline:
+    - 0,0,100
+    - 0,1,101
+    mutant:
+    - 100,100,100
+    - 101,101,101
+  - database_of: sqlite-0149
+    setup: *id004
+    query: SELECT qa."t1_id", qa."value" FROM (SELECT * FROM "t2" ORDER BY 1) AS qa WHERE (qa."value"
+      = qa."value") OR (qa."value" IS NULL)
+    baseline:
+    - 0,100
+    - 1,101
+    mutant:
+    - 100,100
+    - 101,101

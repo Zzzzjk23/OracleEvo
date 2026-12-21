@@ -1,0 +1,33 @@
+id: sqlite-0241
+candidate_id: cand-0392
+title: Avoid coding WHERE constraints too early when using the OR-optimization with OUTER join queries.
+  Report [bugs:/info/2026-08-25T02:08:22Z | 2026-08-25T02:08:22Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/6121d9909d0e12d4ee461ed56fd0a5358128e76e
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - a3d15e4937c8f767db046615994f53618be0a407dee09a1989a6382e9b945574
+  git_fixed: 6121d9909d0e12d4ee461ed56fd0a5358128e76e
+  git_buggy: eb13d2232e0a5d95d2833b1e98982f3717f53088
+  date: '2026-08-25T11:42:00+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:whereLoopIsOneRow
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- join
+- join_right
+split: heldout
+notes: test case from regression-test (test/joinI.test:9.4)

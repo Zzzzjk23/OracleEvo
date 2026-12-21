@@ -1,0 +1,38 @@
+id: sqlite-0188
+candidate_id: cand-0291
+title: Correctly handle the case of a multi-column UNIQUE constraint that contains the ROWID as one of
+  it columns, and then the columns of that UNIQUE are used in a row-value IN operator as a WHERE clause
+  c…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0243ca82459db9984f3708eb844b32bcebbff2e5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/b9647a113b465950
+fix:
+  fossil:
+  - d22475b81c4e26ccc50f3b5626d43b32f7a2de34e5a764539554665bdda735d5
+  git_fixed: 0243ca82459db9984f3708eb844b32bcebbff2e5
+  git_buggy: 8488789d742ba6cb818fab54d3c34e3d512413a0
+  date: '2025-04-15T21:59:38+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  - src/sqliteInt.h
+  - src/where.c
+  functions:
+  - src/build.c:sqlite3CreateIndex
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- dml_update
+- in
+- order_by
+- row_value
+split: heldout
+notes: test case from regression-test (test/rowvalue.test:34.1)

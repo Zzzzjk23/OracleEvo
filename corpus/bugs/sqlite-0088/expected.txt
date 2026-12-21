@@ -1,0 +1,10 @@
+## statement 1
+## statement 2
+error: UNIQUE constraint failed: t0.c0
+## statement 3
+## statement 4
+## statement 5
+'2001-01-01',0,0,0,NULL
+## statement 6
+## statement 7
+'2001-01-01',0,0,5,NULL

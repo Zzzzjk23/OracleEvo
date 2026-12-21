@@ -1,0 +1,302 @@
+{
+ "code": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "__main__.py": "90165f8d50dcd81e352690d4dbb58cf87ac9ea84b413eddc34a41f5c2d61091b",
+  "analyze.py": "7d9687067bb2eeb2d792bddd4472549f7f43044b9c3ab7608c1dc8853cd424d0",
+  "catalog.py": "dedceb03f4094ac0b11268c12fe53c69ecb1a75a37a8e63962758552c29e4ef3",
+  "cohorts.py": "0b1679f21c8c2442a15990670da8198a7afb23f0fe450d8d5d41c681e2011b26",
+  "common.py": "72e9ce61fa99547f62560c53e037293c376507f6c980c6b9c9f7f5b39f9a33da",
+  "engine.py": "467d3b1da3dbfa286b877032b994c3566bb945da5d3fbc9fca7dd6fdd947a6e1",
+  "f.py": "34dbe3e9a5744e5716ee56948272c3e89176689af513f8d3243f4ec56f1c5569",
+  "f_eval.py": "e6e2f7655c27a7c79a75e0aab438aec960b4a3caf1f8fe755d16bba9412f4ea1",
+  "g.py": "2c5fe1a4f0987d1978d4b53be25a0825f5eca018941c72a34b0401835a824acb",
+  "g_eval.py": "712aeca0595694758155e1004c16aa70c668a2b2f5f41138f2a9d5c7c81e6541",
+  "g_pool.py": "4eaebde9194d439f61fed0c9a6b228f78f8a76d73fafb836e81a9a5d6db5cf47",
+  "h.py": "ca4b493fb2be8f059ca1dcec9d7dd7a14e4123f1e8afd392d242268e42bead62",
+  "h_eval.py": "84dc18d0d95ae528966340b7aa0793b7fcf7c0a04fded2966907119001f78972",
+  "lock.py": "b7af0bba8584a568ed5d801b23254885edda1a8e4fa0fa75a6b3830a4d7df3dd",
+  "phase35_fgh_preflight.py": "c5159676cd92587d2e6c05e89d08556627df9c0f114196d602debc64d2ec3263",
+  "pilot.py": "72b9cc8202d4c2794c6bdb5bdf660461933288619f061aeab8da38dcad8e93a0",
+  "plan.py": "5b4debcce3cae2ef796e55a5c2258f4a3b8fcdab41916a86bdd8ad64d7be2fe4",
+  "portfolio.py": "5c7e7048140a92fb41557c99971b62ba2d80ea95b241d5b8d8a7c3d6837cfcba",
+  "recompute.py": "8c3c87d88aace79474e0e3ca1703da510958653b2344eea4833543b3f08ca79b",
+  "rules.py": "72a0f0ccef9f59ccb656c181f67bc644d1cbf98398bdccaab6c666361c4953f2",
+  "verify.py": "5425a1d4738aa058968f8617e2ce8beffa7a2c01fc69d0c18f8b05fa823ba28f"
+ },
+ "comparisons": [
+  [
+   "Hist",
+   "Copy5"
+  ],
+  [
+   "Hist",
+   "M0"
+  ],
+  [
+   "M1",
+   "Copy5"
+  ],
+  [
+   "Copy5",
+   "M0"
+  ],
+  [
+   "M2",
+   "M1"
+  ],
+  [
+   "M3",
+   "M2"
+  ],
+  [
+   "M3",
+   "M3S"
+  ],
+  [
+   "M4",
+   "M3"
+  ],
+  [
+   "M5",
+   "M4"
+  ],
+  [
+   "M5",
+   "M5S"
+  ]
+ ],
+ "config": {
+  "confirm_repeats": 2,
+  "confirm_tries": 5,
+  "f": {
+   "detail_runs": [
+    "forward",
+    "forward",
+    "backward"
+   ],
+   "functions": [
+    "computeNumericType",
+    "sqlite3AtoF",
+    "sqlite3ExprCollSeq"
+   ],
+   "old_recheck_keys": 10
+  },
+  "g": {
+   "archive_texts_per_target": 40,
+   "attempts": 320,
+   "blocks": 2,
+   "confirm": "every raw Hit of a scored cell",
+   "families": 4,
+   "max_base_rows": 600,
+   "per_family": 32,
+   "pick": 4,
+   "random_draws": 20,
+   "scenes": [
+    "sparse_empty",
+    "duplicate_null",
+    "mixed_collation",
+    "indexed"
+   ],
+   "virtual_order": [
+    "json_each",
+    "json_tree"
+   ]
+  },
+  "h": {
+   "copy_slots": 5,
+   "fallback_inputs": 20,
+   "trace_domain": "all definable cells of C and Copy5, 19 cont_logic targets stay U"
+  },
+  "history_arms": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5"
+  ],
+  "limits": {
+   "copy_cells": 104406,
+   "f59_cells": 903349,
+   "f_expand_cells": 3414353,
+   "g_target_inputs": 26624,
+   "jobs": 14,
+   "model_requests": 0,
+   "mutant_budget_seconds": 900.0
+  },
+  "pilot_cells": 1000,
+  "pilot_tiers": 500,
+  "protocol": "OracleEvo-3.5FGH-v1",
+  "seed": 20261218,
+  "slots": 5,
+  "stats": {
+   "alarm_warn_pp": 0.5,
+   "bootstrap": 10000,
+   "cost_warn_ratio": 1.25,
+   "min_functions": 5,
+   "practical_pp": 3.0
+  },
+  "units_per_check": 4
+ },
+ "design_sha256": "ef1cedc94ea7e2a49d8f7d8e34f253e56b47b9942e24af9346eb79c5e2f4e897",
+ "digest": "0a684bec8c1df7e577ececf6c8b3127255589f8ce0bc053449a4752ff648b706",
+ "exceptions": {
+  "conflict": "pilot conflicts are re-run alone; an unexplained one blocks the affected part",
+  "missing_group": "a group that cannot run is reported as missing, the others go on",
+  "shard": "two attempts on OSError, then the stage stops"
+ },
+ "expected_cells": {
+  "copy5": 104406,
+  "f59_outside_archive": 649223,
+  "f5b": 100772,
+  "f_expand_before_admission": 951173
+ },
+ "order": [
+  "pilot",
+  "f controls",
+  "f score",
+  "g reference",
+  "g select",
+  "selection lock",
+  "g score",
+  "h score",
+  "h trace",
+  "analysis"
+ ],
+ "preflight_digest": "f45ff0542ab768990294c2aff35d34b19d8a9a96bcdcabf6cf6aa39e6f8a1d0c",
+ "preflight_sha256": "c5159676cd92587d2e6c05e89d08556627df9c0f114196d602debc64d2ec3263",
+ "primary": {
+  "F": "targets of F24 with at least one same-input strict rescue / 24",
+  "G": "L minus R on G14",
+  "H": "Hist minus Copy5 on G122"
+ },
+ "private": {
+  "anchor_texts.parquet": "048178e91d6df872482b851af350966638c86e6ab26160543ebf644154349aeb",
+  "anchors.parquet": "00e18da108b7c0346f728aeb980cc0d9e6ce279cd7423a5235401dbf884cea6f",
+  "candidate_map.parquet": "cda42293e2943eea0888395f1bd2d479aedd12322204a7befdd139177e435212",
+  "catalog.parquet": "bc51e3ec4d267fde9317b09ce900b263dc6cb756ef3eaf164f5b93d53b6403d0",
+  "control_inputs.parquet": "5a758b02a9642d61c2a7a300cdf2aad4d2c019425bad7d92f871c0da300c0b58",
+  "copy_subsets.parquet": "222fbfc060f3d8c1cd72b19c53b8e22d26f2772b32feff81c46c1d7c27a4917b",
+  "copy_templates.parquet": "2c356084d2cfacc95ed82e198c680e76aefc48630bb712012677dcd5051349b7",
+  "expand_tasks.parquet": "a0f089a01877965d86755bc5554c5210166155ffa845592ef5ac483607d378c3",
+  "old_files_before.json": "69f7e5c63e500c9fdc4c45d5e0e786af502a52ceea9cd57c3b5eea6e97648a91",
+  "old_panel.parquet": "f67fcda06a4660b2583bacb96d4e85ab4fa0540bf24df3c46315bd716092dbd4",
+  "old_recheck.parquet": "5b0c4c5236d9a7a74a6499d62c6f5ca691a200c07b5dc65a68dfd9e9a9d691a6",
+  "panel_sources.parquet": "e774b178158eed9cb91554fb0ae4a7aa0489df7976a467df469610c8b3f04383",
+  "pilot_cells.parquet": "6024c36e77e68df4bfe8112b2477b9dfd390fa9a024ed4c3e0367ca4abb31a75",
+  "pilot_tiers.parquet": "e9616e0733e485b894080b0972033afaadfeb15029bcd1b07646ec637687bb01",
+  "population.parquet": "44353e55a95f68f27f9249dbf7eddba739c89835244d1619e4b28a5f76fb423f",
+  "setup_hashes.json": "9dbe8cc21191938d5fe9331cdd1411d92342cc9b941f57ca4d60e97618267bc7",
+  "shared_support.parquet": "a2d4ada6820b7edec785f4b73de7b699b7646c034719499039999d872aeb91ab"
+ },
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rules": {
+  "budget": "inputs by digest(H.budget, target, db, q_idx); cap = the smaller full cost of the two sides; each prefix is scored again",
+  "conditional_rates": "numerator and denominator are averaged with the same weights first, then divided; reached and changed must hold for the same template",
+  "cross_database": "same target and same two templates satisfy `shared_side` on at least two different setups",
+  "g_confirm": "every raw Hit of a scored cell is confirmed, so the executor needs no strategy name; the first five inside each strategy's inputs decide",
+  "g_effect": "100 * mean over targets of [z(L) - mean over 20 draws z(R)], z = mean over M1..M5 and 3 repeats of any strict template in the five slots, each strategy scored on its own inputs",
+  "g_setup": "a (target, database) whose loaded schema or data differs from the reference is dropped for every strategy",
+  "g_strategies": "R: digest(G.random, env, db, family, draw, q_id). L: sum of reached templates of the fold's own eligible set, V: sum of valid ones, ties by digest(G.tie, env, db, family, q_id)",
+  "h_effect": "100 * mean over 122 targets and 3 repeats of [mean over M1..M5 strict - mean over all five-subsets of the batch's success templates strict]",
+  "hash_order": "SHA256(json([20261218, stage, *parts])), ascending hex, then the full key",
+  "input_rates": "inputs equal within a database, databases equal, then targets equal",
+  "interval": "whole functions redrawn 10,000 times, mean re-weighted by the targets drawn; fewer than five functions or five functions with a non-zero net difference is labelled sparse",
+  "matched_slots": "k = min(valid slots); mean over all k-subsets on both sides; k = 0 is not comparable",
+  "missing": "a missing cell makes the pair [0, 1] unless an alarm or the neutral check already excludes it",
+  "same_input_rescue": "e1 differs from e0 and expands to another pair; e1 passes `strict` on the whole scope; e1 is a raw Hit at K and confirmed twice at K; e0 is F2 in both lone reruns at K",
+  "shared_side": "the two expanded pairs share exactly one full one-line SQL text; on that text the reference rows and the target rows are the same in both reruns and differ from each other",
+  "strict": "admitted; no reference alarm in the whole scope; one of the first five raw Hits by (db_id, q_idx) confirmed twice on its own; not caught by the neutral check",
+  "unknown": "U is never counted as reached, every reach number also gets an upper value that counts U as reached"
+ },
+ "synthetic_setups": {
+  "g-ordinary-0-duplicate_null": "5a5299a82f5ca8763b884e1167bbfd25628ef02a27c50d0183deb8bee9cbbf4a",
+  "g-ordinary-0-indexed": "e266412e68d77b9da75a6ab62c277b05a5cf4c5693a57769c6d901cf94e2aaef",
+  "g-ordinary-0-mixed_collation": "cbd92fce0f611f351068d5bf515c9c3b03c0c86f7aa0503f0d0fc8df22e4e627",
+  "g-ordinary-0-sparse_empty": "9e1fff285bbfe8494487c4a12301c1f7a199bec64a30311f1de41fec12a78550",
+  "g-ordinary-1-duplicate_null": "0c86501e0572a4f6f81549a1fb27398ece0dd7c6ce067e48eac14796d9fb3a2c",
+  "g-ordinary-1-indexed": "064282fadc6b2ed4d87ce41a78c6a6e4cab4eabe8ac2dc7f52cc81ccfc123f25",
+  "g-ordinary-1-mixed_collation": "e3cd9b3b96926bdf9d7f270953e97bfdd2228ce7da43abec0fc0d6a2ed4f9e20",
+  "g-ordinary-1-sparse_empty": "4bd97e2cedf538e05f9a6bc84af1d17ca33f670224c234275b4c680f9287ae08",
+  "g-virtual-0-duplicate_null": "2249204dc528e233734225a5ec32b0e70470388fca825b4157f41f0c14e9a6eb",
+  "g-virtual-0-indexed": "629d47480c322d6928e0395488d290950884558821ddfeeb969772a5bd835888",
+  "g-virtual-0-mixed_collation": "6d93997142f5813b9b96c00fa02efd307032349a77dcc9bb42256eb95343dce4",
+  "g-virtual-0-sparse_empty": "7ed3d21f5e1b5da8fb4cbd0abb0f1dcc1dd17676887c7bd26ddef86fc4232a7c",
+  "g-virtual-1-duplicate_null": "fa4719ab634460e76331a0cfaabb433138fa3127872404df7a936082c7febe8f",
+  "g-virtual-1-indexed": "e40a1934b7530da1c54aa9e1a5a4b8772262d12c8a06c7adef431970eef59de3",
+  "g-virtual-1-mixed_collation": "7cb1e0ac70cd81fe06c6827ae3058016240556a88533cd2bb73e51790dbd3d22",
+  "g-virtual-1-sparse_empty": "5ba458803cd294e012b1c4ce6ee752493cb0e25db4263cc660b6b506f919f3d1"
+ },
+ "targets": {
+  "F24": [
+   "mech2:computeNumericType#000",
+   "mech2:computeNumericType#002",
+   "mech2:computeNumericType#003",
+   "mech2:computeNumericType#007",
+   "mech2:computeNumericType#008",
+   "mech2:computeNumericType#011",
+   "mech2:computeNumericType#012",
+   "mech2:computeNumericType#014",
+   "mech2:computeNumericType#017",
+   "mech2:sqlite3AtoF#000",
+   "mech2:sqlite3AtoF#003",
+   "mech2:sqlite3AtoF#023",
+   "mech2:sqlite3AtoF#027",
+   "mech2:sqlite3AtoF#028",
+   "mech2:sqlite3AtoF#029",
+   "mech2:sqlite3AtoF#033",
+   "mech2:sqlite3AtoF#043",
+   "mech2:sqlite3ExprCollSeq#016",
+   "mech2:sqlite3ExprCollSeq#017",
+   "mech2:sqlite3ExprCollSeq#019",
+   "mech2:sqlite3ExprCollSeq#027",
+   "mech2:sqlite3ExprCollSeq#028",
+   "r3__free__sqlite3AtoF__1",
+   "r3__free__sqlite3AtoF__3"
+  ],
+  "F4": [
+   "mech2:sqlite3ExprCollSeq#017",
+   "mech2:sqlite3ExprCollSeq#019",
+   "mech2:sqlite3ExprCollSeq#027",
+   "mech2:sqlite3ExprCollSeq#028"
+  ],
+  "F5B": [
+   "mech2:sqlite3ExprCodeTarget#044",
+   "mech2:sqlite3ExprCodeTarget#045",
+   "patch__sqlite-0022__sqlite3ExprCodeTarget__1",
+   "r2__free__sqlite3ExprCodeTarget__1",
+   "sqlite3ExprCodeTarget#054"
+  ],
+  "G14": [
+   "mech2:computeNumericType#013",
+   "mech2:computeNumericType#015",
+   "mech2:computeNumericType#018",
+   "mech2:optimizeAggregateUseOfIndexedExpr#003",
+   "mech2:sqlite3AtoF#024",
+   "mech2:sqlite3AtoF#025",
+   "mech2:sqlite3AtoF#035",
+   "mech2:sqlite3AtoF#036",
+   "mech2:sqlite3AtoF#042",
+   "mech2:sqlite3AtoF#047",
+   "mech2:sqlite3ExprCodeTarget#012",
+   "mech2:sqlite3ExprCodeTarget#027",
+   "mech2:sqlite3ExprCodeTarget#043",
+   "sqlite3ExprCodeTarget#012"
+  ],
+  "G5V": [
+   "mech2:allocateIndexInfo#002",
+   "mech2:allocateIndexInfo#003",
+   "mech2:allocateIndexInfo#004",
+   "mech2:allocateIndexInfo#005",
+   "mech2:allocateIndexInfo#037"
+  ],
+  "G7T": [
+   "mech2:resolveExprStep#009",
+   "mech2:resolveExprStep#021",
+   "mech2:resolveExprStep#029",
+   "mech2:resolveExprStep#030",
+   "mech2:sqlite3ExprCodeTarget#025",
+   "mech2:substExpr#016",
+   "sqlite3ExprCodeTarget#017"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "sqlsolver": {
+    "kind": "git",
+    "url": "https://github.com/SJTU-IPADS/SQLSolver.git",
+    "commit": "dcc2a91d8971a4c4d30b055f99d7d8428a1b754b",
+    "commit_date": "2025-11-22",
+    "dest": "third_party/sqlsolver"
+  },
+  "qed-prover": {
+    "kind": "git",
+    "url": "https://github.com/qed-solver/prover.git",
+    "commit": "3b726208be843d59064c06d4c4353e783357dc33",
+    "commit_date": "2026-11-07",
+    "dest": "third_party/qed/prover"
+  },
+  "qed-parser": {
+    "kind": "git",
+    "url": "https://github.com/qed-solver/parser.git",
+    "commit": "684daf23e5c2595726d3411ff3dc04b1c38a4409",
+    "commit_date": "2026-05-08",
+    "dest": "third_party/qed/parser"
+  },
+  "verieql": {
+    "kind": "zenodo",
+    "record": "https://zenodo.org/records/10795614",
+    "url": "https://zenodo.org/api/records/10795614/files/VeriEQL-artifact-evaluation.zip/content",
+    "file": "VeriEQL-artifact-evaluation.zip",
+    "md5": "8869ce8f900bd11d7a2f85a12032b18b",
+    "published": "2024-03-07",
+    "download_dir": "third_party/verieql/download",
+    "dest": "third_party/verieql/src"
+  },
+  "toolchain": {
+    "gradle": "7.3.3",
+    "rust": "nightly-2023-10-30 (rustc/rust-std/cargo tarballs from static.rust-lang.org, sha256-checked; no rustup)",
+    "z3_for_qed": "4.12.4 (x64-glibc-2.35 release)",
+    "cvc5_for_qed": "1.0.2 (cvc5-Linux release)",
+    "jdk_for_qed_parser": "Temurin 19.0.2+7",
+    "maven": "3.9.6",
+    "z3_solver_for_verieql": "4.12.6.0",
+    "mo_sql_parsing_for_verieql": "8.205.22260"
+  }
+}

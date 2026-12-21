@@ -1,0 +1,35 @@
+id: sqlite-0154
+candidate_id: cand-0245
+title: Change the RTREE engine so that equality comparisons of floating point values are duplicated in
+  the byte-code so that the comparisons are done using 64-bit floats and consistent results are always
+  ob…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1cb4e2e196f2c591453dd7ff3780a6e917ee7910
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/da61c4a1b5b4af19
+fix:
+  fossil:
+  - 4ec0f0a31b0df93ad15545fe1db117c933e28c75ad3cbc8475b56fecdb084905
+  git_fixed: 1cb4e2e196f2c591453dd7ff3780a6e917ee7910
+  git_buggy: 2c6c98dbf094f67a5a27d0c88654d5c1fb18304c
+  date: '2023-05-19T11:48:05+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:rtreeBestIndex
+features:
+- aggregate
+- fn:count
+- virtual_table
+split: dev
+notes: test case from regression-test (ext/rtree/rtree1.test:21.0)

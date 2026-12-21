@@ -1,0 +1,32 @@
+id: sqlite-0017
+candidate_id: cand-0023
+title: Nested boolean formula with IN operator computes an incorrect result
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 29
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=d3e7f2ba5b
+fix:
+  fossil:
+  - 99eba69b3a64741c69d167bf7a05dbe138c9e7faecc54a1b8d8220cb23902830
+  git_fixed: 8ac02a94ab5ee7496c053c417a77bc620bb548fb
+  git_buggy: 7ac0e562a384a45458aa66c8cffeabaf532e111c
+  date: '2019-05-20T10:36:15Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/sqliteInt.h
+  functions:
+  - src/expr.c:sqlite3ExprCompare
+features:
+- in
+split: dev
+notes: test case from sqlancer-bugs (entry 29)

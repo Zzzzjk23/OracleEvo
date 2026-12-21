@@ -1,0 +1,35 @@
+id: sqlite-0102
+candidate_id: cand-0156
+title: IS NOT NULL optimization
+source:
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 20
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d65b7e36ecf05a3464c7071f92cfd304197ac66a
+found_by: NoREC
+report_url: https://sqlite.org/forum/forumpost/d813704d7c
+fix:
+  fossil:
+  - 8cc23931d61b7d78521acce93fc2603649c5813c7a0869cb2c1bde2c8c4e51b4
+  git_fixed: d65b7e36ecf05a3464c7071f92cfd304197ac66a
+  git_buggy: d36bcec9ad8ab1849f1ee4752289dc7d10dddf2e
+  date: '2021-05-29T23:07:59+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: oracle-recheck
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereUsablePartialIndex
+features:
+- index
+- partial_index
+split: dev
+notes: test case from paper:SQLRight (entry 20)

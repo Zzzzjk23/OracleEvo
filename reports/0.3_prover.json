@@ -1,0 +1,3787 @@
+{
+ "n_instances": 542,
+ "n_pos": 330,
+ "n_neg": 212,
+ "available": [
+  "sqlsolver",
+  "qed",
+  "verieql"
+ ],
+ "complete": [
+  "sqlsolver",
+  "qed"
+ ],
+ "pos": {
+  "n": 330,
+  "sqlsolver": 196,
+  "qed": 147,
+  "verieql": 270,
+  "any_complete": 216,
+  "any_complete_excl_differs": 216,
+  "any_all": 305,
+  "any_all_excl_differs": 305
+ },
+ "pos_by_family": {
+  "TLP-WHERE": {
+   "n": 30,
+   "sqlsolver": 14,
+   "qed": 1,
+   "verieql": 24,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 28,
+   "any_all_excl_differs": 28
+  },
+  "TLP-DISTINCT": {
+   "n": 30,
+   "sqlsolver": 15,
+   "qed": 28,
+   "verieql": 24,
+   "any_complete": 29,
+   "any_complete_excl_differs": 29,
+   "any_all": 29,
+   "any_all_excl_differs": 29
+  },
+  "TLP-AGG": {
+   "n": 120,
+   "sqlsolver": 28,
+   "qed": 0,
+   "verieql": 96,
+   "any_complete": 28,
+   "any_complete_excl_differs": 28,
+   "any_all": 100,
+   "any_all_excl_differs": 100
+  },
+  "NoREC": {
+   "n": 30,
+   "sqlsolver": 25,
+   "qed": 0,
+   "verieql": 26,
+   "any_complete": 25,
+   "any_complete_excl_differs": 25,
+   "any_all": 28,
+   "any_all_excl_differs": 28
+  },
+  "EET": {
+   "n": 90,
+   "sqlsolver": 86,
+   "qed": 88,
+   "verieql": 78,
+   "any_complete": 90,
+   "any_complete_excl_differs": 90,
+   "any_all": 90,
+   "any_all_excl_differs": 90
+  },
+  "CONSTPROP": {
+   "n": 30,
+   "sqlsolver": 28,
+   "qed": 30,
+   "verieql": 22,
+   "any_complete": 30,
+   "any_complete_excl_differs": 30,
+   "any_all": 30,
+   "any_all_excl_differs": 30
+  }
+ },
+ "pos_by_tier": {
+  "simple": {
+   "n": 66,
+   "sqlsolver": 48,
+   "qed": 31,
+   "verieql": 66,
+   "any_complete": 51,
+   "any_complete_excl_differs": 51,
+   "any_all": 66,
+   "any_all_excl_differs": 66
+  },
+  "compound": {
+   "n": 88,
+   "sqlsolver": 52,
+   "qed": 40,
+   "verieql": 84,
+   "any_complete": 56,
+   "any_complete_excl_differs": 56,
+   "any_all": 88,
+   "any_all_excl_differs": 88
+  },
+  "expression": {
+   "n": 110,
+   "sqlsolver": 67,
+   "qed": 48,
+   "verieql": 76,
+   "any_complete": 71,
+   "any_complete_excl_differs": 71,
+   "any_all": 93,
+   "any_all_excl_differs": 93
+  },
+  "subquery": {
+   "n": 66,
+   "sqlsolver": 29,
+   "qed": 28,
+   "verieql": 44,
+   "any_complete": 38,
+   "any_complete_excl_differs": 38,
+   "any_all": 58,
+   "any_all_excl_differs": 58
+  }
+ },
+ "pos_by_schema": {
+  "nullable": {
+   "n": 165,
+   "sqlsolver": 77,
+   "qed": 74,
+   "verieql": 135,
+   "any_complete": 94,
+   "any_complete_excl_differs": 94,
+   "any_all": 153,
+   "any_all_excl_differs": 153
+  },
+  "pk_notnull": {
+   "n": 165,
+   "sqlsolver": 119,
+   "qed": 73,
+   "verieql": 135,
+   "any_complete": 122,
+   "any_complete_excl_differs": 122,
+   "any_all": 152,
+   "any_all_excl_differs": 152
+  }
+ },
+ "pos_by_template": {
+  "constprop": {
+   "n": 30,
+   "sqlsolver": 28,
+   "qed": 30,
+   "verieql": 22,
+   "any_complete": 30,
+   "any_complete_excl_differs": 30,
+   "any_all": 30,
+   "any_all_excl_differs": 30
+  },
+  "norec": {
+   "n": 30,
+   "sqlsolver": 25,
+   "qed": 0,
+   "verieql": 26,
+   "any_complete": 25,
+   "any_complete_excl_differs": 25,
+   "any_all": 28,
+   "any_all_excl_differs": 28
+  },
+  "eet_case_true": {
+   "n": 30,
+   "sqlsolver": 29,
+   "qed": 30,
+   "verieql": 26,
+   "any_complete": 30,
+   "any_complete_excl_differs": 30,
+   "any_all": 30,
+   "any_all_excl_differs": 30
+  },
+  "eet_case_same": {
+   "n": 30,
+   "sqlsolver": 30,
+   "qed": 28,
+   "verieql": 26,
+   "any_complete": 30,
+   "any_complete_excl_differs": 30,
+   "any_all": 30,
+   "any_all_excl_differs": 30
+  },
+  "eet_double_not": {
+   "n": 30,
+   "sqlsolver": 27,
+   "qed": 30,
+   "verieql": 26,
+   "any_complete": 30,
+   "any_complete_excl_differs": 30,
+   "any_all": 30,
+   "any_all_excl_differs": 30
+  },
+  "tlp_where": {
+   "n": 30,
+   "sqlsolver": 14,
+   "qed": 1,
+   "verieql": 24,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 28,
+   "any_all_excl_differs": 28
+  },
+  "tlp_distinct": {
+   "n": 30,
+   "sqlsolver": 15,
+   "qed": 28,
+   "verieql": 24,
+   "any_complete": 29,
+   "any_complete_excl_differs": 29,
+   "any_all": 29,
+   "any_all_excl_differs": 29
+  },
+  "tlp_agg_max": {
+   "n": 30,
+   "sqlsolver": 7,
+   "qed": 0,
+   "verieql": 24,
+   "any_complete": 7,
+   "any_complete_excl_differs": 7,
+   "any_all": 24,
+   "any_all_excl_differs": 24
+  },
+  "tlp_agg_min": {
+   "n": 30,
+   "sqlsolver": 6,
+   "qed": 0,
+   "verieql": 24,
+   "any_complete": 6,
+   "any_complete_excl_differs": 6,
+   "any_all": 24,
+   "any_all_excl_differs": 24
+  },
+  "tlp_agg_sum": {
+   "n": 30,
+   "sqlsolver": 2,
+   "qed": 0,
+   "verieql": 24,
+   "any_complete": 2,
+   "any_complete_excl_differs": 2,
+   "any_all": 24,
+   "any_all_excl_differs": 24
+  },
+  "tlp_agg_count": {
+   "n": 30,
+   "sqlsolver": 13,
+   "qed": 0,
+   "verieql": 24,
+   "any_complete": 13,
+   "any_complete_excl_differs": 13,
+   "any_all": 28,
+   "any_all_excl_differs": 28
+  }
+ },
+ "pos_by_predicate": {
+  "p01": {
+   "n": 22,
+   "sqlsolver": 14,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 15,
+   "any_complete_excl_differs": 15,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p02": {
+   "n": 22,
+   "sqlsolver": 15,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 16,
+   "any_complete_excl_differs": 16,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p03": {
+   "n": 22,
+   "sqlsolver": 19,
+   "qed": 11,
+   "verieql": 22,
+   "any_complete": 20,
+   "any_complete_excl_differs": 20,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p04": {
+   "n": 22,
+   "sqlsolver": 13,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p05": {
+   "n": 22,
+   "sqlsolver": 11,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 12,
+   "any_complete_excl_differs": 12,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p06": {
+   "n": 22,
+   "sqlsolver": 15,
+   "qed": 10,
+   "verieql": 20,
+   "any_complete": 16,
+   "any_complete_excl_differs": 16,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p07": {
+   "n": 22,
+   "sqlsolver": 13,
+   "qed": 10,
+   "verieql": 20,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p08": {
+   "n": 22,
+   "sqlsolver": 10,
+   "qed": 9,
+   "verieql": 0,
+   "any_complete": 11,
+   "any_complete_excl_differs": 11,
+   "any_all": 11,
+   "any_all_excl_differs": 11
+  },
+  "p09": {
+   "n": 22,
+   "sqlsolver": 15,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 16,
+   "any_complete_excl_differs": 16,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p10": {
+   "n": 22,
+   "sqlsolver": 15,
+   "qed": 9,
+   "verieql": 22,
+   "any_complete": 16,
+   "any_complete_excl_differs": 16,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p11": {
+   "n": 22,
+   "sqlsolver": 11,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 12,
+   "any_complete_excl_differs": 12,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p12": {
+   "n": 22,
+   "sqlsolver": 16,
+   "qed": 10,
+   "verieql": 10,
+   "any_complete": 16,
+   "any_complete_excl_differs": 16,
+   "any_all": 16,
+   "any_all_excl_differs": 16
+  },
+  "p13": {
+   "n": 22,
+   "sqlsolver": 13,
+   "qed": 8,
+   "verieql": 0,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 14,
+   "any_all_excl_differs": 14
+  },
+  "p14": {
+   "n": 22,
+   "sqlsolver": 3,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 10,
+   "any_complete_excl_differs": 10,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  },
+  "p15": {
+   "n": 22,
+   "sqlsolver": 13,
+   "qed": 10,
+   "verieql": 22,
+   "any_complete": 14,
+   "any_complete_excl_differs": 14,
+   "any_all": 22,
+   "any_all_excl_differs": 22
+  }
+ },
+ "neg_witnessed": 134,
+ "neg_witness_agree_duckdb": 212,
+ "neg": {
+  "n": 212,
+  "sqlsolver": 89,
+  "qed": 50,
+  "verieql": 80,
+  "any_complete": 95,
+  "any_complete_excl_differs": 70,
+  "any_all": 129,
+  "any_all_excl_differs": 76
+ },
+ "neg_witnessed_block": {
+  "n": 134,
+  "sqlsolver": 22,
+  "qed": 3,
+  "verieql": 28,
+  "any_complete": 25,
+  "any_complete_excl_differs": 0,
+  "any_all": 53,
+  "any_all_excl_differs": 0
+ },
+ "neg_by_family": {
+  "TLP-WHERE": {
+   "n": 30,
+   "sqlsolver": 23,
+   "qed": 1,
+   "verieql": 14,
+   "any_complete": 23,
+   "any_complete_excl_differs": 13,
+   "any_all": 26,
+   "any_all_excl_differs": 15,
+   "witnessed": 14
+  },
+  "TLP-DISTINCT": {
+   "n": 30,
+   "sqlsolver": 12,
+   "qed": 1,
+   "verieql": 12,
+   "any_complete": 12,
+   "any_complete_excl_differs": 12,
+   "any_all": 14,
+   "any_all_excl_differs": 14,
+   "witnessed": 15
+  },
+  "TLP-AGG": {
+   "n": 30,
+   "sqlsolver": 0,
+   "qed": 0,
+   "verieql": 3,
+   "any_complete": 0,
+   "any_complete_excl_differs": 0,
+   "any_all": 3,
+   "any_all_excl_differs": 2,
+   "witnessed": 28
+  },
+  "NoREC": {
+   "n": 30,
+   "sqlsolver": 0,
+   "qed": 0,
+   "verieql": 26,
+   "any_complete": 0,
+   "any_complete_excl_differs": 0,
+   "any_all": 26,
+   "any_all_excl_differs": 0,
+   "witnessed": 30
+  },
+  "EET": {
+   "n": 2,
+   "sqlsolver": 1,
+   "qed": 1,
+   "verieql": 1,
+   "any_complete": 1,
+   "any_complete_excl_differs": 1,
+   "any_all": 1,
+   "any_all_excl_differs": 1,
+   "witnessed": 1
+  },
+  "TRAP": {
+   "n": 90,
+   "sqlsolver": 53,
+   "qed": 47,
+   "verieql": 24,
+   "any_complete": 59,
+   "any_complete_excl_differs": 44,
+   "any_all": 59,
+   "any_all_excl_differs": 44,
+   "witnessed": 46
+  }
+ },
+ "neg_eq_list": [
+  {
+   "instance_id": "trap_notin_notexists__p01__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p01",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p02__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p02",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t0 VALUES (0, 1, NULL)",
+     "INSERT INTO t0 VALUES (0, 0, NULL)",
+     "INSERT INTO t0 VALUES (1, 2, ' 2')",
+     "INSERT INTO t1 VALUES (NULL, 2, '5')",
+     "INSERT INTO t1 VALUES (NULL, -1, NULL)"
+    ],
+    "q1_out": "",
+    "q2_out": "0,0,NULL"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p03__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p03",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "NULL,5,NULL"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p04__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p04",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p05__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p05",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "-1,3,'1.0'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p06__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p06",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 2,
+    "inserts": [
+     "INSERT INTO t0 VALUES (NULL, 3, '1.0')",
+     "INSERT INTO t0 VALUES (1, 5, 'a')",
+     "INSERT INTO t1 VALUES (NULL, 0, 'A')"
+    ],
+    "q1_out": "",
+    "q2_out": "1,5,'a'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p07__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p07",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 2,
+    "inserts": [
+     "INSERT INTO t0 VALUES (NULL, 3, '1.0')",
+     "INSERT INTO t0 VALUES (1, 5, 'a')",
+     "INSERT INTO t1 VALUES (NULL, 0, 'A')"
+    ],
+    "q1_out": "",
+    "q2_out": "1,5,'a'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p08__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p08",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 2,
+    "inserts": [
+     "INSERT INTO t0 VALUES (NULL, 3, '1.0')",
+     "INSERT INTO t0 VALUES (1, 5, 'a')",
+     "INSERT INTO t1 VALUES (NULL, 0, 'A')"
+    ],
+    "q1_out": "",
+    "q2_out": "1,5,'a'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p09__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p09",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p10__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p10",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p11__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p11",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "NULL,5,NULL"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p12__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p12",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "",
+    "q2_out": "5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "trap_notin_notexists__p13__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p13",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p15__nullable",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p15",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p01__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p01",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p02__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p02",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p03__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p04__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p04",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p05__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p05",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p06__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p06",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p07__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p07",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p08__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p08",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p09__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p09",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p10__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p10",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p11__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p11",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p12__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p12",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p13__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p13",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p14__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p14",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_notin_notexists__p15__pk_notnull",
+   "template_id": "trap_notin_notexists",
+   "predicate_id": "p15",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p01__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p01",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p02__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p02",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p03__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p03",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "0",
+    "q2_out": "1"
+   }
+  },
+  {
+   "instance_id": "trap_count_col__p04__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p04",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p05__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p05",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p06__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p06",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p07__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p07",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p08__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p08",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 10,
+    "inserts": [
+     "INSERT INTO t0 VALUES (NULL, 2, 'abc')",
+     "INSERT INTO t0 VALUES (NULL, 5, '5')",
+     "INSERT INTO t1 VALUES (3, 3, 'b')",
+     "INSERT INTO t1 VALUES (NULL, 0, 'a')"
+    ],
+    "q1_out": "0",
+    "q2_out": "1"
+   }
+  },
+  {
+   "instance_id": "trap_count_col__p09__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p09",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p10__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p10",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p11__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p11",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "0",
+    "q2_out": "1"
+   }
+  },
+  {
+   "instance_id": "trap_count_col__p12__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p12",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p13__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p13",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p14__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p14",
+   "schema_variant": "nullable",
+   "provers": [
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p15__nullable",
+   "template_id": "trap_count_col",
+   "predicate_id": "p15",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p01__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p01",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p02__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p02",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p03__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p04__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p04",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p05__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p05",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p06__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p06",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p07__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p07",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p08__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p08",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p09__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p09",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p10__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p10",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p11__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p11",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p12__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p12",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p13__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p13",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p14__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p14",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "trap_count_col__p15__pk_notnull",
+   "template_id": "trap_count_col",
+   "predicate_id": "p15",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "norec_neg__p01__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p01",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p02__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p02",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p03__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p03",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p04__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p04",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p05__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p05",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p06__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p06",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p07__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p07",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p09__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p09",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p10__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p10",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p11__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p11",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p12__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p12",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p14__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p14",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p15__nullable",
+   "template_id": "norec_neg",
+   "predicate_id": "p15",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 4,
+    "inserts": [],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p01__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p01",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p02__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p02",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p03__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p04__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p04",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p05__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p05",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p06__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p06",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p07__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p07",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p09__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p09",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p10__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p10",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p11__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p11",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p12__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p12",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p14__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p14",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "norec_neg__p15__pk_notnull",
+   "template_id": "norec_neg",
+   "predicate_id": "p15",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 11,
+    "inserts": [
+     "INSERT INTO t1 VALUES (1, 5, '01')",
+     "INSERT INTO t1 VALUES (5, -1, '01')",
+     "INSERT INTO t1 VALUES (0, -1, '1.0')",
+     "INSERT INTO t1 VALUES (2, 2, '1')",
+     "INSERT INTO t1 VALUES (-1, 1, 'ba')"
+    ],
+    "q1_out": "0",
+    "q2_out": "NULL"
+   }
+  },
+  {
+   "instance_id": "eet_neg__none__pk_notnull",
+   "template_id": "eet_neg",
+   "predicate_id": "-",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p01__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p01",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "2,NULL,NULL\n5,2,'01'\n-1,3,'1.0'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p02__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p02",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "-1,3,'1.0'\n5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p03__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p03",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p04__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p04",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "5,2,'01'\n-1,3,'1.0'\nNULL,5,NULL"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p06__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p06",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "2,NULL,NULL"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p07__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p07",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p09__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p09",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "5,2,'01'\n-1,3,'1.0'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p10__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p10",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "2,NULL,NULL\n5,2,'01'\n-1,3,'1.0'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p11__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p11",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p12__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p12",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "5,2,'01'\n-1,3,'1.0'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p13__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p13",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p15__nullable",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p15",
+   "schema_variant": "nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, NULL, NULL)",
+     "INSERT INTO t0 VALUES (-1, 3, '1.0')",
+     "INSERT INTO t0 VALUES (5, 2, '01')",
+     "INSERT INTO t0 VALUES (NULL, 5, NULL)",
+     "INSERT INTO t1 VALUES (NULL, -1, '1')",
+     "INSERT INTO t1 VALUES (1, 3, 'a')",
+     "INSERT INTO t1 VALUES (2, 0, 'abc')"
+    ],
+    "q1_out": "2,NULL,NULL\n-1,3,'1.0'\n5,2,'01'\nNULL,5,NULL",
+    "q2_out": "2,NULL,NULL"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p01__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p01",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p02__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p02",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p03__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p04__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p04",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p05__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p05",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p06__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p06",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 0,
+    "inserts": [
+     "INSERT INTO t0 VALUES (0, -1, 'ba')",
+     "INSERT INTO t0 VALUES (2, 5, '1')",
+     "INSERT INTO t0 VALUES (5, 0, '1.0')",
+     "INSERT INTO t1 VALUES (2, 3, 'b')"
+    ],
+    "q1_out": "0,-1,'ba'\n2,5,'1'\n5,0,'1.0'",
+    "q2_out": "2,5,'1'"
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p07__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p07",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p09__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p09",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p10__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p10",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p11__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p11",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p12__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p12",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p13__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p13",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_where_neg__p14__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p14",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 8,
+    "inserts": [
+     "INSERT INTO t0 VALUES (0, 2, '01')",
+     "INSERT INTO t0 VALUES (3, 0, 'b')",
+     "INSERT INTO t0 VALUES (-1, 1, 'A')",
+     "INSERT INTO t0 VALUES (5, 1, '01')"
+    ],
+    "q1_out": "0,2,'01'\n3,0,'b'\n-1,1,'A'\n5,1,'01'",
+    "q2_out": ""
+   }
+  },
+  {
+   "instance_id": "tlp_where_neg__p15__pk_notnull",
+   "template_id": "tlp_where_neg",
+   "predicate_id": "p15",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p01__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p01",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p02__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p02",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p03__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "qed",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p04__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p04",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p05__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p05",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p06__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p06",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p07__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p07",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p09__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p09",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p10__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p10",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p11__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p11",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p12__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p12",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p13__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p13",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p14__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p14",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_distinct_neg__p15__pk_notnull",
+   "template_id": "tlp_distinct_neg",
+   "predicate_id": "p15",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "sqlsolver",
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_agg_avg_neg__p03__nullable",
+   "template_id": "tlp_agg_avg_neg",
+   "predicate_id": "p03",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  },
+  {
+   "instance_id": "tlp_agg_avg_neg__p05__nullable",
+   "template_id": "tlp_agg_avg_neg",
+   "predicate_id": "p05",
+   "schema_variant": "nullable",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "differs",
+   "duckdb": "differs",
+   "witness": {
+    "db_index": 5,
+    "inserts": [
+     "INSERT INTO t0 VALUES (2, 2, NULL)",
+     "INSERT INTO t0 VALUES (3, 1, 'abc')",
+     "INSERT INTO t0 VALUES (-1, NULL, '1')",
+     "INSERT INTO t0 VALUES (NULL, 5, '01')",
+     "INSERT INTO t0 VALUES (3, 5, '2')",
+     "INSERT INTO t1 VALUES (1, -1, 'A')"
+    ],
+    "q1_out": "1.75",
+    "q2_out": "1.3333333333333333"
+   }
+  },
+  {
+   "instance_id": "tlp_agg_avg_neg__p03__pk_notnull",
+   "template_id": "tlp_agg_avg_neg",
+   "predicate_id": "p03",
+   "schema_variant": "pk_notnull",
+   "provers": [
+    "verieql"
+   ],
+   "sqlite": "agree",
+   "duckdb": "agree",
+   "witness": null
+  }
+ ],
+ "neg_unwitnessed_list": [
+  "trap_notin_notexists__p13__nullable",
+  "trap_notin_notexists__p15__nullable",
+  "trap_notin_notexists__p01__pk_notnull",
+  "trap_notin_notexists__p02__pk_notnull",
+  "trap_notin_notexists__p03__pk_notnull",
+  "trap_notin_notexists__p04__pk_notnull",
+  "trap_notin_notexists__p05__pk_notnull",
+  "trap_notin_notexists__p06__pk_notnull",
+  "trap_notin_notexists__p07__pk_notnull",
+  "trap_notin_notexists__p08__pk_notnull",
+  "trap_notin_notexists__p09__pk_notnull",
+  "trap_notin_notexists__p10__pk_notnull",
+  "trap_notin_notexists__p11__pk_notnull",
+  "trap_notin_notexists__p12__pk_notnull",
+  "trap_notin_notexists__p13__pk_notnull",
+  "trap_notin_notexists__p14__pk_notnull",
+  "trap_notin_notexists__p15__pk_notnull",
+  "trap_count_col__p01__nullable",
+  "trap_count_col__p02__nullable",
+  "trap_count_col__p04__nullable",
+  "trap_count_col__p05__nullable",
+  "trap_count_col__p06__nullable",
+  "trap_count_col__p07__nullable",
+  "trap_count_col__p09__nullable",
+  "trap_count_col__p10__nullable",
+  "trap_count_col__p12__nullable",
+  "trap_count_col__p13__nullable",
+  "trap_count_col__p14__nullable",
+  "trap_count_col__p15__nullable",
+  "trap_count_col__p01__pk_notnull",
+  "trap_count_col__p02__pk_notnull",
+  "trap_count_col__p03__pk_notnull",
+  "trap_count_col__p04__pk_notnull",
+  "trap_count_col__p05__pk_notnull",
+  "trap_count_col__p06__pk_notnull",
+  "trap_count_col__p07__pk_notnull",
+  "trap_count_col__p08__pk_notnull",
+  "trap_count_col__p09__pk_notnull",
+  "trap_count_col__p10__pk_notnull",
+  "trap_count_col__p11__pk_notnull",
+  "trap_count_col__p12__pk_notnull",
+  "trap_count_col__p13__pk_notnull",
+  "trap_count_col__p14__pk_notnull",
+  "trap_count_col__p15__pk_notnull",
+  "eet_neg__none__pk_notnull",
+  "tlp_where_neg__p03__nullable",
+  "tlp_where_neg__p11__nullable",
+  "tlp_where_neg__p13__nullable",
+  "tlp_where_neg__p01__pk_notnull",
+  "tlp_where_neg__p02__pk_notnull",
+  "tlp_where_neg__p03__pk_notnull",
+  "tlp_where_neg__p04__pk_notnull",
+  "tlp_where_neg__p05__pk_notnull",
+  "tlp_where_neg__p07__pk_notnull",
+  "tlp_where_neg__p08__pk_notnull",
+  "tlp_where_neg__p09__pk_notnull",
+  "tlp_where_neg__p10__pk_notnull",
+  "tlp_where_neg__p11__pk_notnull",
+  "tlp_where_neg__p12__pk_notnull",
+  "tlp_where_neg__p13__pk_notnull",
+  "tlp_where_neg__p15__pk_notnull",
+  "tlp_distinct_neg__p01__pk_notnull",
+  "tlp_distinct_neg__p02__pk_notnull",
+  "tlp_distinct_neg__p03__pk_notnull",
+  "tlp_distinct_neg__p04__pk_notnull",
+  "tlp_distinct_neg__p05__pk_notnull",
+  "tlp_distinct_neg__p06__pk_notnull",
+  "tlp_distinct_neg__p07__pk_notnull",
+  "tlp_distinct_neg__p08__pk_notnull",
+  "tlp_distinct_neg__p09__pk_notnull",
+  "tlp_distinct_neg__p10__pk_notnull",
+  "tlp_distinct_neg__p11__pk_notnull",
+  "tlp_distinct_neg__p12__pk_notnull",
+  "tlp_distinct_neg__p13__pk_notnull",
+  "tlp_distinct_neg__p14__pk_notnull",
+  "tlp_distinct_neg__p15__pk_notnull",
+  "tlp_agg_avg_neg__p03__nullable",
+  "tlp_agg_avg_neg__p03__pk_notnull"
+ ],
+ "pos_neq_list": [
+  {
+   "instance_id": "norec__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "norec__p14__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "eet_double_not__p13__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "eet_double_not__p14__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "eet_double_not__p14__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p03__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p14__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p05__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_where__p14__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p03__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p14__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_distinct__p14__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p12__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p13__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p04__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p05__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p07__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p11__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p12__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p13__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_max__p15__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p12__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p13__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p01__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p04__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p05__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p07__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p11__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p12__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p13__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_min__p15__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p12__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p13__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p01__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p05__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p06__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p07__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p10__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p11__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_sum__p12__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p01__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p02__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p03__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p04__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p05__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p06__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p07__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p09__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p10__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p11__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p14__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p15__nullable",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p05__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  },
+  {
+   "instance_id": "tlp_agg_count__p11__pk_notnull",
+   "provers": [
+    "sqlsolver"
+   ],
+   "sqlite": "agree"
+  }
+ ],
+ "pos_sqlite": {
+  "agree": 330
+ },
+ "pos_duckdb": {
+  "agree": 329,
+  "differs": 1
+ },
+ "pos_duckdb_differs": [
+  "constprop__p06__pk_notnull"
+ ],
+ "sqlite_eq_pairs": {
+  "n": 434,
+  "by_verdict": {
+   "agree": 381,
+   "differs": 53
+  },
+  "complete_n": 311,
+  "complete_differs": [
+   "trap_notin_notexists__p01__nullable",
+   "trap_notin_notexists__p02__nullable",
+   "trap_notin_notexists__p03__nullable",
+   "trap_notin_notexists__p04__nullable",
+   "trap_notin_notexists__p05__nullable",
+   "trap_notin_notexists__p06__nullable",
+   "trap_notin_notexists__p07__nullable",
+   "trap_notin_notexists__p08__nullable",
+   "trap_notin_notexists__p09__nullable",
+   "trap_notin_notexists__p10__nullable",
+   "trap_notin_notexists__p11__nullable",
+   "trap_notin_notexists__p12__nullable",
+   "trap_count_col__p03__nullable",
+   "trap_count_col__p08__nullable",
+   "trap_count_col__p11__nullable",
+   "tlp_where_neg__p01__nullable",
+   "tlp_where_neg__p02__nullable",
+   "tlp_where_neg__p04__nullable",
+   "tlp_where_neg__p06__nullable",
+   "tlp_where_neg__p07__nullable",
+   "tlp_where_neg__p09__nullable",
+   "tlp_where_neg__p10__nullable",
+   "tlp_where_neg__p12__nullable",
+   "tlp_where_neg__p15__nullable",
+   "tlp_where_neg__p06__pk_notnull"
+  ],
+  "pos_differs": [],
+  "pos_differs_duckdb_agree": [],
+  "pos_n": 305,
+  "neg_n": 129,
+  "neg_differs": [
+   "trap_notin_notexists__p01__nullable",
+   "trap_notin_notexists__p02__nullable",
+   "trap_notin_notexists__p03__nullable",
+   "trap_notin_notexists__p04__nullable",
+   "trap_notin_notexists__p05__nullable",
+   "trap_notin_notexists__p06__nullable",
+   "trap_notin_notexists__p07__nullable",
+   "trap_notin_notexists__p08__nullable",
+   "trap_notin_notexists__p09__nullable",
+   "trap_notin_notexists__p10__nullable",
+   "trap_notin_notexists__p11__nullable",
+   "trap_notin_notexists__p12__nullable",
+   "trap_count_col__p03__nullable",
+   "trap_count_col__p08__nullable",
+   "trap_count_col__p11__nullable",
+   "norec_neg__p01__nullable",
+   "norec_neg__p02__nullable",
+   "norec_neg__p03__nullable",
+   "norec_neg__p04__nullable",
+   "norec_neg__p05__nullable",
+   "norec_neg__p06__nullable",
+   "norec_neg__p07__nullable",
+   "norec_neg__p09__nullable",
+   "norec_neg__p10__nullable",
+   "norec_neg__p11__nullable",
+   "norec_neg__p12__nullable",
+   "norec_neg__p14__nullable",
+   "norec_neg__p15__nullable",
+   "norec_neg__p01__pk_notnull",
+   "norec_neg__p02__pk_notnull",
+   "norec_neg__p03__pk_notnull",
+   "norec_neg__p04__pk_notnull",
+   "norec_neg__p05__pk_notnull",
+   "norec_neg__p06__pk_notnull",
+   "norec_neg__p07__pk_notnull",
+   "norec_neg__p09__pk_notnull",
+   "norec_neg__p10__pk_notnull",
+   "norec_neg__p11__pk_notnull",
+   "norec_neg__p12__pk_notnull",
+   "norec_neg__p14__pk_notnull",
+   "norec_neg__p15__pk_notnull",
+   "tlp_where_neg__p01__nullable",
+   "tlp_where_neg__p02__nullable",
+   "tlp_where_neg__p04__nullable",
+   "tlp_where_neg__p06__nullable",
+   "tlp_where_neg__p07__nullable",
+   "tlp_where_neg__p09__nullable",
+   "tlp_where_neg__p10__nullable",
+   "tlp_where_neg__p12__nullable",
+   "tlp_where_neg__p15__nullable",
+   "tlp_where_neg__p06__pk_notnull",
+   "tlp_where_neg__p14__pk_notnull",
+   "tlp_agg_avg_neg__p05__nullable"
+  ],
+  "neg_differs_duckdb_too": 53,
+  "all_differs": [
+   "trap_notin_notexists__p01__nullable",
+   "trap_notin_notexists__p02__nullable",
+   "trap_notin_notexists__p03__nullable",
+   "trap_notin_notexists__p04__nullable",
+   "trap_notin_notexists__p05__nullable",
+   "trap_notin_notexists__p06__nullable",
+   "trap_notin_notexists__p07__nullable",
+   "trap_notin_notexists__p08__nullable",
+   "trap_notin_notexists__p09__nullable",
+   "trap_notin_notexists__p10__nullable",
+   "trap_notin_notexists__p11__nullable",
+   "trap_notin_notexists__p12__nullable",
+   "trap_count_col__p03__nullable",
+   "trap_count_col__p08__nullable",
+   "trap_count_col__p11__nullable",
+   "norec_neg__p01__nullable",
+   "norec_neg__p02__nullable",
+   "norec_neg__p03__nullable",
+   "norec_neg__p04__nullable",
+   "norec_neg__p05__nullable",
+   "norec_neg__p06__nullable",
+   "norec_neg__p07__nullable",
+   "norec_neg__p09__nullable",
+   "norec_neg__p10__nullable",
+   "norec_neg__p11__nullable",
+   "norec_neg__p12__nullable",
+   "norec_neg__p14__nullable",
+   "norec_neg__p15__nullable",
+   "norec_neg__p01__pk_notnull",
+   "norec_neg__p02__pk_notnull",
+   "norec_neg__p03__pk_notnull",
+   "norec_neg__p04__pk_notnull",
+   "norec_neg__p05__pk_notnull",
+   "norec_neg__p06__pk_notnull",
+   "norec_neg__p07__pk_notnull",
+   "norec_neg__p09__pk_notnull",
+   "norec_neg__p10__pk_notnull",
+   "norec_neg__p11__pk_notnull",
+   "norec_neg__p12__pk_notnull",
+   "norec_neg__p14__pk_notnull",
+   "norec_neg__p15__pk_notnull",
+   "tlp_where_neg__p01__nullable",
+   "tlp_where_neg__p02__nullable",
+   "tlp_where_neg__p04__nullable",
+   "tlp_where_neg__p06__nullable",
+   "tlp_where_neg__p07__nullable",
+   "tlp_where_neg__p09__nullable",
+   "tlp_where_neg__p10__nullable",
+   "tlp_where_neg__p12__nullable",
+   "tlp_where_neg__p15__nullable",
+   "tlp_where_neg__p06__pk_notnull",
+   "tlp_where_neg__p14__pk_notnull",
+   "tlp_agg_avg_neg__p05__nullable"
+  ],
+  "dialect_sensitive_n": 30,
+  "dialect_sensitive_differs": 0,
+  "errors": []
+ },
+ "reasons": {
+  "sqlsolver": {
+   "verdicts": {
+    "EQ": 285,
+    "TIMEOUT": 19,
+    "NEQ": 218,
+    "UNKNOWN": 20
+   },
+   "reason_counts": {
+    "TIMEOUT / timeout": 19,
+    "UNKNOWN / frontend": 2,
+    "UNKNOWN / exception": 2,
+    "UNKNOWN / unsupported": 16
+   },
+   "reason_counts_pos": {
+    "TIMEOUT / timeout": 16,
+    "UNKNOWN / frontend": 2,
+    "UNKNOWN / unsupported": 12
+   },
+   "top_notes": [
+    [
+     "[unsupported] java.lang.IllegalArgumentException: [Exception] Unsupported value kind: LIKE",
+     16
+    ],
+    [
+     "[frontend] Rule id: 1 has wrong query at line 2 | Conversion to relational algebra failed to preserve datatypes:",
+     2
+    ],
+    [
+     "[exception] java.lang.NullPointerException: Cannot invoke \"sqlsolver.superopt.uexpr.UVar.is(sqlsolver.superopt.uexpr.UVar$VarKind)\" because \"var\" is null",
+     2
+    ]
+   ]
+  },
+  "qed": {
+   "verdicts": {
+    "EQ": 197,
+    "UNKNOWN": 339,
+    "UNSUPPORTED": 6
+   },
+   "reason_counts": {
+    "UNKNOWN / incomplete": 339,
+    "UNSUPPORTED / parser": 6
+   },
+   "reason_counts_pos": {
+    "UNKNOWN / incomplete": 179,
+    "UNSUPPORTED / parser": 4
+   },
+   "top_notes": [
+    [
+     "[incomplete] not provable",
+     339
+    ],
+    [
+     "[parser] java.lang.RuntimeException: Correlation ID not declared",
+     4
+    ],
+    [
+     "[parser] Exception in thread \"main\" java.lang.AssertionError: Conversion to relational algebra failed to preserve datatypes:",
+     2
+    ]
+   ]
+  },
+  "verieql": {
+   "verdicts": {
+    "EQ": 350,
+    "ERROR": 4,
+    "UNSUPPORTED": 114,
+    "NEQ": 74
+   },
+   "reason_counts": {
+    "ERROR / crash": 4,
+    "UNSUPPORTED / unsupported": 114
+   },
+   "reason_counts_pos": {
+    "ERROR / crash": 4,
+    "UNSUPPORTED / unsupported": 56
+   },
+   "top_notes": [
+    [
+     "[unsupported] Not supported feature: EXISTS",
+     62
+    ],
+    [
+     "[unsupported] {'like': ['C2', {'literal': 'A%'}]}",
+     36
+    ],
+    [
+     "[unsupported] []",
+     16
+    ],
+    [
+     "[crash] AttributeError: 'FDigits' object has no attribute 'as_ast'",
+     4
+    ]
+   ]
+  }
+ },
+ "timing": {
+  "sqlsolver": {
+   "n": 542,
+   "mean": 7.36389852398524,
+   "median": 3.8095,
+   "max": 60.308,
+   "mean_eq": 3.5519473684210525,
+   "total": 3991.2330000000015
+  },
+  "qed": {
+   "n": 542,
+   "mean": 1.665129151291513,
+   "median": 1.5805,
+   "max": 2.608,
+   "mean_eq": 1.5180761421319797,
+   "total": 902.4999999999997
+  },
+  "verieql": {
+   "n": 542,
+   "mean": 2.390029520295203,
+   "median": 2.3285,
+   "max": 60.069,
+   "mean_eq": 3.3409257142857145,
+   "total": 1295.396
+  }
+ },
+ "pass": {
+  "rate": 0.6545454545454545,
+  "rate_excl_differs": 0.6545454545454545,
+  "neg_eq_complete": 95,
+  "neg_eq_complete_witnessed": 25,
+  "pass_literal": false,
+  "pass_excl_differs": false,
+  "pass_witnessed_neg": false,
+  "rate_incl_bounded": 0.9242424242424242,
+  "neg_eq_incl_bounded": 129
+ }
+}

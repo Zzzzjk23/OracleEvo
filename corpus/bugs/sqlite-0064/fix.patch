@@ -1,0 +1,13 @@
+diff --git a/src/delete.c b/src/delete.c
+index 3f9f398c41..a18026712f 100644
+--- a/src/delete.c
++++ b/src/delete.c
+@@ -918,6 +918,8 @@ int sqlite3GenerateIndexKey(
+       sqlite3ExprIfFalseDup(pParse, pIdx->pPartIdxWhere, *piPartIdxLabel, 
+                             SQLITE_JUMPIFNULL);
+       pParse->iSelfTab = 0;
++      pPrior = 0; /* Ticket a9efb42811fa41ee 2019-11-02;
++                  ** pPartIdxWhere may have corrupted regPrior registers */
+     }else{
+       *piPartIdxLabel = 0;
+     }

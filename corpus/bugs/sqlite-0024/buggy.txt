@@ -1,0 +1,14 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+error: error in trigger tr after rename: no such column: a
+## statement 8
+## statement 9
+## statement 10
+## statement 11
+## statement 12
+'CREATE VIEW v4 AS SELECT * FROM t4 WHERE (c=1 AND 0) OR b=2'

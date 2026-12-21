@@ -1,0 +1,36 @@
+id: sqlite-0204
+candidate_id: cand-0314
+title: Fix yet another bug in the [/info/e33da6d5dc964db8|EXISTS-to-JOIN] optimization, reported by [forum:/forumpost/2026-01-03T14:05:48z|forum
+  post 2026-01-03T14:05:48z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/904abc85cf264d50b0a0bbcbf36eaa7cccb379e1
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - f60e863e0ca2d8ab853fa5f48d3cd7b062b13167fcddffc4563bde9285b92320
+  git_fixed: 904abc85cf264d50b0a0bbcbf36eaa7cccb379e1
+  git_buggy: 0ed25411688900c574eea7b32c585083f035dee2
+  date: '2026-01-03T15:11:07+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:existsToJoin
+features:
+- aggregate
+- compound
+- exists
+- fn:count
+- group_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/existsexpr.test:11.1)

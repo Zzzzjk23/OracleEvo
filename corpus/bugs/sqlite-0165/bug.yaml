@@ -1,0 +1,37 @@
+id: sqlite-0165
+candidate_id: cand-0264
+title: Allow control characters in JSON5 string literals. [forum:/forumpost/05182119f69c3a92|Forum thread
+  05182119f69c3a92].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c24f53635c3b17f732119a224255c61edc90a089
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/05182119f69c3a92
+fix:
+  fossil:
+  - 34709c7cc910539e23a830ad8b589a97a88be25e924a59670c1017fb51447dad
+  git_fixed: c24f53635c3b17f732119a224255c61edc90a089
+  git_buggy: b202a452ad2fd66430dd7d1375ed611cf753f982
+  date: '2024-01-31T13:46:44+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonAppendSeparator
+  - src/json.c:jsonAppendString
+  - src/json.c:jsonbValidityCheck
+  - src/json.c:jsonTranslateTextToBlob
+  - src/json.c:jsonTranslateBlobToText
+  - src/json.c:jsonErrorFunc
+features:
+- fn:char
+- fn:json_valid
+split: heldout
+notes: test case from regression-test (test/json501.test:14.$c.2); reduced from 62 to 1 statements

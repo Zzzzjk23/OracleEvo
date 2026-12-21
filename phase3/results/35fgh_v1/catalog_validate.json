@@ -1,0 +1,21 @@
+{
+ "by_group": {
+  "in_copy": {
+   "admitted": 15
+  },
+  "in_expand": {
+   "admitted": 213,
+   "nondeterministic": 9,
+   "trivial": 1
+  },
+  "in_f59": {
+   "admitted": 58,
+   "trivial": 1
+  }
+ },
+ "conflicts_with_slot_evidence": [],
+ "controls": 35,
+ "ran_now": 280,
+ "wall_seconds": 31.7,
+ "worker_seconds": 373.8
+}

@@ -1,0 +1,39 @@
+id: sqlite-0148
+candidate_id: cand-0228
+title: Fix the handling of indexed expressions in an outer query that appear as corelated values inside
+  an aggregate function within a subquery. [forum:/forumpost/79cf371080|Forum post 79cf371080].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b3ad5444d0a123ea0af7da9e158d2d0f49c9cd00
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/79cf371080
+fix:
+  fossil:
+  - d8259877eaa962e6f90675790d3770ef02bd1a5d86d319cd8c1834710df844c4
+  git_fixed: b3ad5444d0a123ea0af7da9e158d2d0f49c9cd00
+  git_buggy: d23924d1ea4c9ffded38a73eb0f1b5cae52e22dc
+  date: '2023-03-24T20:35:56+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:aggregateIdxEprRefToColCallback
+features:
+- aggregate
+- expression_index
+- fn:abs
+- fn:max
+- group_by
+- index
+- limit
+- order_by
+- subquery
+split: dev
+notes: test case from regression-test (test/indexexpr2.test:9.0)

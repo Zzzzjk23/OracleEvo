@@ -1,0 +1,31 @@
+id: sqlite-0280
+candidate_id: cand-0468
+title: Enhance the ieee754(X,Y) function so that it returns 0.0 even if Y very large. [bugs:/info/2026-10-23T03:55:14Z|Bug
+  2026-10-23T03:55:14Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/25ba73bc9acc56b08d5379b9a0ec16b1d4a9e2e6
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 7d8cc4d253a4d015a60f89c2b87851dccc53f551272f7f373bd1c65bc55d770d
+  git_fixed: 25ba73bc9acc56b08d5379b9a0ec16b1d4a9e2e6
+  git_buggy: 38fff5fe3e4617837cdd604708101fcc04c715c5
+  date: '2026-10-23T11:09:58+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/ieee754.c
+  functions:
+  - ext/misc/ieee754.c:ieee754func
+features:
+- fn:hex
+split: heldout
+notes: test case from regression-test (test/ieee754.test:ieee754-202)

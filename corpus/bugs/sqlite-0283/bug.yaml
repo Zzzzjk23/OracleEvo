@@ -1,0 +1,33 @@
+id: sqlite-0283
+candidate_id: cand-0473
+title: 'FTS5: Fix false-positive corrupt FTS5 index report on an INSERT into a contentless_unindexed table.
+  [bugs:/info/2026-10-21T02:49:37Z|Bug 2026-10-21T02:49:37Z]'
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/014644d8f25501d0526c65f1024154ba182f6899
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 887264cd9a2ad95d808f910b4d0be04e8435382eb7640b4d4769b648b266d3a8
+  git_fixed: 014644d8f25501d0526c65f1024154ba182f6899
+  git_buggy: 0bb1247fca6393c2b23cbff6c26669150d6ea412
+  date: '2026-10-23T13:41:31+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_main.c
+  functions:
+  - ext/fts5/fts5_main.c:fts5BestIndexMethod
+features:
+- like
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5trigram.test:13.1)

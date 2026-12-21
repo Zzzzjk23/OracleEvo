@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "chunks": 1480
+ },
+ "databases": 85,
+ "expected": 2900706,
+ "measured": 210816,
+ "observed": 2900706,
+ "peak_rss_kib": 362680,
+ "ran_now": 85,
+ "reasons": {
+  "C": 50409,
+  "N": 2652075,
+  "P": 99164,
+  "S": 99058
+ },
+ "reused": 817274,
+ "texts": 1028090,
+ "wall_seconds": 26.8,
+ "worker_seconds": 296.5
+}

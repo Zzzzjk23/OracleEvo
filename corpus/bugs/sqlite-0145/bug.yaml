@@ -1,0 +1,37 @@
+id: sqlite-0145
+candidate_id: cand-0220
+title: Fix Bloom filters on an expression index. [forum:/forumpost/2e427099d5|forum post 2e427099d5] and
+  [forum:/forumpost/d47a0e8e3a|forum post d47a0e8e3a].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/cdfb518f6f4909e320d26285e4408f86b6e6a6f4
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/2e427099d5
+fix:
+  fossil:
+  - c028fb669a5ae34dbaf50fffab1ae49bc568b994435cf02e145d24da3cfb48d7
+  git_fixed: cdfb518f6f4909e320d26285e4408f86b6e6a6f4
+  git_buggy: bf7602a7d891ba4ceca74679403ebecbfe38c6a2
+  date: '2023-03-14T20:08:39+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/where.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeGetColumnOfTable
+  - src/where.c:sqlite3ConstructBloomFilter
+features:
+- analyze
+- expression_index
+- index
+- join
+- join_natural
+split: dev
+notes: test case from regression-test (test/bloom1.test:4.2)

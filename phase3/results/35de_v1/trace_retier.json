@@ -1,0 +1,12 @@
+{
+ "by_tier": {
+  "C": 92,
+  "N": 1662,
+  "P": 96,
+  "S": 150
+ },
+ "different": 0,
+ "examples": [],
+ "tiers_sha256": "3c488ee1781ad0b9c1ab1dc8324824756f006d1f6cb30e329dabd6e2fcf9546f",
+ "units": 2000
+}

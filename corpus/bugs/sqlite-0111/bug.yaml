@@ -1,0 +1,35 @@
+id: sqlite-0111
+candidate_id: cand-0168
+title: equivalence transfer optimization
+source:
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 23
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/36db90d3dd62602ec80d1b07612d55343e8a310a
+found_by: NoREC
+report_url: https://sqlite.org/forum/forumpost/a65cacbf5e1c41ba
+fix:
+  fossil:
+  - 8b24c177061c38361588f419eda9b7943b72a0c6b2855b6f39272451b8a1b813
+  git_fixed: 36db90d3dd62602ec80d1b07612d55343e8a310a
+  git_buggy: d797d6b626996f62bd0fc499e3d8eff2483e02ea
+  date: '2021-10-04T11:10:15+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereShortCut
+features:
+- exists
+- subquery
+split: dev
+notes: test case from regression-test (test/transitive1.test:transitive1-800)

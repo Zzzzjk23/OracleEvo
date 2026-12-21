@@ -1,0 +1,100 @@
+{
+  "total": 577,
+  "threshold": 80,
+  "meets_threshold": true,
+  "source_x_found_by": {
+    "sqlancer-bugs": {
+      "PQS": 42,
+      "NoREC": 37,
+      "TLP": 3
+    },
+    "paper": {
+      "unknown": 2,
+      "NoREC": 8,
+      "TLP": 1,
+      "EET": 8,
+      "CODDTest": 2
+    },
+    "git-log": {
+      "unknown": 474
+    }
+  },
+  "source_combinations": {
+    "git-log": 474,
+    "sqlancer-bugs+git-log": 37,
+    "sqlancer-bugs": 31,
+    "paper+git-log": 16,
+    "sqlancer-bugs+paper": 10,
+    "paper": 5,
+    "sqlancer-bugs+paper+git-log": 4
+  },
+  "non_sqlancer": 495,
+  "git_log_only_signal": {
+    "report-link": 462,
+    "explicit": 12
+  },
+  "by_fix_year": {
+    "2019": 113,
+    "2020": 29,
+    "2021": 28,
+    "2022": 39,
+    "2023": 52,
+    "2024": 24,
+    "2025": 28,
+    "2026": 264
+  },
+  "reports_cited_by_multiple_candidates": 12,
+  "candidates_sharing_a_report": 26,
+  "inputs": {
+    "sqlancer-bugs": {
+      "entries": 84,
+      "dropped": 0
+    },
+    "paper": {
+      "entries": 42,
+      "dropped": 1
+    },
+    "git-log": {
+      "entries": 531,
+      "dropped": 0
+    }
+  },
+  "git_log_funnel": {
+    "commits": 12600,
+    "with_signal": 1844,
+    "touches_engine": 1454,
+    "candidates": 531,
+    "candidates (report-link)": 518,
+    "excluded: corrupt-database": 18,
+    "excluded: no new execsql query test": 705,
+    "excluded: hang/performance": 25,
+    "excluded: crash/memory": 175,
+    "candidates (explicit)": 13
+  },
+  "dropped": [
+    {
+      "source": "paper:EET",
+      "entry": 7,
+      "title": "Incorrect results caused by nested JOIN table",
+      "report_urls": [
+        "https://sqlite.org/forum/forumpost/d64f0abe72"
+      ],
+      "reason": "no fix commit: source gives none and no commit message cites the report"
+    },
+    {
+      "source": "paper:SQLRight",
+      "entry": 16,
+      "title": "WITHOUT ROWID with DESC",
+      "reason": "no test case or location: 0564cc2601"
+    },
+    {
+      "source": "paper:SQLRight",
+      "entry": 18,
+      "title": "mixed table name and CTE",
+      "reason": "no test case or location: 1168f81092"
+    }
+  ],
+  "paper_entries_unverified_cache": 0,
+  "acceptance_failures": {},
+  "command": "make candidates"
+}

@@ -1,0 +1,5 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+unistr('CREATE TRIGGER tr AFTER UPDATE ON t BEGIN\u000a    INSERT INTO t VALUES(1,2,3)\u000a      ON CONFLICT(a) DO UPDATE SET x=old.x\u000a      ON CONFLICT(b) DO UPDATE SET x=old.x;\u000a  END')

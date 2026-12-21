@@ -1,0 +1,32 @@
+id: sqlite-0072
+candidate_id: cand-0102
+title: Comparison on INT column in rtree table malfunctions
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 202
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=aa573a787b
+fix:
+  fossil:
+  - 32772dfd50b602c049d8c30bc28cde60a18b7495a997d728081f689ff417c956
+  git_fixed: e5748a550244deea5b0a0e1c09b240f85b7a0299
+  git_buggy: c6b24ab1b136b151c1d5c0d20cd9ab9991428750
+  date: '2019-12-06T01:38:24Z'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:rtreeFilter
+features:
+- virtual_table
+split: dev
+notes: test case from sqlancer-bugs (entry 202)

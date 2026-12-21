@@ -1,0 +1,6 @@
+CREATE TABLE t0(i INTEGER);
+INSERT INTO t0 VALUES(1);
+CREATE TABLE t1(t TEXT);
+INSERT INTO t1 VALUES('1'),(' 1');
+SELECT *,i=t, t=i, +i=t, t=+i, i=+t, +t=i, +i=+t FROM t0,t1 ORDER BY 2;
+SELECT (SELECT t FROM t1 WHERE i=t ORDER BY t) FROM t0;

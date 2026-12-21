@@ -1,0 +1,12 @@
+diff --git a/ext/fts5/fts5_index.c b/ext/fts5/fts5_index.c
+index 0ce7a7aa4c..c0bd8cdc71 100644
+--- a/ext/fts5/fts5_index.c
++++ b/ext/fts5/fts5_index.c
+@@ -3793,6 +3793,7 @@ static void fts5IterSetOutputs_Nocolset(Fts5Iter *pIter, Fts5SegIter *pSeg){
+ static void fts5IterSetOutputs_ZeroColset(Fts5Iter *pIter, Fts5SegIter *pSeg){
+   UNUSED_PARAM(pSeg);
+   pIter->base.nData = 0;
++  pIter->base.bEof = 1;
+ }
+ 
+ /*

@@ -1,0 +1,38 @@
+id: sqlite-0099
+candidate_id: cand-0151
+title: When applying the optimization that disables WHERE clause terms that drive indexes, make sure not
+  to do so if the term being disabled is a transitive constraint. Fix for the problem identified by [fo…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/67656ac78a819446d6ce47fb9c7c96f188415a3c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - f1f9b5de3c59489b94963685660b3ddc45eece5535b02fec399b6ece0e38563d
+  git_fixed: 67656ac78a819446d6ce47fb9c7c96f188415a3c
+  git_buggy: 23634898c5835e5523331652702c75a25fa55de5
+  date: '2021-05-04T23:21:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  - src/whereInt.h
+  - src/wherecode.c
+  functions:
+  - src/where.c:whereLoopAddBtreeIndex
+  - src/whereInt.h:sqlite3WhereTabFuncArgs
+  - src/wherecode.c:codeEqualityTerm
+features:
+- fn:likely
+- index
+- join
+- join_cross
+split: dev
+notes: test case from regression-test (test/transitive1.test:transitive1-620)

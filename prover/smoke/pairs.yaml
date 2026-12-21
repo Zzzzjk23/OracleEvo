@@ -1,0 +1,44 @@
+# T8.3 冒烟测试：5 对手写等价对、5 对手写非等价对，表结构用 nullable（见 templates/schemas.yaml）。
+# expected 是手写时的预期；smoke.py 另用 SQLite 随机库核对：非等价对应当能找到反例，等价对不应出现差异。
+schema: nullable
+pairs:
+  - id: s_eq1
+    expected: EQ
+    q1: "SELECT c0 FROM t0 WHERE c0 > 1 AND c1 < 3"
+    q2: "SELECT c0 FROM t0 WHERE c1 < 3 AND c0 > 1"
+  - id: s_eq2
+    expected: EQ
+    q1: "SELECT c0, c1 FROM t0"
+    q2: "SELECT t.c0, t.c1 FROM (SELECT c0, c1 FROM t0) AS t"
+  - id: s_eq3
+    expected: EQ
+    q1: "SELECT DISTINCT c0 FROM t0"
+    q2: "SELECT c0 FROM t0 GROUP BY c0"
+  - id: s_eq4
+    expected: EQ
+    q1: "SELECT c0 FROM t0 WHERE c0 IN (SELECT t1.c0 FROM t1)"
+    q2: "SELECT c0 FROM t0 WHERE EXISTS (SELECT 1 FROM t1 WHERE t1.c0 = t0.c0)"
+  - id: s_eq5
+    expected: EQ
+    q1: "SELECT c0 FROM t0 WHERE c0 = 1 OR c0 = 2"
+    q2: "SELECT c0 FROM t0 WHERE c0 IN (1, 2)"
+  - id: s_neq1
+    expected: NEQ
+    q1: "SELECT c0 FROM t0"
+    q2: "SELECT DISTINCT c0 FROM t0"
+  - id: s_neq2
+    expected: NEQ
+    q1: "SELECT c0 FROM t0 WHERE c0 > 1"
+    q2: "SELECT c0 FROM t0 WHERE c0 >= 1"
+  - id: s_neq3
+    expected: NEQ
+    q1: "SELECT c0 FROM t0 WHERE c0 > 1"
+    q2: "SELECT c0 FROM t0 WHERE c1 > 1"
+  - id: s_neq4
+    expected: NEQ
+    q1: "SELECT COUNT(*) FROM t0"
+    q2: "SELECT COUNT(c0) FROM t0"
+  - id: s_neq5
+    expected: NEQ
+    q1: "SELECT c0 FROM t0 UNION ALL SELECT c0 FROM t1"
+    q2: "SELECT c0 FROM t0 UNION SELECT c0 FROM t1"

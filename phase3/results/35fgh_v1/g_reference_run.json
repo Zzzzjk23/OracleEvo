@@ -1,0 +1,44 @@
+{
+ "archive": {
+  "defined": 280,
+  "equal": 277,
+  "reached": 280,
+  "targets": 7,
+  "texts": 280
+ },
+ "pool": {
+  "databases": 24,
+  "empty_base": 1618,
+  "inputs": 3072,
+  "reasons": {
+   "beyond_quota": 16612,
+   "chosen": 3072,
+   "repeat_in_family": 1595,
+   "slot_form": 225
+  },
+  "short_layers": 0,
+  "smallest_layer": 32,
+  "virtual_modules": {
+   "json_each": true,
+   "json_tree": true
+  }
+ },
+ "preselection": {
+  "oracles": 32,
+  "rows": 65536,
+  "without_subpair": 4510
+ },
+ "reference": {
+  "checks": {
+   "chunks": 3254
+  },
+  "databases": 24,
+  "failed_texts": 41023,
+  "peak_rss_kib": 885552,
+  "ran_now": 24,
+  "rows": 3137536,
+  "texts": 484224,
+  "wall_seconds": 53.3,
+  "worker_seconds": 398.4
+ }
+}

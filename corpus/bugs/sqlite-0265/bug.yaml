@@ -1,0 +1,40 @@
+id: sqlite-0265
+candidate_id: cand-0444
+title: Correctly handle compound SELECTs with explicit COLLATE clauses on ORDER BY expressions, even if
+  they appear in a CTE or VIEW definition. Report [bugs:/info/2026-10-19T08:22:22Z | 2026-10-19T08:22:22…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c7885735ac24df1f299ffb39ee45b741969ee00d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 36803e2660eed4f3d16750f1d3a4af796e2c15034838f07f472c2fbb0f9b52b0
+  git_fixed: c7885735ac24df1f299ffb39ee45b741969ee00d
+  git_buggy: 55b6ae8606c9e59818ecc69bb67676a000049527
+  date: '2026-10-19T15:14:13+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:sqlite3WithPush
+  - src/select.c:resolveFromTermToCte
+  - src/select.c:selectExpander
+  - src/select.c:sqlite3SelectWalkAssert2
+  - src/select.c:sqlite3SelectExpand
+features:
+- collate
+- collate_nocase
+- compound
+- cte
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/selectE.test:selectE-1.5)

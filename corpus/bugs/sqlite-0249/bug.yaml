@@ -1,0 +1,36 @@
+id: sqlite-0249
+candidate_id: cand-0412
+title: Fix processing of LEFT JOIN when the right operand is controlled by an IN loop. [bugs:/info/2026-10-07T23:22:09Z|Bug
+  2026-10-07T23:22:09Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/644fa62518a4f7b15a2d9b3b1c15aa5012c6782b
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - e71b0465b9fa13db3922e767c1d8979d221516475670dcd3fa4df1fab30176c6
+  git_fixed: 644fa62518a4f7b15a2d9b3b1c15aa5012c6782b
+  git_buggy: b0db2db98870acc7917329bc904ee1265e906bf6
+  date: '2026-10-08T02:55:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 14
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  - src/where.c
+  functions:
+  - src/where.c:sqlite3WhereEnd
+features:
+- in
+- index
+- join
+- join_left
+- order_by
+split: heldout
+notes: test case from regression-test (test/join2.test:14.0)

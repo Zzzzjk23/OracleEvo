@@ -1,0 +1,124 @@
+{
+ "arms": [
+  "M0",
+  "M1",
+  "M2",
+  "M3",
+  "M3S",
+  "M4",
+  "M5",
+  "M5S"
+ ],
+ "contrasts": {
+  "A": [
+   [
+    "M2",
+    "M1"
+   ],
+   [
+    "M1",
+    "M0"
+   ],
+   [
+    "M2",
+    "M0"
+   ]
+  ],
+  "B": [
+   [
+    "M3",
+    "M2"
+   ],
+   [
+    "M3",
+    "M3S"
+   ],
+   [
+    "M3S",
+    "M2"
+   ]
+  ],
+  "C": [
+   [
+    "M4",
+    "M3"
+   ],
+   [
+    "M5",
+    "M4"
+   ],
+   [
+    "M5",
+    "M5S"
+   ],
+   [
+    "M5",
+    "M3"
+   ],
+   [
+    "M5",
+    "M0"
+   ]
+  ],
+  "primary": [
+   "M3",
+   "M2"
+  ]
+ },
+ "model": {
+  "extra": {
+   "thinking": {
+    "type": "disabled"
+   }
+  },
+  "key_env": "N1N_API_KEY",
+  "max_cost_usd": 10.0,
+  "max_tokens": 3072,
+  "model": "deepseek-v4.1-flash",
+  "price_usd_per_mtok": {
+   "input": 0.6,
+   "output": 2.4
+  },
+  "provider": "n1n",
+  "send_seed": true,
+  "temperature": 0.7,
+  "timeout_seconds": 600,
+  "top_p": 1,
+  "url": "https://api.n1n.ai/v1/chat/completions"
+ },
+ "plan_digest": "d54acb0f9ec4f67c167f315ccd7d1450bddd6914d727fb0fab83a54d797cd9d3",
+ "preflight_sha256": "f565656c6aff576fe30163b3cc5eae2dddb75546cd78fe393cba614ccdbaaa44",
+ "prompt_template_sha256": "bd3519bf00e716b550ada1d58ed1e84db8e0b660e674ffdc7f38233d5d230875",
+ "protocol": "OracleEvo-3.5-v1",
+ "requests": 120,
+ "scoring": {
+  "confirm_repeats": 2,
+  "confirm_tries": 5,
+  "d25_seed": 20261210,
+  "mutant_budget_seconds": 900.0,
+  "units_per_check": 4
+ },
+ "seed": 20261216,
+ "slots_per_request": 5,
+ "stats": {
+  "alarm_warn_pp": 0.5,
+  "bootstrap": 10000,
+  "bootstrap_seed": 20261216,
+  "cost_warn_ratio": 1.25,
+  "min_functions": 5,
+  "practical_pp": 3.0
+ },
+ "token_budget": {
+  "input_per_request": 8192,
+  "input_total": 983040,
+  "output_per_request": 3072,
+  "output_total": 368640
+ },
+ "validation": {
+  "adjudicate": 12,
+  "falsifier_seed": 7,
+  "half_cases_sensitivity": 0.5,
+  "latest": "693d3460f96ac790bca11e4923a52f4835d342c3",
+  "random_dbs": 100
+ }
+}

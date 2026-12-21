@@ -1,0 +1,32 @@
+id: sqlite-0004
+candidate_id: cand-0007
+title: Fix a problem with renaming a table that starts with "sqlite". Fix for ticket [f00d7b65].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/65455fc682394dc7ec0b0c5599a2175e05e94f4b
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=f00d7b65
+fix:
+  fossil:
+  - a2ead8aa4517b63cda7bf84464326e9cb5e228224caa603568c0e04ea44e6588
+  git_fixed: 65455fc682394dc7ec0b0c5599a2175e05e94f4b
+  git_buggy: ad31727fc68e47612edcc1566ef88174da75f258
+  date: '2019-04-19T16:34:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/alter.c
+  functions:
+  - src/alter.c:renameTestSchema
+  - src/alter.c:sqlite3AlterRenameTable
+  - src/alter.c:sqlite3AlterRenameColumn
+features:
+- alter_table
+split: dev
+notes: test case from regression-test (test/altertab.test:17.0)

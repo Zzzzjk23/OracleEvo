@@ -1,0 +1,137 @@
+{
+  "evaluator": "R3",
+  "split": "heldout",
+  "bugs": 160,
+  "covered": 22,
+  "unsupported": 134,
+  "wrong": 4,
+  "coverage": 0.1375,
+  "unsupported_reasons": [
+    [
+      "ParserException: Parser Error: syntax error at or near …",
+      21
+    ],
+    [
+      "ParserException: Parser Error: Column a must have a type or be defined",
+      21
+    ],
+    [
+      "ParserException: Parser Error: Column x must have a type or be defined",
+      12
+    ],
+    [
+      "BinderException: Binder Error: No function matches the given name and ",
+      8
+    ],
+    [
+      "ParserException: Parser Error: Column c0 must have a type or be define",
+      8
+    ],
+    [
+      "CatalogException: Catalog Error: unrecognized configuration parameter ",
+      6
+    ],
+    [
+      "InvalidInputException: Invalid Input Error: Values were not provided f",
+      4
+    ],
+    [
+      "CatalogException: Catalog Error: Pragma Function with name integrity_c",
+      4
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name quote does ",
+      4
+    ],
+    [
+      "BinderException: Binder Error: Referenced column … not found in FROM c",
+      4
+    ],
+    [
+      "ParserException: Parser Error: Column Filler must have a type or be de",
+      3
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name ieee754 doe",
+      3
+    ],
+    [
+      "BinderException: Binder Error: column … must appear in the GROUP BY cl",
+      2
+    ],
+    [
+      "ParserException: Parser Error: Column c1 must have a type or be define",
+      2
+    ],
+    [
+      "ConversionException: Conversion Error: Could not convert string … to D",
+      2
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name likely does",
+      1
+    ],
+    [
+      "sqlglot cannot parse: REPLACE INTO t1 VALUES(11,33)",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Table Function with name pragma_table",
+      1
+    ],
+    [
+      "BinderException: Binder Error: SUBQUERY is not supported in returning ",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column z must have a type or be defined",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name unistr does",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Table with name generate_series does ",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column xx must have a type or be define",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column b must have a type or be defined",
+      1
+    ],
+    [
+      "sqlglot cannot parse: EXPLAIN QUERY PLAN",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name json_arraya",
+      1
+    ],
+    [
+      "CatalogException: Catalog Error: Scalar Function with name decimal_exp",
+      1
+    ],
+    [
+      "sqlglot cannot parse: CREATE TABLE t1(a, b, c REAL, d UNIQUE, e PRIMAR",
+      1
+    ],
+    [
+      "BinderException: Binder Error: Cannot compare values of type VARCHAR a",
+      1
+    ],
+    [
+      "ParserException: Parser Error: Column aa must have a type or be define",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0213",
+    "sqlite-0259",
+    "sqlite-0298",
+    "sqlite-0321"
+  ]
+}

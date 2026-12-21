@@ -1,0 +1,34 @@
+id: sqlite-0024
+candidate_id: cand-0031
+title: The ALTER TABLE command should not attempt to rename objects that are contained within an expression
+  tree that has been optimized out because it is the other branch of an "AND false" expression. Tick…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b854b767330306ae20b235186af8e75f3c368900
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=533010b8cacebe82
+fix:
+  fossil:
+  - 04bd5cb73287f926f1ecf578998fa6ce1379474e86918c692eae5778d0817cef
+  git_fixed: b854b767330306ae20b235186af8e75f3c368900
+  git_buggy: a753d400393d34ec988b50f7a2cf77773332b33d
+  date: '2019-06-11T02:43:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 12
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprAnd
+features:
+- alter_table
+- dml_update
+- trigger
+- view
+split: dev
+notes: test case from regression-test (test/altertab2.test:8.5)

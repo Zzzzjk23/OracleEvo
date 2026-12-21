@@ -1,0 +1,36 @@
+id: sqlite-0235
+candidate_id: cand-0385
+title: Fix check-in [468e730036edac22] so that it works with DESC indexes. [bugs:/info/2026-08-22T07:01:45Z|Bug
+  2026-08-22T07:01:45Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/3468c5b73eca700a076bbd8fac0ad1370286d4f6
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d1f4fa43f30d0aaf04af1b2afe9ec488654df43444bd49fae31ba1e2ab16b985
+  git_fixed: 3468c5b73eca700a076bbd8fac0ad1370286d4f6
+  git_buggy: 45f4f1c1cba75c65884ba7b1c38508d3645fc070
+  date: '2026-08-22T09:33:37+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:isCandidateForInOpt
+  - src/expr.c:sqlite3SetHasNullFlag
+  - src/expr.c:sqlite3FindInIndex
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- in
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/in.test:in-13.14-asc); reduced from 148 to 10 statements

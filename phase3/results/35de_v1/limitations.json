@@ -1,0 +1,26 @@
+{
+ "functions_per_level": {
+  "B1": 6,
+  "B2": 3,
+  "B2_never_card_binary": 2,
+  "alias": 1
+ },
+ "functions_without_reliable_trace": {
+  "C": [
+   "whereLoopAddBtreeIndex"
+  ],
+  "Cclean": [
+   "whereLoopAddBtreeIndex"
+  ]
+ },
+ "internal_state": "not observed: no measurement point inside the mutated programs",
+ "model_requests": 0,
+ "protocol": "OracleEvo-3.5D1D2E-v1",
+ "reach": "location counts on the reference build, a proxy for Reach",
+ "retrospective": "all questions were asked after the 3.5 A/B/C results were known",
+ "unresolved": [
+  "model sampling and history redraws are not in any interval",
+  "B1 and B2 cover different functions",
+  "G122 excludes mutants already hit by the six baselines"
+ ]
+}

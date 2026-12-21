@@ -1,0 +1,32 @@
+id: sqlite-0230
+candidate_id: cand-0378
+title: Fix the fts4aux virtual table so that it consistently behaves as if its columns have blob affinity.
+  Report [bugs:/info/2026-08-14T07:27:28Z | 2026-08-14T07:27:28Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b1c41f40b0bfe305a592e8f1ca9bb3b12f1b579d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d5b57f76b63552b23ba3e5e372a3773118b929a4116f60f374a91cba87c1152e
+  git_fixed: b1c41f40b0bfe305a592e8f1ca9bb3b12f1b579d
+  git_buggy: 9e3e03dfcf4f387a6df3e4012ce604da21383666
+  date: '2026-08-14T10:57:58+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS4
+repro:
+  status: reproduced
+  diverging_query: 28
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts3/fts3_aux.c
+  functions:
+  - ext/fts3/fts3_aux.c:fts3auxFilterMethod
+features:
+- virtual_table
+split: heldout
+notes: test case from regression-test (test/fts3aux2.test:2.2)

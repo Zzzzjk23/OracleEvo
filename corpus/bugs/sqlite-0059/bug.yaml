@@ -1,0 +1,34 @@
+id: sqlite-0059
+candidate_id: cand-0078
+title: LEFT JOIN in view malfunctions with NOTNULL
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 148
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=c31034044b
+fix:
+  fossil:
+  - 7833feecfe745e237f239ee4c38a9e4bf7ad66a32919150208da87c00a826473
+  git_fixed: 0287c951655bc543a7d0dcdb4fcb8cc1718325ef
+  git_buggy: cd79010964231114a6e370852c28aae8adcb5dfd
+  date: '2019-10-10T17:09:44Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:impliesNotNullRow
+  - src/expr.c:sqlite3ExprImpliesNonNullRow
+features:
+- join
+- join_left
+- view
+split: dev
+notes: test case from sqlancer-bugs (entry 148)

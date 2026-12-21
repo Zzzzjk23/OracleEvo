@@ -1,0 +1,44 @@
+id: sqlite-0077
+candidate_id: cand-0113
+title: Do not allow triggers that run as part of REPLACE conflict resolution during an UPDATE to modify
+  the the table being updated. Otherwise, those triggers might delete content out from under the update
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7b14b65d20a2ba85bd90689772f605ba5a32bfed
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=314cc133e5ada126
+fix:
+  fossil:
+  - db4b7e1dc399c1f16b827ac087aa37c0815f4b2f41f1ffad59963eead2ab5562
+  git_fixed: 7b14b65d20a2ba85bd90689772f605ba5a32bfed
+  git_buggy: be3da24134f53a0c8f10291611af758dc0ced611
+  date: '2019-12-29T22:08:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/btree.c
+  - src/btree.h
+  - src/btreeInt.h
+  - src/insert.c
+  - src/sqlite.h.in
+  - src/vdbe.c
+  functions:
+  - src/btree.c:saveCursorPosition
+  - src/btree.c:sqlite3BtreeIntegerKey
+  - src/btree.h:sqlite3BtreeIntegerKey
+  - src/insert.c:sqlite3GenerateConstraintChecks
+  - src/sqlite.h.in:sqlite3_exec
+features:
+- dml_delete
+- dml_update
+- pragma
+- trigger
+split: dev
+notes: test case from regression-test (test/conflict3.test:13.1.3)

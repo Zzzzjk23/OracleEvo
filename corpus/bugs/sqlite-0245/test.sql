@@ -1,0 +1,48 @@
+CREATE VIRTUAL TABLE rt1 USING rtree(id, x1,x2)
+;
+CREATE VIRTUAL TABLE rt2 USING rtree(id,x1,x2, y1,y2)
+;
+CREATE VIRTUAL TABLE rt3 USING rtree(id, x1,x2, y1,y2, z1,z2)
+;
+CREATE VIRTUAL TABLE rt4 USING rtree(id, x1,x2, y1,y2, z1,z2, v1,v2)
+;
+CREATE VIRTUAL TABLE rt5 USING rtree(id, x1,x2, y1,y2, z1,z2, v1,v2, w1,w2)
+;
+CREATE VIRTUAL TABLE rt6 USING rtree(
+    id, x1,x2, y1,y2, z1,z2, v1,v2, w1,w2, a1,a2
+  )
+;
+CREATE VIRTUAL TABLE rt6 USING rtree(
+    id, x1,x2, y1,y2, z1,z2, v1,v2, w1,w2, a1,a2, b1, b2
+  )
+;
+CREATE VIRTUAL TABLE xyz USING rtree($cols)
+;
+CREATE VIRTUAL TABLE rt USING rtree(id, x1, x2)
+;
+DELETE FROM rt;
+INSERT INTO rt VALUES($val, 10, 20);
+SELECT typeof(id), id FROM rt
+;
+DELETE FROM rt;
+INSERT INTO rt VALUES(100, 1, 2);
+INSERT INTO rt VALUES(NULL, 1, 2);
+SELECT id FROM rt
+;
+INSERT INTO rt VALUES(9223372036854775807, 1, 2);
+INSERT INTO rt VALUES(NULL, 1, 2);
+SELECT count(*) FROM rt;
+SELECT id IN(100, 101, 9223372036854775807) FROM rt ORDER BY 1;
+CREATE VIRTUAL TABLE rtF USING rtree(id, x1,x2, y1,y2);
+CREATE VIRTUAL TABLE rtI USING rtree_i32(id, x1,x2, y1,y2, z1,z2);
+INSERT INTO rtF VALUES(NULL, $x1, $x2, $y1, $y2)
+;
+INSERT INTO rtI VALUES(NULL,$x1,$x2,$y1,$y2,$z1,$z2)
+;
+DELETE FROM rtI;
+INSERT INTO rtI VALUES(0,
+       -2_000_000_000,      2_000_000_000,
+       -5_000_000_000,      5_000_000_000,
+    1_000_000_000_000, 10_000_000_000_000
+  );
+SELECT * FROM rtI;

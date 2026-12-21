@@ -1,0 +1,17 @@
+{
+ "columns": [
+  "check",
+  "n",
+  "same_verdict",
+  "cells",
+  "cells_different",
+  "targets",
+  "f2",
+  "f1"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 10,
+ "scope": "F",
+ "unit": "pairs or matched inputs",
+ "weighting": "none"
+}

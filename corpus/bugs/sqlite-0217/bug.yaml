@@ -1,0 +1,35 @@
+id: sqlite-0217
+candidate_id: cand-0335
+title: Correction to the bugfix at [212c68249cc0e890] so that it works for 2nd and subsequent terms of
+  a row value. [bugs:/forumpost/ba8084256b|Bugs report ba8084256b].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e4ba14bc40bd4f33b4f9a8eca2bac88d21fe3577
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 49a3c6ade45ea31187ac8dbba0452fcad487e76f2219bfa6435feab545b5f632
+  git_fixed: e4ba14bc40bd4f33b4f9a8eca2bac88d21fe3577
+  git_buggy: b969f8c2f1cd0ab69108327ba47c56eb008197a3
+  date: '2026-05-18T11:35:44+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereRangeVectorLen
+features:
+- collate
+- collate_nocase
+- index
+- order_by
+- row_value
+split: heldout
+notes: test case from regression-test (test/rowvalueA.test:5.2); reduced from 35 to 4 statements

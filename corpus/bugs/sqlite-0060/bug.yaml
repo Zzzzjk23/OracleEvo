@@ -1,0 +1,34 @@
+id: sqlite-0060
+candidate_id: cand-0079
+title: If an AFTER DELETE trigger fires when a conflict row is deleted by REPLACE conflict resolution,
+  make sure the conflict really has been resolved and that the trigger did not recreate the row before
+  co…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/2da8d6fe7428fb9f82b5224b7adb9c65098e459c
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=a8a4847a2d96f5de
+fix:
+  fossil:
+  - eea1e7aa57e74c4329003f4550168e2aed9e33d2301a3ba84b10781a9cebbc1b
+  git_fixed: 2da8d6fe7428fb9f82b5224b7adb9c65098e459c
+  git_buggy: 4ec3e820a00c5372972a0f1b143b2797b21ffb9f
+  date: '2019-10-16T14:56:03+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  functions:
+  - src/insert.c:sqlite3GenerateConstraintChecks
+features:
+- index
+- pragma
+- trigger
+split: dev
+notes: test case from regression-test (test/insert.test:insert-16.2)

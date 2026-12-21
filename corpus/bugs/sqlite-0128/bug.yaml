@@ -1,0 +1,37 @@
+id: sqlite-0128
+candidate_id: cand-0195
+title: Do not allow FROM-clause terms on the left side of a RIGHT or FULL JOIN to be reordered. [forum:/forumpost/6650cd40b5634f35|forum
+  post 6650cd40b5634f35]. This is probably more strict that necessary t…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/436c28a265044008ae18ba55b040358b52b2c531
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6650cd40b5634f35
+fix:
+  fossil:
+  - 238453ffab0ba1bdddb529be35da82d5e8fb312a9574003a5441f455e601a909
+  git_fixed: 436c28a265044008ae18ba55b040358b52b2c531
+  git_buggy: d7480403bc6b9d50130465596a7fb4b7a9fe9b30
+  date: '2022-06-20T18:26:14+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopAddAll
+features:
+- analyze
+- in
+- index
+- join
+- join_full
+- join_left
+- partial_index
+split: dev
+notes: test case from regression-test (test/join8.test:join8-25020)

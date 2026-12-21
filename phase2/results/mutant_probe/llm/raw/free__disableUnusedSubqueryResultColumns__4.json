@@ -1,0 +1,47 @@
+{
+ "stem": "free__disableUnusedSubqueryResultColumns__4",
+ "condition": "free",
+ "card": null,
+ "fn": "disableUnusedSubqueryResultColumns",
+ "k": 4,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You help evaluate database testing tools. You are given a local research copy of SQLite and you seed ONE small, realistic logic bug into it so that testing oracles can be evaluated against it. Answer only with the requested JSON block."
+  },
+  {
+   "role": "user",
+   "content": "## Target function `disableUnusedSubqueryResultColumns` (current SQLite)\n```c\n/*\n** Check to see if a subquery contains result-set columns that are\n** never used.  If it does, change the value of those result-set columns\n** to NULL so that they do not cause unnecessary work to compute.\n**\n** Return the number of column that were changed to NULL.\n*/\nstatic int disableUnusedSubqueryResultColumns(SrcItem *pItem){\n  int nCol;\n  Select *pSub;      /* The subquery to be simplified */\n  Select *pX;        /* For looping over compound elements of pSub */\n  Table *pTab;       /* The table that describes the subquery */\n  int j;             /* Column number */\n  int nChng = 0;     /* Number of columns converted to NULL */\n  Bitmask colUsed;   /* Columns that may not be NULLed out */\n\n  assert( pItem!=0 );\n  if( pItem->fg.isCorrelated || pItem->fg.isCte ){\n    return 0;\n  }\n  assert( pItem->pSTab!=0 );\n  pTab = pItem->pSTab;\n  assert( pItem->fg.isSubquery );\n  pSub = pItem->u4.pSubq->pSelect;\n  assert( pSub->pEList->nExpr==pTab->nCol );\n  for(pX=pSub; pX; pX=pX->pPrior){\n    if( (pX->selFlags & (SF_Distinct|SF_Aggregate))!=0 ){\n      testcase( pX->selFlags & SF_Distinct );\n      testcase( pX->selFlags & SF_Aggregate );\n      return 0;\n    }\n    if( pX->pPrior && pX->op!=TK_ALL ){\n      /* This optimization does not work for compound subqueries that\n      ** use UNION, INTERSECT, or EXCEPT.  Only UNION ALL is allowed. */\n      return 0;\n    }\n#ifndef SQLITE_OMIT_WINDOWFUNC\n    if( pX->pWin ){\n      /* This optimization does not work for subqueries that use window\n      ** functions. */\n      return 0;\n    }\n#endif\n  }\n  colUsed = pItem->colUsed;\n  if( pSub->pOrderBy ){\n    ExprList *pList = pSub->pOrderBy;\n    for(j=0; j<pList->nExpr; j++){\n      u16 iCol = pList->a[j].u.x.iOrderByCol;\n      if( iCol>0 ){\n        iCol--;\n        colUsed |= ((Bitmask)1)<<(iCol>=BMS ? BMS-1 : iCol);\n      }\n    }\n  }\n  nCol = pTab->nCol;\n  for(j=0; j<nCol; j++){\n    Bitmask m = j<BMS-1 ? MASKBIT(j) : TOPBIT;\n    if( (m & colUsed)!=0 ) continue;\n    for(pX=pSub; pX; pX=pX->pPrior) {\n      Expr *pY = pX->pEList->a[j].pExpr;\n      if( pY->op==TK_NULL ) continue;\n      pY->op = TK_NULL;\n      ExprClearProperty(pY, EP_Skip|EP_Unlikely);\n      nChng++;\n    }\n  }\n  if( nChng ){\n    /* If there were any changes, mark the SELECT as modified. This is\n    ** to let isSelfJoinView() know not to allow another reference to this\n    ** view to use the existing materialization. */\n    pSub->selFlags |= SF_PushDown;\n  }\n  return nChng;\n}\n```\n\nSeed one realistic logic bug in this function: a small change of the kind a programmer could plausibly make by mistake.\n\nReply with exactly one ```json block containing an object with these fields:\n  \"old\": text copied verbatim from the function above (contiguous, at most 6 lines, must occur exactly once in the function),\n  \"new\": the replacement text,\n  \"explanation\": one or two sentences saying what is now wrong.\nConstraints: the code must still compile; do not make it crash, hang or raise an error; the bug must make some SELECT\nreturn wrong rows or wrong values. Do not touch comments, assert() or testcase() lines. Make exactly one change."
+  }
+ ],
+ "response": {
+  "id": "021797023115288685dd688fda9066453388d2a04a134efbc5b35",
+  "object": "chat.completion",
+  "created": 1797023120,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```json\n{\n  \"old\": \"    if( (m & colUsed)!=0 ) continue;\",\n  \"new\": \"    if( (m & colUsed)==0 ) continue;\",\n  \"explanation\": \"The used-column test is inverted, so columns that are actually referenced by the subquery are replaced with NULL while unused columns are left alone. SELECTs that read those referenced result columns will then return NULL instead of the correct values.\"\n}\n```",
+     "reasoning_content": "We need answer only JSON block. Need seed realistic logic bug in function. Need understand function. We need choose small change causing wrong results, compiles, no crash. Must old text verbatim contiguous at most 6 lines occurs exactly once. new replacement. Explanation.\n\nWe need evaluate possible bug. Function disables unused subquery result columns by setting expressions to NULL. Need ensure not wrong. Candidate: change colUsed masking condition? E.g. if ( (m & colUsed)!=0 ) continue; to ==0 continue? That would null used columns causing wrong values. But need plausible typo. Or change m calculation j<BMS-1 to j<=BMS-1? Could affect boundary columns. Need robust wrong rows. Need no crash: setting used column to NULL yields wrong values. But if change condition to `if( (m & colUsed)==0 ) continue;` then it skips unused and nulls used? Let's examine: loop over columns, m for column. Original if used, continue (don't null). New if unused, continue; then for used columns set pY->op NULL. That definitely causes wrong values in subquery output where used columns. But may also null all used? It processes used columns only; unused are skipped. This inverses behavior. Does it compile? yes. Is it plausible programmer mistake? Maybe less likely, but logic bug. Need ensure old text occurs exactly once. `    if( (m & colUsed)!=0 ) continue;` unique? likely. New `    if( (m & colUsed)==0 ) continue;`. Explanation: used columns are now NULLed and unused left computed, so SELECTs referencing subquery result get NULLs instead of actual values. This is a small change, realistic? Could be plausible typo (inverted condition). But question says seed realistic logic bug small change programmer could make by mistake. Inverting condition is plausible.\n\nNeed consider function may not run for many queries. But testing oracle will catch. Does changing to ==0 cause crash? It nulls used columns. It still loops pX->pEList->a[j]; all columns valid. ExprClearProperty. Mark SF_PushDown. No crash. However possible downstream assuming used columns? It may cause wrong rows, not error. Fine.\n\nNeed output exactly json block. Old text must copied verbatim from function. At most 6 lines. We can include one line. Must occur exactly once. `    if( (m & colUsed)!=0 ) continue;` occurs once. New one line. Explanation 1-2 sentences. Need JSON valid. Use code fence. Exact fields. No extra.\n\nBut let's ensure no hidden issue: if colUsed has bit for used column, original continue. New condition `(m & colUsed)==0` continue means if unused skip. Then used column set to NULL. It also sets pY->op = TK_NULL; ExprClearProperty. In compound all branches for that column null. nChng++. Mark. That can alter all queries where disableUnusedSubqueryResultColumns activated. It only processes columns marked used. It intentionally nulls used, so definitely wrong. It does not null columns marked unused? Actually skips unused; leaves them. This is inverse. Good.\n\nNeed maybe preserve testcase? yes no comments/assert/testcase touched. Exactly one change. Answer only JSON block."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1042,
+   "completion_tokens": 805,
+   "total_tokens": 1847,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 707
+   }
+  },
+  "service_tier": "default"
+ }
+}

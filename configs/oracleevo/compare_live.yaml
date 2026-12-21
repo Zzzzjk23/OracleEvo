@@ -1,0 +1,43 @@
+# 各组正式比较：每组单独调用真实模型。用户 2026-12-20 批准 60 次请求。
+# 请求上限：用模型的 5 组（B2 到 B6）× 2 次重复 × 每组 6 次 = 60 次。B0、B1、B7 不发请求。
+# 两次重复只换种子，各组用同一对种子，所以可以成对比较。
+# 先测一次旧模板库（各组共用，不花钱）：python -m oracleevo shelf --config configs/oracleevo/compare_live.yaml
+# 运行：python -m oracleevo compare --config configs/oracleevo/compare_live.yaml --run-id v2_compare --split dev
+mode: compare
+schedule: barrier
+rounds: 3
+seed: 20261221
+fast: {new_inputs_per_round: 200, batch_size: 50, final_new_inputs: 50}
+slow:
+  portfolio: 3                      # 每轮从旧模板里按全部训练错误的增量挑 3 条，照常过开发集门槛
+  cards_per_round: 2
+  slots: {reuse: 1, compose: 1, llm: 3}
+  jobs: 8
+pool: {max_members: 12}
+budget: {wall_seconds: 5400, reserve_seconds: 600, input_tokens: 200000, output_tokens: 60000}
+provider:
+  kind: live
+  max_requests: 6
+  params:
+    url: https://api.n1n.ai/v1/chat/completions
+    key_env: N1N_API_KEY            # 只记变量名，密钥不进任何文件
+    model: deepseek-v4.1-flash
+    temperature: 0.7
+    top_p: 1
+    max_tokens: 6144                # 上次 3072 时有一次回答被截断
+    timeout_seconds: 600
+    extra: {thinking: {type: disabled}}
+    price_usd_per_mtok: {input: 0.60, output: 2.40}
+compare:
+  repeats: 2
+  arms: [B0, B1, B2, B3, B4, B5, B6, B7]
+  eval_inputs_per_target: 60
+  definitions:
+    B0: {switches: {pool_updates: false, reuse: false, llm: none, expand_cases: false, feedback: false}}   # 只有五条基础关系
+    B1: {switches: {reuse: bulk, llm: none, expand_cases: false, feedback: false}}                         # 照抄旧模板，只看训练增量
+    B2: {switches: {reuse: false, llm: static, expand_cases: false, feedback: false}}                      # 一次性问模型
+    B3: {switches: {feedback: false}}                                                                      # 完整系统去掉快回路反馈
+    B4: {switches: {history: false}}                                                                       # 完整系统去掉历史
+    B5: {}                                                                                                 # 完整系统
+    B6: {switches: {expand_cases: false}}                                                                  # 完整系统去掉题库扩充
+    B7: {switches: {llm: none}}                                                                            # 完整系统去掉模型

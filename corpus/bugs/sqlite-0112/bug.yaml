@@ -1,0 +1,36 @@
+id: sqlite-0112
+candidate_id: cand-0169
+title: Proposed fix for a problem associated with OP_SeekScan that results in an incorrect answer. See
+  ticket [5981a8c041a3c2f3].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5d742e39d98d8553cb321005431ece612979b635
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=5981a8c041a3c2f3
+fix:
+  fossil:
+  - 266e9cbada531716c908c21d60a6038109722e3dd040237679ac0240fb5020ea
+  git_fixed: 5d742e39d98d8553cb321005431ece612979b635
+  git_buggy: 61a8ad7cf952bc65b76b0a3a035ce5708459c853
+  date: '2021-11-02T20:52:20+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- analyze
+- between
+- in
+- index
+- order_by
+- pragma
+split: dev
+notes: test case from regression-test (test/in4.test:13.0)

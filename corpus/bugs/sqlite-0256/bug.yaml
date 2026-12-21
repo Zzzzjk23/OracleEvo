@@ -1,0 +1,38 @@
+id: sqlite-0256
+candidate_id: cand-0423
+title: Prevent scalar subqueries from ever returning a value with a non-zero subtype. Report [bugs:/info/2026-10-12T13:52:22Z
+  | 2026-10-12T13:52:22Z]. Re-added after the addition of a necessary prerequisite…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/394e7bc1ac32694cbec2f11a2f7e9a6cf8cff06a
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 8ab55e0185a1956fb3e131bc5faae0cf3ff5abb1f553217f2d63fcb15c75cc1f
+  git_fixed: 394e7bc1ac32694cbec2f11a2f7e9a6cf8cff06a
+  git_buggy: 7815214b6cbc7bb43fdebd65aa05caccf445815e
+  date: '2026-10-12T21:33:49+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3CodeSubselect
+  - src/expr.c:exprCodeInlineFunction
+  - src/expr.c:exprNodeCanReturnSubtype
+features:
+- aggregate
+- cast
+- fn:json
+- fn:json_group_object
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/subtype2.test:1.0.1)

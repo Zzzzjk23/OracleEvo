@@ -1,0 +1,34 @@
+id: sqlite-0122
+candidate_id: cand-0188
+title: Do not allow a WHERE clause constraint to be used to drive an index for the right operand of a
+  RIGHT JOIN, since this can cause problem if the constraint implies a not-NULL value for one of the colum…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c18fc6134ef811cffbcd2a308ef6570b8d22fc55
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/206d99a16dd9212f
+fix:
+  fossil:
+  - 4a31b7942a15c9c4363477365784d6d4ac5b1bbe8ff8aeaf2dd3d6532bf8bc96
+  git_fixed: c18fc6134ef811cffbcd2a308ef6570b8d22fc55
+  git_buggy: 8a4d2bc34fafd3a7977aba404a3f6af6590e8fd1
+  date: '2022-06-06T15:27:42+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:allocateIndexInfo
+  - src/where.c:whereLoopAddBtreeIndex
+features:
+- index
+- join
+- join_right
+split: dev
+notes: test case from regression-test (test/join8.test:join8-18010)

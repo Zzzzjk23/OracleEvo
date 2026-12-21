@@ -1,0 +1,36 @@
+id: sqlite-0124
+candidate_id: cand-0190
+title: The subtype of a value should not propagate across a subquery boundary. Proposed fix for the problem
+  reported by [forum:/forumpost/3d9caa45cbe38c78|forum post 3d9caa45cbe38c78]. Additional works is n…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8878f8a8d3157890c22dceb2ddddeac9342131a2
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/3d9caa45cbe38c78
+fix:
+  fossil:
+  - 08af1fe27ebd0edf6e0f1ac477deea033e7f7c813f1016b75196836daf02d2e4
+  git_fixed: 8878f8a8d3157890c22dceb2ddddeac9342131a2
+  git_buggy: 048366800703333b52defea747b902f67aad931f
+  date: '2022-06-09T16:19:01+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/vdbe.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeTarget
+features:
+- fn:json
+- fn:json_quote
+- join
+- join_cross
+- view
+split: dev
+notes: test case from regression-test (test/subtype1.test:subtype1-220)

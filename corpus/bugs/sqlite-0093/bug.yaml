@@ -1,0 +1,30 @@
+id: sqlite-0093
+candidate_id: cand-0142
+title: Back out the incorrect optimization of check-in [e51ecadcbdef5ce6] as ticket [5c4e7aa793943803]
+  reports a case where the optimization does not work.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/395a60dad467819ba520aa528dd4983e908c50ec
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=5c4e7aa793943803
+fix:
+  fossil:
+  - 7395e96b8cc370c8ac2657fb805915b0992a15d80f8bf256d277b423fec64675
+  git_fixed: 395a60dad467819ba520aa528dd4983e908c50ec
+  git_buggy: af3711536b96e90ab11d8181819f90be371a4689
+  date: '2020-09-30T17:32:22+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features: []
+split: dev
+notes: test case from regression-test (test/null.test:null-10.1)

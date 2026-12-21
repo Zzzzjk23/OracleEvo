@@ -1,0 +1,36 @@
+id: sqlite-0238
+candidate_id: cand-0388
+title: When generating code to evaluate a vector IN constraint where the RHS of the IN operator is a subquery,
+  if the removeUnindexableInClauseTerms() subroutine changes the order of terms in the IN operato…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/221ad559b6df4e677c792539efc86a57e0a39968
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 8ee92456eb21878c44732e9adaac64009133eb03c36a7390b42427d63ff4a340
+  git_fixed: 221ad559b6df4e677c792539efc86a57e0a39968
+  git_buggy: 6bea9c26bb6cb598debd6f515721097b4e6efacf
+  date: '2026-08-24T14:30:29+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:removeUnindexableInClauseTerms
+  - src/wherecode.c:codeINTerm
+features:
+- in
+- index
+- join
+- join_right
+- row_value
+split: heldout
+notes: test case from regression-test (test/in7.test:7.6)

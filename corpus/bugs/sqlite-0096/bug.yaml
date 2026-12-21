@@ -1,0 +1,38 @@
+id: sqlite-0096
+candidate_id: cand-0146
+title: Fix a bad interaction between constant propagation and transitive term handling causing patterns
+  like "WHERE unlikely(t1.x=t1.y) AND t1.y=?" to return non-matching rows.
+source:
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 41
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 12
+found_by: NoREC
+report_url: null
+fix:
+  fossil:
+  - 2363a14ca723c0343fbe350f6c19787a7a47c2289fd9af136c97a451b53b5226
+  git_fixed: 9988db83024e9e539ccd866c74694e5708a00e29
+  git_buggy: 37d4ec86bfa78c31732132b7729b8ce0e47da891
+  date: '2021-04-15T19:09:19Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereRightSubexprIsColumn
+features:
+- fn:unlikely
+- join
+split: dev
+notes: test case from regression-test (test/whereG.test:11.1.1)

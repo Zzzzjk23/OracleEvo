@@ -1,0 +1,32 @@
+diff --git a/src/vdbe.c b/src/vdbe.c
+index f7358a6cb5..0241526b6c 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -5391,8 +5391,8 @@ case OP_IfNotOpen: {        /* jump */
+ 
+   assert( pOp->p1>=0 && pOp->p1<p->nCursor );
+   pCur = p->apCsr[pOp->p1];
+-  VdbeBranchTaken(pCur==0 || pCur->nullRow, 2);
+-  if( pCur==0 || pCur->nullRow ){
++  VdbeBranchTaken( NEVER(pCur==0) || pCur->nullRow, 2);
++  if( NEVER(pCur==0) || pCur->nullRow ){
+     goto jump_to_p2_and_check_for_interrupt;
+   }
+   break;
+diff --git a/src/where.c b/src/where.c
+index 579b0b9875..e1c0aac48e 100644
+--- a/src/where.c
++++ b/src/where.c
+@@ -7723,6 +7723,12 @@ void sqlite3WhereEnd(WhereInfo *pWInfo){
+         }
+         sqlite3VdbeAddOp1(v, OP_NullRow, pLevel->iIdxCur);
+       }
++      if( ws & WHERE_IN_ABLE ){
++        int m;
++        for(m=0; m<pLevel->u.in.nIn; m++){
++          sqlite3VdbeAddOp1(v, OP_NullRow, pLevel->u.in.aInLoop[m].iCur);
++        }
++      }
+       if( pLevel->op==OP_Return ){
+         sqlite3VdbeAddOp2(v, OP_Gosub, pLevel->p1, pLevel->addrFirst);
+       }else{

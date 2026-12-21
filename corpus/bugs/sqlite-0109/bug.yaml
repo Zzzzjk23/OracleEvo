@@ -1,0 +1,32 @@
+id: sqlite-0109
+candidate_id: cand-0166
+title: If a generated column uses the optional keywords GENERATE ALWAYS, try to avoid putting those keywords
+  in the typename of the column. [forum:/forumpost/ff3ffe09251c105b|Forum post ff3ffe09251c105b]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e48f261ebfd36b4935c2d700269790239dac37e5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/ff3ffe09251c105b
+fix:
+  fossil:
+  - 3c954863f45271a3518acf51fd685a641878811fb5cfcbdbad85154aeccdc902
+  git_fixed: e48f261ebfd36b4935c2d700269790239dac37e5
+  git_buggy: 77441faff5f4d5cee08c747116fae97b48eeb9b0
+  date: '2021-07-30T20:09:08+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/build.c
+  functions:
+  - src/build.c:sqlite3AddColumn
+features:
+- fn:printf
+- generated_column
+split: dev
+notes: test case from regression-test (test/gencol1.test:gencol1-21.1)

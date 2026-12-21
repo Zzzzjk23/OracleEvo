@@ -1,0 +1,40 @@
+diff --git a/src/delete.c b/src/delete.c
+index 704a3c7110..22ef7ab658 100644
+--- a/src/delete.c
++++ b/src/delete.c
+@@ -483,7 +483,7 @@ void sqlite3DeleteFrom(
+ #endif /* SQLITE_OMIT_TRUNCATE_OPTIMIZATION */
+   {
+     u16 wcf = WHERE_ONEPASS_DESIRED|WHERE_DUPLICATES_OK;
+-    if( sNC.ncFlags & NC_VarSelect ) bComplex = 1;
++    if( sNC.ncFlags & NC_Subquery ) bComplex = 1;
+     wcf |= (bComplex ? 0 : WHERE_ONEPASS_MULTIROW);
+     if( HasRowid(pTab) ){
+       /* For a rowid table, initialize the RowSet to an empty set */
+diff --git a/src/resolve.c b/src/resolve.c
+index dfb3434396..4b36ecca34 100644
+--- a/src/resolve.c
++++ b/src/resolve.c
+@@ -1252,8 +1252,8 @@ static int resolveExprStep(Walker *pWalker, Expr *pExpr){
+         assert( pNC->nRef>=nRef );
+         if( nRef!=pNC->nRef ){
+           ExprSetProperty(pExpr, EP_VarSelect);
+-          pNC->ncFlags |= NC_VarSelect;
+         }
++        pNC->ncFlags |= NC_Subquery;
+       }
+       break;
+     }
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index 3a7be541ae..95fda3bbb3 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -3343,7 +3343,7 @@ struct NameContext {
+ #define NC_HasAgg    0x000010 /* One or more aggregate functions seen */
+ #define NC_IdxExpr   0x000020 /* True if resolving columns of CREATE INDEX */
+ #define NC_SelfRef   0x00002e /* Combo: PartIdx, isCheck, GenCol, and IdxExpr */
+-#define NC_VarSelect 0x000040 /* A correlated subquery has been seen */
++#define NC_Subquery  0x000040 /* A subquery has been seen */
+ #define NC_UEList    0x000080 /* True if uNC.pEList is used */
+ #define NC_UAggInfo  0x000100 /* True if uNC.pAggInfo is used */
+ #define NC_UUpsert   0x000200 /* True if uNC.pUpsert is used */

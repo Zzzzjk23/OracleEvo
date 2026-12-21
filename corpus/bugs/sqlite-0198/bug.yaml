@@ -1,0 +1,39 @@
+id: sqlite-0198
+candidate_id: cand-0305
+title: When doing an indexed row-value comparison using an IN operator where the order of the columns
+  in the row-value need to be rearranged in order to match the index, be sure to make affinity conversions…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/d7d77eb56da0b0281b2ed53f6678e75523c3ed42
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/eab63506cf
+fix:
+  fossil:
+  - 8800c13deca3717c8a9bed42ef5f09752e4ca8a31adfb4ab0545e0e2b5684bd0
+  git_fixed: d7d77eb56da0b0281b2ed53f6678e75523c3ed42
+  git_buggy: 82b08cc8eff59848d665142d2c2b9a47b0b5980f
+  date: '2025-08-04T23:05:35+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 26
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCodeIN
+features:
+- compound
+- cte
+- dml_update
+- in
+- index
+- join
+- order_by
+- row_value
+- subquery
+split: heldout
+notes: test case from regression-test (test/rowvalue.test:35.1)

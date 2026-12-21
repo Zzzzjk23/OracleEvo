@@ -1,0 +1,32 @@
+id: sqlite-0216
+candidate_id: cand-0334
+title: Fix the xfer-optimization such that if the destination table has constraints on the hidden rowid,
+  the optimization is not attempted. [forum:/forumpost/6dcc95e3ca|Forum post 6dcc95e3ca].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e14c16189ef6ae3cf9e43c3cfc99456809decaf5
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6dcc95e3ca
+fix:
+  fossil:
+  - da9ca357fb24f39a4a3292ca447773c6233a3084721abfbd5665a45ee8a4bed4
+  git_fixed: e14c16189ef6ae3cf9e43c3cfc99456809decaf5
+  git_buggy: 88be32c9d3af03505b8efeb5b03256ecc4062448
+  date: '2026-05-11T16:58:05+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/insert.c
+  functions:
+  - src/insert.c:xferCompatibleIndex
+  - src/insert.c:xferOptimization
+features:
+- pragma
+split: heldout
+notes: test case from regression-test (test/insert4.test:12.3); reduced from 212 to 7 statements

@@ -1,0 +1,34 @@
+id: sqlite-0118
+candidate_id: cand-0184
+title: Improvements to the decision of when to check ON constraints for an inner join that is an operand
+  to a RIGHT JOIN. Fix for issue identify by [forum:/forumpost/c06b10ad7e|forum post c06b10ad7e].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c93bf1d4629bae83633a96c8a7edf1a5c9483824
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/c06b10ad7e
+fix:
+  fossil:
+  - 9d17233c7d98bf25c1a518d067e778708b3db6d6302edd8d7e376ba0ba4f1c30
+  git_fixed: c93bf1d4629bae83633a96c8a7edf1a5c9483824
+  git_buggy: 086b800fcddcb6e5d3aaf3b09b7268e68f4e95f0
+  date: '2022-05-14T15:59:42+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- distinct
+- join
+- join_natural
+- join_right
+split: dev
+notes: test case from regression-test (test/join8.test:join8-10010)

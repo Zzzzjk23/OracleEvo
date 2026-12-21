@@ -1,0 +1,37 @@
+id: sqlite-0264
+candidate_id: cand-0442
+title: If terms on the SELECT on the RHS of a vector IN are removed, then the subquery cannot be reused
+  for other things, since it is now different. [bugs:/info/2026-10-16T22:07:15Z|Bug 2026-10-16T22:07:15Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b1f3151bb75205d4ab34dbd7659bbfc80c79d175
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 080338a91b447c12186bbb4e23da1927ca448fee9a11cd6507f5f2041ee2dcba
+  git_fixed: b1f3151bb75205d4ab34dbd7659bbfc80c79d175
+  git_buggy: 623bc0b1d5e5a45236c8d2f46f52f96dfe90b780
+  date: '2026-10-18T22:48:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:removeUnindexableInClauseTerms
+features:
+- aggregate
+- analyze
+- fn:count
+- in
+- join
+- join_cross
+- row_value
+split: heldout
+notes: test case from regression-test (test/rowvalue9.test:10.1)

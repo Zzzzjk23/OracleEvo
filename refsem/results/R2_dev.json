@@ -1,0 +1,87 @@
+{
+  "evaluator": "R2",
+  "split": "dev",
+  "bugs": 161,
+  "covered": 118,
+  "unsupported": 41,
+  "wrong": 2,
+  "coverage": 0.7329,
+  "unsupported_reasons": [
+    [
+      "virtual table",
+      12
+    ],
+    [
+      "expression RegexpLike",
+      5
+    ],
+    [
+      "trigger",
+      4
+    ],
+    [
+      "function json()",
+      4
+    ],
+    [
+      "PRAGMA encoding",
+      2
+    ],
+    [
+      "function printf()",
+      2
+    ],
+    [
+      "system table sqlite_master",
+      1
+    ],
+    [
+      "PRAGMA foreign_keys",
+      1
+    ],
+    [
+      "BLOB that is not valid UTF-8 used as text",
+      1
+    ],
+    [
+      "table constraint ForeignKey",
+      1
+    ],
+    [
+      "cannot parse: Expecting ). Line 6, Col: 40.",
+      1
+    ],
+    [
+      "PRAGMA writable_schema",
+      1
+    ],
+    [
+      "Insert with returning",
+      1
+    ],
+    [
+      "Delete with returning",
+      1
+    ],
+    [
+      "error: no such column: t2.x",
+      1
+    ],
+    [
+      "window function",
+      1
+    ],
+    [
+      "expression JSONExtractScalar",
+      1
+    ],
+    [
+      "expression JSONSet",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0064",
+    "sqlite-0097"
+  ]
+}

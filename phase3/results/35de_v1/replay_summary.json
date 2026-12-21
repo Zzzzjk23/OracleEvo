@@ -1,0 +1,69 @@
+{
+ "alarms": {
+  "alarm_events": 328,
+  "classes": {
+   "relation_wrong_row_count": 34,
+   "relation_wrong_values": 249
+  },
+  "distinct_reference_units": 283,
+  "pairs": 17,
+  "wall_seconds": 1.9
+ },
+ "cards": {
+  "alone_equal": 227,
+  "batched_equal": 228,
+  "distinct_units": 213,
+  "labels": 240,
+  "wall_seconds": 0.4
+ },
+ "confirm": {
+  "confirm_new": 700,
+  "confirm_v1": 42,
+  "hardcoded_new": 161,
+  "hardcoded_v1": 28,
+  "wall_seconds": 3.3
+ },
+ "events": {
+  "expected": 1870712,
+  "mut_status": {
+   "crash": 71722,
+   "ok": 2617293,
+   "sql_error": 464220,
+   "timeout": 1
+  },
+  "observed": 1870712,
+  "outcomes": {
+   "F1": 1213887,
+   "F2": 6140,
+   "Hit": 7146,
+   "missing_slot": 294094,
+   "ref_alarm": 5742,
+   "ref_unknown": 188606,
+   "target_unknown": 155097
+  },
+  "peak_rss_kib": 266724,
+  "retried_shards": 0,
+  "shards": 84,
+  "wall_seconds": 153.3,
+  "worker_seconds": 1470.0
+ },
+ "overlap": {
+  "availability_drift": 0,
+  "by_v1_outcome": {
+   "F1": 649,
+   "F2": 6,
+   "Hit": 5,
+   "missing_slot": 121,
+   "ref_unknown": 88,
+   "target_unknown": 131
+  },
+  "conflict_dbs": [],
+  "conflict_targets": [],
+  "conflict_targets_known_unstable": [],
+  "defined_conflicts": 0,
+  "equal": 1000,
+  "transitions": {},
+  "units": 1000,
+  "wall_seconds": 7.3
+ }
+}

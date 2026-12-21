@@ -1,0 +1,40 @@
+id: sqlite-0290
+candidate_id: cand-0490
+title: Ensure that all operations in a compound SELECT use the correct collation sequence, even when the
+  rightmost operator is a UNION ALL. Report [bugs:/info/2026-10-21T19:20:14Z | 2026-10-21T19:20:14Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/fa4cadf6acb14d7074c1845c277f7dc1696c9aae
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 659805b27cef273dfb3af331a371c4e00dc27d48c52fa122638d6fedc5702d05
+  git_fixed: fa4cadf6acb14d7074c1845c277f7dc1696c9aae
+  git_buggy: 1e4e45df2465b56feeccc75f413be502768f95a9
+  date: '2026-10-29T11:09:40+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 14
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:hasAnchor
+  - src/select.c:multiSelect
+features:
+- collate
+- collate_nocase
+- collate_rtrim
+- compound
+- cte
+- fn:generate_series
+- fn:quote
+- order_by
+- subquery
+split: heldout
+notes: test case from regression-test (test/merge1.test:260)

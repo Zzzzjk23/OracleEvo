@@ -1,0 +1,40 @@
+id: sqlite-0207
+candidate_id: cand-0318
+title: Fix the jsonb_group_array() and jsonb_group_object() functions so that they return JSONB as they
+  should, and not text JSON, when the array or object is empty. [forum:/forumpost/2026-01-25T00:47:06z|F…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8e272dd9a76b9ebc3f356e0990392a9380954992
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 8b53b97833afe27c0c3782c5fbc0437976215b571579f73a94c33e28d3fedb41
+  git_fixed: 8e272dd9a76b9ebc3f356e0990392a9380954992
+  git_buggy: 619f1f70832e43425a620d5f023589ae7d6e1b52
+  date: '2026-01-25T15:18:31+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 9
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonArrayCompute
+  - src/json.c:jsonObjectCompute
+features:
+- aggregate
+- compound
+- cte
+- dml_update
+- fn:json_group_array
+- fn:jsonb_group_array
+- fn:printf
+- fn:quote
+- fn:typeof
+split: heldout
+notes: test case from regression-test (test/json103.test:json103-102)

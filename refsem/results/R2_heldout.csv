@@ -1,0 +1,328 @@
+bug_id,evaluator,split,status,evaluator_output,fixed_output,diagnosis
+sqlite-0162,R2,heldout,covered,,,
+sqlite-0163,R2,heldout,covered,"'NULL','''0'''","'NULL','''0'''",
+sqlite-0164,R2,heldout,covered,'text','text',
+sqlite-0165,R2,heldout,unsupported,statement 1: function json_valid(),1,
+sqlite-0166,R2,heldout,unsupported,statement 1: PRAGMA integrity_check,'ok',
+sqlite-0167,R2,heldout,unsupported,statement 1: table-valued function,"'{""a"":[1,2,3]}'",
+sqlite-0168,R2,heldout,unsupported,statement 1: expression Format,'1 0.09 2',
+sqlite-0169,R2,heldout,covered,"'9.0e+999','-9.0e+999'","'9.0e+999','-9.0e+999'",
+sqlite-0170,R2,heldout,covered,"0.2,NULL,NULL,0.2","0.2,NULL,NULL,0.2",
+sqlite-0171,R2,heldout,unsupported,"statement 4: cannot parse: Invalid expression / Unexpected token. Line 3, Col: 6.","11,33",
+sqlite-0172,R2,heldout,covered,"1,0,0","1,0,0",
+sqlite-0173,R2,heldout,unsupported,statement 2: column constraint Reference,"'t2','t1','d','a',1",
+sqlite-0174,R2,heldout,unsupported,statement 4: Delete with returning,"1,2,8,4.6
+2,3,8,5.25
+4,3,8,5.67
+6,3,8,5.5
+8,3,3,3.0",
+sqlite-0175,R2,heldout,unsupported,statement 4: expression JSONRemove,'two',
+sqlite-0176,R2,heldout,unsupported,statement 5: window function,'''''',
+sqlite-0177,R2,heldout,covered,"33,2
+33,1","33,2
+33,1",
+sqlite-0178,R2,heldout,unsupported,statement 3: Select with windows,"5,2,5
+10,1,5
+15,0,10
+20,-1,25
+25,3,25",
+sqlite-0179,R2,heldout,unsupported,statement 12: TypeError: 'NoneType' object is not iterable,"1,2",
+sqlite-0180,R2,heldout,unsupported,statement 1: PRAGMA encoding,,
+sqlite-0181,R2,heldout,covered,1,1,
+sqlite-0182,R2,heldout,covered,123.456,123.456,
+sqlite-0183,R2,heldout,unsupported,statement 1: expression Concat,'''Gäste''',
+sqlite-0184,R2,heldout,unsupported,statement 1: table-valued function,66,
+sqlite-0185,R2,heldout,covered,404,404,
+sqlite-0186,R2,heldout,unsupported,statement 1: error: no such table: generate_series,"30,30
+25,25
+20,20
+15,15
+10,10
+5,5
+0,0",
+sqlite-0187,R2,heldout,unsupported,statement 1: table-valued function,"1
+2
+3
+4
+5",
+sqlite-0188,R2,heldout,unsupported,statement 3: row value IN,"1,2,'ok'
+2,2,'ok'
+3,3,'ok'
+4,5,'ok'",
+sqlite-0189,R2,heldout,unsupported,statement 1: expression JSONObjectAgg,"'{""a"":1,""b"":2.0,""c"":null,""e"":""four""}'",
+sqlite-0190,R2,heldout,covered,'NULL','NULL',
+sqlite-0191,R2,heldout,covered,"NULL,4,NULL","NULL,4,NULL",
+sqlite-0192,R2,heldout,covered,"'1.0',9","'1.0',9",
+sqlite-0193,R2,heldout,unsupported,statement 1: expression Concat,"'1,2,3,4,,6,7,8,9,10,11,12'",
+sqlite-0194,R2,heldout,covered,"NULL,NULL,123,NULL","NULL,NULL,123,NULL",
+sqlite-0195,R2,heldout,unsupported,statement 4: system table sqlite_master,"'CREATE TABLE t2 (c1)'
+'CREATE INDEX i2 ON t2((LIKELIHOOD(c1, 1.0) IN ()))'",
+sqlite-0196,R2,heldout,unsupported,statement 4: virtual table,,
+sqlite-0197,R2,heldout,covered,,,
+sqlite-0198,R2,heldout,unsupported,statement 3: row value IN,1,
+sqlite-0199,R2,heldout,unsupported,statement 1: function decimal(),,
+sqlite-0200,R2,heldout,unsupported,statement 1: function ieee754(),"'ieee754(-1,-3071)','8000000000000000'",
+sqlite-0201,R2,heldout,unsupported,statement 1: function decimal(),1,
+sqlite-0202,R2,heldout,covered,1234,1234,
+sqlite-0203,R2,heldout,covered,NULL,NULL,
+sqlite-0204,R2,heldout,covered,"1,'p1'","1,'p1'",
+sqlite-0205,R2,heldout,unsupported,statement 1: virtual table,1,
+sqlite-0206,R2,heldout,covered,1,1,
+sqlite-0207,R2,heldout,unsupported,statement 2: function printf(),'X''0B''',
+sqlite-0208,R2,heldout,unsupported,statement 1: expression JSONRemove,"'[0,1,2,3,4]'",
+sqlite-0209,R2,heldout,unsupported,statement 1: row value IN,"1234,'abc',1234,'ABCD'",
+sqlite-0210,R2,heldout,covered,"NULL,2,555","NULL,2,555",
+sqlite-0211,R2,heldout,unsupported,statement 1: row value IN,"'BBB','a'",
+sqlite-0212,R2,heldout,covered,"7,10","7,10",
+sqlite-0213,R2,heldout,wrong,,"4
+5",
+sqlite-0214,R2,heldout,covered,'match','match',
+sqlite-0215,R2,heldout,unsupported,statement 3: row value IN,0,
+sqlite-0216,R2,heldout,unsupported,statement 1: table constraint Constraint,"1,55
+2,66
+3,77",
+sqlite-0217,R2,heldout,covered,"'a',NULL
+'b','ABCD'","'a',NULL
+'b','ABCD'",
+sqlite-0218,R2,heldout,covered,"'A'
+'b'","'A'
+'b'",
+sqlite-0219,R2,heldout,unsupported,statement 6: expression JSONArrayAgg,"1,'{""b"":2}'
+2,'{""b"":2,""c"":3}'
+3,'{""b"":2,""c"":3,""d"":4}'
+4,'{""c"":3,""d"":4,""f"":5}'
+5,'{""d"":4,""f"":5,""g"":6}'
+6,'{""f"":5,""g"":6,""h"":7}'
+7,'{""g"":6,""h"":7}'",
+sqlite-0220,R2,heldout,covered,"'abc','abc'","'abc','abc'",
+sqlite-0221,R2,heldout,unsupported,statement 1: function decimal_exp(),'1000000000000000',
+sqlite-0222,R2,heldout,unsupported,statement 1: statement Command,"22.0,23.0,555.0,555",
+sqlite-0223,R2,heldout,unsupported,statement 3: error: no such column: $,"'aaa'
+'bbb'",
+sqlite-0224,R2,heldout,covered,'min-int','min-int',
+sqlite-0225,R2,heldout,covered,'-89807229','-89807229',
+sqlite-0226,R2,heldout,covered,"'0'
+'0'","'0'
+'0'",
+sqlite-0227,R2,heldout,unsupported,statement 5: row value IN,-1,
+sqlite-0228,R2,heldout,unsupported,statement 3: row value against a non-row,"1,1",
+sqlite-0229,R2,heldout,covered,"'x',1","'x',1",
+sqlite-0230,R2,heldout,unsupported,statement 1: virtual table,"'234567890123456789'
+'234567890123456789'
+'a'
+'a'
+'b'
+'b'
+'c'
+'c'",
+sqlite-0231,R2,heldout,unsupported,statement 5: row value IN,"NULL,1,10
+NULL,1,20",
+sqlite-0232,R2,heldout,unsupported,statement 1: virtual table,1,
+sqlite-0233,R2,heldout,unsupported,statement 1: virtual table,2,
+sqlite-0234,R2,heldout,unsupported,statement 3: expression Values,,
+sqlite-0235,R2,heldout,covered,,,
+sqlite-0236,R2,heldout,covered,' 1',' 1',
+sqlite-0237,R2,heldout,unsupported,statement 2: expression Rand,"1
+2
+3",
+sqlite-0238,R2,heldout,unsupported,statement 5: row value IN,"'z',9",
+sqlite-0239,R2,heldout,unsupported,statement 1: virtual table,"1
+2",
+sqlite-0240,R2,heldout,unsupported,statement 1: virtual table,,
+sqlite-0241,R2,heldout,covered,,,
+sqlite-0242,R2,heldout,unsupported,statement 3: function json_quote(),,
+sqlite-0243,R2,heldout,unsupported,statement 3: error: no such column: $string,'abcdefghijklmnop',
+sqlite-0244,R2,heldout,unsupported,statement 4: function randomblob(),"1,0
+2,1024
+3,2048
+4,3072
+5,4096",
+sqlite-0245,R2,heldout,unsupported,statement 1: virtual table,"0,-2000000000,2000000000,-2147483648,2147483647,2147483647,2147483647",
+sqlite-0246,R2,heldout,covered,"0,NULL
+3,1
+3,1
+0,NULL
+5,1
+5,1","0,NULL
+3,1
+3,1
+0,NULL
+5,1
+5,1",
+sqlite-0247,R2,heldout,unsupported,"statement 1: cannot parse: Expecting ). Line 1, Col: 54.",0,
+sqlite-0248,R2,heldout,unsupported,timeout after 30s,"40,50,NULL,90,NULL,NULL,NULL,40,50,90,40,50,NULL,90",
+sqlite-0249,R2,heldout,covered,"1,NULL,5,NULL,NULL,NULL,'|'
+2,NULL,NULL,NULL,NULL,NULL,'|'","1,NULL,5,NULL,NULL,NULL,'|'
+2,NULL,NULL,NULL,NULL,NULL,'|'",
+sqlite-0250,R2,heldout,unsupported,statement 8: window function,"1,1",
+sqlite-0251,R2,heldout,covered,7,7,
+sqlite-0252,R2,heldout,unsupported,statement 4: expression JSONRemove,"'[31,2]',1",
+sqlite-0253,R2,heldout,unsupported,statement 8: function json_array(),"99,0,'xyzzy',1",
+sqlite-0254,R2,heldout,unsupported,statement 1: expression JSONObjectAgg,"'{""key"":""0""}','{""key"":""0""}'",
+sqlite-0255,R2,heldout,unsupported,statement 5: expression Order,2,
+sqlite-0256,R2,heldout,unsupported,statement 1: expression JSONObjectAgg,"'{""key"":""0""}','{""key"":""0""}'",
+sqlite-0257,R2,heldout,covered,1,1,
+sqlite-0258,R2,heldout,covered,"'5.0','text'","'5.0','text'",
+sqlite-0259,R2,heldout,unsupported,statement 1: table-valued function,"4,'integer'
+'c','text'
+'bb','text'
+2,'integer'",
+sqlite-0260,R2,heldout,wrong,'A',"'a'
+'A'",
+sqlite-0261,R2,heldout,covered,"1,'X''41'''
+2,'''A'''","1,'X''41'''
+2,'''A'''",
+sqlite-0262,R2,heldout,unsupported,statement 1: PRAGMA encoding,'match',
+sqlite-0263,R2,heldout,unsupported,statement 1: expression Ceil,"3.0,3.0,NULL,NULL",
+sqlite-0264,R2,heldout,unsupported,statement 6: row value IN,1,
+sqlite-0265,R2,heldout,unsupported,statement 11: TypeError: 'NoneType' object is not iterable,"'abc'
+'DEF'",
+sqlite-0266,R2,heldout,unsupported,statement 1: expression JSONExtractScalar,'6162',
+sqlite-0267,R2,heldout,unsupported,statement 4: recursive CTE too large,"-1,-1,0,0,-1",
+sqlite-0268,R2,heldout,unsupported,statement 3: trigger,1,
+sqlite-0269,R2,heldout,unsupported,statement 1: virtual table,,
+sqlite-0270,R2,heldout,covered,"3
+4
+5","3
+4
+5",
+sqlite-0271,R2,heldout,covered,'100.0','100.0',
+sqlite-0272,R2,heldout,unsupported,statement 2: function readfile(),1,
+sqlite-0273,R2,heldout,unsupported,statement 1: table-valued function,"'1'
+'2'
+''''''
+''' '''",
+sqlite-0274,R2,heldout,unsupported,statement 1: recursive CTE too large,65535,
+sqlite-0275,R2,heldout,unsupported,statement 1: PRAGMA foreign_keys,"11,'1002'",
+sqlite-0276,R2,heldout,unsupported,statement 1: virtual table,,
+sqlite-0277,R2,heldout,unsupported,statement 1: virtual table,"'ft2'
+'ft2_config'
+'ft2_content'
+'ft2_data'
+'ft2_docsize'
+'ft2_idx'",
+sqlite-0278,R2,heldout,covered,1,1,
+sqlite-0279,R2,heldout,unsupported,statement 2: virtual table,"0
+1
+6
+7
+10",
+sqlite-0280,R2,heldout,unsupported,statement 1: function ieee754(),"0.0,0.0,0.0,0.0,0.0,0.0",
+sqlite-0281,R2,heldout,unsupported,statement 1: function geopoly_bbox(),"'NULL','NULL'",
+sqlite-0282,R2,heldout,unsupported,statement 10: statement Column,"2,1
+1,1",
+sqlite-0283,R2,heldout,unsupported,statement 1: virtual table,1,
+sqlite-0284,R2,heldout,unsupported,statement 1: virtual table,"1,'[h] e d [c]'
+2,'p q s t u'",
+sqlite-0285,R2,heldout,covered,,,
+sqlite-0286,R2,heldout,unsupported,statement 3: row value IN,"3,1",
+sqlite-0287,R2,heldout,unsupported,statement 3: table-valued function,,
+sqlite-0288,R2,heldout,unsupported,statement 1: expression Ceil,"3.0,3.0,NULL,NULL,-3.0,NULL,NULL",
+sqlite-0289,R2,heldout,covered,1,1,
+sqlite-0290,R2,heldout,unsupported,statement 1: table-valued function,"'A'
+'x'",
+sqlite-0291,R2,heldout,unsupported,statement 3: trigger,"'CREATE TABLE t1(z INTEGER PRIMARY KEY, d, CHECK(rowid>0))'
+'CREATE VIEW v1 AS SELECT rowid, oid, z FROM t1'
+'CREATE TRIGGER tr1 AFTER INSERT ON t1 BEGIN
+    SELECT new.rowid, new.z;
+    UPDATE t1 SET d=rowid WHERE _rowid_=new.z;
+  END'",
+sqlite-0292,R2,heldout,unsupported,statement 2: trigger,"'CREATE TRIGGER tr AFTER UPDATE ON t BEGIN
+    INSERT INTO t VALUES(1,2,3)
+      ON CONFLICT(a) DO UPDATE SET x=old.x
+      ON CONFLICT(b) DO UPDATE SET x=old.x;
+  END'",
+sqlite-0293,R2,heldout,unsupported,statement 1: expression RegexpLike,"1,1,1,1",
+sqlite-0294,R2,heldout,unsupported,statement 2: error: table t1 already exists,,
+sqlite-0295,R2,heldout,unsupported,statement 3: trigger,"'CREATE TABLE t(a, b, cc)'
+'CREATE TRIGGER tr AFTER UPDATE ON t BEGIN SELECT new.cc; END'",
+sqlite-0296,R2,heldout,covered,"'A'
+'B'
+'a'
+'b'","'A'
+'B'
+'a'
+'b'",
+sqlite-0297,R2,heldout,covered,"'two',2,'TWO'
+'two',2,'two'","'two',2,'TWO'
+'two',2,'two'",
+sqlite-0298,R2,heldout,covered,"0,0,0","0,0,0",
+sqlite-0299,R2,heldout,unsupported,statement 1: virtual table,"'b'
+'x'",
+sqlite-0300,R2,heldout,unsupported,statement 1: virtual table,"'a',0
+'a','*'
+'x',0
+'x','*'",
+sqlite-0301,R2,heldout,covered,"1,1
+1,1
+1,2
+1,2
+1,3
+1,3
+2,1
+2,2
+2,3
+3,1
+3,2
+3,3
+5,1
+5,2
+5,3","1,1
+1,1
+1,2
+1,2
+1,3
+1,3
+2,1
+2,2
+2,3
+3,1
+3,2
+3,3
+5,1
+5,2
+5,3",
+sqlite-0302,R2,heldout,covered,"1,10,9,'integer,integer'","1,10,9,'integer,integer'",
+sqlite-0303,R2,heldout,unsupported,statement 8: function json_array(),"1,'b'
+2,'zz'
+3,'zz'
+4,'zz'",
+sqlite-0304,R2,heldout,unsupported,statement 11: trigger,"2
+3",
+sqlite-0305,R2,heldout,covered,6,6,
+sqlite-0306,R2,heldout,covered,"1,1
+2,2","1,1
+2,2",
+sqlite-0307,R2,heldout,covered,"1,1,1
+2,NULL,NULL
+3,3,1","1,1,1
+2,NULL,NULL
+3,3,1",
+sqlite-0308,R2,heldout,unsupported,statement 3: error: no such column: $string,"'X''''','blob'",
+sqlite-0309,R2,heldout,unsupported,"statement 1: cannot parse: Expecting ). Line 6, Col: 42.","'a','INTEGER'
+'b','INT'
+'c','TEXT'
+'d',''
+'e','int                         Always'",
+sqlite-0310,R2,heldout,covered,0,0,
+sqlite-0311,R2,heldout,unsupported,statement 1: PRAGMA encoding,"1.5,'real',1.5,1.5
+2000,'integer',2000.0,2000.0
+12,'integer',12,12.0
+1.5,'real',1.5,1.5
+1.5,'real',1.5,1.5",
+sqlite-0312,R2,heldout,unsupported,statement 3: error: no such table: dbstat,"1,65536",
+sqlite-0313,R2,heldout,unsupported,statement 1: virtual table,'0mysecretz',
+sqlite-0314,R2,heldout,unsupported,statement 1: virtual table,4,
+sqlite-0315,R2,heldout,unsupported,statement 1: virtual table,500,
+sqlite-0316,R2,heldout,unsupported,statement 1: function ieee754(),,
+sqlite-0317,R2,heldout,unsupported,statement 4: row value against a non-row,0,
+sqlite-0318,R2,heldout,covered,"'x','p','q'
+'y','p','q'","'x','p','q'
+'y','p','q'",
+sqlite-0319,R2,heldout,unsupported,statement 1: table option StrictProperty,"-140737488355328.0,'real'
+1.0,'real'
+140737488355327.0,'real'",
+sqlite-0320,R2,heldout,unsupported,statement 6: PRAGMA integrity_check,"1,'ann','red'
+2,'bob','red'
+3,'cy','blue'",
+sqlite-0321,R2,heldout,unsupported,statement 3: row value IN,0,

@@ -1,0 +1,39 @@
+id: sqlite-0296
+candidate_id: cand-0504
+title: Fix ORDER BY handling for the case where the FROM clause of the SELECT contains a single subquery
+  that is sorted by the same expressions as the outer SELECT, but using different collation sequences.
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/a3afdc588d0e1881bf4cdfc95750696eefa60737
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 2d7171370a3bb46600f670890a144ba4a7220cce31055b48b94c2fefcbfc7db5
+  git_fixed: a3afdc588d0e1881bf4cdfc95750696eefa60737
+  git_buggy: 7a4893aeaff67d17ff12b028b282c49c3c5aa3db
+  date: '2026-11-03T11:56:43+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:whereLoopAddAll
+  - src/where.c:wherePathMatchSubqueryOB
+  - src/where.c:wherePathSatisfiesOrderBy
+features:
+- collate
+- collate_nocase
+- limit
+- order_by
+- subquery
+- view
+split: heldout
+notes: test case from regression-test (test/orderbyB.test:2.2.1)

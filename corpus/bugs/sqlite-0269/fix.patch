@@ -1,0 +1,18 @@
+diff --git a/ext/fts5/fts5_index.c b/ext/fts5/fts5_index.c
+index 27bf3c39d5..3720bf5678 100644
+--- a/ext/fts5/fts5_index.c
++++ b/ext/fts5/fts5_index.c
+@@ -3156,6 +3156,13 @@ static void fts5SegIterGotoPage(
+           fts5SegIterLoadNPos(p, pIter);
+         }
+         break;
++      }else if( !fts5LeafIsTermless(pIter->pLeaf) ){
++        /* There are no rowids on this page, but there is another term.
++        ** Since there are no more rowids for the current term, set the
++        ** iterator to EOF.  */
++        fts5DataRelease(pIter->pLeaf);
++        pIter->pLeaf = 0;
++        break;
+       }
+     }
+   }

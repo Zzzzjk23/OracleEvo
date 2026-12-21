@@ -1,0 +1,44 @@
+id: sqlite-0303
+candidate_id: cand-0523
+title: In aggregate queries, if the RHS of a LEFT JOIN uses an index on an expression, do not assume that
+  the value of that expression is NULL just because the cursor current points to the null-row. Report
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/3d3ce2565113fdc0285f0c71bc5ad67bedc398ea
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - eb1fc11ad6687611e571e1f11ea8de253a96f16dc6385d90b72bb412a4f64152
+  git_fixed: 3d3ce2565113fdc0285f0c71bc5ad67bedc398ea
+  git_buggy: 425bfb8aa82e2fd7829d055335f164eaf617eae0
+  date: '2026-11-07T14:45:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 29
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:analyzeAggregate
+features:
+- aggregate
+- distinct
+- expression_index
+- fn:coalesce
+- fn:json_array
+- fn:json_extract
+- fn:max
+- group_by
+- index
+- join
+- join_cross
+- join_left
+- subquery
+split: heldout
+notes: test case from regression-test (test/indexexpr1.test:indexexpr1-2710)

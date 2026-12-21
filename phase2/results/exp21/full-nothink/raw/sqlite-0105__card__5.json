@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0105",
+ "condition": "card",
+ "k": 5,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nAn index on the expression \"likely(X)\" should store the true value of X, even if X is a real number with no fractional part. The optimization of storing some REAL indexed values as INT (see [10d85135…\n\n## Where\nChanged functions: src/delete.c:sqlite3GenerateIndexKey\n\n## Mechanism (message of the fixing commit)\nAn index on the expression \"likely(X)\" should store the true value of X,\neven if X is a real number with no fractional part.  The optimization of\nstoring some REAL indexed values as INT (see [10d851353c2abead]) should\nbe omitted for index columns that are expressions.\n[forum:/forumpost/3b940c437a|Forum post 3b940c437a].\n\n## Fix\n```diff\ndiff --git a/src/delete.c b/src/delete.c\nindex 0a3b2dc16f..dd074bb352 100644\n--- a/src/delete.c\n+++ b/src/delete.c\n@@ -942,13 +942,15 @@ int sqlite3GenerateIndexKey(\n       continue;\n     }\n     sqlite3ExprCodeLoadIndexColumn(pParse, pIdx, iDataCur, j, regBase+j);\n-    /* If the column affinity is REAL but the number is an integer, then it\n-    ** might be stored in the table as an integer (using a compact\n-    ** representation) then converted to REAL by an OP_RealAffinity opcode.\n-    ** But we are getting ready to store this value back into an index, where\n-    ** it should be converted by to INTEGER again.  So omit the OP_RealAffinity\n-    ** opcode if it is present */\n-    sqlite3VdbeDeletePriorOpcode(v, OP_RealAffinity);\n+    if( pIdx->aiColumn[j]>=0 ){\n+      /* If the column affinity is REAL but the number is an integer, then it\n+      ** might be stored in the table as an integer (using a compact\n+      ** representation) then converted to REAL by an OP_RealAffinity opcode.\n+      ** But we are getting ready to store this value back into an index, where\n+      ** it should be converted by to INTEGER again.  So omit the\n+      ** OP_RealAffinity opcode if it is present */\n+      sqlite3VdbeDeletePriorOpcode(v, OP_RealAffinity);\n+    }\n   }\n   if( regOut ){\n     sqlite3VdbeAddOp3(v, OP_MakeRecord, regBase, nCol, regOut);\n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nCREATE TABLE t1(a REAL);\nINSERT INTO t1(a) VALUES(123);\nCREATE INDEX t1x1 ON t1(likely(a));\nSELECT typeof(likely(a)) FROM t1 INDEXED BY t1x1;\n```\n\n## Error shape\nthe buggy build returns the right number of rows with wrong values. Correct result: [\"'real'\"]. Buggy result: [\"'integer'\"].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: not_applicable\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "c920855f-c80e-455f-b8ce-88fdbc6809b2",
+  "object": "chat.completion",
+  "created": 1796874552,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: index_key_typeof_roundtrip\npairs:\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 1\"\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"SELECT {cols} FROM (SELECT * FROM {from}) WHERE 1\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1234,
+   "completion_tokens": 81,
+   "total_tokens": 1315,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 210
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

@@ -1,0 +1,34 @@
+id: sqlite-0222
+candidate_id: cand-0347
+title: Fix a problem sometimes causing an UPSERT to incorrectly convert an excluded.* column from type
+  REAL to INT in cases where doing so does not cause data loss. Bug [bugs:/info/2026-06-15T09:08:12Z |
+  20…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/1b5bd0edf10070b59b8ee050931623662979a6a5
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 71334f7ec95edc91138b51ef6fe455a4a8c1db130484237eb241956bc549aa5c
+  git_fixed: 1b5bd0edf10070b59b8ee050931623662979a6a5
+  git_buggy: a2fd301a6a0b7ff65fc40c5bf355657db6de90ed
+  date: '2026-06-15T15:38:16+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/upsert.c
+  functions:
+  - src/upsert.c:sqlite3UpsertDoUpdate
+features:
+- dml_update
+- generated_column
+- upsert
+split: heldout
+notes: test case from regression-test (test/upsert5.test:4.3.3)

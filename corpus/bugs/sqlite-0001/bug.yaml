@@ -1,0 +1,34 @@
+id: sqlite-0001
+candidate_id: cand-0002
+title: Do not accidently truncate zeroblob values when doing an arithmetic operation. Fix for ticket [bb4bdb9f7f654b0bb9f34cfba].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/0814acd98177fab44df29ebd24595a93c63eb68d
+found_by: unknown
+report_url: https://www.sqlite.org/src/tktview?name=bb4bdb9f7f654b0bb9f34cfba
+fix:
+  fossil:
+  - 13f6942eb0da2d92a0830f18640ce64208bd0cd6ff6d0c97e4a4c57ac3d65ba6
+  git_fixed: 0814acd98177fab44df29ebd24595a93c63eb68d
+  git_buggy: b2e61bc66b88cc82cc67830a77ee512e6b4b18fa
+  date: '2019-01-25T20:09:04+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  functions:
+  - src/vdbe.c:computeNumericType
+features:
+- expression_index
+- fn:length
+- fn:quote
+- fn:zeroblob
+- index
+split: dev
+notes: test case from regression-test (test/zeroblob.test:13.100); reduced from 50 to 5 statements

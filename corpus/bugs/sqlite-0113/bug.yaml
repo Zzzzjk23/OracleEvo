@@ -1,0 +1,34 @@
+id: sqlite-0113
+candidate_id: cand-0171
+title: When the result of a subquery is to be stored in a register and that subquery has an ORDER BY clause
+  and an OFFSET, NULL out the destination register before starting the ORDER BY so that the register…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/8efc6a8c09b359fd3c231df6884c4df6198d7de6
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0ec80f12d02acb3f
+fix:
+  fossil:
+  - 9282bcde301cee2a5c3c068b5b0b7ce992c155ece894413a6a9a51a81e4133fd
+  git_fixed: 8efc6a8c09b359fd3c231df6884c4df6198d7de6
+  git_buggy: 04f97602e2c48db69e7ca7ac28ac570ae4587a59
+  date: '2022-01-12T20:31:14+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:generateSortTail
+features:
+- distinct
+- limit
+- order_by
+- subquery
+split: dev
+notes: test case from regression-test (test/subquery.test:subquery-9.1)

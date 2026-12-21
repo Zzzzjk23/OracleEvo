@@ -1,0 +1,24 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+NULL
+## statement 8
+NULL
+## statement 9
+NULL
+## statement 10
+## statement 11
+## statement 12
+## statement 13
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+'0',2,2,3
+NULL,-2,-2,3
+NULL,1,NULL,NULL

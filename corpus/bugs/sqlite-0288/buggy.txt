@@ -1,0 +1,10 @@
+## statement 1
+100.0,-99.0,17,-18.0
+## statement 2
+'NULL',-99.0
+## statement 3
+1.61,2.0,2.0,8.0
+## statement 4
+NULL,NULL
+## statement 5
+3.0,3.0,NULL,NULL,NULL,NULL,NULL

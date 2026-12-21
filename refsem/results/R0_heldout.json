@@ -1,0 +1,38 @@
+{
+  "evaluator": "R0",
+  "split": "heldout",
+  "bugs": 160,
+  "covered": 152,
+  "unsupported": 7,
+  "wrong": 1,
+  "coverage": 0.95,
+  "unsupported_reasons": [
+    [
+      "error: no such index: idx",
+      2
+    ],
+    [
+      "error: 1st ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE",
+      1
+    ],
+    [
+      "error: no such index: t1x",
+      1
+    ],
+    [
+      "error: no such index: i5",
+      1
+    ],
+    [
+      "error: no such index: x2",
+      1
+    ],
+    [
+      "error: no such index: t3a",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0195"
+  ]
+}

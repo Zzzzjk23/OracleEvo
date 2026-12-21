@@ -1,0 +1,33 @@
+id: sqlite-0202
+candidate_id: cand-0311
+title: Fix a problem in the EXISTS-to-JOIN optimization ([e33da6d5dc964db8]) so that it works with nested
+  WHERE and EXISTS statements. [forum:/forumpost/0704c3c41e49631b|Forum post 0704c3c41e4]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/237778289b7f2ef2d42e4fede45d53188ef1ae5d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/0704c3c41e49631b
+fix:
+  fossil:
+  - d1e901eddc25175174d0706238ae0c33bfa5569e0c2ba4f1164b7a9600203442
+  git_fixed: 237778289b7f2ef2d42e4fede45d53188ef1ae5d
+  git_buggy: 57a533a7c399eb8438af7eedc952a5b201d69ce5
+  date: '2025-11-13T11:36:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 11
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:sqlite3WhereEnd
+features:
+- exists
+- pragma
+- subquery
+split: heldout
+notes: test case from regression-test (test/existsexpr.test:9.5)

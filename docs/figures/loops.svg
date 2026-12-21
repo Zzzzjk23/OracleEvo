@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1104" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,&quot;Noto Sans SC&quot;,sans-serif" viewBox="0 0 760 1104" role="img" aria-label="一个候选要过 8 步才能进池；快回路的每次报警都回流到记忆" font-size="13">
+ <rect width="760" height="1104" fill="#ffffff"/>
+ <defs>
+  <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+   <path d="M0 0L10 5L0 10z" fill="#8a8a85"/>
+  </marker>
+ </defs>
+ <text x="24" y="28" font-size="15" font-weight="600" fill="#1a1a19">一个候选要过 8 步才能进池；快回路的每次报警都回流到记忆</text>
+ <text x="24" y="48" font-size="11.5" fill="#5c5c57">左列底色框是记忆，中列是流程，右列是出口与产出</text>
+ <text x="392" y="90" font-size="11.5" font-weight="600" fill="#5c5c57">慢回路 · 离线，以小时到天计</text>
+ <text x="392" y="752" font-size="11.5" font-weight="600" fill="#5c5c57">快回路 · 在线，SQLancer 速度</text>
+ <g fill="none" stroke="#8a8a85" stroke-width="1.25">
+  <path d="M200 128H232" marker-end="url(#loop-arrow)"/>
+  <path d="M200 216H232" marker-end="url(#loop-arrow)"/>
+  <path d="M200 448H232" marker-end="url(#loop-arrow)"/>
+  <path d="M376 156V180" marker-end="url(#loop-arrow)"/>
+  <path d="M376 236V260" marker-end="url(#loop-arrow)"/>
+  <path d="M376 316V340" marker-end="url(#loop-arrow)"/>
+  <path d="M376 396V420" marker-end="url(#loop-arrow)"/>
+  <path d="M376 476V500" marker-end="url(#loop-arrow)"/>
+  <path d="M376 556V580" marker-end="url(#loop-arrow)"/>
+  <path d="M376 636V660" marker-end="url(#loop-arrow)"/>
+  <path d="M376 716V768" marker-end="url(#loop-arrow)"/>
+  <path d="M376 824V848" marker-end="url(#loop-arrow)"/>
+  <path d="M376 904V928" marker-end="url(#loop-arrow)"/>
+  <path d="M376 984V1008" marker-end="url(#loop-arrow)"/>
+  <path d="M520 288H552" marker-end="url(#loop-arrow)"/>
+  <path d="M520 448H552" marker-end="url(#loop-arrow)"/>
+  <path d="M520 528H552" marker-end="url(#loop-arrow)"/>
+  <path d="M520 608H552" marker-end="url(#loop-arrow)"/>
+  <path d="M520 956H552" marker-end="url(#loop-arrow)"/>
+  <path d="M520 1036H552" marker-end="url(#loop-arrow)"/>
+  <path d="M232 1036H200" marker-end="url(#loop-arrow)"/>
+  <path d="M112 1008V492" marker-end="url(#loop-arrow)"/>
+  <path d="M736 956H748"/>
+  <path d="M736 1044H748V72H112V100" marker-end="url(#loop-arrow)"/>
+ </g>
+ <g>
+  <rect x="24" y="100" width="176" height="72" rx="8" fill="#f0efe9" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="124" font-weight="600" fill="#1a1a19">缺口图</text>
+  <text x="36" y="140" font-size="11.5" fill="#5c5c57">任务卡：位置、形态、</text>
+  <text x="36" y="156" font-size="11.5" fill="#5c5c57">漏掉原因、考题</text>
+ </g>
+ <g>
+  <rect x="24" y="188" width="176" height="56" rx="8" fill="#f0efe9" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="212" font-weight="600" fill="#1a1a19">原语库 · 候选档案</text>
+  <text x="36" y="228" font-size="11.5" fill="#5c5c57">积木与各格样板</text>
+ </g>
+ <g>
+  <rect x="24" y="420" width="176" height="72" rx="8" fill="#f0efe9" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="444" font-weight="600" fill="#1a1a19">反例库</text>
+  <text x="36" y="460" font-size="11.5" fill="#5c5c57">陷阱签名 + 原始反例，</text>
+  <text x="36" y="476" font-size="11.5" fill="#5c5c57">新反例写回这里</text>
+ </g>
+ <g>
+  <rect x="232" y="100" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="124" font-weight="600" fill="#1a1a19">1 · 选缺口</text>
+  <text x="244" y="140" font-size="11.5" fill="#5c5c57">老虎机在缺口任务卡之间挑一张</text>
+ </g>
+ <g>
+  <rect x="232" y="180" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="204" font-weight="600" fill="#1a1a19">2 · 提候选</text>
+  <text x="244" y="220" font-size="11.5" fill="#5c5c57">把任务卡翻成需求；先组合原语，不够调 LLM</text>
+ </g>
+ <g>
+  <rect x="232" y="260" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="284" font-weight="600" fill="#1a1a19">3 · 当场试抓</text>
+  <text x="244" y="300" font-size="11.5" fill="#5c5c57">在出错版上跑缺口自带的考题</text>
+ </g>
+ <g>
+  <rect x="232" y="340" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="364" font-weight="600" fill="#1a1a19">4 · 证明器</text>
+  <text x="244" y="380" font-size="11.5" fill="#5c5c57">证出则 Pre 已定，跳过第 5、7 步</text>
+ </g>
+ <g>
+  <rect x="232" y="420" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="444" font-weight="600" fill="#1a1a19">5 · 推断 Pre</text>
+  <text x="244" y="460" font-size="11.5" fill="#5c5c57">逐特征试陷阱，按参考语义判分，取最窄的 Pre</text>
+ </g>
+ <g>
+  <rect x="232" y="500" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="524" font-weight="600" fill="#1a1a19">6 · 冗余检查</text>
+  <text x="244" y="540" font-size="11.5" fill="#5c5c57">比较抓获向量，看是否被已有 oracle 覆盖</text>
+ </g>
+ <g>
+  <rect x="232" y="580" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="604" font-weight="600" fill="#1a1a19">7 · 影子运行</text>
+  <text x="244" y="620" font-size="11.5" fill="#5c5c57">仅未证明者：小预算跑最新版，统计误报率</text>
+ </g>
+ <g>
+  <rect x="232" y="660" width="288" height="56" rx="8" fill="#2a6fdb" fill-opacity="0.12" stroke="#2a6fdb" stroke-width="2"/>
+  <text x="244" y="684" font-weight="600" fill="#1a1a19">8 · 晋升</text>
+  <text x="244" y="700" font-size="11.5" fill="#1a1a19">带 Pre 与信任等级进入 Oracle 池</text>
+ </g>
+ <g>
+  <rect x="552" y="260" width="184" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="284" font-weight="600" fill="#1a1a19">丢弃</text>
+  <text x="564" y="300" font-size="11.5" fill="#5c5c57">一题没抓到，回到第 2 步</text>
+ </g>
+ <g>
+  <rect x="552" y="420" width="184" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="444" font-weight="600" fill="#1a1a19">打回</text>
+  <text x="564" y="460" font-size="11.5" fill="#5c5c57">挡掉缺口证据，附反例重提</text>
+ </g>
+ <g>
+  <rect x="552" y="500" width="184" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="524" font-weight="600" fill="#1a1a19">淘汰</text>
+  <text x="564" y="540" font-size="11.5" fill="#5c5c57">被已有 oracle 支配，留作素材</text>
+ </g>
+ <g>
+  <rect x="552" y="580" width="184" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="604" font-weight="600" fill="#1a1a19">打回</text>
+  <text x="564" y="620" font-size="11.5" fill="#5c5c57">影子运行误报率超标</text>
+ </g>
+ <g>
+  <rect x="232" y="768" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="792" font-weight="600" fill="#1a1a19">查询生成器</text>
+  <text x="244" y="808" font-size="11.5" fill="#5c5c57">照常生成，不全局避开 NULL 等角落</text>
+ </g>
+ <g>
+  <rect x="232" y="848" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="872" font-weight="600" fill="#1a1a19">调度器</text>
+  <text x="244" y="888" font-size="11.5" fill="#5c5c57">按 Pre 把每条查询分给适用的 oracle</text>
+ </g>
+ <g>
+  <rect x="232" y="928" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="952" font-weight="600" fill="#1a1a19">执行器</text>
+  <text x="244" y="968" font-size="11.5" fill="#5c5c57">在最新版上执行两边查询，比较结果</text>
+ </g>
+ <g>
+  <rect x="232" y="1008" width="288" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="244" y="1032" font-weight="600" fill="#1a1a19">报警处理</text>
+  <text x="244" y="1048" font-size="11.5" fill="#5c5c57">约简 → 比对陷阱签名 → 按参考语义复核</text>
+ </g>
+ <g>
+  <rect x="552" y="928" width="184" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="952" font-weight="600" fill="#1a1a19">漏网 bug</text>
+  <text x="564" y="968" font-size="11.5" fill="#5c5c57">崩溃、报错或跨 DBMS 发现</text>
+ </g>
+ <g>
+  <rect x="24" y="1008" width="176" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="36" y="1032" font-weight="600" fill="#1a1a19">误报</text>
+  <text x="36" y="1048" font-size="11.5" fill="#5c5c57">撞上陷阱：压下不报，</text>
+  <text x="36" y="1064" font-size="11.5" fill="#5c5c57">收紧对应 oracle 的 Pre</text>
+ </g>
+ <g>
+  <rect x="552" y="1008" width="184" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="564" y="1032" font-weight="600" fill="#1a1a19">真 bug</text>
+  <text x="564" y="1048" font-size="11.5" fill="#5c5c57">上报；收入语料，</text>
+  <text x="564" y="1064" font-size="11.5" fill="#5c5c57">由出题人派生同类题</text>
+ </g>
+ <text x="600" y="66" text-anchor="middle" font-size="11.5" fill="#5c5c57">新考题、新缺口</text>
+ <text x="120" y="760" font-size="11.5" fill="#5c5c57">写入陷阱签名</text>
+</svg>

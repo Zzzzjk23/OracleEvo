@@ -1,0 +1,40 @@
+id: sqlite-0133
+candidate_id: cand-0204
+title: Fix a problem with the query optimizer for LIMIT/OFFSET queries when underlying query is a UNION
+  ALL and both arms of the UNION ALL are subqueries with an ORDER BY clause. This bug was reported at
+  [f…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/bffd5c1ece80bcf04512b2965d06bc89aaab7ba8
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/6b5e9188f0657616
+fix:
+  fossil:
+  - 6c806f64bbc9e98891bad0868575ee2ec5d0951ceb0c71d3ed417b45d5f27561
+  git_fixed: bffd5c1ece80bcf04512b2965d06bc89aaab7ba8
+  git_buggy: e24a6f58ae24670446f386578e63962633e8d4a6
+  date: '2022-08-04T17:15:00+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 30
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:generateSortTail
+features:
+- aggregate
+- compound
+- fn:count
+- join
+- join_cross
+- limit
+- order_by
+- subquery
+- view
+split: dev
+notes: test case from regression-test (test/offset1.test:offset1-2.1)

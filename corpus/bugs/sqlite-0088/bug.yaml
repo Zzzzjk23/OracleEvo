@@ -1,0 +1,33 @@
+id: sqlite-0088
+candidate_id: cand-0136
+title: Fix generated columns so that they play well with upsert. See the [https://sqlite.org/forum/forumpost/73b9a8ccfb|forum
+  post] by "iffycan" for details.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b8fec2198335145ede8a8675fb00e7860cd64c1d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/73b9a8ccfb
+fix:
+  fossil:
+  - fa9d93cf32fac4b86044acf5d1b9ea2f36e964ed7142cf1d270986c9ef3fb766
+  git_fixed: b8fec2198335145ede8a8675fb00e7860cd64c1d
+  git_buggy: ec43d8040a063d39b5fccf24c60c4b206cafa671
+  date: '2020-06-29T20:26:50+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/resolve.c
+  functions:
+  - src/resolve.c:lookupName
+features:
+- dml_update
+- foreign_key
+- upsert
+split: dev
+notes: test case from regression-test (test/gencol1.test:gencol1-20.2)

@@ -1,0 +1,37 @@
+id: sqlite-0194
+candidate_id: cand-0299
+title: Fix an issue going back to version 3.39.0 with transitive IS constraints in queries that make use
+  of RIGHT JOIN. Problem reported by [forum:/forumpost/68f29a2005|forum post 68f29a2005].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/86d9c2d9f366aec28570d5fdf7e7ce664003a915
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/68f29a2005
+fix:
+  fossil:
+  - 9441fff52cc4e19c44df1a77ffe474f409d519b270c7166ce17f99e6ea48fc1e
+  git_fixed: 86d9c2d9f366aec28570d5fdf7e7ce664003a915
+  git_buggy: d3a13f7d255fdc3f5a5b4a41fc3bbb6552d0cd1a
+  date: '2025-06-16T17:36:11+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/whereexpr.c
+  functions:
+  - src/whereexpr.c:exprAnalyzeOrTerm
+  - src/whereexpr.c:termIsEquivalence
+  - src/whereexpr.c:exprAnalyze
+features:
+- cast
+- join
+- join_left
+- join_right
+- view
+split: heldout
+notes: test case from regression-test (test/join.test:join-32.2)

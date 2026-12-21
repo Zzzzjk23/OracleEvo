@@ -1,0 +1,32 @@
+id: sqlite-0042
+candidate_id: cand-0057
+title: Row with comparison on TEXT UNIQUE column is not fetched
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 119
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/af8664020a8f01e275e9237082d570fd25978eef
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=ac184eb571
+fix:
+  fossil:
+  - e62eddbb048cbc2c15cb8eeb5b7a907e7cb08c21a27ebba96a069f62dbcb0f30
+  git_fixed: af8664020a8f01e275e9237082d570fd25978eef
+  git_buggy: 3e364802321c67602b2522ac4cde1fdeb2ac5d18
+  date: '2019-08-22T11:11:28+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprNeedsNoAffinityChange
+features: []
+split: dev
+notes: test case from sqlancer-bugs (entry 119)

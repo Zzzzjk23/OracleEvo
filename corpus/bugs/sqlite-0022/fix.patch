@@ -1,0 +1,56 @@
+diff --git a/src/vdbe.c b/src/vdbe.c
+index 55656f2a68..d37ba1cceb 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -285,17 +285,8 @@ static VdbeCursor *allocateCursor(
+ static int alsoAnInt(Mem *pRec, double rValue, i64 *piValue){
+   i64 iValue = (double)rValue;
+   if( sqlite3RealSameAsInt(rValue,iValue) ){
+-    testcase( iValue<-2251799813685248 );
+-    testcase( iValue==-2251799813685248 );
+-    testcase( iValue==-2251799813685247 );
+-    testcase( iValue>-2251799813685247 && iValue<+2251799813685247 );
+-    testcase( iValue==+2251799813685247 );
+-    testcase( iValue==+2251799813685248 );
+-    testcase( iValue>+2251799813685248 );
+-    if( iValue > -2251799813685248 && iValue < 2251799813685248 ){
+-      *piValue = iValue;
+-      return 1;
+-    }
++    *piValue = iValue;
++    return 1;
+   }
+   return 0==sqlite3Atoi64(pRec->z, piValue, pRec->n, pRec->enc);
+ }
+diff --git a/src/vdbemem.c b/src/vdbemem.c
+index a139714a18..ab3c378d87 100644
+--- a/src/vdbemem.c
++++ b/src/vdbemem.c
+@@ -699,7 +699,8 @@ int sqlite3VdbeMemRealify(Mem *pMem){
+ */
+ int sqlite3RealSameAsInt(double r1, sqlite3_int64 i){
+   double r2 = (double)i;
+-  return memcmp(&r1, &r2, sizeof(r1))==0;
++  return memcmp(&r1, &r2, sizeof(r1))==0
++      && i > -2251799813685248 && i < 2251799813685248;
+ }
+ 
+ /*
+@@ -721,14 +722,9 @@ int sqlite3VdbeMemNumerify(Mem *pMem){
+     assert( (pMem->flags & (MEM_Blob|MEM_Str))!=0 );
+     assert( pMem->db==0 || sqlite3_mutex_held(pMem->db->mutex) );
+     rc = sqlite3AtoF(pMem->z, &pMem->u.r, pMem->n, pMem->enc);
+-    if( rc<=0 ){
+-      if( rc==0 && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)<=1 ){
+-        pMem->u.i = ix;
+-        MemSetTypeFlag(pMem, MEM_Int);
+-      }else{
+-        MemSetTypeFlag(pMem, MEM_Real);
+-      }
+-    }else if( rc==1 && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)==0 ){
++    if( ((rc==0 || rc==1) && sqlite3Atoi64(pMem->z, &ix, pMem->n, pMem->enc)<=1)
++     || sqlite3RealSameAsInt(pMem->u.r, (ix = (i64)pMem->u.r))
++    ){
+       pMem->u.i = ix;
+       MemSetTypeFlag(pMem, MEM_Int);
+     }else{

@@ -1,0 +1,3 @@
+CREATE TABLE t0(c0 COLLATE NOCASE, c1);
+INSERT INTO t0 VALUES('a', 'A');
+SELECT * FROM t0 WHERE (+ t0.c1, 1) >= (t0.c0, 1);

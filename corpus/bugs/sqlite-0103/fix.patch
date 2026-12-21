@@ -1,0 +1,72 @@
+diff --git a/src/btree.c b/src/btree.c
+index 300bb361e0..371f8d15c1 100644
+--- a/src/btree.c
++++ b/src/btree.c
+@@ -9494,8 +9494,8 @@ static int clearDatabasePage(
+   if( !pPage->leaf ){
+     rc = clearDatabasePage(pBt, get4byte(&pPage->aData[hdr+8]), 1, pnChange);
+     if( rc ) goto cleardatabasepage_out;
+-  }else if( pnChange ){
+-    assert( pPage->intKey || CORRUPT_DB );
++  }
++  if( pnChange ){
+     testcase( !pPage->intKey );
+     *pnChange += pPage->nCell;
+   }
+@@ -9520,9 +9520,8 @@ cleardatabasepage_out:
+ ** read cursors on the table.  Open write cursors are moved to the
+ ** root of the table.
+ **
+-** If pnChange is not NULL, then table iTable must be an intkey table. The
+-** integer value pointed to by pnChange is incremented by the number of
+-** entries in the table.
++** If pnChange is not NULL, then the integer value pointed to by pnChange
++** is incremented by the number of entries in the table.
+ */
+ int sqlite3BtreeClearTable(Btree *p, int iTable, int *pnChange){
+   int rc;
+diff --git a/src/delete.c b/src/delete.c
+index 0c9c7bc8d0..0a3b2dc16f 100644
+--- a/src/delete.c
++++ b/src/delete.c
+@@ -428,6 +428,9 @@ void sqlite3DeleteFrom(
+     for(pIdx=pTab->pIndex; pIdx; pIdx=pIdx->pNext){
+       assert( pIdx->pSchema==pTab->pSchema );
+       sqlite3VdbeAddOp2(v, OP_Clear, pIdx->tnum, iDb);
++      if( IsPrimaryKeyIndex(pIdx) && !HasRowid(pTab) ){
++        sqlite3VdbeChangeP3(v, -1, memCnt ? memCnt : -1);
++      }
+     }
+   }else
+ #endif /* SQLITE_OMIT_TRUNCATE_OPTIMIZATION */
+diff --git a/src/vdbe.c b/src/vdbe.c
+index ad3008669a..f9be7893c5 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -6242,11 +6242,10 @@ case OP_Destroy: {     /* out2 */
+ ** P2==1 then the table to be clear is in the auxiliary database file
+ ** that is used to store tables create using CREATE TEMPORARY TABLE.
+ **
+-** If the P3 value is non-zero, then the table referred to must be an
+-** intkey table (an SQL table, not an index). In this case the row change 
+-** count is incremented by the number of rows in the table being cleared. 
+-** If P3 is greater than zero, then the value stored in register P3 is
+-** also incremented by the number of rows in the table being cleared.
++** If the P3 value is non-zero, then the row change count is incremented
++** by the number of rows in the table being cleared. If P3 is greater
++** than zero, then the value stored in register P3 is also incremented
++** by the number of rows in the table being cleared.
+ **
+ ** See also: Destroy
+ */
+@@ -6257,9 +6256,7 @@ case OP_Clear: {
+   nChange = 0;
+   assert( p->readOnly==0 );
+   assert( DbMaskTest(p->btreeMask, pOp->p2) );
+-  rc = sqlite3BtreeClearTable(
+-      db->aDb[pOp->p2].pBt, (u32)pOp->p1, (pOp->p3 ? &nChange : 0)
+-  );
++  rc = sqlite3BtreeClearTable(db->aDb[pOp->p2].pBt, (u32)pOp->p1, &nChange);
+   if( pOp->p3 ){
+     p->nChange += nChange;
+     if( pOp->p3>0 ){

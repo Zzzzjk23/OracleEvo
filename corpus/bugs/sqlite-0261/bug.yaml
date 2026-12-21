@@ -1,0 +1,39 @@
+id: sqlite-0261
+candidate_id: cand-0433
+title: When a single loop uses an IN(...) expression and a LIKE/GLOB expression with an index, nest the
+  2-iteration loop that scans ranges of text and blob values using the LIKE/GLOB pattern inside the IN(.…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e4facb4585c7ef4d1e314e1314b81512408aeab1
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 08e979525ff1eef80c8e824c80cca7b6a3dfb320122258803673ace43c806c9a
+  git_fixed: e4facb4585c7ef4d1e314e1314b81512408aeab1
+  git_buggy: c2d796b3f2a277e3dcb8f2905f2908ac1de71cc9
+  date: '2026-10-15T15:33:09+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  - src/wherecode.c
+  functions:
+  - src/where.c:sqlite3WhereEnd
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- analyze
+- compound
+- cte
+- fn:quote
+- glob
+- index
+- order_by
+split: heldout
+notes: test case from regression-test (test/like4.test:3.3)

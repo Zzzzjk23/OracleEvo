@@ -1,0 +1,23 @@
+* text=auto eol=lf
+*.sh text eol=lf
+
+# 这些文件的 SHA-256 记录在冻结清单里，按入库时的原字节保存（含 CRLF），不做换行转换。
+# 去掉这些行，克隆后 doctor 和 verify 的指纹核对会失败。
+phase3/exp34.py -text
+phase3/replay.py -text
+phase3/results/35v1/posthoc.json -text
+phase3/results/v1/32_choices.csv -text
+phase3/results/v1/32_choices_stable.csv -text
+phase3/results/v1/33_ablation.csv -text
+phase3/results/v1/33_ablation_stable.csv -text
+phase3/results/v1/33_negative_control.csv -text
+phase3/results/v1/33_negative_control_stable.csv -text
+phase3/results/v1/33_tier_strata.csv -text
+phase3/results/v1/33_tier_strata_stable.csv -text
+phase3/results/v1/34_common_misses.csv -text
+phase3/results/v1/34_common_misses_stable.csv -text
+phase3/results/v1/34_outcome_counts.csv -text
+phase3/results/v1/34_outcome_counts_stable.csv -text
+phase3/results/v1/34_replication.csv -text
+phase3/results/v1/34_replication_stable.csv -text
+phase3/results/v1/replay_diff.csv -text

@@ -1,0 +1,9 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+error: UNIQUE constraint failed: t0.c0
+## statement 7
+123,1

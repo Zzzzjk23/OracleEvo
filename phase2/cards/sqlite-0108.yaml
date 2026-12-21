@@ -1,0 +1,71 @@
+id: sqlite-0108
+title: One of the optimizations of check-in [de9c86c9e4cdb34f] does not work for terms originating in
+  the ON/USING clause, as demonstrated by [forum:/forumpost/6cf3bb457c3f4685|forum post 6cf3bb457c3f4685].…
+location:
+  functions:
+  - src/resolve.c:resolveExprStep
+  - src/treeview.c:sqlite3TreeViewExpr
+  - src/whereexpr.c:exprAnalyze
+  hottest_function: src/resolve.c:resolveExprStep
+  patch: corpus/bugs/sqlite-0108/fix.patch
+mechanism:
+  from: 修复提交信息原文，348e002ec90494809e8151e3738157edf5483ff6
+  text: 'One of the optimizations of check-in [de9c86c9e4cdb34f] does not work for
+
+    terms originating in the ON/USING clause, as demonstrated by
+
+    [forum:/forumpost/6cf3bb457c3f4685|forum post 6cf3bb457c3f4685].  This
+
+    check-in disables that optimization for ON/USING terms.  Also improve the
+
+    TreeView display for the resulting "true"/"false" nodes to show that they
+
+    originate from the ON/USING clause.  Add a testcase() to the other optimization
+
+    to show that it can still be used for ON/USING terms.'
+error_shape:
+  kind: missing
+  meaning: 少返回了行
+  correct:
+  - '''missing'',NULL,''/'''
+  - NULL,1,'/'
+  buggy:
+  - NULL,1,'/'
+missed_by:
+  TLP: not_applicable
+  NoREC: not_applicable
+  EET: not_applicable
+  OptOff: caught
+build:
+  git_buggy: c8d214711f39045a079c7ee9aa33b933e3a037a7
+  git_fixed: 348e002ec90494809e8151e3738157edf5483ff6
+  flags: []
+visible:
+- setup: &id001 []
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 1)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 1)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;"
+heldout:
+- mutation: cols
+  setup: *id001
+  query: SELECT * FROM (       SELECT NULL val FROM (SELECT 1)       UNION ALL       SELECT 'missing'
+    FROM (SELECT 1)   ) a   LEFT JOIN (SELECT 1)       ON a.val IS NULL;
+- mutation: const
+  setup: *id001
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 0)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 1)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;"
+- mutation: const
+  setup: *id001
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 2)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 1)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;"
+- mutation: const
+  setup: *id001
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 1)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 0)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;"
+- mutation: const
+  setup: *id001
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 1)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 2)\n  ) a\n  LEFT JOIN (SELECT 1)\n      ON a.val IS NULL;"
+- mutation: const
+  setup: *id001
+  query: "SELECT *, '/'\n  FROM (\n      SELECT NULL val FROM (SELECT 1)\n      UNION ALL\n      SELECT\
+    \ 'missing' FROM (SELECT 1)\n  ) a\n  LEFT JOIN (SELECT 0)\n      ON a.val IS NULL;"

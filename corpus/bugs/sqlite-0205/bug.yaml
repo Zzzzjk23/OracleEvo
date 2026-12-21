@@ -1,0 +1,34 @@
+id: sqlite-0205
+candidate_id: cand-0316
+title: Fix potential OOB read on the undocumented test function rtreenode() that is part of the RTREE
+  extension, as described in [forum:/forumpost/2026-01-08T23:32:19Z|forum post 2026-01-08T23:32:19Z].
+  The …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/4b93124b6b1c77bdd9e776d422130296b67d2d83
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 9adab8b2bef4130abd358d53384cb5f4dd691b808336bb7102793b0165b1c516
+  git_fixed: 4b93124b6b1c77bdd9e776d422130296b67d2d83
+  git_buggy: 1d49bbc25edeb8f4daa27171c320d39ac17db85f
+  date: '2026-01-09T00:41:35+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 15
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:rtreenode
+features:
+- fn:randomblob
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/rtree/rtreeB.test:rtreeB-2.1)

@@ -1,0 +1,19 @@
+{
+ "columns": [
+  "group",
+  "cells",
+  "D",
+  "R",
+  "O",
+  "OR",
+  "Y",
+  "R|D",
+  "O|R",
+  "Y|O"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 10,
+ "scope": "H",
+ "unit": "template cells",
+ "weighting": "slots weighted by their set"
+}

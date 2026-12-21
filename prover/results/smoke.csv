@@ -1,0 +1,31 @@
+prover,pair_id,expected,sqlite_random_db,verdict,seconds,reason,note
+sqlsolver,s_eq1,EQ,agree,EQ,1.248,,
+sqlsolver,s_eq2,EQ,agree,EQ,1.225,,
+sqlsolver,s_eq3,EQ,agree,EQ,1.32,,
+sqlsolver,s_eq4,EQ,agree,EQ,1.309,,
+sqlsolver,s_eq5,EQ,agree,EQ,1.331,,
+sqlsolver,s_neq1,NEQ,differs,NEQ,1.492,,
+sqlsolver,s_neq2,NEQ,differs,NEQ,1.488,,
+sqlsolver,s_neq3,NEQ,differs,NEQ,1.465,,
+sqlsolver,s_neq4,NEQ,differs,NEQ,1.626,,
+sqlsolver,s_neq5,NEQ,differs,NEQ,1.485,,
+qed,s_eq1,EQ,agree,EQ,0.985,,
+qed,s_eq2,EQ,agree,EQ,0.885,,
+qed,s_eq3,EQ,agree,EQ,0.977,,
+qed,s_eq4,EQ,agree,EQ,0.999,,
+qed,s_eq5,EQ,agree,EQ,0.908,,
+qed,s_neq1,NEQ,differs,UNKNOWN,1.039,incomplete,not provable
+qed,s_neq2,NEQ,differs,UNKNOWN,1.06,incomplete,not provable
+qed,s_neq3,NEQ,differs,UNKNOWN,0.993,incomplete,not provable
+qed,s_neq4,NEQ,differs,EQ,0.995,,
+qed,s_neq5,NEQ,differs,UNKNOWN,0.986,incomplete,not provable
+verieql,s_eq1,EQ,agree,EQ,2.886,bounded,bounded k<=5
+verieql,s_eq2,EQ,agree,EQ,2.406,bounded,bounded k<=5
+verieql,s_eq3,EQ,agree,EQ,2.561,bounded,bounded k<=5
+verieql,s_eq4,EQ,agree,UNSUPPORTED,0.445,unsupported,Not supported feature: EXISTS
+verieql,s_eq5,EQ,agree,EQ,3.434,bounded,bounded k<=5
+verieql,s_neq1,NEQ,differs,NEQ,0.906,,
+verieql,s_neq2,NEQ,differs,NEQ,0.445,,
+verieql,s_neq3,NEQ,differs,NEQ,0.427,,
+verieql,s_neq4,NEQ,differs,NEQ,0.42,,
+verieql,s_neq5,NEQ,differs,NEQ,0.432,,

@@ -1,0 +1,38 @@
+id: sqlite-0035
+candidate_id: cand-0045
+title: MIN() malfunctions for a query with ISNULL condition
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 106
+found_by: PQS
+report_url: https://www.sqlite.org/src/tktview?name=71e183cab6
+fix:
+  fossil:
+  - d465c3eef458c851d97eea6e4117247d9c69386b276168080dbff7bb64070c93
+  git_fixed: 192418bd499cb1dbd358142cbeb6b2295ec8f060
+  git_buggy: 55b4c827fae95c394729c6968605863f5ce9eac5
+  date: '2019-08-03T16:37:40Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  - src/whereInt.h
+  - src/wherecode.c
+  functions:
+  - src/where.c:wherePathSatisfiesOrderBy
+  - src/whereInt.h:sqlite3WhereTabFuncArgs
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- aggregate
+- expression_index
+- fn:min
+- index
+split: dev
+notes: test case from sqlancer-bugs (entry 106)

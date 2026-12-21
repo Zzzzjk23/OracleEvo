@@ -1,0 +1,38 @@
+id: sqlite-0190
+candidate_id: cand-0294
+title: Extend the fix for ticket [623eff57e76d45f6] so that it covers RIGHT JOIN in addition to LEFT JOIN.
+  Problem reported by [forum:/forumpost/7dee41d32506c4ae|forum post 2025-05-29T15:10:14Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/f429845a601114c559593f98d087f47a567e7dc4
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/7dee41d32506c4ae
+fix:
+  fossil:
+  - 29b1e1b97619d03a97ef562a5707929e241d019179b4ff1d0bc2a8c008441431
+  git_fixed: f429845a601114c559593f98d087f47a567e7dc4
+  git_buggy: b163f66de0a153495970c952fdaafb0df05f739b
+  date: '2025-05-29T18:44:41+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 15
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereCodeOneLoopStart
+features:
+- expression_index
+- fn:quote
+- in
+- index
+- join
+- join_left
+- join_right
+- partial_index
+split: heldout
+notes: test case from regression-test (test/join.test:join-20.3)

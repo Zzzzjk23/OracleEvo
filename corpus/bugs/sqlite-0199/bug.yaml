@@ -1,0 +1,37 @@
+id: sqlite-0199
+candidate_id: cand-0307
+title: Fix the decimal_cmp() extension function to give correct results in corner cases such as negative
+  zero and two equivalent values where one has extra trailing zeros to the right of the decimal point.
+  …
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/65a445d7509f3e50cdf60675221c5cd083a9c6bb
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/367c770224
+fix:
+  fossil:
+  - 25b3626a018fa5916d0e129ee057c3f709c6e4d0b84a1a3102cad127a39a3db9
+  git_fixed: 65a445d7509f3e50cdf60675221c5cd083a9c6bb
+  git_buggy: 78202b9a3b0feb81520b07a41fb0686e5c1ec97c
+  date: '2025-09-20T14:32:12+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 16
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/misc/decimal.c
+  functions:
+  - ext/misc/decimal.c:decimalNewFromText
+  - ext/misc/decimal.c:decimal_result_sci
+  - ext/misc/decimal.c:decimal_cmp
+features:
+- cte
+- join
+- join_cross
+- subquery
+split: heldout
+notes: test case from regression-test (test/decimal.test:2001)

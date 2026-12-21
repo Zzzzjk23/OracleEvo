@@ -1,0 +1,31 @@
+id: sqlite-0160
+candidate_id: cand-0257
+title: 'JSON5 bug fix: Escape double-quotes that occur inside of single-quoted strings. [forum:/forumpost/ddcad3e884|Forum
+  post ddcad3e884].'
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/c060b5f3a880e487e4ee6008317bef593fb6e5cf
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/ddcad3e884
+fix:
+  fossil:
+  - 1c98d46d60ef1494bd8b7561c7d0cd5aafc178201a6f1f0da25dea6140b91cd0
+  git_fixed: c060b5f3a880e487e4ee6008317bef593fb6e5cf
+  git_buggy: b494366370f5f9698e574150c5a4309d7c3dc78b
+  date: '2023-11-09T01:54:26+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 1
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/json.c
+  functions:
+  - src/json.c:jsonAppendNormalizedString
+features:
+- fn:json
+split: dev
+notes: test case from regression-test (test/json501.test:13.1); reduced from 60 to 1 statements

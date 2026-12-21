@@ -1,0 +1,25 @@
+{
+ "columns": [
+  "check",
+  "left",
+  "right",
+  "estimate",
+  "n_targets",
+  "n_functions",
+  "n_nonzero_targets",
+  "n_nonzero_functions",
+  "ci_low",
+  "ci_high",
+  "loo_min",
+  "loo_max",
+  "loo_min_drops",
+  "loo_max_drops",
+  "function_equal",
+  "note"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 100,
+ "scope": "H",
+ "unit": "pp, per 1000 for matched O and Y",
+ "weighting": "see the check column"
+}

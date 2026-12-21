@@ -1,0 +1,58 @@
+# 谓词池（计划「0.3 证明器覆盖面 / 谓词池与表结构」列出的 15 个谓词，按列出的顺序编号）。
+#
+# 写法约定：
+#   {c0}     表示外层表 t0 的列 c0；常量传播模板会把它替换成常量，其余模板替换成 c0。
+#   {t0.c0}  同上，但在子查询里需要带表名限定；其余模板替换成 t0.c0。
+#   其它列名照原样出现（t1.* 是子查询里的表）。
+#
+# tier 是谓词复杂度分层，报告按它分层统计：
+#   simple      单个比较或 IS NULL
+#   compound    布尔连接词、IN 列表、BETWEEN
+#   expression  算术、函数、LIKE、CASE
+#   subquery    子查询
+predicates:
+  - id: p01
+    sql: "{c0} > 1"
+    tier: simple
+  - id: p02
+    sql: "{c0} = c1"
+    tier: simple
+  - id: p03
+    sql: "{c0} IS NULL"
+    tier: simple
+  - id: p04
+    sql: "{c0} > 1 AND c1 < 3"
+    tier: compound
+  - id: p05
+    sql: "NOT ({c0} = 1 OR c1 = 2)"
+    tier: compound
+  - id: p06
+    sql: "{c0} IN (1, 2, NULL)"
+    tier: compound
+  - id: p07
+    sql: "{c0} BETWEEN 1 AND 3"
+    tier: compound
+  - id: p08
+    sql: "c2 LIKE 'a%'"
+    tier: expression
+  - id: p09
+    sql: "{c0} + c1 > 2"
+    tier: expression
+  - id: p10
+    sql: "ABS({c0}) > 1"
+    tier: expression
+  - id: p11
+    sql: "COALESCE({c0}, 0) = 0"
+    tier: expression
+  - id: p12
+    sql: "CASE WHEN {c0} > 1 THEN c1 ELSE {c0} END = 2"
+    tier: expression
+  - id: p13
+    sql: "EXISTS (SELECT 1 FROM t1 WHERE t1.c0 = {t0.c0})"
+    tier: subquery
+  - id: p14
+    sql: "{c0} > (SELECT MIN(t1.c0) FROM t1)"
+    tier: subquery
+  - id: p15
+    sql: "{c0} IN (SELECT t1.c0 FROM t1)"
+    tier: subquery

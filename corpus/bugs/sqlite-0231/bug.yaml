@@ -1,0 +1,38 @@
+id: sqlite-0231
+candidate_id: cand-0379
+title: Adjust the bytecode so that in a RIGHT OUTER JOIN, whenever a row from the RHS table is added to
+  the output set, the "match" index is updated to avoid duplicate rows.
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/14031447d4e726d6968903ca4e92f879d48c898f
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 9d39b0973bff5af1787fafdd49e455c6c27d493c3bce997ae0fdf88eb9adb1d2
+  git_fixed: 14031447d4e726d6968903ca4e92f879d48c898f
+  git_buggy: b1c41f40b0bfe305a592e8f1ca9bb3b12f1b579d
+  date: '2026-08-14T13:07:17+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/wherecode.c
+  functions:
+  - src/wherecode.c:sqlite3WhereRightJoinLoop
+features:
+- in
+- index
+- join
+- join_right
+- order_by
+- row_value
+- subquery
+- view
+split: heldout
+notes: test case from regression-test (test/join.test:join-34.2)

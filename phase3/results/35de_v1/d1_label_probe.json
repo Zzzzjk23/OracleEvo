@@ -1,0 +1,137 @@
+{
+ "cards_on_those_mutants": 15,
+ "distinct_units": 213,
+ "labels": {
+  "constant_and_equal": 226,
+  "differs": 14
+ },
+ "mutants_differing": {
+  "mech2:sqlite3ExprCodeTarget#046": 7
+ },
+ "repeats": 30,
+ "restored_in_original_order": 7,
+ "scored_cells": {
+  "by_batch_outcome": {
+   "F1": 1220,
+   "F2": 321,
+   "Hit": 81
+  },
+  "cells": 1622,
+  "different": 0,
+  "targets": 122,
+  "targets_different": {},
+  "transitions": {}
+ },
+ "side_texts_missing": 0,
+ "success_labels_differing": 12,
+ "units": [
+  {
+   "alone": {
+    "F2": 30
+   },
+   "candidate": "c93ada823031",
+   "db_id": "sqlite-0120",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 55,
+   "sequence": 15475
+  },
+  {
+   "alone": {
+    "F2": 30
+   },
+   "candidate": "c93ada823031",
+   "db_id": "sqlite-0021",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 26,
+   "sequence": 14853
+  },
+  {
+   "alone": {
+    "F1": 30
+   },
+   "candidate": "dfe5676ebf17",
+   "db_id": "sqlite-0016",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 16,
+   "sequence": 17359
+  },
+  {
+   "alone": {
+    "target_unknown": 30
+   },
+   "candidate": "c93ada823031",
+   "db_id": "sqlite-0016",
+   "in_context": [
+    "F2",
+    "F2"
+   ],
+   "label": "F2",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 16,
+   "sequence": 17359
+  },
+  {
+   "alone": {
+    "F2": 30
+   },
+   "candidate": "c93ada823031",
+   "db_id": "sqlite-0124",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 52,
+   "sequence": 17138
+  },
+  {
+   "alone": {
+    "F1": 3,
+    "Hit": 27
+   },
+   "candidate": "c93ada823031",
+   "db_id": "sqlite-0124",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 37,
+   "sequence": 17138
+  },
+  {
+   "alone": {
+    "F1": 30
+   },
+   "candidate": "b42d9198315f",
+   "db_id": "sqlite-0016",
+   "in_context": [
+    "Hit",
+    "Hit"
+   ],
+   "label": "Hit",
+   "mutant_id": "mech2:sqlite3ExprCodeTarget#046",
+   "q_idx": 26,
+   "sequence": 17359
+  }
+ ],
+ "units_constant_and_equal": 206,
+ "units_differing": 7
+}

@@ -1,0 +1,32 @@
+id: sqlite-0173
+candidate_id: cand-0274
+title: Fix the xBestIndex method of the pragma virtual table so that it correctly gives a higher cost
+  to plans where the schema hidden parameter is unconstrained. Fix for the problem reported by [forum:/for…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/cf84ae0189ced4937662feebfcc855d64a5232a1
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/85b6a8b6705fb77a
+fix:
+  fossil:
+  - bc516ff5202ee6e9834266bf755fe26e30ac557dcc7975ca7a06dfe33874fcd2
+  git_fixed: cf84ae0189ced4937662feebfcc855d64a5232a1
+  git_buggy: 4a402b80c59d4d3f929544e8eea54e8e5965700a
+  date: '2024-03-24T21:10:45+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 3
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/pragma.c
+  functions:
+  - src/pragma.c:pragmaVtabBestIndex
+features:
+- foreign_key
+- join
+split: heldout
+notes: test case from regression-test (test/pragma4.test:6.0)

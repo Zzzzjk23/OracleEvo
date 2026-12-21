@@ -1,0 +1,35 @@
+id: sqlite-0306
+candidate_id: cand-0526
+title: Fix sqlite3ExprAnalyzeAggregate() so that it does not translate expression in subqueries, as a
+  fix for [bugs:/info/2026-11-07T18:33:11Z|Bug 2026-11-07T18:33:11Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/5753ef1cb769ae3088ec3a5c22b4fdbe7e6eba8d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - a07a6ca1dbe071021dea070e6439a0e2972da0787bd9c2d828b52cac05a1cd5b
+  git_fixed: 5753ef1cb769ae3088ec3a5c22b4fdbe7e6eba8d
+  git_buggy: e23390d38a56a61d76f58ca81b028314e6985fe0
+  date: '2026-11-07T18:57:48+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:analyzeAggregate
+features:
+- aggregate
+- fn:sum
+- group_by
+- index
+- subquery
+split: heldout
+notes: test case from regression-test (test/indexexpr1.test:indexexpr1-2800)

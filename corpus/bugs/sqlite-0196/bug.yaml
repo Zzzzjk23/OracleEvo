@@ -1,0 +1,34 @@
+id: sqlite-0196
+candidate_id: cand-0303
+title: In rtree.c, ensure that the pReadAux statement is reset whenever the bAuxValid flag is cleared.
+  Possible fix for [forum:/forumpost/3e45ed31d8 | forum post 3e45ed31d8].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/194f0bada7d7dc5ec5394dd7653de0073b8568d6
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/3e45ed31d8
+fix:
+  fossil:
+  - 1740f9a09850f6647fc1f6384353d89a1ac0b2b15c429b576b6014eada71937e
+  git_fixed: 194f0bada7d7dc5ec5394dd7653de0073b8568d6
+  git_buggy: 08f8111bd8145ec6ba364f7fbca1203703851623
+  date: '2025-07-14T15:34:11+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 7
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/rtree.c:resetCursor
+features:
+- exists
+- subquery
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/rtree/rtreeH.test:rtreeH-320)

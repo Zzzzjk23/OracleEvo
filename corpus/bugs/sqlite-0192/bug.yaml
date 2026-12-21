@@ -1,0 +1,40 @@
+id: sqlite-0192
+candidate_id: cand-0297
+title: Improve the accuracy of affinity and collating sequence analysis for NATURAL JOINs to the left
+  of RIGHT JOINs where source tables are views or subqueries. Initial problem report in [forum:/forumpost/…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/342ef63e638e167ef16e8fff5bc109e2aa3de344
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/829306db47
+fix:
+  fossil:
+  - f184d1d236e47962658a4639d9533f67a525b74cfe0f06c93e9b85fdcd02a15f
+  git_fixed: 342ef63e638e167ef16e8fff5bc109e2aa3de344
+  git_buggy: d84bbac8be02e81c32a52765c02dd17996ac3841
+  date: '2025-06-02T18:34:17+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  - src/select.c
+  - src/sqliteInt.h
+  functions:
+  - src/expr.c:sqlite3ExprAffinity
+  - src/expr.c:sqlite3ExprCollSeq
+  - src/select.c:sqlite3ProcessJoin
+features:
+- cast
+- join
+- join_left
+- join_natural
+- join_right
+- subquery
+split: heldout
+notes: test case from regression-test (test/joinH.test:15.1)

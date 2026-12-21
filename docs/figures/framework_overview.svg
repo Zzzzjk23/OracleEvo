@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,&quot;Noto Sans SC&quot;,sans-serif" viewBox="0 0 760 600" role="img" aria-label="慢回路造 oracle，快回路用 oracle，五层记忆连接两边" font-size="13">
+ <rect width="760" height="600" fill="#ffffff"/>
+ <defs>
+  <marker id="fw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+   <path d="M0 0L10 5L0 10z" fill="#8a8a85"/>
+  </marker>
+ </defs>
+ <text x="24" y="30" font-size="15" font-weight="600" fill="#1a1a19">慢回路造 oracle，快回路用 oracle，五层记忆连接两边</text>
+ <text x="24" y="52" font-size="11.5" fill="#5c5c57">bug 种群与 oracle 种群在慢回路里共同进化；箭头即数据流向</text>
+ <g>
+  <rect x="24" y="72" width="712" height="136" rx="8" fill="none" stroke="#c9c9c3" stroke-width="1.25"/>
+  <text x="40" y="94" font-weight="600" fill="#1a1a19">慢回路 · 离线，以小时到天计</text>
+ </g>
+ <g>
+  <rect x="24" y="272" width="712" height="120" rx="8" fill="#2a6fdb" fill-opacity="0.06" stroke="#2a6fdb" stroke-width="2"/>
+  <text x="40" y="294" font-weight="600" fill="#1a1a19">Oracle 记忆 · 五层，两条回路共用</text>
+ </g>
+ <g>
+  <rect x="24" y="456" width="712" height="120" rx="8" fill="none" stroke="#c9c9c3" stroke-width="1.25"/>
+  <text x="40" y="478" font-weight="600" fill="#1a1a19">快回路 · 在线，SQLancer 速度</text>
+ </g>
+ <g fill="none" stroke="#8a8a85" stroke-width="1.25">
+  <path d="M368 148H392" marker-end="url(#fw-arrow)"/>
+  <path d="M544 148H568" marker-end="url(#fw-arrow)"/>
+  <path d="M116 208V272" marker-end="url(#fw-arrow)"/>
+  <path d="M380 272V208" marker-end="url(#fw-arrow)"/>
+  <path d="M292 392V488" marker-end="url(#fw-arrow)"/>
+  <path d="M644 488V392" marker-end="url(#fw-arrow)"/>
+  <path d="M192 524H216" marker-end="url(#fw-arrow)"/>
+  <path d="M368 524H392" marker-end="url(#fw-arrow)"/>
+  <path d="M544 524H568" marker-end="url(#fw-arrow)"/>
+ </g>
+ <g>
+  <rect x="40" y="104" width="152" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="52" y="128" font-weight="600" fill="#1a1a19">出题人（bug 种群）</text>
+  <text x="52" y="144" font-size="11.5" fill="#5c5c57">以真实 bug 为模具，</text>
+  <text x="52" y="160" font-size="11.5" fill="#5c5c57">专挑池子抓不到的题</text>
+  <text x="52" y="176" font-size="11.5" fill="#5c5c57">约束：可解、像真 bug</text>
+ </g>
+ <g>
+  <rect x="216" y="104" width="152" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="228" y="128" font-weight="600" fill="#1a1a19">合成器</text>
+  <text x="228" y="144" font-size="11.5" fill="#5c5c57">读任务卡，翻成需求</text>
+  <text x="228" y="160" font-size="11.5" fill="#5c5c57">先组合原语，不够调 LLM</text>
+  <text x="228" y="176" font-size="11.5" fill="#5c5c57">在出错版上当场试抓</text>
+ </g>
+ <g>
+  <rect x="392" y="104" width="152" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="404" y="128" font-weight="600" fill="#1a1a19">证伪器</text>
+  <text x="404" y="144" font-size="11.5" fill="#5c5c57">证明器 → 推断 Pre</text>
+  <text x="404" y="160" font-size="11.5" fill="#5c5c57">→ 冗余检查 → 影子运行</text>
+  <text x="404" y="176" font-size="11.5" fill="#5c5c57">按参考语义判对错</text>
+ </g>
+ <g>
+  <rect x="568" y="104" width="152" height="88" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="580" y="128" font-weight="600" fill="#1a1a19">三种结论</text>
+  <text x="580" y="144" font-size="11.5" fill="#5c5c57">晋升：带 Pre 进池</text>
+  <text x="580" y="160" font-size="11.5" fill="#5c5c57">打回：附反例重提</text>
+  <text x="580" y="176" font-size="11.5" fill="#5c5c57">淘汰：冗余或无用</text>
+ </g>
+ <g>
+  <rect x="40" y="304" width="123" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="52" y="328" font-weight="600" fill="#1a1a19">原语库</text>
+  <text x="52" y="344" font-size="11.5" fill="#5c5c57">已证明的变换，</text>
+  <text x="52" y="360" font-size="11.5" fill="#5c5c57">各带 Pre</text>
+ </g>
+ <g>
+  <rect x="179" y="304" width="123" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="191" y="328" font-weight="600" fill="#1a1a19">候选档案</text>
+  <text x="191" y="344" font-size="11.5" fill="#5c5c57">按标签分格，</text>
+  <text x="191" y="360" font-size="11.5" fill="#5c5c57">每格留最好的</text>
+ </g>
+ <g>
+  <rect x="318" y="304" width="123" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="330" y="328" font-weight="600" fill="#1a1a19">证据账本</text>
+  <text x="330" y="344" font-size="11.5" fill="#5c5c57">抓获向量、误报、</text>
+  <text x="330" y="360" font-size="11.5" fill="#5c5c57">证明结论、成本</text>
+ </g>
+ <g>
+  <rect x="457" y="304" width="123" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="469" y="328" font-weight="600" fill="#1a1a19">反例库</text>
+  <text x="469" y="344" font-size="11.5" fill="#5c5c57">陷阱签名：特征、</text>
+  <text x="469" y="360" font-size="11.5" fill="#5c5c57">解释、原始反例</text>
+ </g>
+ <g>
+  <rect x="596" y="304" width="123" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="608" y="328" font-weight="600" fill="#1a1a19">缺口图</text>
+  <text x="608" y="344" font-size="11.5" fill="#5c5c57">任务卡：位置、</text>
+  <text x="608" y="360" font-size="11.5" fill="#5c5c57">形态、漏掉原因</text>
+ </g>
+ <g>
+  <rect x="40" y="488" width="152" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="52" y="512" font-weight="600" fill="#1a1a19">查询生成器</text>
+  <text x="52" y="528" font-size="11.5" fill="#5c5c57">照常生成，包括</text>
+  <text x="52" y="544" font-size="11.5" fill="#5c5c57">NULL、空表等角落</text>
+ </g>
+ <g>
+  <rect x="216" y="488" width="152" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="228" y="512" font-weight="600" fill="#1a1a19">调度器</text>
+  <text x="228" y="528" font-size="11.5" fill="#5c5c57">按 Pre 把查询分给</text>
+  <text x="228" y="544" font-size="11.5" fill="#5c5c57">适用的 oracle</text>
+ </g>
+ <g>
+  <rect x="392" y="488" width="152" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="404" y="512" font-weight="600" fill="#1a1a19">执行器</text>
+  <text x="404" y="528" font-size="11.5" fill="#5c5c57">在最新版上执行，</text>
+  <text x="404" y="544" font-size="11.5" fill="#5c5c57">比较两边结果</text>
+ </g>
+ <g>
+  <rect x="568" y="488" width="152" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8a8a85" stroke-width="1.25"/>
+  <text x="580" y="512" font-weight="600" fill="#1a1a19">约简与过滤</text>
+  <text x="580" y="528" font-size="11.5" fill="#5c5c57">约简后比对陷阱签名，</text>
+  <text x="580" y="544" font-size="11.5" fill="#5c5c57">按参考语义复核</text>
+ </g>
+ <text x="124" y="244" font-size="11.5" fill="#5c5c57">写：练习题、候选、证据、反例、Pre</text>
+ <text x="388" y="244" font-size="11.5" fill="#5c5c57">读：任务卡、样板、原语、陷阱</text>
+ <text x="284" y="428" text-anchor="end" font-size="11.5" fill="#5c5c57">读：已晋升 oracle、Pre、陷阱签名</text>
+ <text x="636" y="428" text-anchor="end" font-size="11.5" fill="#5c5c57">写：新 bug、漏网 bug、误报</text>
+</svg>

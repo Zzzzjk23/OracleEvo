@@ -1,0 +1,1189 @@
+cohort,group,left,right,metric,left_value,right_value,difference,n_targets,n_functions,n_nonzero_targets,n_nonzero_functions,loo_min,loo_max,loo_min_drops,loo_max_drops,function_equal,binary_equal,missing_low,missing_high,unit,primary
+G14,Hist,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,True
+G14,Hist,L,R,D,97.48387897,97.16344246,0.3204365079,14,4,11,4,0.0129419192,0.5072916667,computeNumericType,sqlite3ExprCodeTarget,0.3101128472,0.3450854701,NA,NA,per 100 inputs,False
+G14,Hist,L,R,R,19.71106151,4.13312252,15.57793899,14,4,10,3,7.438802083,21.80911458,sqlite3AtoF,sqlite3ExprCodeTarget,12.26378038,16.4521234,NA,NA,per 100 inputs,False
+G14,Hist,L,R,R_high,19.71106151,4.13312252,15.57793899,14,4,10,3,7.438802083,21.80911458,sqlite3AtoF,sqlite3ExprCodeTarget,12.26378038,16.4521234,NA,NA,per 100 inputs,False
+G14,Hist,L,R,O,8.532986111,1.924975198,6.608010913,14,4,9,2,4.520507812,9.251215278,sqlite3AtoF,sqlite3ExprCodeTarget,5.36150897,7.006143162,NA,NA,per 100 inputs,False
+G14,Hist,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Hist,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,L,R,ever_R,71.42857143,65.83333333,5.595238095,14,4,3,2,0.2916666667,7.833333333,sqlite3AtoF,sqlite3ExprCodeTarget,3.75,3.102564103,NA,NA,pp,False
+G14,Hist,L,R,ever_O,64.28571429,50.14285714,14.14285714,14,4,8,2,0.125,19.8,sqlite3AtoF,sqlite3ExprCodeTarget,8.291666667,8.307692308,NA,NA,pp,False
+G14,Hist,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,L,R,sides,1456.628571,1437.65619,18.97238095,14,4,14,4,2.917575758,28.50266667,computeNumericType,sqlite3ExprCodeTarget,18.23444444,21.05641026,NA,NA,count,False
+G14,Hist,L,R,alarms,0.0142857143,0.0088095238,0.0054761905,14,4,1,1,0,0.0095833333,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,0.0191666667,0.0058974359,NA,NA,count,False
+G14,Hist,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,Hist,L,V,D,97.48387897,99.07242063,-1.588541667,14,4,9,4,-2.688802083,-0.8854166667,sqlite3AtoF,computeNumericType,-2.728949653,-1.690705128,NA,NA,per 100 inputs,False
+G14,Hist,L,V,R,19.71106151,4.610615079,15.10044643,14,4,10,3,7.037760417,21.140625,sqlite3AtoF,sqlite3ExprCodeTarget,11.91840278,15.88942308,NA,NA,per 100 inputs,False
+G14,Hist,L,V,R_high,19.71106151,4.610615079,15.10044643,14,4,10,3,7.037760417,21.140625,sqlite3AtoF,sqlite3ExprCodeTarget,11.91840278,15.88942308,NA,NA,per 100 inputs,False
+G14,Hist,L,V,O,8.532986111,1.579861111,6.953125,14,4,9,2,4.6484375,9.734375,sqlite3AtoF,sqlite3ExprCodeTarget,5.60546875,7.371794872,NA,NA,per 100 inputs,False
+G14,Hist,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Hist,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,L,V,ever_R,71.42857143,58.0952381,13.33333333,14,4,2,1,0,18.66666667,sqlite3AtoF,sqlite3ExprCodeTarget,7.777777778,7.179487179,NA,NA,pp,False
+G14,Hist,L,V,ever_O,64.28571429,43.33333333,20.95238095,14,4,3,1,0,29.33333333,sqlite3AtoF,sqlite3ExprCodeTarget,12.22222222,14.87179487,NA,NA,pp,False
+G14,Hist,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,L,V,sides,1456.628571,1610.057143,-153.4285714,14,4,14,4,-174.48,-134.1818182,sqlite3ExprCodeTarget,computeNumericType,-183.4555556,-148.574359,NA,NA,count,False
+G14,Hist,L,V,alarms,0.0142857143,0,0.0142857143,14,4,1,1,0,0.025,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,0.05,0.0153846154,NA,NA,count,False
+G14,Hist,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,Hist,V,R,D,99.07242063,97.16344246,1.908978175,14,4,14,4,0.8983585859,3.131076389,computeNumericType,sqlite3AtoF,3.0390625,2.035790598,NA,NA,per 100 inputs,False
+G14,Hist,V,R,R,4.610615079,4.13312252,0.4774925595,14,4,10,3,0.279592803,0.6684895833,computeNumericType,sqlite3ExprCodeTarget,0.3453776042,0.5627003205,NA,NA,per 100 inputs,False
+G14,Hist,V,R,R_high,4.610615079,4.13312252,0.4774925595,14,4,10,3,0.279592803,0.6684895833,computeNumericType,sqlite3ExprCodeTarget,0.3453776042,0.5627003205,NA,NA,per 100 inputs,False
+G14,Hist,V,R,O,1.579861111,1.924975198,-0.3451140873,14,4,9,2,-0.4831597222,-0.1279296875,sqlite3ExprCodeTarget,sqlite3AtoF,-0.2439597801,-0.3656517094,NA,NA,per 100 inputs,False
+G14,Hist,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Hist,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,V,R,ever_R,58.0952381,65.83333333,-7.738095238,14,4,3,2,-10.83333333,0.2916666667,sqlite3ExprCodeTarget,sqlite3AtoF,-4.027777778,-4.076923077,NA,NA,pp,False
+G14,Hist,V,R,ever_O,43.33333333,50.14285714,-6.809523809,14,4,8,2,-9.533333333,0.125,sqlite3ExprCodeTarget,sqlite3AtoF,-3.930555556,-6.564102564,NA,NA,pp,False
+G14,Hist,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Hist,V,R,sides,1610.057143,1437.65619,172.4009524,14,4,14,4,137.0993939,202.9826667,computeNumericType,sqlite3ExprCodeTarget,201.69,169.6307692,NA,NA,count,False
+G14,Hist,V,R,alarms,0,0.0088095238,-0.0088095238,14,4,1,1,-0.0154166667,0,sqlite3AtoF,optimizeAggregateUseOfIndexedExpr,-0.0308333333,-0.0094871795,NA,NA,count,False
+G14,Hist,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Old59,L,R,old_any,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,Old59,L,V,old_any,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,Old59,V,R,old_any,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,Old59,L,R,old_preselected,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,Old59,L,V,old_preselected,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,Old59,V,R,old_preselected,0,0,0,14,4,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G14,M0,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M0,L,R,D,48.31349206,47.46124752,0.8522445437,14,4,14,4,0.3694661458,1.138454861,sqlite3AtoF,sqlite3ExprCodeTarget,1.029911748,0.8937633547,NA,NA,per 100 inputs,False
+G14,M0,L,R,R,8.965773809,2.131696429,6.834077381,14,4,10,3,4.08499053,9.567708333,computeNumericType,sqlite3ExprCodeTarget,7.316080729,7.256610577,NA,NA,per 100 inputs,False
+G14,M0,L,R,R_high,8.965773809,2.131696429,6.834077381,14,4,10,3,4.08499053,9.567708333,computeNumericType,sqlite3ExprCodeTarget,7.316080729,7.256610577,NA,NA,per 100 inputs,False
+G14,M0,L,R,O,4.575892857,1.153893849,3.421999008,14,4,9,2,1.162799874,4.790798611,computeNumericType,sqlite3ExprCodeTarget,3.459382234,3.647168803,NA,NA,per 100 inputs,False
+G14,M0,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M0,L,R,ever_D,59.52380952,59.52380952,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,L,R,ever_R,40.47619048,38.21428571,2.261904762,14,4,5,1,0,3.166666667,sqlite3AtoF,sqlite3ExprCodeTarget,1.319444444,1.41025641,NA,NA,pp,False
+G14,M0,L,R,ever_O,35.71428571,29.4047619,6.309523809,14,4,6,1,0,8.833333333,sqlite3AtoF,sqlite3ExprCodeTarget,3.680555556,4.487179487,NA,NA,pp,False
+G14,M0,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,L,R,sides,439.9047619,435.4190476,4.485714286,14,4,13,3,0.6545454545,6.626666667,computeNumericType,sqlite3ExprCodeTarget,4.861111111,4.938461539,NA,NA,count,False
+G14,M0,L,R,alarms,0,0.0047619048,-0.0047619048,14,4,2,1,-0.0083333333,0,sqlite3AtoF,sqlite3ExprCodeTarget,-0.0041666667,-0.0051282051,NA,NA,count,False
+G14,M0,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M0,L,V,D,48.31349206,58.58134921,-10.26785714,14,4,14,4,-14.50737847,-7.586805556,sqlite3AtoF,sqlite3ExprCodeTarget,-11.84172454,-10.61698718,NA,NA,per 100 inputs,False
+G14,M0,L,V,R,8.965773809,2.560763889,6.405009921,14,4,10,3,3.748421717,8.967013889,computeNumericType,sqlite3ExprCodeTarget,6.514033565,6.777510684,NA,NA,per 100 inputs,False
+G14,M0,L,V,R_high,8.965773809,2.560763889,6.405009921,14,4,10,3,3.748421717,8.967013889,computeNumericType,sqlite3ExprCodeTarget,6.514033565,6.777510684,NA,NA,per 100 inputs,False
+G14,M0,L,V,O,4.575892857,1.078869048,3.497023809,14,4,9,2,1.112689394,4.895833333,computeNumericType,sqlite3ExprCodeTarget,3.569878472,3.725961539,NA,NA,per 100 inputs,False
+G14,M0,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M0,L,V,ever_D,59.52380952,59.52380952,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,L,V,ever_R,40.47619048,35.71428571,4.761904762,14,4,2,1,0,6.666666667,sqlite3AtoF,sqlite3ExprCodeTarget,2.777777778,2.564102564,NA,NA,pp,False
+G14,M0,L,V,ever_O,35.71428571,28.57142857,7.142857143,14,4,3,1,0,10,sqlite3AtoF,sqlite3ExprCodeTarget,4.166666667,5.128205128,NA,NA,pp,False
+G14,M0,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,L,V,sides,439.9047619,466.2857143,-26.38095238,14,4,13,3,-29.73333333,-19.03030303,sqlite3ExprCodeTarget,computeNumericType,-23.55555556,-25.53846154,NA,NA,count,False
+G14,M0,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M0,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M0,V,R,D,58.58134921,47.46124752,11.12010169,14,4,14,4,8.725260417,14.87684462,sqlite3ExprCodeTarget,sqlite3AtoF,12.87163628,11.51075053,NA,NA,per 100 inputs,False
+G14,M0,V,R,R,2.560763889,2.131696429,0.4290674603,14,4,10,3,0.2938034188,0.6006944444,optimizeAggregateUseOfIndexedExpr,sqlite3ExprCodeTarget,0.8020471644,0.4790998932,NA,NA,per 100 inputs,False
+G14,M0,V,R,R_high,2.560763889,2.131696429,0.4290674603,14,4,10,3,0.2938034188,0.6006944444,optimizeAggregateUseOfIndexedExpr,sqlite3ExprCodeTarget,0.8020471644,0.4790998932,NA,NA,per 100 inputs,False
+G14,M0,V,R,O,1.078869048,1.153893849,-0.0750248016,14,4,9,2,-0.2001953125,0.0501104798,sqlite3AtoF,computeNumericType,-0.1104962384,-0.078792735,NA,NA,per 100 inputs,False
+G14,M0,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M0,V,R,ever_D,59.52380952,59.52380952,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,V,R,ever_R,35.71428571,38.21428571,-2.5,14,4,5,1,-3.5,0,sqlite3ExprCodeTarget,sqlite3AtoF,-1.458333333,-1.153846154,NA,NA,pp,False
+G14,M0,V,R,ever_O,28.57142857,29.4047619,-0.8333333333,14,4,6,1,-1.166666667,0,sqlite3ExprCodeTarget,sqlite3AtoF,-0.4861111111,-0.641025641,NA,NA,pp,False
+G14,M0,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M0,V,R,sides,466.2857143,435.4190476,30.86666667,14,4,13,3,19.68484848,36.36,computeNumericType,sqlite3ExprCodeTarget,28.41666667,30.47692308,NA,NA,count,False
+G14,M0,V,R,alarms,0,0.0047619048,-0.0047619048,14,4,2,1,-0.0083333333,0,sqlite3AtoF,sqlite3ExprCodeTarget,-0.0041666667,-0.0051282051,NA,NA,count,False
+G14,M0,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M1,L,R,D,98.02827381,97.76506696,0.2632068452,14,4,6,3,-0.1318359375,0.4466145833,sqlite3AtoF,sqlite3ExprCodeTarget,0.0802951389,0.2834535256,NA,NA,per 100 inputs,False
+G14,M1,L,R,R,19.58085317,4.127604167,15.45324901,14,4,10,3,7.418619792,21.63454861,sqlite3AtoF,sqlite3ExprCodeTarget,12.17303241,16.33246528,NA,NA,per 100 inputs,False
+G14,M1,L,R,R_high,19.58085317,4.127604167,15.45324901,14,4,10,3,7.418619792,21.63454861,sqlite3AtoF,sqlite3ExprCodeTarget,12.17303241,16.33246528,NA,NA,per 100 inputs,False
+G14,M1,L,R,O,8.364335318,1.931113591,6.433221726,14,4,9,2,4.560546875,9.006510417,sqlite3AtoF,sqlite3ExprCodeTarget,5.272894965,6.813902244,NA,NA,per 100 inputs,False
+G14,M1,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M1,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,R,ever_R,71.42857143,65.5952381,5.833333333,14,4,3,2,0.2083333333,8.166666667,sqlite3AtoF,sqlite3ExprCodeTarget,3.75,3.205128205,NA,NA,pp,False
+G14,M1,L,R,ever_O,64.28571429,49.64285714,14.64285714,14,4,5,1,0,20.5,sqlite3AtoF,sqlite3ExprCodeTarget,8.541666667,8.846153846,NA,NA,pp,False
+G14,M1,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,R,sides,1335.238095,1316.604762,18.63333333,14,4,14,4,0.9696969697,28.16666667,computeNumericType,sqlite3ExprCodeTarget,18.52777778,20.4974359,NA,NA,count,False
+G14,M1,L,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M1,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M1,L,V,D,98.02827381,98.95833333,-0.9300595238,14,4,5,3,-1.183712121,-0.4407051282,computeNumericType,optimizeAggregateUseOfIndexedExpr,-2.105034722,-0.9014423077,NA,NA,per 100 inputs,False
+G14,M1,L,V,R,19.58085317,4.520089286,15.06076389,14,4,10,3,6.93359375,21.08506944,sqlite3AtoF,sqlite3ExprCodeTarget,11.74768519,15.85870726,NA,NA,per 100 inputs,False
+G14,M1,L,V,R_high,19.58085317,4.520089286,15.06076389,14,4,10,3,6.93359375,21.08506944,sqlite3AtoF,sqlite3ExprCodeTarget,11.74768519,15.85870726,NA,NA,per 100 inputs,False
+G14,M1,L,V,O,8.364335318,1.475694444,6.888640873,14,4,9,2,4.6875,9.644097222,sqlite3AtoF,sqlite3ExprCodeTarget,5.580873843,7.298344017,NA,NA,per 100 inputs,False
+G14,M1,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M1,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M1,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M1,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,L,V,sides,1335.238095,1478.095238,-142.8571429,14,4,14,4,-181.3333333,-116.3636364,sqlite3AtoF,computeNumericType,-184.5555556,-142.3589744,NA,NA,count,False
+G14,M1,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M1,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M1,V,R,D,98.95833333,97.76506696,1.193266369,14,4,8,3,0.7451923077,1.540364583,optimizeAggregateUseOfIndexedExpr,sqlite3ExprCodeTarget,2.185329861,1.184895833,NA,NA,per 100 inputs,False
+G14,M1,V,R,R,4.520089286,4.127604167,0.392485119,14,4,10,3,0.165719697,0.5494791667,computeNumericType,sqlite3ExprCodeTarget,0.4253472222,0.4737580128,NA,NA,per 100 inputs,False
+G14,M1,V,R,R_high,4.520089286,4.127604167,0.392485119,14,4,10,3,0.165719697,0.5494791667,computeNumericType,sqlite3ExprCodeTarget,0.4253472222,0.4737580128,NA,NA,per 100 inputs,False
+G14,M1,V,R,O,1.475694444,1.931113591,-0.4554191468,14,4,9,2,-0.6375868056,-0.126953125,sqlite3ExprCodeTarget,sqlite3AtoF,-0.3079788773,-0.4844417735,NA,NA,per 100 inputs,False
+G14,M1,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M1,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,V,R,ever_R,57.14285714,65.5952381,-8.452380952,14,4,3,2,-11.83333333,0.2083333333,sqlite3ExprCodeTarget,sqlite3AtoF,-4.583333333,-4.487179487,NA,NA,pp,False
+G14,M1,V,R,ever_O,42.85714286,49.64285714,-6.785714286,14,4,5,1,-9.5,0,sqlite3ExprCodeTarget,sqlite3AtoF,-3.958333333,-6.538461539,NA,NA,pp,False
+G14,M1,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M1,V,R,sides,1478.095238,1316.604762,161.4904762,14,4,14,4,117.3333333,208.6083333,computeNumericType,sqlite3AtoF,203.0833333,162.8564103,NA,NA,count,False
+G14,M1,V,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M1,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M2,L,R,D,98.46850198,98.47439236,-0.005890377,14,4,4,2,-0.02734375,0.0146901709,sqlite3ExprCodeTarget,optimizeAggregateUseOfIndexedExpr,-0.0564236111,-0.0063434829,NA,NA,per 100 inputs,False
+G14,M2,L,R,R,20.66592262,4.417472718,16.2484499,14,4,10,3,7.296549479,22.74782986,sqlite3AtoF,sqlite3ExprCodeTarget,12.55714699,17.11571848,NA,NA,per 100 inputs,False
+G14,M2,L,R,R_high,20.66592262,4.417472718,16.2484499,14,4,10,3,7.296549479,22.74782986,sqlite3AtoF,sqlite3ExprCodeTarget,12.55714699,17.11571848,NA,NA,per 100 inputs,False
+G14,M2,L,R,O,9.077380952,2.096664186,6.980716766,14,4,9,2,4.467773438,9.773003472,sqlite3AtoF,sqlite3ExprCodeTarget,5.561342593,7.423544338,NA,NA,per 100 inputs,False
+G14,M2,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M2,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,R,ever_R,71.42857143,66.9047619,4.523809524,14,4,3,2,0.4166666667,6.333333333,sqlite3AtoF,sqlite3ExprCodeTarget,3.333333333,2.564102564,NA,NA,pp,False
+G14,M2,L,R,ever_O,64.28571429,50.35714286,13.92857143,14,4,3,1,0,19.5,sqlite3AtoF,sqlite3ExprCodeTarget,8.125,8.076923077,NA,NA,pp,False
+G14,M2,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,R,sides,1511.619048,1500.828571,10.79047619,14,4,14,4,1.096969697,17.18666667,computeNumericType,sqlite3ExprCodeTarget,9.611111111,12.05128205,NA,NA,count,False
+G14,M2,L,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M2,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M2,L,V,D,98.46850198,99.52876984,-1.060267857,14,4,3,2,-1.85546875,-0.5809294872,sqlite3AtoF,optimizeAggregateUseOfIndexedExpr,-2.294921875,-1.141826923,NA,NA,per 100 inputs,False
+G14,M2,L,V,R,20.66592262,5.288938492,15.37698413,14,4,10,3,7.03125,21.52777778,sqlite3AtoF,sqlite3ExprCodeTarget,12.09490741,16.13915598,NA,NA,per 100 inputs,False
+G14,M2,L,V,R_high,20.66592262,5.288938492,15.37698413,14,4,10,3,7.03125,21.52777778,sqlite3AtoF,sqlite3ExprCodeTarget,12.09490741,16.13915598,NA,NA,per 100 inputs,False
+G14,M2,L,V,O,9.077380952,1.959325397,7.118055556,14,4,9,2,4.6875,9.965277778,sqlite3AtoF,sqlite3ExprCodeTarget,5.714699074,7.565438034,NA,NA,per 100 inputs,False
+G14,M2,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M2,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,V,ever_R,71.42857143,61.9047619,9.523809524,14,4,2,1,0,13.33333333,sqlite3AtoF,sqlite3ExprCodeTarget,5.555555556,5.128205128,NA,NA,pp,False
+G14,M2,L,V,ever_O,64.28571429,45.23809524,19.04761905,14,4,3,1,0,26.66666667,sqlite3AtoF,sqlite3ExprCodeTarget,11.11111111,12.82051282,NA,NA,pp,False
+G14,M2,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,L,V,sides,1511.619048,1628.952381,-117.3333333,14,4,14,4,-136.6666667,-106.2564103,sqlite3AtoF,optimizeAggregateUseOfIndexedExpr,-148.5555556,-114.8717949,NA,NA,count,False
+G14,M2,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M2,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M2,V,R,D,99.52876984,98.47439236,1.05437748,14,4,5,2,0.5956196581,1.84516059,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,2.238498264,1.13548344,NA,NA,per 100 inputs,False
+G14,M2,V,R,R,5.288938492,4.417472718,0.8714657738,14,4,10,3,0.2652994792,1.220052083,sqlite3AtoF,sqlite3ExprCodeTarget,0.4622395833,0.9765625,NA,NA,per 100 inputs,False
+G14,M2,V,R,R_high,5.288938492,4.417472718,0.8714657738,14,4,10,3,0.2652994792,1.220052083,sqlite3AtoF,sqlite3ExprCodeTarget,0.4622395833,0.9765625,NA,NA,per 100 inputs,False
+G14,M2,V,R,O,1.959325397,2.096664186,-0.1373387897,14,4,9,2,-0.2197265625,-0.0149936869,sqlite3AtoF,computeNumericType,-0.1533564815,-0.1418936966,NA,NA,per 100 inputs,False
+G14,M2,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M2,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,V,R,ever_R,61.9047619,66.9047619,-5,14,4,3,2,-7,0.4166666667,sqlite3ExprCodeTarget,sqlite3AtoF,-2.222222222,-2.564102564,NA,NA,pp,False
+G14,M2,V,R,ever_O,45.23809524,50.35714286,-5.119047619,14,4,3,1,-7.166666667,0,sqlite3ExprCodeTarget,sqlite3AtoF,-2.986111111,-4.743589744,NA,NA,pp,False
+G14,M2,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M2,V,R,sides,1628.952381,1500.828571,128.1238095,14,4,14,4,114.0666667,150.2166667,computeNumericType,sqlite3AtoF,158.1666667,126.9230769,NA,NA,count,False
+G14,M2,V,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M2,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3,L,R,D,96.05654762,95.3562128,0.7003348214,14,4,5,3,-0.0958806818,1.225585938,computeNumericType,sqlite3AtoF,0.7877604167,0.7542067308,NA,NA,per 100 inputs,False
+G14,M3,L,R,R,19.63045635,4.095982143,15.53447421,14,4,10,3,7.672526042,21.74826389,sqlite3AtoF,sqlite3ExprCodeTarget,12.51989294,16.41993857,NA,NA,per 100 inputs,False
+G14,M3,L,R,R_high,19.63045635,4.095982143,15.53447421,14,4,10,3,7.672526042,21.74826389,sqlite3AtoF,sqlite3ExprCodeTarget,12.51989294,16.41993857,NA,NA,per 100 inputs,False
+G14,M3,L,R,O,8.519345238,1.903831845,6.615513393,14,4,9,2,4.653320312,9.26171875,sqlite3AtoF,sqlite3ExprCodeTarget,5.41015625,7.010216346,NA,NA,per 100 inputs,False
+G14,M3,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,R,ever_R,71.42857143,65.47619048,5.952380952,14,4,3,2,0.4166666667,8.333333333,sqlite3AtoF,sqlite3ExprCodeTarget,4.166666667,3.333333333,NA,NA,pp,False
+G14,M3,L,R,ever_O,64.28571429,50.35714286,13.92857143,14,4,3,1,0,19.5,sqlite3AtoF,sqlite3ExprCodeTarget,8.125,8.076923077,NA,NA,pp,False
+G14,M3,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,R,sides,1476.571429,1452.095238,24.47619048,14,4,14,4,3.351515152,36,computeNumericType,sqlite3ExprCodeTarget,24.61666667,27.00512821,NA,NA,count,False
+G14,M3,L,R,alarms,0.0714285714,0.044047619,0.0273809524,14,4,1,1,0,0.0479166667,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,0.0958333333,0.0294871795,NA,NA,count,False
+G14,M3,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3,L,V,D,96.05654762,98.95833333,-2.901785714,14,4,5,3,-5.078125,-0.8522727273,sqlite3AtoF,computeNumericType,-4.557291667,-3.125,NA,NA,per 100 inputs,False
+G14,M3,L,V,R,19.63045635,4.575892857,15.05456349,14,4,10,3,7.063802083,21.07638889,sqlite3AtoF,sqlite3ExprCodeTarget,11.96108218,15.85202991,NA,NA,per 100 inputs,False
+G14,M3,L,V,R_high,19.63045635,4.575892857,15.05456349,14,4,10,3,7.063802083,21.07638889,sqlite3AtoF,sqlite3ExprCodeTarget,11.96108218,15.85202991,NA,NA,per 100 inputs,False
+G14,M3,L,V,O,8.519345238,1.5625,6.956845238,14,4,9,2,4.6875,9.739583333,sqlite3AtoF,sqlite3ExprCodeTarget,5.620659722,7.371794872,NA,NA,per 100 inputs,False
+G14,M3,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M3,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M3,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,L,V,sides,1476.571429,1642.666667,-166.0952381,14,4,14,4,-196.5333333,-131.3939394,sqlite3ExprCodeTarget,computeNumericType,-195.5,-161.6410256,NA,NA,count,False
+G14,M3,L,V,alarms,0.0714285714,0,0.0714285714,14,4,1,1,0,0.125,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,0.25,0.0769230769,NA,NA,count,False
+G14,M3,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3,V,R,D,98.95833333,95.3562128,3.602120536,14,4,5,3,0.7563920455,6.303710938,computeNumericType,sqlite3AtoF,5.345052083,3.879206731,NA,NA,per 100 inputs,False
+G14,M3,V,R,R,4.575892857,4.095982143,0.4799107143,14,4,10,3,0.2095170455,0.671875,computeNumericType,sqlite3ExprCodeTarget,0.5588107639,0.5679086538,NA,NA,per 100 inputs,False
+G14,M3,V,R,R_high,4.575892857,4.095982143,0.4799107143,14,4,10,3,0.2095170455,0.671875,computeNumericType,sqlite3ExprCodeTarget,0.5588107639,0.5679086538,NA,NA,per 100 inputs,False
+G14,M3,V,R,O,1.5625,1.903831845,-0.3413318452,14,4,9,2,-0.4778645833,-0.0341796875,sqlite3ExprCodeTarget,sqlite3AtoF,-0.2105034722,-0.3615785256,NA,NA,per 100 inputs,False
+G14,M3,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,V,R,ever_R,57.14285714,65.47619048,-8.333333333,14,4,3,2,-11.66666667,0.4166666667,sqlite3ExprCodeTarget,sqlite3AtoF,-4.166666667,-4.358974359,NA,NA,pp,False
+G14,M3,V,R,ever_O,42.85714286,50.35714286,-7.5,14,4,3,1,-10.5,0,sqlite3ExprCodeTarget,sqlite3AtoF,-4.375,-7.307692308,NA,NA,pp,False
+G14,M3,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3,V,R,sides,1642.666667,1452.095238,190.5714286,14,4,14,4,134.7454545,232.5333333,computeNumericType,sqlite3ExprCodeTarget,220.1166667,188.6461538,NA,NA,count,False
+G14,M3,V,R,alarms,0,0.044047619,-0.044047619,14,4,1,1,-0.0770833333,0,sqlite3AtoF,optimizeAggregateUseOfIndexedExpr,-0.1541666667,-0.0474358974,NA,NA,count,False
+G14,M3,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3S,L,R,D,96.0875496,95.52083333,0.5667162698,14,4,7,2,0.227667298,0.9917534722,computeNumericType,sqlite3AtoF,0.6089952257,0.6103098291,NA,NA,per 100 inputs,False
+G14,M3S,L,R,R,19.59945437,4.136904762,15.4625496,14,4,10,3,7.358398438,21.64756944,sqlite3AtoF,sqlite3ExprCodeTarget,12.07808883,16.3424813,NA,NA,per 100 inputs,False
+G14,M3S,L,R,R_high,19.59945437,4.136904762,15.4625496,14,4,10,3,7.358398438,21.64756944,sqlite3AtoF,sqlite3ExprCodeTarget,12.07808883,16.3424813,NA,NA,per 100 inputs,False
+G14,M3S,L,R,O,8.519345238,1.956845238,6.5625,14,4,9,2,4.560546875,9.1875,sqlite3AtoF,sqlite3ExprCodeTarget,5.348307292,6.953125,NA,NA,per 100 inputs,False
+G14,M3S,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3S,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,R,ever_R,71.42857143,65.71428571,5.714285714,14,4,2,1,0,8,sqlite3AtoF,sqlite3ExprCodeTarget,3.333333333,3.076923077,NA,NA,pp,False
+G14,M3S,L,R,ever_O,64.28571429,50.35714286,13.92857143,14,4,3,1,0,19.5,sqlite3AtoF,sqlite3ExprCodeTarget,8.125,8.076923077,NA,NA,pp,False
+G14,M3S,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,R,sides,1458.095238,1438.019048,20.07619048,14,4,14,4,0.2787878788,31.22666667,computeNumericType,sqlite3ExprCodeTarget,20.89444444,22.05128205,NA,NA,count,False
+G14,M3S,L,R,alarms,0.2857142857,0.1761904762,0.1095238095,14,4,4,2,0.0348484848,0.1916666667,computeNumericType,sqlite3AtoF,0.1916666667,0.1179487179,NA,NA,count,False
+G14,M3S,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3S,L,V,D,96.0875496,98.73511905,-2.647569444,14,4,7,2,-4.633246528,-1.5625,sqlite3AtoF,sqlite3ExprCodeTarget,-2.642144097,-2.851228632,NA,NA,per 100 inputs,False
+G14,M3S,L,V,R,19.59945437,4.445684524,15.15376984,14,4,10,3,7.03125,21.21527778,sqlite3AtoF,sqlite3ExprCodeTarget,11.96469907,15.95886752,NA,NA,per 100 inputs,False
+G14,M3S,L,V,R_high,19.59945437,4.445684524,15.15376984,14,4,10,3,7.03125,21.21527778,sqlite3AtoF,sqlite3ExprCodeTarget,11.96469907,15.95886752,NA,NA,per 100 inputs,False
+G14,M3S,L,V,O,8.519345238,1.5625,6.956845238,14,4,9,2,4.6875,9.739583333,sqlite3AtoF,sqlite3ExprCodeTarget,5.620659722,7.371794872,NA,NA,per 100 inputs,False
+G14,M3S,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3S,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M3S,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M3S,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,L,V,sides,1458.095238,1616.761905,-158.6666667,14,4,14,4,-209,-129.2121212,sqlite3AtoF,computeNumericType,-186.0555556,-159.3846154,NA,NA,count,False
+G14,M3S,L,V,alarms,0.2857142857,0.1428571429,0.1428571429,14,4,4,2,0.0769230769,0.25,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,0.3333333333,0.1538461538,NA,NA,count,False
+G14,M3S,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M3S,V,R,D,98.73511905,95.52083333,3.214285714,14,4,7,2,2.10546875,5.625,sqlite3ExprCodeTarget,sqlite3AtoF,3.251139323,3.461538461,NA,NA,per 100 inputs,False
+G14,M3S,V,R,R,4.445684524,4.136904762,0.3087797619,14,4,10,3,0.0591856061,0.4322916667,computeNumericType,sqlite3ExprCodeTarget,0.1133897569,0.3836137821,NA,NA,per 100 inputs,False
+G14,M3S,V,R,R_high,4.445684524,4.136904762,0.3087797619,14,4,10,3,0.0591856061,0.4322916667,computeNumericType,sqlite3ExprCodeTarget,0.1133897569,0.3836137821,NA,NA,per 100 inputs,False
+G14,M3S,V,R,O,1.5625,1.956845238,-0.3943452381,14,4,9,2,-0.5520833333,-0.126953125,sqlite3ExprCodeTarget,sqlite3AtoF,-0.2723524306,-0.4186698718,NA,NA,per 100 inputs,False
+G14,M3S,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M3S,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,V,R,ever_R,57.14285714,65.71428571,-8.571428571,14,4,2,1,-12,0,sqlite3ExprCodeTarget,sqlite3AtoF,-5,-4.615384615,NA,NA,pp,False
+G14,M3S,V,R,ever_O,42.85714286,50.35714286,-7.5,14,4,3,1,-10.5,0,sqlite3ExprCodeTarget,sqlite3AtoF,-4.375,-7.307692308,NA,NA,pp,False
+G14,M3S,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M3S,V,R,sides,1616.761905,1438.019048,178.7428571,14,4,14,4,129.4909091,238.8,computeNumericType,sqlite3AtoF,206.95,181.4358974,NA,NA,count,False
+G14,M3S,V,R,alarms,0.1428571429,0.1761904762,-0.0333333333,14,4,4,2,-0.0583333333,0.0115384615,sqlite3AtoF,optimizeAggregateUseOfIndexedExpr,-0.1416666667,-0.0358974359,NA,NA,count,False
+G14,M3S,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M4,L,R,D,97.4702381,97.18377976,0.2864583333,14,4,5,3,-0.1290246212,0.515625,computeNumericType,sqlite3ExprCodeTarget,0.3125,0.3084935897,NA,NA,per 100 inputs,False
+G14,M4,L,R,R,19.48164683,4.055989583,15.42565724,14,4,10,3,7.482096354,21.59592014,sqlite3AtoF,sqlite3ExprCodeTarget,12.13903356,16.30275107,NA,NA,per 100 inputs,False
+G14,M4,L,R,R_high,19.48164683,4.055989583,15.42565724,14,4,10,3,7.482096354,21.59592014,sqlite3AtoF,sqlite3ExprCodeTarget,12.13903356,16.30275107,NA,NA,per 100 inputs,False
+G14,M4,L,R,O,8.519345238,1.903831845,6.615513393,14,4,9,2,4.653320312,9.26171875,sqlite3AtoF,sqlite3ExprCodeTarget,5.41015625,7.010216346,NA,NA,per 100 inputs,False
+G14,M4,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M4,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,R,ever_R,71.42857143,65.47619048,5.952380952,14,4,3,2,0.4166666667,8.333333333,sqlite3AtoF,sqlite3ExprCodeTarget,4.166666667,3.333333333,NA,NA,pp,False
+G14,M4,L,R,ever_O,64.28571429,50.35714286,13.92857143,14,4,3,1,0,19.5,sqlite3AtoF,sqlite3ExprCodeTarget,8.125,8.076923077,NA,NA,pp,False
+G14,M4,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,R,sides,1508.857143,1486.066667,22.79047619,14,4,14,4,6.260606061,33.64,computeNumericType,sqlite3ExprCodeTarget,21.31666667,25.51282051,NA,NA,count,False
+G14,M4,L,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M4,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M4,L,V,D,97.4702381,99.33035714,-1.860119048,14,4,5,3,-3.255208333,-0.946969697,sqlite3AtoF,computeNumericType,-3.3203125,-2.003205128,NA,NA,per 100 inputs,False
+G14,M4,L,V,R,19.48164683,4.445684524,15.0359623,14,4,10,3,7.03125,21.05034722,sqlite3AtoF,sqlite3ExprCodeTarget,11.89597801,15.83199786,NA,NA,per 100 inputs,False
+G14,M4,L,V,R_high,19.48164683,4.445684524,15.0359623,14,4,10,3,7.03125,21.05034722,sqlite3AtoF,sqlite3ExprCodeTarget,11.89597801,15.83199786,NA,NA,per 100 inputs,False
+G14,M4,L,V,O,8.519345238,1.5625,6.956845238,14,4,9,2,4.6875,9.739583333,sqlite3AtoF,sqlite3ExprCodeTarget,5.620659722,7.371794872,NA,NA,per 100 inputs,False
+G14,M4,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M4,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M4,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M4,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,L,V,sides,1508.857143,1692.952381,-184.0952381,14,4,14,4,-221.7333333,-167.6666667,sqlite3ExprCodeTarget,sqlite3AtoF,-199.3333333,-172.4102564,NA,NA,count,False
+G14,M4,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M4,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M4,V,R,D,99.33035714,97.18377976,2.146577381,14,4,5,3,0.8179450758,3.756510417,computeNumericType,sqlite3AtoF,3.6328125,2.311698718,NA,NA,per 100 inputs,False
+G14,M4,V,R,R,4.445684524,4.055989583,0.3896949405,14,4,10,3,0.0946969697,0.5455729167,computeNumericType,sqlite3ExprCodeTarget,0.2430555556,0.4707532051,NA,NA,per 100 inputs,False
+G14,M4,V,R,R_high,4.445684524,4.055989583,0.3896949405,14,4,10,3,0.0946969697,0.5455729167,computeNumericType,sqlite3ExprCodeTarget,0.2430555556,0.4707532051,NA,NA,per 100 inputs,False
+G14,M4,V,R,O,1.5625,1.903831845,-0.3413318452,14,4,9,2,-0.4778645833,-0.0341796875,sqlite3ExprCodeTarget,sqlite3AtoF,-0.2105034722,-0.3615785256,NA,NA,per 100 inputs,False
+G14,M4,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M4,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,V,R,ever_R,57.14285714,65.47619048,-8.333333333,14,4,3,2,-11.66666667,0.4166666667,sqlite3ExprCodeTarget,sqlite3AtoF,-4.166666667,-4.358974359,NA,NA,pp,False
+G14,M4,V,R,ever_O,42.85714286,50.35714286,-7.5,14,4,3,1,-10.5,0,sqlite3ExprCodeTarget,sqlite3AtoF,-4.375,-7.307692308,NA,NA,pp,False
+G14,M4,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M4,V,R,sides,1692.952381,1486.066667,206.8857143,14,4,14,4,175.1090909,255.3733333,computeNumericType,sqlite3ExprCodeTarget,220.65,197.9230769,NA,NA,count,False
+G14,M4,V,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M4,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5,L,R,D,97.39583333,97.03776042,0.3580729167,14,4,4,2,-0.0378787879,0.6266276042,computeNumericType,sqlite3AtoF,0.4264322917,0.3856169872,NA,NA,per 100 inputs,False
+G14,M5,L,R,R,19.19642857,3.968563988,15.22786458,14,4,10,3,7.32421875,21.31901042,sqlite3AtoF,sqlite3ExprCodeTarget,11.92979601,16.08974359,NA,NA,per 100 inputs,False
+G14,M5,L,R,R_high,19.19642857,3.968563988,15.22786458,14,4,10,3,7.32421875,21.31901042,sqlite3AtoF,sqlite3ExprCodeTarget,11.92979601,16.08974359,NA,NA,per 100 inputs,False
+G14,M5,L,R,O,8.184523809,1.789434524,6.395089286,14,4,9,2,4.267578125,8.953125,sqlite3AtoF,sqlite3ExprCodeTarget,5.152994792,6.772836539,NA,NA,per 100 inputs,False
+G14,M5,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,R,ever_R,71.42857143,65.71428571,5.714285714,14,4,2,1,0,8,sqlite3AtoF,sqlite3ExprCodeTarget,3.333333333,3.076923077,NA,NA,pp,False
+G14,M5,L,R,ever_O,64.28571429,50,14.28571429,14,4,6,2,0.625,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.541666667,8.461538461,NA,NA,pp,False
+G14,M5,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,R,sides,1450.857143,1432.685714,18.17142857,14,4,14,4,2.909090909,27.52,computeNumericType,sqlite3ExprCodeTarget,17.1,20.21538462,NA,NA,count,False
+G14,M5,L,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M5,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5,L,V,D,97.39583333,98.58630952,-1.190476191,14,4,4,2,-2.083333333,-0.0946969697,sqlite3AtoF,computeNumericType,-1.3671875,-1.282051282,NA,NA,per 100 inputs,False
+G14,M5,L,V,R,19.19642857,4.222470238,14.97395833,14,4,10,3,7.12890625,20.96354167,sqlite3AtoF,sqlite3ExprCodeTarget,11.89236111,15.76522436,NA,NA,per 100 inputs,False
+G14,M5,L,V,R_high,19.19642857,4.222470238,14.97395833,14,4,10,3,7.12890625,20.96354167,sqlite3AtoF,sqlite3ExprCodeTarget,11.89236111,15.76522436,NA,NA,per 100 inputs,False
+G14,M5,L,V,O,8.184523809,1.339285714,6.845238095,14,4,9,2,4.4921875,9.583333333,sqlite3AtoF,sqlite3ExprCodeTarget,5.490451389,7.251602564,NA,NA,per 100 inputs,False
+G14,M5,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M5,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M5,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,L,V,sides,1450.857143,1607.619048,-156.7619048,14,4,14,4,-176.2666667,-141.3333333,sqlite3ExprCodeTarget,computeNumericType,-189.3333333,-151.5897436,NA,NA,count,False
+G14,M5,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M5,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5,V,R,D,98.58630952,97.03776042,1.548549107,14,4,4,2,0.0568181818,2.709960938,computeNumericType,sqlite3AtoF,1.793619792,1.667668269,NA,NA,per 100 inputs,False
+G14,M5,V,R,R,4.222470238,3.968563988,0.25390625,14,4,10,3,0.0852272727,0.35546875,computeNumericType,sqlite3ExprCodeTarget,0.0374348958,0.3245192308,NA,NA,per 100 inputs,False
+G14,M5,V,R,R_high,4.222470238,3.968563988,0.25390625,14,4,10,3,0.0852272727,0.35546875,computeNumericType,sqlite3ExprCodeTarget,0.0374348958,0.3245192308,NA,NA,per 100 inputs,False
+G14,M5,V,R,O,1.339285714,1.789434524,-0.4501488095,14,4,9,2,-0.6302083333,-0.224609375,sqlite3ExprCodeTarget,sqlite3AtoF,-0.3374565972,-0.4787660256,NA,NA,per 100 inputs,False
+G14,M5,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,V,R,ever_R,57.14285714,65.71428571,-8.571428571,14,4,2,1,-12,0,sqlite3ExprCodeTarget,sqlite3AtoF,-5,-4.615384615,NA,NA,pp,False
+G14,M5,V,R,ever_O,42.85714286,50,-7.142857143,14,4,6,2,-10,0.625,sqlite3ExprCodeTarget,sqlite3AtoF,-3.958333333,-6.923076923,NA,NA,pp,False
+G14,M5,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5,V,R,sides,1607.619048,1432.685714,174.9333333,14,4,14,4,144.2424242,203.7866667,computeNumericType,sqlite3ExprCodeTarget,206.4333333,171.8051282,NA,NA,count,False
+G14,M5,V,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,M5,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5S,L,R,D,91.9952877,91.46329365,0.5319940476,14,4,14,4,0.2367424242,0.8181423611,computeNumericType,sqlite3ExprCodeTarget,0.3829390914,0.5939503205,NA,NA,per 100 inputs,False
+G14,M5S,L,R,R,18.44618056,3.701636905,14.74454365,14,4,10,3,7.488606771,20.64236111,sqlite3AtoF,sqlite3ExprCodeTarget,11.78512008,15.56924412,NA,NA,per 100 inputs,False
+G14,M5S,L,R,R_high,18.44618056,3.701636905,14.74454365,14,4,10,3,7.488606771,20.64236111,sqlite3AtoF,sqlite3ExprCodeTarget,11.78512008,15.56924412,NA,NA,per 100 inputs,False
+G14,M5S,L,R,O,7.471478175,1.556609623,5.914868552,14,4,9,2,4.271622475,8.280815972,computeNumericType,sqlite3ExprCodeTarget,4.942853009,6.255675748,NA,NA,per 100 inputs,False
+G14,M5S,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5S,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,R,ever_R,71.42857143,65,6.428571429,14,4,4,2,0.8333333333,9,sqlite3AtoF,sqlite3ExprCodeTarget,5.138888889,3.846153846,NA,NA,pp,False
+G14,M5S,L,R,ever_O,64.28571429,45.35714286,18.92857143,14,4,9,2,0.625,26.5,sqlite3AtoF,sqlite3ExprCodeTarget,11.25,13.46153846,NA,NA,pp,False
+G14,M5S,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,R,sides,1186.190476,1170.419048,15.77142857,14,4,14,4,2.381818182,23.81333333,computeNumericType,sqlite3ExprCodeTarget,14.90555556,17.52307692,NA,NA,count,False
+G14,M5S,L,R,alarms,0.2142857143,0.1321428571,0.0821428571,14,4,3,1,0,0.14375,computeNumericType,sqlite3AtoF,0.0958333333,0.0884615385,NA,NA,count,False
+G14,M5S,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5S,L,V,D,91.9952877,99.33035714,-7.335069444,14,4,14,4,-8.128156566,-6.597222222,computeNumericType,sqlite3ExprCodeTarget,-8.635344329,-7.33840812,NA,NA,per 100 inputs,False
+G14,M5S,L,V,R,18.44618056,4.445684524,14.00049603,14,4,10,3,6.8359375,19.60069444,sqlite3AtoF,sqlite3ExprCodeTarget,11.22685185,14.71688034,NA,NA,per 100 inputs,False
+G14,M5S,L,V,R_high,18.44618056,4.445684524,14.00049603,14,4,10,3,6.8359375,19.60069444,sqlite3AtoF,sqlite3ExprCodeTarget,11.22685185,14.71688034,NA,NA,per 100 inputs,False
+G14,M5S,L,V,O,7.471478175,1.438492064,6.032986111,14,4,9,2,4.296875,8.446180556,sqlite3AtoF,sqlite3ExprCodeTarget,4.951533565,6.376869658,NA,NA,per 100 inputs,False
+G14,M5S,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5S,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,V,ever_R,71.42857143,57.14285714,14.28571429,14,4,2,1,0,20,sqlite3AtoF,sqlite3ExprCodeTarget,8.333333333,7.692307692,NA,NA,pp,False
+G14,M5S,L,V,ever_O,64.28571429,42.85714286,21.42857143,14,4,3,1,0,30,sqlite3AtoF,sqlite3ExprCodeTarget,12.5,15.38461538,NA,NA,pp,False
+G14,M5S,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,L,V,sides,1186.190476,1319.619048,-133.4285714,14,4,14,4,-150.8,-118.9090909,sqlite3ExprCodeTarget,computeNumericType,-163.1111111,-129.3333333,NA,NA,count,False
+G14,M5S,L,V,alarms,0.2142857143,0.1428571429,0.0714285714,14,4,3,1,0,0.125,computeNumericType,sqlite3AtoF,0.0833333333,0.0769230769,NA,NA,count,False
+G14,M5S,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,M5S,V,R,D,99.33035714,91.46329365,7.867063492,14,4,14,4,7.392494658,8.518337674,optimizeAggregateUseOfIndexedExpr,sqlite3AtoF,9.01828342,7.93235844,NA,NA,per 100 inputs,False
+G14,M5S,V,R,R,4.445684524,3.701636905,0.744047619,14,4,10,3,0.4214015152,1.041666667,computeNumericType,sqlite3ExprCodeTarget,0.5582682292,0.8523637821,NA,NA,per 100 inputs,False
+G14,M5S,V,R,R_high,4.445684524,3.701636905,0.744047619,14,4,10,3,0.4214015152,1.041666667,computeNumericType,sqlite3ExprCodeTarget,0.5582682292,0.8523637821,NA,NA,per 100 inputs,False
+G14,M5S,V,R,O,1.438492064,1.556609623,-0.1181175595,14,4,9,2,-0.2817234848,0.1806640625,computeNumericType,sqlite3AtoF,-0.0086805556,-0.1211939103,NA,NA,per 100 inputs,False
+G14,M5S,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,M5S,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,V,R,ever_R,57.14285714,65,-7.857142857,14,4,4,2,-11,0.8333333333,sqlite3ExprCodeTarget,sqlite3AtoF,-3.194444444,-3.846153846,NA,NA,pp,False
+G14,M5S,V,R,ever_O,42.85714286,45.35714286,-2.5,14,4,9,2,-3.636363636,0.625,computeNumericType,sqlite3AtoF,-1.25,-1.923076923,NA,NA,pp,False
+G14,M5S,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,M5S,V,R,sides,1319.619048,1170.419048,149.2,14,4,14,4,121.2909091,174.6133333,computeNumericType,sqlite3ExprCodeTarget,178.0166667,146.8564103,NA,NA,count,False
+G14,M5S,V,R,alarms,0.1428571429,0.1321428571,0.0107142857,14,4,3,1,0,0.01875,computeNumericType,sqlite3AtoF,0.0125,0.0115384615,NA,NA,count,False
+G14,M5S,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,L,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,Copy5,L,R,D,98.97250567,99.04257015,-0.0700644841,14,4,1,1,-0.1226128472,0,sqlite3AtoF,sqlite3ExprCodeTarget,-0.0613064236,-0.0754540598,NA,NA,per 100 inputs,False
+G14,Copy5,L,R,R,21.1181087,4.423163797,16.6949449,14,4,10,3,7.398739769,23.37292287,sqlite3AtoF,sqlite3ExprCodeTarget,12.8104332,17.56522341,NA,NA,per 100 inputs,False
+G14,Copy5,L,R,R_high,21.1181087,4.423163797,16.6949449,14,4,10,3,7.398739769,23.37292287,sqlite3AtoF,sqlite3ExprCodeTarget,12.8104332,17.56522341,NA,NA,per 100 inputs,False
+G14,Copy5,L,R,O,9.392124905,2.010094836,7.382030069,14,4,9,2,4.527297247,10.3348421,sqlite3AtoF,sqlite3ExprCodeTarget,5.815283289,7.837603658,NA,NA,per 100 inputs,False
+G14,Copy5,L,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Copy5,L,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,sqlite3AtoF,0,0,NA,NA,pp,False
+G14,Copy5,L,R,ever_R,71.42857143,67.75510204,3.673469388,14,4,2,1,0,5.142857143,sqlite3AtoF,sqlite3ExprCodeTarget,2.142857143,1.978021978,NA,NA,pp,False
+G14,Copy5,L,R,ever_O,64.28571429,50.19557823,14.09013605,14,4,6,2,0.2827380952,19.72619048,sqlite3AtoF,sqlite3ExprCodeTarget,8.313492064,8.250915751,NA,NA,pp,False
+G14,Copy5,L,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,L,R,sides,1690.102041,1673.142857,16.95918367,14,4,14,4,3.532467533,26.0952381,computeNumericType,sqlite3ExprCodeTarget,15.59325397,18.99450549,NA,NA,count,False
+G14,Copy5,L,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,Copy5,L,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,L,V,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,Copy5,L,V,D,98.97250567,99.16206066,-0.1895549887,14,4,1,1,-0.3317212302,0,sqlite3AtoF,sqlite3ExprCodeTarget,-0.1658606151,-0.2041361416,NA,NA,per 100 inputs,False
+G14,Copy5,L,V,R,21.1181087,5.742453231,15.37565547,14,4,10,3,6.956845238,21.52591766,sqlite3AtoF,sqlite3ExprCodeTarget,12.06933077,16.11196963,NA,NA,per 100 inputs,False
+G14,Copy5,L,V,R_high,21.1181087,5.742453231,15.37565547,14,4,10,3,6.956845238,21.52591766,sqlite3AtoF,sqlite3ExprCodeTarget,12.06933077,16.11196963,NA,NA,per 100 inputs,False
+G14,Copy5,L,V,O,9.392124905,2.118764172,7.273360733,14,4,9,2,4.520089286,10.18270503,sqlite3AtoF,sqlite3ExprCodeTarget,5.74949019,7.714565527,NA,NA,per 100 inputs,False
+G14,Copy5,L,V,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Copy5,L,V,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,L,V,ever_R,71.42857143,63.94557823,7.482993197,14,4,2,1,0,10.47619048,sqlite3AtoF,sqlite3ExprCodeTarget,4.365079365,4.029304029,NA,NA,pp,False
+G14,Copy5,L,V,ever_O,64.28571429,46.2585034,18.02721088,14,4,3,1,0,25.23809524,sqlite3AtoF,sqlite3ExprCodeTarget,10.51587302,11.72161172,NA,NA,pp,False
+G14,Copy5,L,V,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,L,V,sides,1690.102041,1851.428571,-161.3265306,14,4,14,4,-177,-153.2234432,sqlite3ExprCodeTarget,optimizeAggregateUseOfIndexedExpr,-183.6507937,-154.2490842,NA,NA,count,False
+G14,Copy5,L,V,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,Copy5,L,V,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,V,R,S,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,0,0,pp,False
+G14,Copy5,V,R,D,99.16206066,99.04257015,0.1194905045,14,4,1,1,0,0.2091083829,sqlite3ExprCodeTarget,sqlite3AtoF,0.1045541915,0.1286820818,NA,NA,per 100 inputs,False
+G14,Copy5,V,R,R,5.742453231,4.423163797,1.319289434,14,4,10,3,0.4418945313,1.847005208,sqlite3AtoF,sqlite3ExprCodeTarget,0.7411024306,1.453253778,NA,NA,per 100 inputs,False
+G14,Copy5,V,R,R_high,5.742453231,4.423163797,1.319289434,14,4,10,3,0.4418945313,1.847005208,sqlite3AtoF,sqlite3ExprCodeTarget,0.7411024306,1.453253778,NA,NA,per 100 inputs,False
+G14,Copy5,V,R,O,2.118764172,2.010094836,0.1086693358,14,4,9,2,0.0072079613,0.1521370701,sqlite3AtoF,sqlite3ExprCodeTarget,0.0657930996,0.1230381309,NA,NA,per 100 inputs,False
+G14,Copy5,V,R,Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,per 100 inputs,False
+G14,Copy5,V,R,ever_D,100,100,0,14,4,0,0,0,0,computeNumericType,sqlite3AtoF,0,0,NA,NA,pp,False
+G14,Copy5,V,R,ever_R,63.94557823,67.75510204,-3.809523809,14,4,2,1,-5.333333333,0,sqlite3ExprCodeTarget,sqlite3AtoF,-2.222222222,-2.051282051,NA,NA,pp,False
+G14,Copy5,V,R,ever_O,46.2585034,50.19557823,-3.93707483,14,4,6,2,-5.511904762,0.2827380952,sqlite3ExprCodeTarget,sqlite3AtoF,-2.202380952,-3.470695971,NA,NA,pp,False
+G14,Copy5,V,R,ever_Y,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G14,Copy5,V,R,sides,1851.428571,1673.142857,178.2857143,14,4,14,4,156.9090909,203.0952381,computeNumericType,sqlite3ExprCodeTarget,199.2440476,173.2435897,NA,NA,count,False
+G14,Copy5,V,R,alarms,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,count,False
+G14,Copy5,V,R,S_veto,0,0,0,14,4,0,0,0,0,computeNumericType,computeNumericType,0,0,NA,NA,pp,False
+G5V,Hist,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Hist,L,R,D,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,L,R,R,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,L,R,R_high,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,L,R,O,68.42708333,67.69895833,0.728125,5,1,5,1,NA,NA,NA,NA,0.728125,0.3359375,NA,NA,per 100 inputs,False
+G5V,Hist,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,R,sides,2150.4,1855.386667,295.0133333,5,1,5,1,NA,NA,NA,NA,295.0133333,295.0133333,NA,NA,count,False
+G5V,Hist,L,R,alarms,0,0.1066666667,-0.1066666667,5,1,5,1,NA,NA,NA,NA,-0.1066666667,-0.1066666667,NA,NA,count,False
+G5V,Hist,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Hist,L,V,D,99.20833333,99.20833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,V,R,99.20833333,99.20833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,V,R_high,99.20833333,99.20833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,V,O,68.42708333,68.42708333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,L,V,sides,2150.4,2150.4,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Hist,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Hist,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Hist,V,R,D,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,V,R,R,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,V,R,R_high,99.20833333,91.93333333,7.275,5,1,5,1,NA,NA,NA,NA,7.275,6.8828125,NA,NA,per 100 inputs,False
+G5V,Hist,V,R,O,68.42708333,67.69895833,0.728125,5,1,5,1,NA,NA,NA,NA,0.728125,0.3359375,NA,NA,per 100 inputs,False
+G5V,Hist,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Hist,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Hist,V,R,sides,2150.4,1855.386667,295.0133333,5,1,5,1,NA,NA,NA,NA,295.0133333,295.0133333,NA,NA,count,False
+G5V,Hist,V,R,alarms,0,0.1066666667,-0.1066666667,5,1,5,1,NA,NA,NA,NA,-0.1066666667,-0.1066666667,NA,NA,count,False
+G5V,Hist,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Old59,L,R,old_any,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,Old59,L,V,old_any,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,Old59,V,R,old_any,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,Old59,L,R,old_preselected,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,Old59,L,V,old_preselected,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,Old59,V,R,old_preselected,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G5V,M0,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M0,L,R,D,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,L,R,R,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,L,R,R_high,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,L,R,O,49.6875,45.88020833,3.807291667,5,1,5,1,NA,NA,NA,NA,3.807291667,3.444010417,NA,NA,per 100 inputs,False
+G5V,M0,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,R,ever_D,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,R,ever_R,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,R,ever_O,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,R,sides,512,512,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M0,L,V,D,65.625,65.625,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,V,R,65.625,65.625,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,V,R_high,65.625,65.625,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,V,O,49.6875,49.6875,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,L,V,ever_D,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,V,ever_R,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,V,ever_O,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,L,V,sides,512,512,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M0,V,R,D,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,V,R,R,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,V,R,R_high,65.625,57.56770833,8.057291667,5,1,5,1,NA,NA,NA,NA,8.057291667,7.662760417,NA,NA,per 100 inputs,False
+G5V,M0,V,R,O,49.6875,45.88020833,3.807291667,5,1,5,1,NA,NA,NA,NA,3.807291667,3.444010417,NA,NA,per 100 inputs,False
+G5V,M0,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M0,V,R,ever_D,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,V,R,ever_R,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,V,R,ever_O,66.66666667,66.66666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M0,V,R,sides,512,512,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M0,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M1,L,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,L,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,L,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,L,R,O,74.53125,70.84375,3.6875,5,1,5,1,NA,NA,NA,NA,3.6875,3.271484375,NA,NA,per 100 inputs,False
+G5V,M1,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,R,sides,1877.333333,1558.4,318.9333333,5,1,5,1,NA,NA,NA,NA,318.9333333,318.9333333,NA,NA,count,False
+G5V,M1,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M1,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M1,L,V,D,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,V,R,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,V,R_high,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,L,V,sides,1877.333333,1877.333333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M1,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M1,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M1,V,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,V,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,V,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M1,V,R,O,74.53125,70.84375,3.6875,5,1,5,1,NA,NA,NA,NA,3.6875,3.271484375,NA,NA,per 100 inputs,False
+G5V,M1,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M1,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M1,V,R,sides,1877.333333,1558.4,318.9333333,5,1,5,1,NA,NA,NA,NA,318.9333333,318.9333333,NA,NA,count,False
+G5V,M1,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M1,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M2,L,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,L,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,L,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,L,R,O,59.0625,59.1796875,-0.1171875,5,1,5,1,NA,NA,NA,NA,-0.1171875,-0.48828125,NA,NA,per 100 inputs,False
+G5V,M2,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,R,sides,2048,1768.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M2,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M2,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M2,L,V,D,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,V,R,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,V,R_high,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,V,O,59.0625,59.0625,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,L,V,sides,2048,2048,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M2,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M2,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M2,V,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,V,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,V,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M2,V,R,O,59.0625,59.1796875,-0.1171875,5,1,5,1,NA,NA,NA,NA,-0.1171875,-0.48828125,NA,NA,per 100 inputs,False
+G5V,M2,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M2,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M2,V,R,sides,2048,1768.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M2,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M2,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3,L,R,D,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,L,R,R,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,L,R,R_high,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,L,R,O,59.47916667,60.63541667,-1.15625,5,1,5,1,NA,NA,NA,NA,-1.15625,-1.474609375,NA,NA,per 100 inputs,False
+G5V,M3,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,R,sides,2048,1768.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M3,L,R,alarms,0,0.5333333333,-0.5333333333,5,1,5,1,NA,NA,NA,NA,-0.5333333333,-0.5333333333,NA,NA,count,False
+G5V,M3,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3,L,V,D,99.16666667,99.16666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,V,R,99.16666667,99.16666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,V,R_high,99.16666667,99.16666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,V,O,59.47916667,59.47916667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,L,V,sides,2048,2048,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M3,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M3,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3,V,R,D,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,V,R,R,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,V,R,R_high,99.16666667,90.21354167,8.953125,5,1,5,1,NA,NA,NA,NA,8.953125,8.515625,NA,NA,per 100 inputs,False
+G5V,M3,V,R,O,59.47916667,60.63541667,-1.15625,5,1,5,1,NA,NA,NA,NA,-1.15625,-1.474609375,NA,NA,per 100 inputs,False
+G5V,M3,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3,V,R,sides,2048,1768.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M3,V,R,alarms,0,0.5333333333,-0.5333333333,5,1,5,1,NA,NA,NA,NA,-0.5333333333,-0.5333333333,NA,NA,count,False
+G5V,M3,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3S,L,R,D,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,L,R,R,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,L,R,R_high,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,L,R,O,74.53125,76.8046875,-2.2734375,5,1,5,1,NA,NA,NA,NA,-2.2734375,-2.783203125,NA,NA,per 100 inputs,False
+G5V,M3S,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,R,sides,1877.333333,1638.133333,239.2,5,1,5,1,NA,NA,NA,NA,239.2,239.2,NA,NA,count,False
+G5V,M3S,L,R,alarms,0,0.5333333333,-0.5333333333,5,1,5,1,NA,NA,NA,NA,-0.5333333333,-0.5333333333,NA,NA,count,False
+G5V,M3S,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3S,L,V,D,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,V,R,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,V,R_high,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,L,V,sides,1877.333333,1877.333333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M3S,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M3S,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M3S,V,R,D,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,V,R,R,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,V,R,R_high,98.95833333,97.60416667,1.354166667,5,1,2,1,NA,NA,NA,NA,1.354166667,0.8463541667,NA,NA,per 100 inputs,False
+G5V,M3S,V,R,O,74.53125,76.8046875,-2.2734375,5,1,5,1,NA,NA,NA,NA,-2.2734375,-2.783203125,NA,NA,per 100 inputs,False
+G5V,M3S,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M3S,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M3S,V,R,sides,1877.333333,1638.133333,239.2,5,1,5,1,NA,NA,NA,NA,239.2,239.2,NA,NA,count,False
+G5V,M3S,V,R,alarms,0,0.5333333333,-0.5333333333,5,1,5,1,NA,NA,NA,NA,-0.5333333333,-0.5333333333,NA,NA,count,False
+G5V,M3S,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M4,L,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,L,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,L,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,L,R,O,74.53125,70.84375,3.6875,5,1,5,1,NA,NA,NA,NA,3.6875,3.271484375,NA,NA,per 100 inputs,False
+G5V,M4,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,R,sides,2218.666667,1939.6,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M4,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M4,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M4,L,V,D,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,V,R,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,V,R_high,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,L,V,sides,2218.666667,2218.666667,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M4,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M4,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M4,V,R,D,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,V,R,R,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,V,R,R_high,98.95833333,90.11979167,8.838541667,5,1,5,1,NA,NA,NA,NA,8.838541667,8.444010417,NA,NA,per 100 inputs,False
+G5V,M4,V,R,O,74.53125,70.84375,3.6875,5,1,5,1,NA,NA,NA,NA,3.6875,3.271484375,NA,NA,per 100 inputs,False
+G5V,M4,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M4,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M4,V,R,sides,2218.666667,1939.6,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M4,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M4,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5,L,R,D,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,L,R,R,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,L,R,R_high,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,L,R,O,74.53125,76.9921875,-2.4609375,5,1,5,1,NA,NA,NA,NA,-2.4609375,-2.900390625,NA,NA,per 100 inputs,False
+G5V,M5,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,R,sides,2560,2241.066667,318.9333333,5,1,5,1,NA,NA,NA,NA,318.9333333,318.9333333,NA,NA,count,False
+G5V,M5,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5,L,V,D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,V,R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,V,R_high,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,L,V,sides,2560,2560,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5,V,R,D,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,V,R,R,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,V,R,R_high,100,99.09375,0.90625,5,1,2,1,NA,NA,NA,NA,0.90625,0.56640625,NA,NA,per 100 inputs,False
+G5V,M5,V,R,O,74.53125,76.9921875,-2.4609375,5,1,5,1,NA,NA,NA,NA,-2.4609375,-2.900390625,NA,NA,per 100 inputs,False
+G5V,M5,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5,V,R,sides,2560,2241.066667,318.9333333,5,1,5,1,NA,NA,NA,NA,318.9333333,318.9333333,NA,NA,count,False
+G5V,M5,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5S,L,R,D,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,L,R,R,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,L,R,R_high,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,L,R,O,74.53125,64.8828125,9.6484375,5,1,5,1,NA,NA,NA,NA,9.6484375,9.326171875,NA,NA,per 100 inputs,False
+G5V,M5S,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,R,sides,1536,1256.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M5S,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5S,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5S,L,V,D,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,V,R,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,V,R_high,98.95833333,98.95833333,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,L,V,sides,1536,1536,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5S,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5S,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,M5S,V,R,D,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,V,R,R,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,V,R,R_high,98.95833333,82.63541667,16.32291667,5,1,5,1,NA,NA,NA,NA,16.32291667,16.04166667,NA,NA,per 100 inputs,False
+G5V,M5S,V,R,O,74.53125,64.8828125,9.6484375,5,1,5,1,NA,NA,NA,NA,9.6484375,9.326171875,NA,NA,per 100 inputs,False
+G5V,M5S,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,M5S,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,M5S,V,R,sides,1536,1256.933333,279.0666667,5,1,5,1,NA,NA,NA,NA,279.0666667,279.0666667,NA,NA,count,False
+G5V,M5S,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,M5S,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Copy5,L,R,D,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,L,R,R,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,L,R,R_high,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,L,R,O,74.53125,75.12859623,-0.5973462302,5,1,5,1,NA,NA,NA,NA,-0.5973462302,-1.036241319,NA,NA,per 100 inputs,False
+G5V,Copy5,L,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,R,sides,2560,2275.238095,284.7619048,5,1,5,1,NA,NA,NA,NA,284.7619048,284.7619048,NA,NA,count,False
+G5V,Copy5,L,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Copy5,L,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,V,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Copy5,L,V,D,99.67757937,99.67757937,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,V,R,99.67757937,99.67757937,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,V,R_high,99.67757937,99.67757937,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,V,O,74.53125,74.53125,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,V,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,L,V,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,V,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,V,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,V,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,L,V,sides,2560,2560,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Copy5,L,V,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Copy5,L,V,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,V,R,S,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,0,0,pp,False
+G5V,Copy5,V,R,D,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,V,R,R,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,V,R,R_high,99.67757937,98.63268849,1.044890873,5,1,2,1,NA,NA,NA,NA,1.044890873,0.6530567956,NA,NA,per 100 inputs,False
+G5V,Copy5,V,R,O,74.53125,75.12859623,-0.5973462302,5,1,5,1,NA,NA,NA,NA,-0.5973462302,-1.036241319,NA,NA,per 100 inputs,False
+G5V,Copy5,V,R,Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,per 100 inputs,False
+G5V,Copy5,V,R,ever_D,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,V,R,ever_R,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,V,R,ever_O,100,100,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,V,R,ever_Y,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G5V,Copy5,V,R,sides,2560,2275.238095,284.7619048,5,1,5,1,NA,NA,NA,NA,284.7619048,284.7619048,NA,NA,count,False
+G5V,Copy5,V,R,alarms,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,count,False
+G5V,Copy5,V,R,S_veto,0,0,0,5,1,0,0,NA,NA,NA,NA,0,0,NA,NA,pp,False
+G7T,Hist,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Hist,L,R,D,56.54513889,74.81125992,-18.26612103,7,3,7,3,-19.16724537,-16.66608796,substExpr,resolveExprStep,-16.96498843,-18.26612103,NA,NA,per 100 inputs,False
+G7T,Hist,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,R,ever_D,99.04761905,99.04761905,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,R,sides,1918.628571,1747.969524,170.6590476,7,3,7,3,154.3955556,198.4266667,substExpr,resolveExprStep,193.8644444,170.6590476,NA,NA,count,False
+G7T,Hist,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Hist,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Hist,L,V,D,56.54513889,80.3546627,-23.80952381,7,3,7,3,-25,-20.19097222,sqlite3ExprCodeTarget,resolveExprStep,-22.08767361,-23.80952381,NA,NA,per 100 inputs,False
+G7T,Hist,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,L,V,ever_D,99.04761905,99.04761905,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,L,V,sides,1918.628571,1932.190476,-13.56190476,7,3,5,3,-16.17777778,-10.22222222,resolveExprStep,substExpr,-17.55555556,-13.56190476,NA,NA,count,False
+G7T,Hist,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Hist,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Hist,V,R,D,80.3546627,74.81125992,5.543402778,7,3,7,3,3.524884259,6.855208333,resolveExprStep,sqlite3ExprCodeTarget,5.122685185,5.543402778,NA,NA,per 100 inputs,False
+G7T,Hist,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Hist,V,R,ever_D,99.04761905,99.04761905,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Hist,V,R,sides,1932.190476,1747.969524,184.2209524,7,3,7,3,164.6177778,214.6044444,substExpr,resolveExprStep,211.42,184.2209524,NA,NA,count,False
+G7T,Hist,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Hist,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Old59,L,R,old_any,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,Old59,L,V,old_any,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,Old59,V,R,old_any,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,Old59,L,R,old_preselected,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,Old59,L,V,old_preselected,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,Old59,V,R,old_preselected,0,0,0,7,3,0,0,NA,NA,NA,NA,0,0,NA,NA,"pp, union of 59 single relations, not comparable with five slots",False
+G7T,M0,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M0,L,R,D,21.89980159,29.67323909,-7.7734375,7,3,7,3,-10.5859375,-5.835503472,resolveExprStep,substExpr,-10.41449653,-7.7734375,NA,NA,per 100 inputs,False
+G7T,M0,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,R,ever_D,47.61904762,47.61904762,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,R,sides,454.4761905,422.247619,32.22857143,7,3,7,3,26.95555556,40.75555556,substExpr,resolveExprStep,39.63333333,32.22857143,NA,NA,count,False
+G7T,M0,L,R,alarms,0,0.0095238095,-0.0095238095,7,3,2,1,-0.0222222222,0,resolveExprStep,sqlite3ExprCodeTarget,-0.0111111111,-0.0095238095,NA,NA,count,False
+G7T,M0,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M0,L,V,D,21.89980159,37.84722222,-15.94742063,7,3,7,3,-23.40856481,-13.00636574,resolveExprStep,substExpr,-20.75376157,-15.94742063,NA,NA,per 100 inputs,False
+G7T,M0,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,L,V,ever_D,47.61904762,47.61904762,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,L,V,sides,454.4761905,457.1428571,-2.666666667,7,3,5,3,-3.555555556,-1.777777778,resolveExprStep,substExpr,-3.777777778,-2.666666667,NA,NA,count,False
+G7T,M0,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M0,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M0,V,R,D,37.84722222,29.67323909,8.173983135,7,3,7,3,6.588541667,12.82262731,sqlite3ExprCodeTarget,resolveExprStep,10.33926505,8.173983135,NA,NA,per 100 inputs,False
+G7T,M0,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M0,V,R,ever_D,47.61904762,47.61904762,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M0,V,R,sides,457.1428571,422.247619,34.8952381,7,3,7,3,28.73333333,44.31111111,substExpr,resolveExprStep,43.41111111,34.8952381,NA,NA,count,False
+G7T,M0,V,R,alarms,0,0.0095238095,-0.0095238095,7,3,2,1,-0.0222222222,0,resolveExprStep,sqlite3ExprCodeTarget,-0.0111111111,-0.0095238095,NA,NA,count,False
+G7T,M0,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M1,L,R,D,56.68402778,76.00260417,-19.31857639,7,3,7,3,-19.85821759,-18.21903935,substExpr,resolveExprStep,-18.50405093,-19.31857639,NA,NA,per 100 inputs,False
+G7T,M1,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,R,sides,1737.333333,1587.171429,150.1619048,7,3,7,3,127.2888889,212.6,substExpr,resolveExprStep,188.6444444,150.1619048,NA,NA,count,False
+G7T,M1,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M1,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M1,L,V,D,56.68402778,80.6547619,-23.97073413,7,3,7,3,-25.1880787,-19.7337963,substExpr,resolveExprStep,-21.69415509,-23.97073413,NA,NA,per 100 inputs,False
+G7T,M1,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,L,V,sides,1737.333333,1749.333333,-12,7,3,5,3,-17.33333333,-8,resolveExprStep,substExpr,-17.33333333,-12,NA,NA,count,False
+G7T,M1,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M1,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M1,V,R,D,80.6547619,76.00260417,4.652157738,7,3,7,3,1.514756944,5.721354167,resolveExprStep,sqlite3ExprCodeTarget,3.190104167,4.652157738,NA,NA,per 100 inputs,False
+G7T,M1,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M1,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M1,V,R,sides,1749.333333,1587.171429,162.1619048,7,3,7,3,135.2888889,229.9333333,substExpr,resolveExprStep,205.9777778,162.1619048,NA,NA,count,False
+G7T,M1,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M1,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M2,L,R,D,58.74255952,76.98226687,-18.23970734,7,3,7,3,-18.9140625,-16.83015046,sqlite3ExprCodeTarget,resolveExprStep,-17.74450231,-18.23970734,NA,NA,per 100 inputs,False
+G7T,M2,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,R,sides,1916.380952,1784.466667,131.9142857,7,3,7,3,114.6,170.0222222,sqlite3ExprCodeTarget,resolveExprStep,146.0666667,131.9142857,NA,NA,count,False
+G7T,M2,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M2,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M2,L,V,D,58.74255952,82.31646825,-23.57390873,7,3,7,3,-24.84375,-19.84953704,sqlite3ExprCodeTarget,resolveExprStep,-21.83883102,-23.57390873,NA,NA,per 100 inputs,False
+G7T,M2,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,L,V,sides,1916.380952,1926.095238,-9.714285714,7,3,5,3,-12,-8,resolveExprStep,substExpr,-12,-9.714285714,NA,NA,count,False
+G7T,M2,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M2,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M2,V,R,D,82.31646825,76.98226687,5.334201389,7,3,7,3,3.019386574,5.99537037,resolveExprStep,substExpr,4.094328704,5.334201389,NA,NA,per 100 inputs,False
+G7T,M2,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M2,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M2,V,R,sides,1926.095238,1784.466667,141.6285714,7,3,7,3,125,182.0222222,sqlite3ExprCodeTarget,resolveExprStep,158.0666667,141.6285714,NA,NA,count,False
+G7T,M2,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M2,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3,L,R,D,57.35367063,74.58147321,-17.22780258,7,3,7,3,-19.29398148,-14.46903935,substExpr,resolveExprStep,-14.47193287,-17.22780258,NA,NA,per 100 inputs,False
+G7T,M3,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,R,sides,1965.904762,1785.438095,180.4666667,7,3,7,3,152,214.4222222,substExpr,resolveExprStep,217.4222222,180.4666667,NA,NA,count,False
+G7T,M3,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M3,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3,L,V,D,57.35367063,81.17559524,-23.8219246,7,3,7,3,-24.84375,-20.42824074,sqlite3ExprCodeTarget,resolveExprStep,-22.12818287,-23.8219246,NA,NA,per 100 inputs,False
+G7T,M3,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,L,V,sides,1965.904762,1980.952381,-15.04761905,7,3,5,3,-19.11111111,-10.22222222,resolveExprStep,substExpr,-20.88888889,-15.04761905,NA,NA,count,False
+G7T,M3,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M3,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3,V,R,D,81.17559524,74.58147321,6.594122024,7,3,7,3,5.373263889,8.440104167,substExpr,sqlite3ExprCodeTarget,7.65625,6.594122024,NA,NA,per 100 inputs,False
+G7T,M3,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3,V,R,sides,1980.952381,1785.438095,195.5142857,7,3,7,3,162.2222222,233.5333333,substExpr,resolveExprStep,238.3111111,195.5142857,NA,NA,count,False
+G7T,M3,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M3,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3S,L,R,D,55.41914683,73.20126488,-17.78211806,7,3,7,3,-18.89467593,-14.63396991,substExpr,resolveExprStep,-15.88252315,-17.78211806,NA,NA,per 100 inputs,False
+G7T,M3S,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,R,sides,1912.380952,1732.628571,179.752381,7,3,7,3,146.5333333,281.6444444,sqlite3ExprCodeTarget,resolveExprStep,228.4888889,179.752381,NA,NA,count,False
+G7T,M3S,L,R,alarms,0.1428571429,0.0880952381,0.0547619048,7,3,1,1,0,0.1277777778,substExpr,resolveExprStep,0.1277777778,0.0547619048,NA,NA,count,False
+G7T,M3S,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3S,L,V,D,55.41914683,80.13392857,-24.71478175,7,3,7,3,-25.70891204,-21.46990741,substExpr,resolveExprStep,-22.90943287,-24.71478175,NA,NA,per 100 inputs,False
+G7T,M3S,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,L,V,sides,1912.380952,1926.095238,-13.71428571,7,3,5,3,-21.33333333,-9.333333333,resolveExprStep,substExpr,-20,-13.71428571,NA,NA,count,False
+G7T,M3S,L,V,alarms,0.1428571429,0.0952380952,0.0476190476,7,3,1,1,0,0.1111111111,substExpr,resolveExprStep,0.1111111111,0.0476190476,NA,NA,count,False
+G7T,M3S,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M3S,V,R,D,80.13392857,73.20126488,6.932663691,7,3,7,3,6.814236111,7.1328125,substExpr,sqlite3ExprCodeTarget,7.026909722,6.932663691,NA,NA,per 100 inputs,False
+G7T,M3S,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M3S,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M3S,V,R,sides,1926.095238,1732.628571,193.4666667,7,3,7,3,160.9333333,302.9777778,sqlite3ExprCodeTarget,resolveExprStep,248.4888889,193.4666667,NA,NA,count,False
+G7T,M3S,V,R,alarms,0.0952380952,0.0880952381,0.0071428571,7,3,1,1,0,0.0166666667,substExpr,resolveExprStep,0.0166666667,0.0071428571,NA,NA,count,False
+G7T,M3S,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M4,L,R,D,58.64335317,76.12537202,-17.48201885,7,3,7,3,-18.54456019,-15.06221065,substExpr,resolveExprStep,-15.81452546,-17.48201885,NA,NA,per 100 inputs,False
+G7T,M4,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,R,sides,2061.142857,1845.514286,215.6285714,7,3,7,3,193.1333333,243.48,resolveExprStep,sqlite3ExprCodeTarget,221.9666667,215.6285714,NA,NA,count,False
+G7T,M4,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M4,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M4,L,V,D,58.64335317,81.91964286,-23.27628968,7,3,7,3,-24.84375,-19.15509259,sqlite3ExprCodeTarget,resolveExprStep,-21.4916088,-23.27628968,NA,NA,per 100 inputs,False
+G7T,M4,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,L,V,sides,2061.142857,2078.47619,-17.33333333,7,3,5,3,-21.6,-14.22222222,sqlite3ExprCodeTarget,substExpr,-20.22222222,-17.33333333,NA,NA,count,False
+G7T,M4,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M4,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M4,V,R,D,81.91964286,76.12537202,5.794270833,7,3,7,3,4.092881944,7.184895833,resolveExprStep,sqlite3ExprCodeTarget,5.677083333,5.794270833,NA,NA,per 100 inputs,False
+G7T,M4,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M4,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M4,V,R,sides,2078.47619,1845.514286,232.9619048,7,3,7,3,209.5777778,265.08,resolveExprStep,sqlite3ExprCodeTarget,242.1888889,232.9619048,NA,NA,count,False
+G7T,M4,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M4,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5,L,R,D,51.30208333,70.36458333,-19.0625,7,3,7,3,-19.75694444,-18.41666667,substExpr,sqlite3ExprCodeTarget,-18.28993056,-19.0625,NA,NA,per 100 inputs,False
+G7T,M5,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,R,ever_D,95.23809524,95.23809524,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,R,sides,1912.380952,1737.257143,175.1238095,7,3,7,3,161.7333333,201.9555556,substExpr,resolveExprStep,195.2222222,175.1238095,NA,NA,count,False
+G7T,M5,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M5,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5,L,V,D,51.30208333,75.70684524,-24.4047619,7,3,7,3,-25.41666667,-21.78819444,sqlite3ExprCodeTarget,resolveExprStep,-23.28559028,-24.4047619,NA,NA,per 100 inputs,False
+G7T,M5,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,L,V,ever_D,95.23809524,95.23809524,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,L,V,sides,1912.380952,1926.095238,-13.71428571,7,3,5,3,-16,-10.66666667,resolveExprStep,substExpr,-17.33333333,-13.71428571,NA,NA,count,False
+G7T,M5,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M5,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5,V,R,D,75.70684524,70.36458333,5.342261905,7,3,7,3,3.038194444,7,resolveExprStep,sqlite3ExprCodeTarget,4.995659722,5.342261905,NA,NA,per 100 inputs,False
+G7T,M5,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5,V,R,ever_D,95.23809524,95.23809524,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5,V,R,sides,1926.095238,1737.257143,188.8380952,7,3,7,3,172.4,217.9555556,substExpr,resolveExprStep,212.5555556,188.8380952,NA,NA,count,False
+G7T,M5,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,M5,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5S,L,R,D,54.36507937,67.6531498,-13.28807044,7,3,7,3,-13.875,-11.34837963,sqlite3ExprCodeTarget,resolveExprStep,-12.3224103,-13.28807044,NA,NA,per 100 inputs,False
+G7T,M5S,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,R,sides,1542.666667,1395.209524,147.4571429,7,3,7,3,134.7777778,171.8444444,substExpr,resolveExprStep,166.2333333,147.4571429,NA,NA,count,False
+G7T,M5S,L,R,alarms,0.1428571429,0.0880952381,0.0547619048,7,3,1,1,0,0.1277777778,substExpr,resolveExprStep,0.1277777778,0.0547619048,NA,NA,count,False
+G7T,M5S,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5S,L,V,D,54.36507937,73.40029762,-19.03521825,7,3,7,3,-19.84953704,-18.07291667,resolveExprStep,sqlite3ExprCodeTarget,-18.84403935,-19.03521825,NA,NA,per 100 inputs,False
+G7T,M5S,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,L,V,sides,1542.666667,1554.285714,-11.61904762,7,3,5,3,-13.77777778,-8.888888889,resolveExprStep,substExpr,-14.88888889,-11.61904762,NA,NA,count,False
+G7T,M5S,L,V,alarms,0.1428571429,0.0952380952,0.0476190476,7,3,1,1,0,0.1111111111,substExpr,resolveExprStep,0.1111111111,0.0476190476,NA,NA,count,False
+G7T,M5S,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,M5S,V,R,D,73.40029762,67.6531498,5.747147818,7,3,7,3,4.197916667,8.501157407,sqlite3ExprCodeTarget,resolveExprStep,6.521629051,5.747147818,NA,NA,per 100 inputs,False
+G7T,M5S,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,M5S,V,R,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,M5S,V,R,sides,1554.285714,1395.209524,159.0761905,7,3,7,3,143.6666667,185.6222222,substExpr,resolveExprStep,181.1222222,159.0761905,NA,NA,count,False
+G7T,M5S,V,R,alarms,0.0952380952,0.0880952381,0.0071428571,7,3,1,1,0,0.0166666667,substExpr,resolveExprStep,0.0166666667,0.0071428571,NA,NA,count,False
+G7T,M5S,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Copy5,L,R,D,58.05992536,76.72911352,-18.66918816,7,3,7,3,-18.9140625,-17.83227238,sqlite3ExprCodeTarget,resolveExprStep,-18.24556327,-18.66918816,NA,NA,per 100 inputs,False
+G7T,Copy5,L,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,R,ever_D,100,100,0,7,3,0,0,0,0,substExpr,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,R,sides,2179.863946,1990.496599,189.3673469,7,3,7,3,182.9126984,208.1269841,substExpr,resolveExprStep,200.5119048,189.3673469,NA,NA,count,False
+G7T,Copy5,L,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Copy5,L,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,V,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Copy5,L,V,D,58.05992536,81.58304989,-23.52312453,7,3,7,3,-24.84375,-19.73104056,sqlite3ExprCodeTarget,resolveExprStep,-21.77958278,-23.52312453,NA,NA,per 100 inputs,False
+G7T,Copy5,L,V,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,V,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,V,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,V,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,L,V,ever_D,100,100,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,V,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,V,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,V,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,L,V,sides,2179.863946,2194.285714,-14.42176871,7,3,5,3,-16.57142857,-12.06349206,sqlite3ExprCodeTarget,substExpr,-17.06349206,-14.42176871,NA,NA,count,False
+G7T,Copy5,L,V,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Copy5,L,V,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,V,R,S,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,0,0,pp,False
+G7T,Copy5,V,R,D,81.58304989,76.72911352,4.853936366,7,3,7,3,1.898768188,5.9296875,resolveExprStep,sqlite3ExprCodeTarget,3.534019511,4.853936366,NA,NA,per 100 inputs,False
+G7T,Copy5,V,R,R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,V,R,R_high,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,V,R,O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,V,R,Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,per 100 inputs,False
+G7T,Copy5,V,R,ever_D,100,100,0,7,3,0,0,0,0,substExpr,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,V,R,ever_R,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,V,R,ever_O,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,V,R,ever_Y,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False
+G7T,Copy5,V,R,sides,2194.285714,1990.496599,203.7891156,7,3,7,3,194.9761905,223.6825397,substExpr,resolveExprStep,217.5753968,203.7891156,NA,NA,count,False
+G7T,Copy5,V,R,alarms,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,count,False
+G7T,Copy5,V,R,S_veto,0,0,0,7,3,0,0,0,0,resolveExprStep,resolveExprStep,0,0,NA,NA,pp,False

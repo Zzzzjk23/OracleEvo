@@ -1,0 +1,35 @@
+id: sqlite-0239
+candidate_id: cand-0389
+title: Fix a problem with combining index=none and secure-delete modes causing full-text index entries
+  to be sometimes lost when inserts and deletes on the same token are combined in the same transaction.
+  R…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ca3e62724edcbb6e832b358fcdf8f198c0d7390d
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - e1f939f473d6e478ceabcb10a4f5b96d1d538c4aec39e0e3cfeb3c5ff97ea2ec
+  git_fixed: ca3e62724edcbb6e832b358fcdf8f198c0d7390d
+  git_buggy: cc9f93c1c9008b818a7d618f337166375bc45729
+  date: '2026-08-24T17:08:41+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 10
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_index.c
+  functions:
+  - ext/fts5/fts5_index.c:fts5FlushOneHash
+features:
+- dml_delete
+- order_by
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5secure8.test:3.4)

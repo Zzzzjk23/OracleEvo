@@ -1,0 +1,31 @@
+{
+  "evaluator": "R0",
+  "split": "dev",
+  "bugs": 161,
+  "covered": 155,
+  "unsupported": 4,
+  "wrong": 2,
+  "coverage": 0.9627,
+  "unsupported_reasons": [
+    [
+      "error: no such index: i0",
+      1
+    ],
+    [
+      "error: no such index: t1x1",
+      1
+    ],
+    [
+      "error: no such index: i1",
+      1
+    ],
+    [
+      "error: no such index: t1x",
+      1
+    ]
+  ],
+  "wrong_bugs": [
+    "sqlite-0060",
+    "sqlite-0064"
+  ]
+}

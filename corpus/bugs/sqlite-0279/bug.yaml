@@ -1,0 +1,42 @@
+id: sqlite-0279
+candidate_id: cand-0467
+title: Fix two minor issues with the geopoly extension. Bugs [bugs:/info/2026-10-21T02:53:43Z] and [bugs:/info/2026-10-21T05:30:42Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/20822819adf299e3a7609a26206bf2b43ac402ff
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - d6f1df8c0bbc2c04d9cdbbf33ff6ff9ba35d80f6e33ddab688827e7e2fe568d5
+  git_fixed: 20822819adf299e3a7609a26206bf2b43ac402ff
+  git_buggy: 31ebfdf4a1483218a7e17499957eca4caabce915
+  date: '2026-10-23T00:49:30+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_GEOPOLY
+  - SQLITE_ENABLE_RTREE
+repro:
+  status: reproduced
+  diverging_query: 16
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/rtree/geopoly.c
+  - ext/rtree/rtree.c
+  functions:
+  - ext/rtree/geopoly.c:geopolyFilter
+  - ext/rtree/geopoly.c:geopolyUpdate
+  - ext/rtree/rtree.c:sqlite3IntFloatCompare
+  - ext/rtree/rtree.c:rtreeFilter
+features:
+- between
+- dml_delete
+- dml_update
+- in
+- join
+- join_left
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/rtree/rtree1.test:30.101)

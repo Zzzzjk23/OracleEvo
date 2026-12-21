@@ -1,0 +1,6 @@
+target_id,in_f4,relation,old_hit_keys,start_is_same_relation,still_hit_now,admitted,hits_full_scope,reference_alarms,confirm_tried,confirmed,neutral,neutral_queries_caught,exit,strict,rescued_keys,archive_confirmed,archive_neutral,archive_covers,alone_keys,alone_hit_twice,alone_backward_hit,confirmed_at_key
+mech2:sqlite3ExprCollSeq#016,False,dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde,156,0,156,True,156,0,5,True,True,1,neutral,False,0,True,True,False,10,10,10,156
+mech2:sqlite3ExprCollSeq#017,True,dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde,160,0,160,True,160,0,5,True,True,1,neutral,False,0,True,True,False,10,10,10,160
+mech2:sqlite3ExprCollSeq#019,True,dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde,150,0,150,True,150,0,5,True,True,1,neutral,False,0,True,True,False,10,10,10,150
+mech2:sqlite3ExprCollSeq#027,True,dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde,114,0,114,True,114,0,5,True,True,1,neutral,False,0,True,True,False,10,10,10,114
+mech2:sqlite3ExprCollSeq#028,True,dfe5676ebf172d2d5f1a482e47d8c779e7670ec83e16ab33b9976ecdc7140fde,134,0,134,True,134,0,5,True,True,1,neutral,False,0,True,True,False,10,10,10,134

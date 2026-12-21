@@ -1,0 +1,131 @@
+diff --git a/src/btree.c b/src/btree.c
+index eb80816bbb..a137da3c7e 100644
+--- a/src/btree.c
++++ b/src/btree.c
+@@ -699,6 +699,9 @@ static int saveCursorPosition(BtCursor *pCur){
+   assert( 0==pCur->pKey );
+   assert( cursorHoldsMutex(pCur) );
+ 
++  if( pCur->curFlags & BTCF_Pinned ){
++    return SQLITE_CONSTRAINT_PINNED;
++  }
+   if( pCur->eState==CURSOR_SKIPNEXT ){
+     pCur->eState = CURSOR_VALID;
+   }else{
+@@ -4562,6 +4565,18 @@ i64 sqlite3BtreeIntegerKey(BtCursor *pCur){
+   return pCur->info.nKey;
+ }
+ 
++/*
++** Pin or unpin a cursor.
++*/
++void sqlite3BtreeCursorPin(BtCursor *pCur){
++  assert( (pCur->curFlags & BTCF_Pinned)==0 );
++  pCur->curFlags |= BTCF_Pinned;
++}
++void sqlite3BtreeCursorUnpin(BtCursor *pCur){
++  assert( (pCur->curFlags & BTCF_Pinned)!=0 );
++  pCur->curFlags &= ~BTCF_Pinned;
++}
++
+ #ifdef SQLITE_ENABLE_OFFSET_SQL_FUNC
+ /*
+ ** Return the offset into the database file for the start of the
+diff --git a/src/btree.h b/src/btree.h
+index 4fd281dec1..4bd41f7f37 100644
+--- a/src/btree.h
++++ b/src/btree.h
+@@ -306,6 +306,8 @@ int sqlite3BtreeNext(BtCursor*, int flags);
+ int sqlite3BtreeEof(BtCursor*);
+ int sqlite3BtreePrevious(BtCursor*, int flags);
+ i64 sqlite3BtreeIntegerKey(BtCursor*);
++void sqlite3BtreeCursorPin(BtCursor*);
++void sqlite3BtreeCursorUnpin(BtCursor*);
+ #ifdef SQLITE_ENABLE_OFFSET_SQL_FUNC
+ i64 sqlite3BtreeOffset(BtCursor*);
+ #endif
+diff --git a/src/btreeInt.h b/src/btreeInt.h
+index 72d877f331..7687a0f1ec 100644
+--- a/src/btreeInt.h
++++ b/src/btreeInt.h
+@@ -542,6 +542,7 @@ struct BtCursor {
+ #define BTCF_AtLast       0x08   /* Cursor is pointing ot the last entry */
+ #define BTCF_Incrblob     0x10   /* True if an incremental I/O handle */
+ #define BTCF_Multiple     0x20   /* Maybe another cursor on the same btree */
++#define BTCF_Pinned       0x40   /* Cursor is busy and cannot be moved */
+ 
+ /*
+ ** Potential values for BtCursor.eState.
+diff --git a/src/insert.c b/src/insert.c
+index 423087e37a..d778e4b457 100644
+--- a/src/insert.c
++++ b/src/insert.c
+@@ -2129,9 +2129,15 @@ void sqlite3GenerateConstraintChecks(
+           sqlite3MultiWrite(pParse);
+           nReplaceTrig++;
+         }
++        if( pTrigger && isUpdate ){
++          sqlite3VdbeAddOp1(v, OP_CursorLock, iDataCur);
++        }
+         sqlite3GenerateRowDelete(pParse, pTab, pTrigger, iDataCur, iIdxCur,
+             regR, nPkField, 0, OE_Replace,
+             (pIdx==pPk ? ONEPASS_SINGLE : ONEPASS_OFF), iThisCur);
++        if( pTrigger && isUpdate ){
++          sqlite3VdbeAddOp1(v, OP_CursorUnlock, iDataCur);
++        }
+         if( regTrigCnt ){
+           int addrBypass;  /* Jump destination to bypass recheck logic */
+ 
+diff --git a/src/sqlite.h.in b/src/sqlite.h.in
+index 944b5be3e5..50976ee163 100644
+--- a/src/sqlite.h.in
++++ b/src/sqlite.h.in
+@@ -536,6 +536,7 @@ int sqlite3_exec(
+ #define SQLITE_CONSTRAINT_UNIQUE       (SQLITE_CONSTRAINT | (8<<8))
+ #define SQLITE_CONSTRAINT_VTAB         (SQLITE_CONSTRAINT | (9<<8))
+ #define SQLITE_CONSTRAINT_ROWID        (SQLITE_CONSTRAINT |(10<<8))
++#define SQLITE_CONSTRAINT_PINNED       (SQLITE_CONSTRAINT |(11<<8))
+ #define SQLITE_NOTICE_RECOVER_WAL      (SQLITE_NOTICE | (1<<8))
+ #define SQLITE_NOTICE_RECOVER_ROLLBACK (SQLITE_NOTICE | (2<<8))
+ #define SQLITE_WARNING_AUTOINDEX       (SQLITE_WARNING | (1<<8))
+diff --git a/src/vdbe.c b/src/vdbe.c
+index 0aeaa072cf..40e022d622 100644
+--- a/src/vdbe.c
++++ b/src/vdbe.c
+@@ -7025,6 +7025,36 @@ case OP_Expire: {
+   break;
+ }
+ 
++/* Opcode: CursorLock P1 * * * *
++**
++** Lock the btree to which cursor P1 is pointing so that the btree cannot be
++** written by an other cursor.
++*/
++case OP_CursorLock: {
++  VdbeCursor *pC;
++  assert( pOp->p1>=0 && pOp->p1<p->nCursor );
++  pC = p->apCsr[pOp->p1];
++  assert( pC!=0 );
++  assert( pC->eCurType==CURTYPE_BTREE );
++  sqlite3BtreeCursorPin(pC->uc.pCursor);
++  break;
++}
++
++/* Opcode: CursorUnlock P1 * * * *
++**
++** Unlock the btree to which cursor P1 is pointing so that it can be
++** written by other cursors.
++*/
++case OP_CursorUnlock: {
++  VdbeCursor *pC;
++  assert( pOp->p1>=0 && pOp->p1<p->nCursor );
++  pC = p->apCsr[pOp->p1];
++  assert( pC!=0 );
++  assert( pC->eCurType==CURTYPE_BTREE );
++  sqlite3BtreeCursorUnpin(pC->uc.pCursor);
++  break;
++}
++
+ #ifndef SQLITE_OMIT_SHARED_CACHE
+ /* Opcode: TableLock P1 P2 P3 P4 *
+ ** Synopsis: iDb=P1 root=P2 write=P3

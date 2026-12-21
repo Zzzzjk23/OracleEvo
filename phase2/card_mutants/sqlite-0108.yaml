@@ -1,0 +1,156 @@
+card: sqlite-0108
+note: 按该卡补丁生成的、在开发集建库语句上可观察的变异体。机制是否相同未核实；只作留出考题，不进提示词。
+mutants:
+- id: patch__sqlite-0036__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0036
+  - sqlite-0108
+  function: generateSortTail
+  line_in_amalgamation: 154775
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '    if( aOutEx[i].u.x.iOrderByCol==0 ) iCol++;'
+    new: '    if( aOutEx[i].u.x.iOrderByCol!=0 ) iCol++;'
+  explanation: The sorter read index is now advanced for ORDER BY columns instead of ordinary result columns,
+    so sorted SELECTs can read values from the wrong sorter column and return incorrect column values.
+  observable_in:
+    databases: 11
+    queries: 14
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - NoREC
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0001
+    setup: &id001
+    - DROP TABLE IF EXISTS t1;
+    - CREATE TABLE t1(a,b,c);
+    - CREATE INDEX t1bbc ON t1(b, b+c);
+    - INSERT INTO t1(a,b,c) VALUES(1,zeroblob(8),3);
+    query: SELECT * FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - 1,x'0000000000000000',3
+    mutant:
+    - NULL,NULL,1
+  - database_of: sqlite-0102
+    setup:
+    - CREATE TABLE v0 (v2 INT, v1 INT);
+    - INSERT INTO v0 VALUES (10, 10);
+    - CREATE INDEX v4 ON v0 (v1) WHERE v2>NULL;
+    query: SELECT * FROM (SELECT * FROM "v0" ORDER BY 1) AS qa WHERE (+qa."v2" = 1.5) OR (qa."v1")
+    baseline:
+    - 10,10
+    mutant:
+    - NULL,10
+  - database_of: sqlite-0059
+    setup: &id002
+    - CREATE TABLE t0(c0);
+    - CREATE TABLE t1(c1);
+    - INSERT INTO t0(c0) VALUES(0);
+    - CREATE VIEW v0(c0) AS SELECT t1.c1 FROM t0 LEFT JOIN t1;
+    query: SELECT CAST(qa."c0" AS TEXT) FROM (SELECT * FROM "t0" ORDER BY 1) AS qa
+    baseline:
+    - '''0'''
+    mutant:
+    - '0'
+- id: r2__patch__sqlite-0108__generateSortTail__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0108
+  function: generateSortTail
+  line_in_amalgamation: 154697
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: '  nKey = pOrderBy->nExpr - pSort->nOBSat;'
+    new: '  nKey = pOrderBy->nExpr - (pSort->nOBSat ? pSort->nOBSat : 1);'
+  explanation: When no ORDER BY terms are already satisfied by the index (nOBSat==0), this subtracts one
+    sorter key column as though the partial-sort optimization applied. The sorter key/data layout is then
+    misalign
+  observable_in:
+    databases: 9
+    queries: 12
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - NoREC
+  - SubqueryBarrier
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0001
+    setup: *id001
+    query: SELECT * FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - 1,x'0000000000000000',3
+    mutant:
+    - 1,1,x'0000000000000000'
+  - database_of: sqlite-0059
+    setup: *id002
+    query: SELECT CAST(qa."c0" AS TEXT) FROM (SELECT * FROM "t0" ORDER BY 1) AS qa
+    baseline:
+    - '''0'''
+    mutant:
+    - '0'
+  - database_of: sqlite-0066
+    setup:
+    - CREATE TABLE t0(c0);
+    - CREATE TABLE t1(c0);
+    - CREATE VIEW v0(c0) AS SELECT t0.c0 FROM t1 LEFT JOIN t0;
+    - INSERT INTO t1(c0) VALUES (0);
+    query: SELECT CAST(qa."c0" AS TEXT) FROM (SELECT * FROM "t1" ORDER BY 1) AS qa
+    baseline:
+    - '''0'''
+    mutant:
+    - '0'
+- id: r2__patch__sqlite-0108__whereLoopAddAll__0
+  source: llm-patch
+  generated_from_cards:
+  - sqlite-0108
+  function: whereLoopAddAll
+  line_in_amalgamation: 178945
+  base: sqlite 693d3460f96ac790bca11e4923a52f4835d342c3
+  edit:
+    old: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){"
+    new: "    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))==0\n    ){"
+  explanation: The outer-join prerequisite test is inverted, so LEFT/OUTER/CROSS join terms skip the mPrereq
+    |= mPrior restriction. The query planner can then reorder tables across an outer join, causing some
+    SELECT
+  observable_in:
+    databases: 66
+    queries: 130
+  caught_by_existing_oracles:
+  - DistinctUnion
+  - EET
+  - NoREC
+  - TLP
+  mechanism_match: unverified
+  examples:
+  - database_of: sqlite-0063
+    setup:
+    - CREATE TABLE t0(c0 UNIQUE);
+    - INSERT INTO t0(c0) VALUES('a');
+    query: SELECT qa."c0" + 0 FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - 'NULL'
+    mutant:
+    - '0'
+  - database_of: sqlite-0075
+    setup:
+    - CREATE TABLE t0(c0 REAL AS(1) UNIQUE, c1 INT);
+    - INSERT INTO t0 VALUES('');
+    query: SELECT * FROM "t0" AS qa RIGHT JOIN "t0" AS qb ON 0
+    baseline:
+    - NULL,NULL,1.0,''
+    mutant:
+    - 1.0,'',1.0,''
+  - database_of: sqlite-0017
+    setup:
+    - CREATE TABLE t0(c0);
+    - INSERT INTO t0(c0) VALUES ('val');
+    query: SELECT CAST(qa."c0" AS TEXT) FROM "t0" AS qa FULL JOIN "t0" AS qb ON 0
+    baseline:
+    - '''val'''
+    - 'NULL'
+    mutant:
+    - '''val'''
+    - '''val'''

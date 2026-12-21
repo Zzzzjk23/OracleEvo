@@ -1,0 +1,39 @@
+id: sqlite-0313
+candidate_id: cand-0543
+title: When a term is completely deleted from an fts5 index in secure-delete mode, ensure any prefix of
+  it is also removed from the tree index. Forum post [forum:/info/2026-11-15T07:31:18Z | 2026-11-15T07:3…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/18e33b9a201bfce0351e8ed4a19ae6b89efd4eb6
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 7a9c6378a28aff6d5bab136e72e6e3820a51de5c7bb87cd38604504e0a37cec4
+  git_fixed: 18e33b9a201bfce0351e8ed4a19ae6b89efd4eb6
+  git_buggy: 7f4f5482308541a833841f1772b9fad6b61b1436
+  date: '2026-11-17T17:33:37+00:00'
+build:
+  flags:
+  - SQLITE_ENABLE_FTS5
+repro:
+  status: reproduced
+  diverging_query: 11
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - ext/fts5/fts5_index.c
+  functions:
+  - ext/fts5/fts5_index.c:fts5SecureDeleteIdxEntry
+  - ext/fts5/fts5_index.c:fts5DoSecureDelete
+  - ext/fts5/fts5_index.c:sqlite3Fts5IndexClose
+features:
+- cast
+- compound
+- cte
+- dml_delete
+- fn:printf
+- virtual_table
+split: heldout
+notes: test case from regression-test (ext/fts5/test/fts5secure.test:9.5.1)

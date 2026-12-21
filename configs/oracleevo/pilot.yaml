@@ -1,0 +1,27 @@
+# 双回路试运行：五轮，真实模型，最多 10 次请求，每次最多 3 个候选。
+# 运行：python -m oracleevo run --config configs/oracleevo/pilot.yaml --run-id v1_pilot --provider live --rounds 5
+mode: pilot
+schedule: async
+rounds: 5
+seed: 20261220
+fast: {workers: 2, max_relations: 5, explore_slots: 1, new_inputs_per_round: 500, batch_size: 50, final_new_inputs: 100}
+audit: {rate: 0.05}
+slow:
+  cards_per_round: 2
+  slots: {reuse: 1, compose: 1, llm: 3}
+  jobs: 6
+pool: {max_members: 12}
+budget: {wall_seconds: 3600, reserve_seconds: 600, input_tokens: 200000, output_tokens: 60000}
+provider:
+  kind: live
+  max_requests: 10
+  params:
+    url: https://api.n1n.ai/v1/chat/completions
+    key_env: N1N_API_KEY            # 只记变量名，密钥不进任何文件
+    model: deepseek-v4.1-flash
+    temperature: 0.7
+    top_p: 1
+    max_tokens: 6144                # 3072 时有一次回答被截断；用户 2026-12-20 同意提高
+    timeout_seconds: 600
+    extra: {thinking: {type: disabled}}
+    price_usd_per_mtok: {input: 0.60, output: 2.40}

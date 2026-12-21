@@ -1,0 +1,41 @@
+id: sqlite-0098
+candidate_id: cand-0149
+title: IN, ORDER BY
+source:
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 39
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 13
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/81f5ef05a96c9d39f2ac824eaa8de3c955bcbc0b
+found_by: TLP
+report_url: https://sqlite.org/forum/forumpost/6a3ec138e9
+fix:
+  fossil:
+  - eb40248ce606b792a02e4e0b7dd826a82891c5f4c9793f3ca5d332e593109525
+  git_fixed: 81f5ef05a96c9d39f2ac824eaa8de3c955bcbc0b
+  git_buggy: 7bfccfe73cba7aeefcc0b7fa167bc11be52e1acf
+  date: '2021-04-29T15:49:34+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:sqlite3WhereEnd
+features:
+- fn:quote
+- in
+- index
+- subquery
+split: dev
+notes: test case from regression-test (test/in6.test:in6-3.120)

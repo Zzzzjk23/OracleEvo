@@ -1,0 +1,12 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+'CREATE INDEX i0 ON "t1"(''1'' IN ())'
+'CREATE TABLE "t1"(c0)'
+## statement 5
+## statement 6
+## statement 7
+## statement 8
+'CREATE INDEX i2 ON t2((LIKELIHOOD(c1, 1.0) IN ()))'
+'CREATE TABLE t2 (c1)'

@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "D25": 25,
+  "G122": 122,
+  "R_baseline_hit": 4,
+  "by_fold": [
+   32,
+   7,
+   48,
+   23,
+   12
+  ],
+  "dev_covered": 79,
+  "dev_total": 104,
+  "functions": 21,
+  "historical_gap": 152,
+  "history": 1476,
+  "inputs": 74209,
+  "jobs": 1219,
+  "no_R_db": 22,
+  "old_zero56": 56,
+  "requests": 120,
+  "six_defined": 45451,
+  "stable_gap": 148
+ },
+ "excluded": {
+  "R_baseline_hit": [
+   "mech2:flattenSubquery#043",
+   "mech2:pushDownWhereTerms#040",
+   "mech2:sqlite3ExprCodeTarget#046",
+   "r3__free__sqlite3ExprCodeIN__7"
+  ],
+  "no_R_db": [
+   "mech2:exprAnalyze#002",
+   "mech2:exprAnalyze#009",
+   "mech2:exprAnalyze#018",
+   "mech2:resolveExprStep#049",
+   "mech2:sqlite3ExprAffinity#021",
+   "mech2:sqlite3ExprAffinity#022",
+   "mech2:sqlite3ExprAnd#006",
+   "mech2:sqlite3ExprAnd#007",
+   "mech2:sqlite3ExprAnd#008",
+   "mech2:sqlite3ExprCodeTarget#000",
+   "mech2:sqlite3ExprCollSeq#001",
+   "mech2:sqlite3ExprCollSeq#002",
+   "mech2:sqlite3ExprCollSeq#008",
+   "mech2:sqlite3ExprCollSeq#012",
+   "mech2:sqlite3ExprCollSeq#013",
+   "mech2:sqlite3ExprCollSeq#014",
+   "mech2:sqlite3ExprCollSeq#043",
+   "mech2:sqlite3GenerateConstraintChecks#049",
+   "r3__free__sqlite3ExprCollSeq__0",
+   "r3__free__sqlite3ExprCollSeq__2",
+   "r3__free__sqlite3ExprCollSeq__3",
+   "r3__free__sqlite3ExprCollSeq__4"
+  ]
+ },
+ "hashes": {
+  "31_real.csv": "44cb0933a1228ce77d4951bcd7a386f3a6d961fb14363b7fb85008e7071b1cd6",
+  "card_mutants/scores.json": "4d03ef3c9db2f8208aafa66d7743629136b006dbc1018a18b2f7469dd054429e",
+  "exclude_stable.json": "0c1297805425ace2a1883579919af49f88b7a023621d1fe51c2dd1bf018b7c8a",
+  "known_pairs.jsonl": "8cc660efdf6f6e18bcb0cadbf1b5e04b7c610841dca540882bf5488ed79d9723",
+  "manifest.json": "73173273b65b3860b24bc2289c58a021fc790700094dbea2bce0504504f558f6",
+  "mutants.parquet": "78a9c3190babe8c7967bcb425617fb545a4d2140491f599855c5852d999530b1",
+  "opp.parquet": "88e5fd7c65d8378a99eb6c95ade2d950955035530678b219c6d0ef67e940caad",
+  "plan.json": "8ace4a07075746acd97a8438c8dfe98d5d786bae8c3ee3c1dcf487ace6a76276",
+  "rescore/scores.json": "f57e7fc80f8e34ffa5a5abade967b82d1a98d9ae730105b3b5d9be32d8425c77",
+  "scores.json": "4d03ef3c9db2f8208aafa66d7743629136b006dbc1018a18b2f7469dd054429e",
+  "shards_index.json": "6b3b11833d7cfc637ab8b16902915423ce14cc293c5607e330448d6162120aaa"
+ },
+ "issues": [],
+ "plan_digest": "d54acb0f9ec4f67c167f315ccd7d1450bddd6914d727fb0fab83a54d797cd9d3",
+ "prepared": {
+  "d25_targets.json": "fa2d0ca726697a5d27d4d5e6b31e204ac94a2df7af45abe5a8935094d5caa8c4",
+  "eligibility.csv": "d36971a649e802bb401d5ee93c865dbe6f70423872449efb681ab7e3d4d1365c",
+  "folds.csv": "674e5ff8f1ae78b751cdead9ea8d4e2b35f9104ce7d6a63616145853443c492f",
+  "g122_inputs.parquet": "cc096e9af0e5be615ef86d01d0d6ae287fe67b61841794615d47f4c16e52089c"
+ },
+ "protocol": "OracleEvo-3.5-v1"
+}

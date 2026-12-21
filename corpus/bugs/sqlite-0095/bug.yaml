@@ -1,0 +1,36 @@
+id: sqlite-0095
+candidate_id: cand-0145
+title: UNIQUE PARTIAL INDEX, DISTINCT
+source:
+- kind: paper
+  paper: SQLRight
+  url: https://huhong789.github.io/papers/liang:sqlright.pdf
+  entry: 11
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/204b6342227c9df463cd23f8ba22972c8800913d
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/66954e9ece
+fix:
+  fossil:
+  - c2f940b02883e165172a4ca21c7095ffbef84ddc5367853dfeca93fda20d6056
+  git_fixed: 204b6342227c9df463cd23f8ba22972c8800913d
+  git_buggy: a74364ae131a5499e836f9b7b1de823802f3d19d
+  date: '2021-04-06T23:29:41+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/where.c
+  functions:
+  - src/where.c:isDistinctRedundant
+features:
+- distinct
+- index
+- partial_index
+split: dev
+notes: test case from regression-test (test/distinct.test:8.0)

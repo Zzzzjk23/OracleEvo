@@ -1,0 +1,38 @@
+id: sqlite-0305
+candidate_id: cand-0525
+title: Avoiding using an index expression to evaluate a constant expression, even if the cursor on the
+  index appears to be open and pointing at a non-null row. Report [bugs:/info/2026-11-03T02:12:43Z | 2026…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/e23390d38a56a61d76f58ca81b028314e6985fe0
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - c9cb6e19a8a3cbcf021d985a52edb637a6f8ace9aa0a691ed8991b4e8c15b117
+  git_fixed: e23390d38a56a61d76f58ca81b028314e6985fe0
+  git_buggy: 406fe5f93ad38009267ef5bdc9eb8c334c129373
+  date: '2026-11-07T18:49:38+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3IndexedExprLookup
+features:
+- aggregate
+- expression_index
+- fn:abs
+- fn:count
+- index
+- join
+- join_cross
+- subquery
+split: heldout
+notes: test case from regression-test (test/indexexpr1.test:indexexpr1-2800); reduced from 38 to 6 statements

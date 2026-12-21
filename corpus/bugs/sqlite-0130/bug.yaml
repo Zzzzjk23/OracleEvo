@@ -1,0 +1,38 @@
+id: sqlite-0130
+candidate_id: cand-0200
+title: The query flattener should not run if the subquery is a compound that contains a RIGHT JOIN in
+  any arm and the subquery is not the first element of the outer query. Otherwise, prior elements of the
+  o…
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b88bf865c31b89ce2265864a79d2815c624b5ba2
+found_by: unknown
+report_url: https://sqlite.org/forum/forumpost/174afeae5734d42d
+fix:
+  fossil:
+  - 274e244c85935084b2f0f85176283f018bf9b74e7703f985bd5a2f6f8bdcff5d
+  git_fixed: b88bf865c31b89ce2265864a79d2815c624b5ba2
+  git_buggy: 4413ec72557c00b2c3c33e5910edff4250148a7a
+  date: '2022-07-13T15:52:15+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 6
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/select.c
+  functions:
+  - src/select.c:renumberCursors
+  - src/select.c:flattenSubquery
+features:
+- compound
+- distinct
+- join
+- join_cross
+- join_full
+- view
+split: dev
+notes: test case from regression-test (test/join8.test:join8-26000)

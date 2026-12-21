@@ -1,0 +1,12 @@
+diff --git a/src/vdbemem.c b/src/vdbemem.c
+index 13e53fcd56..52b69e8866 100644
+--- a/src/vdbemem.c
++++ b/src/vdbemem.c
+@@ -1930,6 +1930,7 @@ static int valueFromExpr(
+     assert( zVal[nVal]=='\'' );
+     sqlite3VdbeMemSetStr(pVal, sqlite3HexToBlob(db, zVal, nVal), nVal/2,
+                          0, SQLITE_DYNAMIC);
++    pVal->enc = enc;
+   }
+ #endif
+ #ifdef SQLITE_ENABLE_STAT4

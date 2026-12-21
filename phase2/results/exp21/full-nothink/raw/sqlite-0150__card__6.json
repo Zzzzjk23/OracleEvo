@@ -1,0 +1,44 @@
+{
+ "card": "sqlite-0150",
+ "condition": "card",
+ "k": 6,
+ "reasoning_effort": "off",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "Propose one new oracle. Here is a task card describing a bug that existing oracles miss.\n\n## Bug\nListing 8: A bug found in SQLite related to JOIN\n\n## Where\nChanged functions: src/expr.c:sqlite3ExprAnd\n\n## Mechanism (message of the fixing commit)\nDo not apply the \"AND false\" optimization if either operand comes from the\nON clause of a join.  Fix for the problem identified by\n[forum:/forumpost/96cd4a7e9e|forum post 96cd4a7e9e].\n\n## Fix\n```diff\ndiff --git a/src/expr.c b/src/expr.c\nindex ebaf13af17..9ffc3baded 100644\n--- a/src/expr.c\n+++ b/src/expr.c\n@@ -1113,9 +1113,9 @@ Select *sqlite3ExprListToValues(Parse *pParse, int nElem, ExprList *pEList){\n ** Join two expressions using an AND operator.  If either expression is\n ** NULL, then just return the other expression.\n **\n-** If one side or the other of the AND is known to be false, then instead\n-** of returning an AND expression, just return a constant expression with\n-** a value of false.\n+** If one side or the other of the AND is known to be false, and neither side\n+** is part of an ON clause, then instead of returning an AND expression,\n+** just return a constant expression with a value of false.\n */\n Expr *sqlite3ExprAnd(Parse *pParse, Expr *pLeft, Expr *pRight){\n   sqlite3 *db = pParse->db;\n@@ -1123,14 +1123,17 @@ Expr *sqlite3ExprAnd(Parse *pParse, Expr *pLeft, Expr *pRight){\n     return pRight;\n   }else if( pRight==0 ){\n     return pLeft;\n-  }else if( (ExprAlwaysFalse(pLeft) || ExprAlwaysFalse(pRight)) \n-         && !IN_RENAME_OBJECT\n-  ){\n-    sqlite3ExprDeferredDelete(pParse, pLeft);\n-    sqlite3ExprDeferredDelete(pParse, pRight);\n-    return sqlite3Expr(db, TK_INTEGER, \"0\");\n   }else{\n-    return sqlite3PExpr(pParse, TK_AND, pLeft, pRight);\n+    u32 f = pLeft->flags | pRight->flags;\n+    if( (f&(EP_OuterON|EP_InnerON|EP_IsFalse))==EP_IsFalse \n+     && !IN_RENAME_OBJECT\n+    ){\n+      sqlite3ExprDeferredDelete(pParse, pLeft);\n+      sqlite3ExprDeferredDelete(pParse, pRight);\n+      return sqlite3Expr(db, TK_INTEGER, \"0\");\n+    }else{\n+      return sqlite3PExpr(pParse, TK_AND, pLeft, pRight);\n+    }\n   }\n }\n \n\n```\n\n## Evidence\nThe last query of this script returns a wrong result on the buggy build:\n\n```sql\nCREATE TABLE t0(a INT);\nINSERT INTO t0(a) VALUES (1);\nCREATE TABLE t1(b INT);\nCREATE VIEW v2(c) AS SELECT 3 FROM t1;\nSELECT * FROM t1 JOIN v2 ON 0     FULL OUTER JOIN t0 ON true;\n```\n\n## Error shape\nthe buggy build loses rows. Correct result: ['NULL,NULL,1']. Buggy result: [].\n\n## How existing oracles did on this query\nTLP: not_applicable, NoREC: not_applicable, EET: not_applicable, OptOff: no_divergence\n(not_applicable: the oracle cannot be applied to this query shape; no_divergence: both sides of the oracle were wrong or right in the same way. OptOff compares against the same build with all optimizations disabled.)\n\nAim for an oracle that would expose this bug and others with the same mechanism."
+  }
+ ],
+ "response": {
+  "id": "82e8b89f-e097-444a-a72b-9056a3c46815",
+  "object": "chat.completion",
+  "created": 1796874562,
+  "model": "deepseek-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: on_clause_false_join_guard\npairs:\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1\"\n    rhs: \"SELECT {cols} FROM {from} WHERE coalesce(1,0)\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1 AND 1\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 1\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE 1 OR 0\"\n    rhs: \"SELECT {cols} FROM {from} WHERE 1\"\n  - lhs: \"SELECT {cols} FROM {from} WHERE NOT (0 AND 1)\"\n    rhs: \"SELECT {cols} FROM {from} WHERE NOT 0\"\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1314,
+   "completion_tokens": 167,
+   "total_tokens": 1481,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "prompt_cache_hit_tokens": 1152,
+   "prompt_cache_miss_tokens": 162
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+ }
+}

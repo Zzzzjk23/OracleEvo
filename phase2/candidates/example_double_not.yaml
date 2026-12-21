@@ -1,0 +1,5 @@
+# 候选 oracle 的示例格式。实验 2.1 里模型的输出按这个格式写。
+name: example_double_not
+pairs:
+  - lhs: "SELECT {cols} FROM {from} WHERE {p}"
+    rhs: "SELECT {cols} FROM {from} WHERE NOT (NOT ({p}))"

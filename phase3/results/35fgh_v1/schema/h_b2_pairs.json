@@ -1,0 +1,21 @@
+{
+ "columns": [
+  "target_id",
+  "binary",
+  "exact_id",
+  "n_F2",
+  "n_hit",
+  "tiers",
+  "used_in_sets",
+  "role_exact",
+  "shown",
+  "from_046_card",
+  "batches",
+  "batches_with_046"
+ ],
+ "protocol": "OracleEvo-3.5FGH-v1",
+ "rows": 13,
+ "scope": "H",
+ "unit": "one row per template and target",
+ "weighting": "none"
+}

@@ -1,0 +1,17 @@
+{
+ "copy": 15,
+ "copy_batch_sizes": {
+  "6": 8,
+  "7": 7
+ },
+ "copy_subsets": 195,
+ "evidence": {
+  "slot_validation": 238,
+  "to_validate": 245
+ },
+ "exact_templates": 483,
+ "expand": 223,
+ "f59": 59,
+ "f59_structures": 55,
+ "panel_slots": 67
+}

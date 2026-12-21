@@ -1,0 +1,39 @@
+id: sqlite-0048
+candidate_id: cand-0065
+title: Partial index and BETWEEN issue
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 125
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 124
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/7a231b49738d82582d9f4c31da18da90928d6f10
+found_by: NoREC
+report_url: https://www.sqlite.org/src/tktview?name=f8f472cbc7
+fix:
+  fossil:
+  - 057fb8b1809b8b9c8fff0fd0804153b9644f0545c23c6ddc4758bda3381094b9
+  git_fixed: 7a231b49738d82582d9f4c31da18da90928d6f10
+  git_buggy: 38cefc83c81842f4d4c1c92958e688c3bac14b79
+  date: '2019-08-30T15:11:08+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/expr.c
+  functions:
+  - src/expr.c:sqlite3ExprCompareSkip
+  - src/expr.c:exprImpliesNotNull
+features:
+- between
+- index
+- partial_index
+split: dev
+notes: test case from sqlancer-bugs (entry 124)

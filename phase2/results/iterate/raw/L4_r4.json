@@ -1,0 +1,42 @@
+{
+ "stem": "L4_r4",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You design test oracles that find logic bugs (silently wrong query results) in SQLite.\n\nAn oracle is a rewrite rule: two SQL query templates that MUST return the same multiset of rows on any correct SQLite, whatever the data. When they differ on some build, that build has a bug. A good oracle makes the two sides take different code paths inside the engine.\n\nTemplates have three slots that are filled by cutting up a query under test `SELECT {cols} FROM {from} [WHERE {p}]`:\n  {cols}  the select list, e.g. `*` or `t0.a, b+1`\n  {from}  the whole FROM clause, possibly with joins, e.g. `t0 LEFT JOIN t1 ON t0.a=t1.a`\n  {p}     the WHERE predicate. Many queries under test have no WHERE clause; a pair that mentions {p} is skipped for them.\n\nRules:\n- Each side is a single read-only SELECT (or WITH ... SELECT, or VALUES). No semicolons, no comments, no recursive CTEs.\n- BOTH sides of every pair must contain {from}, and BOTH must contain {cols} or {p}.\n- The relation must hold for every database and every query the slots can come from, including NULLs, empty tables, duplicate rows, text that looks like numbers, and joins. A checker searches for counterexamples on random small databases and rejects the whole oracle if it finds one.\n- TLP (partitioning by p / NOT p / p IS NULL), NoREC (moving p into the select list) and trivial predicate rewrites such as NOT NOT p, p AND 1, CASE WHEN 1 THEN p are already in use. Propose something different.\n\nAnswer with exactly one YAML code block and nothing after it:\n\n```yaml\nname: short_snake_case_name\npairs:            # 1 to 4 pairs\n  - lhs: \"SELECT {cols} FROM {from}\"\n    rhs: \"...\"\n```\n"
+  },
+  {
+   "role": "user",
+   "content": "You are improving a test oracle. Below is your current oracle and the result of running it in a test environment. Revise it so that it catches more of the seeded bugs while staying correct.\n\n## Current oracle\n```yaml\nname: sort_subquery_and_count_oracle\npairs:\n- lhs: SELECT {cols} FROM {from} WHERE {p}\n  rhs: SELECT {cols} FROM {from} WHERE (SELECT COALESCE(SUM(CASE WHEN {p} THEN 1 ELSE 0 END),0) FROM (SELECT 1)) > 0\n- lhs: SELECT {cols} FROM {from}\n  rhs: SELECT {cols} FROM (SELECT * FROM {from} ORDER BY 1) WHERE 1\n- lhs: SELECT {cols} FROM {from} WHERE {p}\n  rhs: SELECT {cols} FROM (SELECT * FROM {from} ORDER BY 1) WHERE {p}\n- lhs: SELECT {cols} FROM {from}\n  rhs: SELECT * FROM (SELECT {cols} FROM {from} LIMIT -1 OFFSET 0)\n```\n\n## Result on the CORRECT build\nNo false alarms on 9349 instantiated query pairs.\n\n## Seeded bugs (mutants of SQLite's source code; the oracle is run against each)\nYour oracle catches 48 of 53 training mutants. Some that it does NOT catch (5 of 5 shown):\n- function `whereLoopAddAll`: `      mPrereq |= mPrior;\n      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;` -> `      mPrereq |= mPrior;\n      bFirstPastRJ = 0;`. Clearing bFirstPastRJ instead of setting it after a RIGHT JOIN removes the prerequisite barrier for following FROM terms, so the planner can reorder a table across the right operand of the RIGHT JOIN \n  example: setup `CREATE TABLE t0(a TEXT, b TEXT, c TEXT); CREATE TABLE t1(a TEXT); INSERT INTO t1 VALUES('1'); CREATE VIEW v0 AS SELECT 'xyz' AS d; SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';` query `SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL` -> correct: ; mutant: NULL,'1',NULL,NULL,NULL\n- function `whereLoopAddAll`: `!=` -> `==`\n  example: setup `CREATE TABLE t0(a TEXT, b TEXT, c TEXT); CREATE TABLE t1(a TEXT); INSERT INTO t1 VALUES('1'); CREATE VIEW v0 AS SELECT 'xyz' AS d; SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';` query `SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL` -> correct: ; mutant: NULL,'1',NULL,NULL,NULL\n- function `whereLoopAddAll`: `      bFirstPastRJ = (pItem->fg.jointype & JT_RIGHT)!=0;` -> `      bFirstPastRJ = (pItem->fg.jointype & JT_LEFT)!=0;`. The planner now records the post-RIGHT-JOIN boundary using JT_LEFT instead of JT_RIGHT, so RIGHT JOIN boundaries are not protected from reordering. Later FROM terms can be swapped across a RIGHT JOIN,\n  example: setup `CREATE TABLE t0(a TEXT, b TEXT, c TEXT); CREATE TABLE t1(a TEXT); INSERT INTO t1 VALUES('1'); CREATE VIEW v0 AS SELECT 'xyz' AS d; SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';` query `SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL` -> correct: ; mutant: NULL,'1',NULL,NULL,NULL\n- function `generateSortTail`: `==` -> `!=`\n  example: setup `CREATE TABLE t0(vkey INTEGER, pkey INTEGER,c1 INTEGER); INSERT INTO t0 VALUES(2,1,-20),(2,2,NULL),(2,3,0),(8,4,95); DELETE FROM t0 WHERE NOT (\n    (t0.vkey <= t0.c1) AND\n    (t0.vkey <> (SELECT vkey FROM t0 ORDER BY vkey LIMIT 1 OFFSET 2))\n  );` query `SELECT * FROM t0` -> correct: 8,4,95; mutant: 2,2,NULL | 8,4,95\n- function `whereLoopAddAll`: `    if( bFirstPastRJ\n     || (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){` -> `    if( (pItem->fg.jointype & (JT_OUTER|JT_CROSS|JT_LTORJ))!=0\n    ){`. The planner no longer prevents tables after the right operand of a RIGHT JOIN from being reordered to the left of that right operand. This can apply an inner-join ON clause before the RIGHT JOIN, chan\n  example: setup `CREATE TABLE t0(a TEXT, b TEXT, c TEXT); CREATE TABLE t1(a TEXT); INSERT INTO t1 VALUES('1'); CREATE VIEW v0 AS SELECT 'xyz' AS d; SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'';` query `SELECT * FROM v0 RIGHT JOIN t1 ON t1.a<>'' INNER JOIN t0 ON t0.c<>'' WHERE b ISNULL` -> correct: ; mutant: NULL,'1',NULL,NULL,NULL\n\nYour last revision did not improve on the oracle above; try a different idea.\nYour oracle will finally be judged on OTHER seeded bugs that you cannot see, so write a general rewrite rule that works for any table and predicate. Do not hard-code these examples.\nAnswer with exactly one YAML code block."
+  }
+ ],
+ "response": {
+  "id": "021797029470589685dd688fda9066453388d2a04a134ef9d6c26",
+  "object": "chat.completion",
+  "created": 1797029471,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "```yaml\nname: right_join_and_sort_oracle\npairs:\n- lhs: SELECT {cols} FROM {from} WHERE {p}\n  rhs: SELECT {cols} FROM {from} WHERE (SELECT COALESCE(SUM(CASE WHEN {p} THEN 1 ELSE 0 END),0) FROM (SELECT 1)) > 0\n- lhs: SELECT {cols} FROM {from}\n  rhs: SELECT {cols} FROM (SELECT * FROM (SELECT * FROM {from} ORDER BY 1) LIMIT -1 OFFSET 0)\n- lhs: SELECT {cols} FROM {from} WHERE {p}\n  rhs: SELECT {cols} FROM (SELECT * FROM (SELECT * FROM {from} ORDER BY 1) LIMIT -1 OFFSET 0) WHERE {p}\n- lhs: SELECT {cols} FROM {from}\n  rhs: SELECT {cols} FROM {from} UNION ALL SELECT {cols} FROM {from} WHERE 0\n```"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1756,
+   "completion_tokens": 212,
+   "total_tokens": 1968,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "service_tier": "default"
+ }
+}

@@ -1,0 +1,2 @@
+SELECT 'abc' REGEXP '\W'
+;

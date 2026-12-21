@@ -1,0 +1,40 @@
+id: sqlite-0278
+candidate_id: cand-0466
+title: Index lookup of an integer column using value -9223372036854775808.0 now works. [bugs:/info/2026-10-21T17:54:28Z|Bug
+  2026-10-21T17:54:28Z]
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ac429ff80483f25c0f7d1ea02f3e21040ec388e3
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - 03f699544e6b2040eda17e2f4b48813b10513fc05891a3dd4000867316413103
+  git_fixed: ac429ff80483f25c0f7d1ea02f3e21040ec388e3
+  git_buggy: 99774ca0025a977a5364f3b753ef1792022dfbf5
+  date: '2026-10-21T23:49:46+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 28
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/vdbe.c
+  - src/vdbeInt.h
+  - src/vdbemem.c
+  functions:
+  - src/vdbe.c:applyNumericAffinity
+  - src/vdbe.c:applyAffinity
+  - src/vdbeInt.h:sqlite3VdbeBooleanValue
+  - src/vdbemem.c:sqlite3VdbeBooleanValue
+  - src/vdbemem.c:sqlite3VdbeIntegerAffinity
+features:
+- aggregate
+- dml_delete
+- fn:count
+- fn:typeof
+split: heldout
+notes: test case from regression-test (test/tkt3922.test:tkt3922.101)

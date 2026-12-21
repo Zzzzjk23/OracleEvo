@@ -1,0 +1,24 @@
+## statement 1
+## statement 2
+## statement 3
+## statement 4
+## statement 5
+## statement 6
+## statement 7
+'{1073741824 0 0 100 100} {2147483646 0 0 200 200} {4294967296 0 0 300 300} {8589934592 20 20 150 150} {9223372036854775807 150 150 400 400}'
+## statement 8
+error: table t1 already exists
+## statement 9
+error: UNIQUE constraint failed: t1.ii
+## statement 10
+error: UNIQUE constraint failed: t1.ii
+## statement 11
+error: UNIQUE constraint failed: t1.ii
+## statement 12
+error: UNIQUE constraint failed: t1.ii
+## statement 13
+error: UNIQUE constraint failed: t1.ii
+## statement 14
+'{1073741824 0 0 100 100} {2147483646 0 0 200 200} {4294967296 0 0 300 300} {8589934592 20 20 150 150} {9223372036854775807 150 150 400 400}'
+## statement 15
+1

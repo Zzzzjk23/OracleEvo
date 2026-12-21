@@ -1,0 +1,874 @@
+{
+ "sqlite3WhereCodeOneLoopStart#012": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3WhereCodeOneLoopStart#023": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3WhereCodeOneLoopStart#024": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3WhereCodeOneLoopStart#033": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "sqlite3WhereCodeOneLoopStart#035": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#000": [],
+ "sqlite3ExprCodeTarget#012": [],
+ "sqlite3ExprCodeTarget#016": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#017": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#018": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#019": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#021": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#022": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#025": [],
+ "sqlite3ExprCodeTarget#026": [],
+ "sqlite3ExprCodeTarget#027": [],
+ "sqlite3ExprCodeTarget#028": [
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#033": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeTarget#038": [],
+ "sqlite3ExprCodeTarget#043": [],
+ "sqlite3ExprCodeTarget#044": [],
+ "sqlite3ExprCodeTarget#045": [],
+ "sqlite3ExprCodeTarget#046": [],
+ "sqlite3Select#015": [],
+ "sqlite3Select#035": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3Select#036": [],
+ "sqlite3Select#039": [],
+ "sqlite3Select#040": [],
+ "resolveExprStep#009": [],
+ "resolveExprStep#021": [],
+ "resolveExprStep#024": [],
+ "resolveExprStep#025": [],
+ "resolveExprStep#026": [],
+ "resolveExprStep#029": [],
+ "resolveExprStep#030": [],
+ "resolveExprStep#032": [],
+ "resolveExprStep#034": [],
+ "resolveExprStep#039": [],
+ "resolveExprStep#044": [],
+ "resolveExprStep#047": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "resolveExprStep#049": [],
+ "sqlite3ExprAffinity#000": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprAffinity#003": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprAffinity#018": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprAffinity#021": [],
+ "sqlite3ExprAffinity#022": [],
+ "substExpr#004": [
+  "CountWrap",
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#005": [
+  "CountWrap",
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#006": [
+  "CountWrap",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#007": [
+  "CountWrap",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "substExpr#008": [
+  "CountWrap",
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#010": [
+  "CountWrap",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#013": [
+  "CountWrap",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#016": [],
+ "substExpr#017": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#019": [],
+ "substExpr#020": [],
+ "substExpr#026": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#027": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#029": [
+  "NoREC",
+  "TLP"
+ ],
+ "substExpr#030": [
+  "NoREC",
+  "TLP"
+ ],
+ "substExpr#032": [
+  "NoREC",
+  "TLP"
+ ],
+ "substExpr#033": [
+  "CountWrap",
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#034": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "substExpr#035": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "whereLoopAddBtreeIndex#004": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereLoopAddBtreeIndex#021": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereLoopAddBtreeIndex#025": [],
+ "exprImpliesNotNull#008": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprImpliesNotNull#017": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprImpliesNotNull#018": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprImpliesNotNull#021": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprImpliesNotNull#026": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprImpliesNotNull#027": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#011": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#015": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#016": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#037": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#039": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#040": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#043": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#045": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "isLikeOrGlob#046": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "impliesNotNullRow#000": [],
+ "impliesNotNullRow#001": [],
+ "impliesNotNullRow#003": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "impliesNotNullRow#004": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#000": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#001": [
+  "TLP"
+ ],
+ "whereUsablePartialIndex#007": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#009": [],
+ "whereUsablePartialIndex#010": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#011": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#014": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#015": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#017": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#018": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "whereUsablePartialIndex#021": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "allocateIndexInfo#002": [],
+ "allocateIndexInfo#003": [],
+ "allocateIndexInfo#004": [],
+ "allocateIndexInfo#005": [],
+ "allocateIndexInfo#037": [],
+ "exprAnalyze#002": [],
+ "exprAnalyze#009": [],
+ "exprAnalyze#018": [],
+ "findConstInWhere#005": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "findConstInWhere#008": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "findConstInWhere#009": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "findConstInWhere#010": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "flattenSubquery#001": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "flattenSubquery#010": [
+  "DistinctUnion"
+ ],
+ "flattenSubquery#013": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "flattenSubquery#032": [
+  "DistinctUnion"
+ ],
+ "flattenSubquery#033": [
+  "DistinctUnion"
+ ],
+ "flattenSubquery#043": [],
+ "pushDownWhereTerms#023": [
+  "TLP"
+ ],
+ "pushDownWhereTerms#040": [],
+ "sqlite3AtoF#000": [],
+ "sqlite3AtoF#001": [
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3AtoF#003": [],
+ "sqlite3AtoF#004": [],
+ "sqlite3AtoF#009": [],
+ "sqlite3AtoF#010": [],
+ "sqlite3AtoF#011": [],
+ "sqlite3AtoF#013": [],
+ "sqlite3AtoF#016": [],
+ "sqlite3AtoF#018": [
+  "CountWrap",
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3AtoF#019": [],
+ "sqlite3AtoF#023": [],
+ "sqlite3AtoF#024": [],
+ "sqlite3AtoF#025": [],
+ "sqlite3AtoF#027": [],
+ "sqlite3AtoF#028": [],
+ "sqlite3AtoF#029": [],
+ "sqlite3AtoF#030": [],
+ "sqlite3AtoF#031": [],
+ "sqlite3AtoF#032": [],
+ "sqlite3AtoF#033": [],
+ "sqlite3AtoF#035": [],
+ "sqlite3AtoF#036": [],
+ "sqlite3AtoF#042": [],
+ "sqlite3AtoF#043": [],
+ "sqlite3AtoF#044": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3AtoF#045": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3AtoF#046": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3AtoF#047": [],
+ "sqlite3ConstructBloomFilter#015": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ConstructBloomFilter#018": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3WhereEnd#013": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3WhereEnd#022": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3WhereEnd#026": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3WhereEnd#035": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "computeNumericType#000": [],
+ "computeNumericType#002": [],
+ "computeNumericType#003": [],
+ "computeNumericType#005": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "computeNumericType#006": [],
+ "computeNumericType#007": [],
+ "computeNumericType#008": [],
+ "computeNumericType#009": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "computeNumericType#010": [],
+ "computeNumericType#011": [],
+ "computeNumericType#012": [],
+ "computeNumericType#013": [],
+ "computeNumericType#014": [],
+ "computeNumericType#015": [],
+ "computeNumericType#016": [
+  "DistinctUnion",
+  "EET",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "computeNumericType#017": [],
+ "computeNumericType#018": [],
+ "constructAutomaticIndex#003": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#004": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#005": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#007": [],
+ "constructAutomaticIndex#008": [],
+ "constructAutomaticIndex#009": [],
+ "constructAutomaticIndex#030": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#034": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#035": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#043": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "constructAutomaticIndex#045": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#002": [
+  "NoREC"
+ ],
+ "convertToWithoutRowidTable#003": [
+  "NoREC"
+ ],
+ "convertToWithoutRowidTable#004": [
+  "NoREC"
+ ],
+ "convertToWithoutRowidTable#005": [
+  "NoREC"
+ ],
+ "convertToWithoutRowidTable#016": [],
+ "convertToWithoutRowidTable#031": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#034": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#035": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#037": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#038": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#039": [],
+ "convertToWithoutRowidTable#040": [],
+ "convertToWithoutRowidTable#041": [],
+ "convertToWithoutRowidTable#042": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#043": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#044": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#046": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#048": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "convertToWithoutRowidTable#049": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprCommute#000": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprCommute#004": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprCommute#005": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprCommute#006": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "exprCommute#008": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "generateSortTail#008": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#010": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#013": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "generateSortTail#014": [
+  "DistinctUnion",
+  "SubqueryBarrier"
+ ],
+ "generateSortTail#016": [
+  "DistinctUnion",
+  "NoREC",
+  "SubqueryBarrier"
+ ],
+ "optimizeAggregateUseOfIndexedExpr#000": [
+  "EET",
+  "TLP"
+ ],
+ "optimizeAggregateUseOfIndexedExpr#002": [
+  "EET",
+  "TLP"
+ ],
+ "optimizeAggregateUseOfIndexedExpr#003": [],
+ "optimizeAggregateUseOfIndexedExpr#005": [
+  "EET",
+  "TLP"
+ ],
+ "sqlite3DeleteFrom#002": [],
+ "sqlite3DeleteFrom#007": [],
+ "sqlite3DeleteFrom#009": [],
+ "sqlite3DeleteFrom#010": [],
+ "sqlite3DeleteFrom#014": [],
+ "sqlite3DeleteFrom#015": [],
+ "sqlite3DeleteFrom#016": [],
+ "sqlite3DeleteFrom#017": [],
+ "sqlite3DeleteFrom#022": [],
+ "sqlite3DeleteFrom#029": [],
+ "sqlite3ExprAnd#003": [
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprAnd#004": [
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprAnd#006": [],
+ "sqlite3ExprAnd#007": [],
+ "sqlite3ExprAnd#008": [],
+ "sqlite3ExprCodeIN#001": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#002": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#009": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#012": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#013": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#014": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#015": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#024": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCodeIN#039": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprCollSeq#001": [],
+ "sqlite3ExprCollSeq#002": [],
+ "sqlite3ExprCollSeq#008": [],
+ "sqlite3ExprCollSeq#010": [
+  "NoREC"
+ ],
+ "sqlite3ExprCollSeq#012": [],
+ "sqlite3ExprCollSeq#013": [],
+ "sqlite3ExprCollSeq#014": [],
+ "sqlite3ExprCollSeq#016": [],
+ "sqlite3ExprCollSeq#017": [],
+ "sqlite3ExprCollSeq#018": [],
+ "sqlite3ExprCollSeq#019": [],
+ "sqlite3ExprCollSeq#027": [],
+ "sqlite3ExprCollSeq#028": [],
+ "sqlite3ExprCollSeq#043": [],
+ "sqlite3ExprImpliesExpr#010": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesExpr#011": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#003": [
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#004": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#005": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#007": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#011": [
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3ExprImpliesNonNullRow#012": [],
+ "sqlite3GenerateConstraintChecks#008": [],
+ "sqlite3GenerateConstraintChecks#016": [
+  "DistinctUnion",
+  "EET",
+  "TLP"
+ ],
+ "sqlite3GenerateConstraintChecks#028": [
+  "DistinctUnion",
+  "EET",
+  "NoREC",
+  "SubqueryBarrier",
+  "TLP"
+ ],
+ "sqlite3GenerateConstraintChecks#029": [],
+ "sqlite3GenerateConstraintChecks#031": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3GenerateConstraintChecks#032": [],
+ "sqlite3GenerateConstraintChecks#033": [],
+ "sqlite3GenerateConstraintChecks#049": [],
+ "sqlite3GenerateIndexKey#001": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3GenerateIndexKey#006": [],
+ "sqlite3GenerateIndexKey#012": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ],
+ "sqlite3GenerateIndexKey#014": [],
+ "sqlite3GenerateIndexKey#025": [
+  "EET",
+  "NoREC",
+  "TLP"
+ ]
+}

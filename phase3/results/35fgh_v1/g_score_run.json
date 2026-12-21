@@ -1,0 +1,51 @@
+{
+ "cells": {
+  "expected": 2514944,
+  "mut_status": {
+   "crash": 44540,
+   "ok": 3833490,
+   "sql_error": 658892
+  },
+  "mut_texts": 2967671,
+  "observed": 2514944,
+  "outcomes": {
+   "F1": 1555169,
+   "F2": 260391,
+   "Hit": 1532,
+   "missing_slot": 246483,
+   "ref_alarm": 1348,
+   "ref_unknown": 208199,
+   "target_unknown": 241822
+  },
+  "peak_rss_kib": 720936,
+  "python_cpu_seconds": 413.1,
+  "ran_now": 16,
+  "ref_texts": 355656,
+  "retried": 0,
+  "shards": 16,
+  "wall_seconds": 128.4,
+  "worker_seconds": 1003.0,
+  "workers": 14
+ },
+ "confirm": {
+  "asked": 1532,
+  "by_source": {
+   "new": 1532
+  },
+  "ran": 1532,
+  "yes": 1532
+ },
+ "neutral": {
+  "asked": 14,
+  "by_source": {
+   "new": 14
+  },
+  "ran": 14,
+  "yes": 0
+ },
+ "selection_lock": "b88c85f15a22850b3b2447459ba8a5322f6d55806f41b41bb6a7cd62c2ddcf33",
+ "setup_states": {
+  "different": 39,
+  "equal": 169
+ }
+}

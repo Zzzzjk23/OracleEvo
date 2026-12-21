@@ -1,0 +1,35 @@
+## statement 1
+## statement 2
+## statement 3
+-9223372036854775808,'min-int'
+0,'zero'
+9223372036854774784,'max-realint'
+9223372036854775807,'max-int'
+## statement 4
+'min-int'
+## statement 5
+'min-int'
+## statement 6
+'min-int'
+## statement 7
+## statement 8
+'max-int'
+## statement 9
+## statement 10
+## statement 11
+## statement 12
+'max-realint'
+## statement 13
+'max-realint'
+## statement 14
+## statement 15
+## statement 16
+## statement 17
+## statement 18
+## statement 19
+## statement 20
+## statement 21
+## statement 22
+1
+## statement 23
+1

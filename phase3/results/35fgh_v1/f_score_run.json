@@ -1,0 +1,105 @@
+{
+ "confirm": {
+  "asked": 1187,
+  "by_source": {
+   "35de": 35,
+   "new": 1152
+  },
+  "ran": 1152,
+  "yes": 1187
+ },
+ "details": {
+  "control": 856,
+  "other": 243,
+  "start": 4955,
+  "wall_seconds": 14.9
+ },
+ "expand": {
+  "expected": 912011,
+  "mut_status": {
+   "ok": 1547379,
+   "sql_error": 84819
+  },
+  "mut_texts": 673284,
+  "observed": 912011,
+  "outcomes": {
+   "F1": 742065,
+   "F2": 7419,
+   "Hit": 3454,
+   "missing_slot": 95912,
+   "ref_alarm": 24,
+   "ref_unknown": 63137
+  },
+  "peak_rss_kib": 271892,
+  "python_cpu_seconds": 121.9,
+  "ran_now": 76,
+  "ref_texts": 334676,
+  "retried": 0,
+  "shards": 76,
+  "wall_seconds": 15.5,
+  "worker_seconds": 199.0,
+  "workers": 14
+ },
+ "f59": {
+  "expected": 649223,
+  "mut_status": {
+   "crash": 24371,
+   "ok": 1066852,
+   "sql_error": 79113
+  },
+  "mut_texts": 642359,
+  "observed": 649223,
+  "outcomes": {
+   "F1": 505720,
+   "F2": 3960,
+   "Hit": 714,
+   "missing_slot": 64055,
+   "ref_alarm": 461,
+   "ref_unknown": 56579,
+   "target_unknown": 17734
+  },
+  "peak_rss_kib": 258400,
+  "python_cpu_seconds": 269.0,
+  "ran_now": 81,
+  "ref_texts": 242794,
+  "retried": 0,
+  "shards": 81,
+  "wall_seconds": 50.7,
+  "worker_seconds": 592.2,
+  "workers": 14
+ },
+ "f5b": {
+  "expected": 100772,
+  "mut_status": {
+   "ok": 168807,
+   "sql_error": 11163
+  },
+  "mut_texts": 100485,
+  "observed": 100772,
+  "outcomes": {
+   "F1": 81078,
+   "F2": 587,
+   "missing_slot": 10787,
+   "ref_alarm": 57,
+   "ref_unknown": 8263
+  },
+  "peak_rss_kib": 250044,
+  "python_cpu_seconds": 31.2,
+  "ran_now": 24,
+  "ref_texts": 86647,
+  "retried": 0,
+  "shards": 24,
+  "wall_seconds": 4.0,
+  "worker_seconds": 44.4,
+  "workers": 14
+ },
+ "neutral": {
+  "asked": 24,
+  "by_source": {
+   "35de": 5,
+   "new": 19
+  },
+  "ran": 19,
+  "yes": 11
+ }
+}

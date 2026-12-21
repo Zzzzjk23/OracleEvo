@@ -1,0 +1,91 @@
+diff --git a/ext/fts5/fts5Int.h b/ext/fts5/fts5Int.h
+index a2e6a1eedc..ab4733f47f 100644
+--- a/ext/fts5/fts5Int.h
++++ b/ext/fts5/fts5Int.h
+@@ -247,7 +247,7 @@ struct Fts5Config {
+   char *zContentExprlist;
+   Fts5TokenizerConfig t;
+   int bLock;                      /* True when table is preparing statement */
+-  
++  int bInsttokenQuery;            /* Current query uses fts5_insttoken() */
+ 
+   /* Values loaded from the %_config table */
+   int iVersion;                   /* fts5 file format 'version' */
+@@ -261,7 +261,7 @@ struct Fts5Config {
+   char *zRankArgs;                /* Arguments to rank function */
+   int bSecureDelete;              /* 'secure-delete' */
+   int nDeleteMerge;               /* 'deletemerge' */
+-  int bPrefixInsttoken;           /* 'prefix-insttoken' */
++  int bInsttoken;                 /* 'insttoken' */
+ 
+   /* If non-NULL, points to sqlite3_vtab.base.zErrmsg. Often NULL. */
+   char **pzErrmsg;
+diff --git a/ext/fts5/fts5_config.c b/ext/fts5/fts5_config.c
+index 53de6e16ad..0251c37d4d 100644
+--- a/ext/fts5/fts5_config.c
++++ b/ext/fts5/fts5_config.c
+@@ -1046,7 +1046,7 @@ int sqlite3Fts5ConfigSetValue(
+     if( bVal<0 ){
+       bBadkey = 1;
+     }else{
+-      pConfig->bPrefixInsttoken = (bVal ? 1 : 0);
++      pConfig->bInsttoken = (bVal ? 1 : 0);
+     }
+ 
+   }else{
+@@ -1074,6 +1074,12 @@ int sqlite3Fts5ConfigLoad(Fts5Config *pConfig, int iCookie){
+   pConfig->nCrisisMerge = FTS5_DEFAULT_CRISISMERGE;
+   pConfig->nHashSize = FTS5_DEFAULT_HASHSIZE;
+   pConfig->nDeleteMerge = FTS5_DEFAULT_DELETE_AUTOMERGE;
++  sqlite3_free(pConfig->zRank);
++  sqlite3_free(pConfig->zRankArgs);
++  pConfig->zRank = 0;
++  pConfig->zRankArgs = 0;
++  pConfig->bSecureDelete = 0;
++  pConfig->bInsttoken = 0;
+ 
+   zSql = sqlite3Fts5Mprintf(&rc, zSelect, pConfig->zDb, pConfig->zName);
+   if( zSql ){
+diff --git a/ext/fts5/fts5_index.c b/ext/fts5/fts5_index.c
+index 4dbfd850f7..0697f1b72d 100644
+--- a/ext/fts5/fts5_index.c
++++ b/ext/fts5/fts5_index.c
+@@ -6912,7 +6912,7 @@ static void fts5SetupPrefixIter(
+   s.nBuf = 32;
+   if( iIdx==0 
+    && p->pConfig->eDetail==FTS5_DETAIL_FULL 
+-   && p->pConfig->bPrefixInsttoken 
++   && (p->pConfig->bInsttoken || p->pConfig->bInsttokenQuery)
+   ){
+     s.pTokendata = &s2;
+     s2.pT = (Fts5TokenDataIter*)fts5IdxMalloc(p, SZ_FTS5TOKENDATAITER(1));
+diff --git a/ext/fts5/fts5_main.c b/ext/fts5/fts5_main.c
+index a2e0b44c56..921dbec474 100644
+--- a/ext/fts5/fts5_main.c
++++ b/ext/fts5/fts5_main.c
+@@ -1487,7 +1487,6 @@ static int fts5FilterMethod(
+   sqlite3_value *pRowidGe = 0;    /* rowid >= ? expression (or NULL) */
+   int iCol;                       /* Column on LHS of MATCH operator */
+   char **pzErrmsg = pConfig->pzErrmsg;
+-  int bPrefixInsttoken = pConfig->bPrefixInsttoken;
+   int i;
+   int iIdxStr = 0;
+   Fts5Expr *pExpr = 0;
+@@ -1526,7 +1525,7 @@ static int fts5FilterMethod(
+         if( rc!=SQLITE_OK ) goto filter_out;
+         if( zText==0 ) zText = "";
+         if( sqlite3_value_subtype(apVal[i])==FTS5_INSTTOKEN_SUBTYPE ){
+-          pConfig->bPrefixInsttoken = 1;
++          pConfig->bInsttokenQuery = 1;
+         }
+ 
+         iCol = 0;
+@@ -1668,7 +1667,7 @@ static int fts5FilterMethod(
+  filter_out:
+   sqlite3Fts5ExprFree(pExpr);
+   pConfig->pzErrmsg = pzErrmsg;
+-  pConfig->bPrefixInsttoken = bPrefixInsttoken;
++  pConfig->bInsttokenQuery = 0;
+   return rc;
+ }
+ 

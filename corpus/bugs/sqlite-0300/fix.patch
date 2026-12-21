@@ -1,0 +1,14 @@
+diff --git a/ext/fts3/fts3_aux.c b/ext/fts3/fts3_aux.c
+index 30418ba13d..d0e52e4012 100644
+--- a/ext/fts3/fts3_aux.c
++++ b/ext/fts3/fts3_aux.c
+@@ -47,7 +47,8 @@ struct Fts3auxCursor {
+ ** Schema of the terms table.
+ */
+ #define FTS3_AUX_SCHEMA \
+-  "CREATE TABLE x(term, col, documents, occurrences, languageid HIDDEN)"
++  "CREATE TABLE x(term, col, documents, occurrences, languageid HIDDEN, " \
++  "PRIMARY KEY(term, col, languageid)) WITHOUT ROWID"
+ 
+ /*
+ ** This function does all the work for both the xConnect and xCreate methods.

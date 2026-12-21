@@ -1,0 +1,39 @@
+id: sqlite-0146
+candidate_id: cand-0221
+title: Incorrect deletion caused by subquery in where clause
+source:
+- kind: paper
+  paper: EET
+  url: https://github.com/JZuming/EET/blob/b31d2534bc1079fdeda5333c73bcb99b611efe8e/docs/bugs/sqlite_bugs.md
+  entry: 2
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/ffcad5893aa40c52629d02851b05de20cee60f0d
+found_by: EET
+report_url: https://sqlite.org/forum/forumpost/e61252062c
+fix:
+  fossil:
+  - 73f0036f045bf37193b6e87ae45b578c5831614c530488257c69666178da3aa5
+  git_fixed: ffcad5893aa40c52629d02851b05de20cee60f0d
+  git_buggy: eb5d71ed58ce1b5b9a68c928f48063e4e3969467
+  date: '2023-03-15T17:58:51+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/delete.c
+  - src/resolve.c
+  - src/sqliteInt.h
+  functions:
+  - src/delete.c:sqlite3DeleteFrom
+  - src/resolve.c:resolveExprStep
+features:
+- dml_delete
+- limit
+- order_by
+split: dev
+notes: test case from regression-test (test/delete.test:delete-12.0)

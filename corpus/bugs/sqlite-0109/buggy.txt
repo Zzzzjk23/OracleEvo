@@ -1,0 +1,9 @@
+## statement 1
+## statement 2
+## statement 3
+      Always'
+'a','integer'
+'b','int generated always'
+'c','text    GENERATED   ALWAYS'
+'d','Generated
+'e','int                         Always'

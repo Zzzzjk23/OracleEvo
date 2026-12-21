@@ -1,0 +1,35 @@
+id: sqlite-0011
+candidate_id: cand-0016
+title: Row is not fetched with PRAGMA reverse_unordered_selects=true
+source:
+- kind: sqlancer-bugs
+  url: https://github.com/sqlancer/bugs/blob/7a1e9edcaa63b04408c96b12777141485da3c714/bugs.json
+  entry: 18
+- kind: paper
+  paper: SQLaser
+  url: https://arxiv.org/pdf/2407.04294
+  entry: 35
+found_by: PQS
+report_url: http://mailinglists.sqlite.org/cgi-bin/mailman/private/sqlite-users/2019-May/084480.html
+fix:
+  fossil:
+  - ebe4845cd0ffb96b30be3c69eb399d58e93149886bc2fa60a7ebd7b4fbe447a4
+  git_fixed: eb265343a9d10264ba4410dcc8fed2f467ebbb44
+  git_buggy: 6f7f5d95f84e7f3fc4196e25736bd9659b1fdf21
+  date: '2019-05-08T23:55:04Z'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 4
+  expected_from: source
+  stable_runs: 3
+patch:
+  files:
+  - src/btree.c
+  functions:
+  - src/btree.c:sqlite3BtreeLast
+features:
+- pragma
+split: dev
+notes: test case from sqlancer-bugs (entry 18)

@@ -1,0 +1,56 @@
+id: sqlite-0031
+title: COLLATE in BETWEEN expression is ignored
+location:
+  functions:
+  - src/expr.c:exprToRegister
+  hottest_function: src/expr.c:exprToRegister
+  patch: corpus/bugs/sqlite-0031/fix.patch
+mechanism:
+  from: 修复提交信息原文，cf175c193bfd5a2220d24938e7f91821fd4b7f56
+  text: 'Avoid transforming TK_COLLATE or TK_UNLIKELY Expr nodes to TK_REFERENCE.
+
+    Instead, transform the uppermost Expr node in the expression tree that
+
+    is not of this type. Fix for [e1e07ef2].'
+error_shape:
+  kind: extra
+  meaning: 多返回了行
+  correct: []
+  buggy:
+  - '''0'''
+missed_by:
+  TLP: no_divergence
+  NoREC: no_divergence
+  EET: no_divergence
+  OptOff: no_divergence
+build:
+  git_buggy: e3664dcb4837e94f685606a00aa5da1d4f4c3d3d
+  git_fixed: cf175c193bfd5a2220d24938e7f91821fd4b7f56
+  flags: []
+visible:
+- setup: &id001
+  - CREATE TABLE t0 (c3 TEXT);
+  - INSERT INTO t0(c3) VALUES ('0');
+  query: SELECT * FROM t0 WHERE (t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5';
+heldout:
+- mutation: const
+  setup: *id001
+  query: SELECT * FROM t0 WHERE (t0.c3 COLLATE NOCASE) BETWEEN 2 AND '5';
+- mutation: count
+  setup: *id001
+  query: SELECT count(*) FROM t0 WHERE (t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5';
+- mutation: data-duplicate
+  setup:
+  - CREATE TABLE t0 (c3 TEXT);
+  - INSERT INTO t0(c3) VALUES ('0');
+  - INSERT INTO t0(c3) VALUES ('0');
+  query: SELECT * FROM t0 WHERE (t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5';
+- mutation: project
+  setup: *id001
+  query: SELECT ((t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5') FROM t0;
+- mutation: where
+  setup: *id001
+  query: SELECT * FROM t0 WHERE ((t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5') AND 1;
+- mutation: where
+  setup: *id001
+  query: SELECT * FROM t0 WHERE NOT ((t0.c3 COLLATE NOCASE) BETWEEN 1 AND '5');

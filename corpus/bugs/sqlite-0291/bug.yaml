@@ -1,0 +1,36 @@
+id: sqlite-0291
+candidate_id: cand-0491
+title: Fix RENAME COLUMN on an IPK column that is also part of a UNIQUE constraint. Report [bugs:/info/2026-10-23T03:08:04Z
+  | 2026-10-23T03:08:04Z].
+source:
+- kind: git-log
+  url: https://github.com/sqlite/sqlite/commit/b281238e9249f947fba3fc9aca3e21b62b88794c
+found_by: unknown
+report_url: null
+fix:
+  fossil:
+  - b8be307feace20f1ce366856973ae5e7c281be415290cfc69a55b9d4fd2b64c9
+  git_fixed: b281238e9249f947fba3fc9aca3e21b62b88794c
+  git_buggy: 245fc7f9dd96a78823abcfe7063af16a4b243a60
+  date: '2026-10-29T15:24:39+00:00'
+build:
+  flags: []
+repro:
+  status: reproduced
+  diverging_query: 5
+  expected_from: regression-test
+  stable_runs: 3
+patch:
+  files:
+  - src/alter.c
+  - src/resolve.c
+  functions:
+  - src/alter.c:renameColumnFunc
+  - src/resolve.c:lookupName
+features:
+- alter_table
+- dml_update
+- trigger
+- view
+split: heldout
+notes: test case from regression-test (test/altertab3.test:36.2)
